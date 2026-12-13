@@ -12,6 +12,7 @@ import argparse
 import calendar
 import hashlib
 import math
+import unicodedata
 import urllib.request
 import zipfile
 from dataclasses import dataclass
@@ -45,6 +46,31 @@ OBSERVATION_SCHEDULES = {
     "wind_direction": [6, 9, 14, 22],
     "weather_code": [9],
 }
+
+# 1953年6月の現地気圧シートだけ、時刻見出しが3時・9時・15時・21時である
+# （他月は6時・9時・14時・22時）。見出しの誤記か当月の観測時刻変更かは
+# 原資料だけでは確定できないため、推測で読み替えず見出しどおり記録する。
+STATION_PRESSURE_SCHEDULE_OVERRIDES = {
+    6: [3, 9, 15, 21],
+}
+
+
+def observation_schedules(month: int) -> dict[str, list[int]]:
+    schedules = {key: list(hours) for key, hours in OBSERVATION_SCHEDULES.items()}
+    if month in STATION_PRESSURE_SCHEDULE_OVERRIDES:
+        schedules["station_pressure_hpa"] = list(
+            STATION_PRESSURE_SCHEDULE_OVERRIDES[month]
+        )
+    # 風速・風向は1953年5月以降、1時から24時までの毎時記録になる
+    # （1月・3月・4月は6時・9時・14時・22時のみ、3月は全空欄）。
+    if month >= 5:
+        schedules["wind_speed_m_s"] = list(range(1, 25))
+        schedules["wind_direction"] = list(range(1, 25))
+    # 2月の風速だけ、9時欄が空欄で10時欄に全日分の値がある。
+    # 列ずれか観測時刻の違いかは確定できないため、欄の時刻どおり記録する。
+    if month == 2:
+        schedules["wind_speed_m_s"] = [6, 10, 14, 22]
+    return schedules
 
 SOURCE_TABLE_LAYOUTS = {
     "precipitation_mm": {
@@ -318,14 +344,15 @@ def extract_wind_direction(path: Path, month: int) -> ElementExtraction:
         "wind_direction",
         header_row=1,
         first_day_row=2,
-        columns_by_hour={hour: hour for hour in [6, 9, 14, 22]},
+        columns_by_hour={hour: hour for hour in observation_schedules(month)["wind_direction"]},
     )
     converted: dict[tuple[int, int], SourceCell] = {}
     for key, cell in extraction.cells.items():
         if cell.value is None:
             converted[key] = cell
             continue
-        direction = str(cell.value).upper()
+        # 2月・4月に全角の「Ｎ」が1件ずつあるため、NFKCで半角へそろえる。
+        direction = unicodedata.normalize("NFKC", str(cell.value)).upper()
         if direction not in WIND_DIRECTION_CODES:
             raise ValueError(f"Unknown wind direction: {cell.value!r} at {key}")
         converted[key] = SourceCell(direction, cell.flag)
@@ -356,7 +383,13 @@ def extract_all_elements(
         ),
         extract_day_hour_table(
             source_paths["pressure"], month, "station_pressure_hpa",
-            header_row=1, first_day_row=2, columns_by_hour=four_times,
+            header_row=1, first_day_row=2,
+            columns_by_hour={
+                hour: index + 1
+                for index, hour in enumerate(
+                    observation_schedules(month)["station_pressure_hpa"]
+                )
+            },
         ),
         extract_day_hour_table(
             source_paths["pressure"], month, "sea_level_pressure_hpa",
@@ -369,7 +402,10 @@ def extract_all_elements(
         extract_day_hour_table(
             source_paths["wind_speed"], month, "wind_speed_m_s",
             header_row=1, first_day_row=3,
-            columns_by_hour={hour: hour for hour in [6, 9, 14, 22]},
+            columns_by_hour={
+                hour: hour
+                for hour in observation_schedules(month)["wind_speed_m_s"]
+            },
         ),
         extract_wind_direction(source_paths["wind_direction"], month),
         extract_weather(source_paths["weather_code"], month),
@@ -549,6 +585,41 @@ def extract_daily_summaries(
 # Canonical YAML assembly
 # ==========================================
 
+def month_notes(month: int) -> list[str]:
+    notes = [
+        "観測要素ごとに異なる原資料上の観測時刻を保持する。",
+        "観測時刻ではない項目をnullで補完せず、valuesから省略する。",
+        "露点温度と全天日射量は1953年の公開資料に収録されていないため、欠測とは区別する。",
+        "降水量の時刻欄はすべて空欄であり、日合計などはdaily_summariesへ収録する。",
+        f"海面気圧の表は存在するが、1953年{month}月の時刻別セルはすべて空欄である。",
+    ]
+    if month in STATION_PRESSURE_SCHEDULE_OVERRIDES:
+        notes.append(
+            "現地気圧の時刻見出しはこの月だけ3時・9時・15時・21時である。"
+            "見出しの誤記か観測時刻の変更かは確定できないため、見出しどおり記録する。"
+        )
+    if month == 3:
+        notes.append(
+            "風向の時刻別セルはこの月の全日・全時刻で空欄である。"
+            "0や欠測と断定せず、nullとsource_blankで保存する。"
+        )
+    if month in (2, 4):
+        notes.append(
+            "風向に全角の「Ｎ」が1件含まれていたため、NFKC正規化で「N」として記録した。"
+        )
+    if month == 2:
+        notes.append(
+            "風速は9時欄が空欄で10時欄に全日分の値がある。"
+            "列ずれか観測時刻の違いかは確定できないため、欄の時刻どおり記録する。"
+        )
+        notes.append(
+            "日照時間の時刻別セルはこの月の全日・全時刻で空欄であり、日合計のみ値がある。"
+        )
+    if month >= 5:
+        notes.append("風速と風向はこの月、1時から24時まで記録されている。")
+    return notes
+
+
 def assemble_month_document(
     month: int,
     extractions: list[ElementExtraction],
@@ -561,12 +632,13 @@ def assemble_month_document(
     }
     observations: list[dict[str, Any]] = []
 
+    schedules = observation_schedules(month)
     observation_hours = sorted({
         hour
-        for hours in OBSERVATION_SCHEDULES.values()
+        for hours in schedules.values()
         for hour in hours
     })
-    observation_element_ids = set(OBSERVATION_SCHEDULES)
+    observation_element_ids = set(schedules)
 
     for day in range(1, days_in_month + 1):
         source_date = date(YEAR, month, day).isoformat()
@@ -613,7 +685,7 @@ def assemble_month_document(
             "generator": GENERATOR_PATH,
             "observation_schedules": {
                 key: FlowSequence(hours)
-                for key, hours in OBSERVATION_SCHEDULES.items()
+                for key, hours in schedules.items()
             },
             "source_table_layouts": {
                 key: {
@@ -626,13 +698,7 @@ def assemble_month_document(
         },
         "observations": observations,
         "daily_summaries": daily_summaries,
-        "notes": [
-            "観測要素ごとに異なる原資料上の観測時刻を保持する。",
-            "観測時刻ではない項目をnullで補完せず、valuesから省略する。",
-            "露点温度と全天日射量は1953年の公開資料に収録されていないため、欠測とは区別する。",
-            "降水量の時刻欄はすべて空欄であり、日合計などはdaily_summariesへ収録する。",
-            "海面気圧の表は存在するが、1953年1月の時刻別セルはすべて空欄である。",
-        ],
+        "notes": month_notes(month),
     }
 
 
@@ -689,6 +755,46 @@ def validate_round_trip(path: Path, expected_document: dict[str, Any]) -> None:
     parsed = yaml.safe_load(path.read_text(encoding="utf-8"))
     if parsed != expected_document:
         raise ValueError("Generated YAML did not survive a YAML round trip unchanged")
+
+
+def structure_lines(month: int) -> list[str]:
+    lines = [
+        "- 気温、湿度、風速、風向は6時・9時・14時・22時の記録である。",
+        "- 天気は9時の記録であり、2000年以降の12時とは異なる。",
+        f"- 降水量表は1時から24時の欄を持つが、1953年{month}月の時刻別セルはすべて空欄で、日合計のみ値がある。",
+        "- 露点温度と全天日射量は1953年の公開資料に収録されていない。",
+        f"- 海面気圧の表は存在するが、1953年{month}月の時刻別セルはすべて空欄である。",
+    ]
+    if month in STATION_PRESSURE_SCHEDULE_OVERRIDES:
+        lines.insert(
+            1,
+            "- 現地気圧の時刻見出しはこの月だけ3時・9時・15時・21時である"
+            "（他月は6時・9時・14時・22時）。誤記か観測時刻変更かは確定できないため、"
+            "見出しどおり記録した。",
+        )
+    else:
+        lines[0] = "- 気温、湿度、現地気圧、風速、風向は6時・9時・14時・22時の記録である。"
+    if month == 3:
+        lines.append(
+            "- 風向の時刻別セルはこの月の全日・全時刻で空欄であり、"
+            "`null`と`source_blank`で保存した。"
+        )
+    if month in (2, 4):
+        lines.append(
+            "- 風向に全角の「Ｎ」が1件含まれていたため、NFKC正規化で「N」として記録した。"
+        )
+    if month == 2:
+        lines.append(
+            "- 風速は9時欄が空欄で10時欄に全日分の値がある。"
+            "列ずれか観測時刻の違いかは確定できないため、欄の時刻どおり記録した。"
+        )
+        lines.append(
+            "- 日照時間の時刻別セルはこの月の全日・全時刻で空欄で、日合計のみ値がある。"
+        )
+    if month >= 5:
+        lines.append("- 風速と風向はこの月、1時から24時までの毎時記録である。")
+        lines[0] = "- 気温、湿度は6時・9時・14時・22時の記録である。"
+    return lines
 
 
 def write_validation_report(
@@ -754,20 +860,16 @@ def write_validation_report(
         "| 原資料上の日時 | 気温 | 湿度 | 現地気圧 | 風速 | 風向 | 天気 |",
         "|---|---:|---:|---:|---:|---|---|",
         f"| 1953-{month:02d}-01 6時 | {six['temperature_c']} | "
-        f"{six['relative_humidity_percent']} | {six['station_pressure_hpa']} | "
-        f"{six['wind_speed_m_s']} | {six['wind_direction']} | — |",
+        f"{six['relative_humidity_percent']} | {six.get('station_pressure_hpa', '—')} | "
+        f"{six.get('wind_speed_m_s', '—')} | {six['wind_direction'] or '—'} | — |",
         f"| 1953-{month:02d}-01 9時 | {nine['temperature_c']} | "
         f"{nine['relative_humidity_percent']} | {nine['station_pressure_hpa']} | "
-        f"{nine['wind_speed_m_s']} | {nine['wind_direction']} | "
+        f"{nine.get('wind_speed_m_s', '—')} | {nine['wind_direction'] or '—'} | "
         f"{nine['weather_code']} |",
         "",
         "## 年代による構造差",
         "",
-        "- 気温、湿度、現地気圧、風速、風向は6時・9時・14時・22時の記録である。",
-        "- 天気は9時の記録であり、2000年以降の12時とは異なる。",
-        "- 降水量表は1時から24時の欄を持つが、1953年1月の時刻別セルはすべて空欄で、日合計のみ値がある。",
-        "- 露点温度と全天日射量は1953年の公開資料に収録されていない。",
-        "- 海面気圧の表は存在するが、1953年1月の時刻別セルはすべて空欄である。",
+        *structure_lines(month),
         "",
         "## 現段階での保留事項",
         "",
