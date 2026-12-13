@@ -5,7 +5,7 @@
 ## 現在の収録対象
 
 - 観測所：日立市役所観測所
-- 収録済み：1971–2017年・2019–2025年の各1月–12月、1953–1955年の各1月–12月
+- 収録済み：1971–2017年・2019–2025年の各1月–12月、1953–1956年の各1月–12月
 - 保留中：2018年（公式ページの風向リンクが風速Excelを参照しているため）
 - 観測要素：気温、湿度、降水量、現地気圧、海面気圧、全天日射量、日照時間、風速、風向、露点温度、天気
 - 正本形式：YAML
@@ -148,6 +148,23 @@ python scripts/generate_web_data.py --year 1955
 - `data/hitachi-city-hall/1954/01.yaml`–`12.yaml`、`data/hitachi-city-hall/1955/01.yaml`–`12.yaml`
 - `reports/validation-1954-01.md`–`validation-1954-12.md`、`validation-1955-01.md`–`validation-1955-12.md`
 - `docs/data/1954/`、`docs/data/1955/`
+
+1956年は同じ一括ZIP内の年別Excelから生成します。気温・湿度・現地気圧の見出しが
+3時・9時・15時・21時に変わります（1955年までは6時・9時・14時・22時）。
+天気シートの題字は「(13)天気（１２時）」のため12時として記録しますが、集計表の
+題字「天気の出現頻度（９時）」との食い違いは意味を確認できていないため、
+原文を注記として正本に残します。5〜7月は風速・風向とも9時欄のみ値があり、
+他の時刻は空欄です。降水量の時刻別欄と海面気圧欄は全月のセルが空欄でした。
+いずれも推測で補わず、原資料の欄と見出しどおりに記録します。
+
+```console
+python scripts/import_hitachi_city_hall_1956.py --download-missing
+python scripts/generate_web_data.py --year 1956
+```
+
+- `data/hitachi-city-hall/1956/01.yaml`–`12.yaml`
+- `reports/validation-1956-01.md`–`validation-1956-12.md`
+- `docs/data/1956/`
 
 1999年は、要素別ZIP内の年別ExcelをLibreOffice Calcで読取用XLSXへ一時変換して生成します。
 原ZIPと内部Excelは変更せず、双方のSHA-256を検証します。
