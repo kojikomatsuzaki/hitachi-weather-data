@@ -1,0 +1,780 @@
+#!/usr/bin/env python3
+"""その他の観測所の正本YAMLを原Excelと独立に照合する。
+
+取込スクリプトの抽出処理を再利用せず、原Excelのセル位置から直接
+期待値を組み立ててYAMLと比較する。時刻別・日別・月別の全採録セルと、
+年次集計シートの正本（annual-workbook-summaries.yaml）の全採録セルが
+対象であり、不一致が1件でもあれば終了コード1で報告する。
+"""
+
+from __future__ import annotations
+
+import argparse
+import calendar
+import hashlib
+import sys
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+import xlrd
+import yaml
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+DIRECTIONS = {
+    "北": "N", "北北東": "NNE", "北東": "NE", "東北東": "ENE",
+    "東": "E", "東南東": "ESE", "南東": "SE", "南南東": "SSE",
+    "南": "S", "南南西": "SSW", "南西": "SW", "西南西": "WSW",
+    "西": "W", "西北西": "WNW", "北西": "NW", "北北西": "NNW",
+    "静穏": "CALM",
+}
+DIRECTION_ORDER = list(DIRECTIONS.values())
+ELEMENT_IDS = {
+    "temperature": "temperature_c",
+    "humidity": "relative_humidity_percent",
+    "precipitation": "precipitation_mm",
+    "wind_speed": "wind_speed_m_s",
+    "wind_direction": "wind_direction",
+}
+
+
+class Checker:
+    def __init__(self) -> None:
+        self.checked = 0
+        self.mismatches: list[str] = []
+
+    def expect(self, label: str, actual: Any, expected: Any) -> None:
+        self.checked += 1
+        if isinstance(actual, float) and isinstance(expected, float):
+            equal = actual == expected
+        else:
+            equal = actual == expected and type(actual) is type(expected) or (
+                actual is None and expected is None
+            )
+        if not equal:
+            self.mismatches.append(
+                f"{label}: YAML={actual!r} 原資料={expected!r}"
+            )
+
+    def expect_close(
+        self, label: str, actual: Any, expected: Any, tolerance: float
+    ) -> None:
+        """再計算値との照合。浮動小数点の丸め差だけを許容する。"""
+
+        self.checked += 1
+        if not (
+            isinstance(actual, (int, float))
+            and isinstance(expected, (int, float))
+            and abs(float(actual) - float(expected)) <= tolerance
+        ):
+            self.mismatches.append(
+                f"{label}: YAML={actual!r} 再計算={expected!r}"
+            )
+
+
+def expected_numeric(value: Any) -> tuple[Any, str | None, Any]:
+    """(値, フラグ, 原表記) を返す。原表記がない場合はNone。"""
+    if value == "" or value is None:
+        return None, "source_blank", None
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped == "":
+            return None, "source_whitespace", value
+        if stripped == "-":
+            return None, "source_dash", value
+        if stripped == "***":
+            return None, "source_triple_asterisk", value
+        if stripped == "欠測":
+            return None, "source_missing", value
+        return None, "unrecognized_source_value", value
+    return float(value), None, None
+
+
+def expected_direction(value: Any) -> tuple[Any, str | None, Any]:
+    if isinstance(value, str) and value.strip() in DIRECTIONS:
+        return DIRECTIONS[value.strip()], None, None
+    if isinstance(value, (int, float)):
+        # 風向欄の数値は風向として解釈せず、原表記付きnullとする。
+        return None, "unrecognized_source_value", float(value)
+    return expected_numeric(value)
+
+
+def expected_time(value: Any) -> tuple[Any, str | None, Any]:
+    if value == "" or value is None:
+        return None, "source_blank", None
+    if isinstance(value, str):
+        stripped = value.strip()
+        if stripped == "-":
+            return None, "source_dash", value
+        if stripped == "欠測":
+            return None, "source_missing", value
+        return stripped, None, None
+    return float(value), None, None
+
+
+def check_cell(
+    checker: Checker,
+    label: str,
+    actual_value: Any,
+    actual_flag: str | None,
+    actual_raw: Any,
+    expected: tuple[Any, str | None, Any],
+) -> None:
+    expected_value, expected_flag, expected_raw = expected
+    checker.expect(f"{label} 値", actual_value, expected_value)
+    checker.expect(f"{label} フラグ", actual_flag, expected_flag)
+    if expected_flag is not None and expected_raw is not None:
+        checker.expect(f"{label} 原表記", actual_raw, expected_raw)
+
+
+def dig(document: dict[str, Any], path: str) -> Any:
+    node: Any = document
+    for key in path.split("."):
+        if not isinstance(node, dict):
+            return None
+        if key in node:
+            node = node[key]
+        elif key.isdigit() and int(key) in node:
+            node = node[int(key)]
+        else:
+            return None
+    return node
+
+
+def check_daily_or_monthly(
+    checker: Checker,
+    label: str,
+    container: dict[str, Any],
+    path: str,
+    expected: tuple[Any, str | None, Any],
+) -> None:
+    check_cell(
+        checker,
+        f"{label} {path}",
+        dig(container, path),
+        dig(container, "flags") .get(path) if isinstance(dig(container, "flags"), dict) else None,
+        dig(container, "raw_values").get(path)
+        if isinstance(dig(container, "raw_values"), dict)
+        else None,
+        expected,
+    )
+
+
+def sheet_and_start(path: Path, month: int, source_element: str):
+    workbook = xlrd.open_workbook(path)
+    sheet = workbook.sheet_by_index(month - 1)
+    header_row = None
+    for row in range(4):
+        if [sheet.cell_value(row, column) for column in range(1, 25)] == [
+            float(hour) for hour in range(1, 25)
+        ]:
+            header_row = row
+            break
+    if header_row is None:
+        raise ValueError(f"{path.name} {sheet.name!r}: 時刻見出しが見つかりません")
+    start = header_row + 2 if source_element == "wind_speed" else header_row + 1
+    return sheet, start
+
+
+def footer(sheet: xlrd.sheet.Sheet, label: str) -> int:
+    for row in range(sheet.nrows):
+        if str(sheet.cell_value(row, 0)).strip() == label:
+            return row
+    raise ValueError(f"{sheet.name!r}: 行 {label!r} が見つかりません")
+
+
+def verify_month(
+    checker: Checker,
+    station_id: str,
+    year: int,
+    month: int,
+    source_paths: dict[str, Path],
+) -> None:
+    yaml_path = (
+        REPOSITORY_ROOT / "data" / station_id / str(year) / f"{month:02d}.yaml"
+    )
+    document = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+    days = calendar.monthrange(year, month)[1]
+    checker.expect(f"{month}月 dataset.station_id", document["dataset"]["station_id"], station_id)
+    checker.expect(f"{month}月 dataset.year", document["dataset"]["year"], year)
+    checker.expect(f"{month}月 dataset.month", document["dataset"]["month"], month)
+    checker.expect(f"{month}月 observations件数", len(document["observations"]), days * 24)
+    checker.expect(f"{month}月 daily_summaries件数", len(document["daily_summaries"]), days)
+
+    observation_index = {
+        (obs["source_date"], obs["source_hour"]): obs
+        for obs in document["observations"]
+    }
+
+    for source_element, path in source_paths.items():
+        element_id = ELEMENT_IDS[source_element]
+        sheet, start = sheet_and_start(path, month, source_element)
+        convert = (
+            expected_direction
+            if source_element == "wind_direction"
+            else expected_numeric
+        )
+        for day in range(1, days + 1):
+            for hour in range(1, 25):
+                obs = observation_index[(f"{year}-{month:02d}-{day:02d}", hour)]
+                check_cell(
+                    checker,
+                    f"{month}月{day}日{hour}時 {element_id}",
+                    obs["values"].get(element_id),
+                    obs.get("flags", {}).get(element_id),
+                    obs.get("raw_values", {}).get(element_id),
+                    convert(sheet.cell_value(start + day - 1, hour)),
+                )
+
+        daily = document["daily_summaries"]
+        monthly = document["monthly_summary"]
+        if source_element == "temperature":
+            for day in range(1, days + 1):
+                row = start + day - 1
+                for path_name, column, conv in (
+                    ("temperature.mean_c", 25, expected_numeric),
+                    ("temperature.maximum.value_c", 26, expected_numeric),
+                    ("temperature.maximum.time", 27, expected_time),
+                    ("temperature.minimum.value_c", 28, expected_numeric),
+                    ("temperature.minimum.time", 29, expected_time),
+                ):
+                    check_daily_or_monthly(
+                        checker, f"{month}月{day}日", daily[day - 1],
+                        path_name, conv(sheet.cell_value(row, column)),
+                    )
+            row = footer(sheet, "月平均")
+            for path_name, column in (
+                ("temperature.mean_c", 25),
+                ("temperature.mean_daily_maximum_c", 26),
+                ("temperature.mean_daily_minimum_c", 28),
+            ):
+                check_daily_or_monthly(
+                    checker, f"{month}月月別", monthly, path_name,
+                    expected_numeric(sheet.cell_value(row, column)),
+                )
+            for hour in range(1, 25):
+                checker.expect(
+                    f"{month}月月別 temperature.hourly_mean_c.{hour}",
+                    monthly["temperature"]["hourly_mean_c"][hour],
+                    float(sheet.cell_value(row, hour)),
+                )
+            extreme = footer(sheet, "極値") + 2
+            for path_name, column, conv in (
+                ("temperature.extremes.maximum.value_c", 1, expected_numeric),
+                ("temperature.extremes.maximum.time", 3, expected_time),
+                ("temperature.extremes.minimum.value_c", 6, expected_numeric),
+                ("temperature.extremes.minimum.time", 8, expected_time),
+            ):
+                check_daily_or_monthly(
+                    checker, f"{month}月月別", monthly, path_name,
+                    conv(sheet.cell_value(extreme, column)),
+                )
+            checker.expect(
+                f"{month}月月別 temperature.extremes.maximum.day",
+                monthly["temperature"]["extremes"]["maximum"]["day"],
+                int(sheet.cell_value(extreme, 2)),
+            )
+            checker.expect(
+                f"{month}月月別 temperature.extremes.minimum.day",
+                monthly["temperature"]["extremes"]["minimum"]["day"],
+                int(sheet.cell_value(extreme, 7)),
+            )
+            for label, key in (
+                ("平均気温 0℃未満", "mean_below_0c_days"),
+                ("平均気温25℃以上", "mean_at_least_25c_days"),
+                ("最低気温 0℃未満", "minimum_below_0c_days"),
+                ("最低気温25℃以上", "minimum_at_least_25c_days"),
+                ("最高気温 0℃未満", "maximum_below_0c_days"),
+                ("最高気温25℃以上", "maximum_at_least_25c_days"),
+                ("最高気温30℃以上", "maximum_at_least_30c_days"),
+            ):
+                checker.expect(
+                    f"{month}月月別 temperature.class_day_counts.{key}",
+                    monthly["temperature"]["class_day_counts"][key],
+                    int(sheet.cell_value(footer(sheet, label), 3)),
+                )
+            extra_day = sheet.cell_value(extreme + 1, 7) if extreme + 1 < sheet.nrows else ""
+            additional = monthly["temperature"]["extremes"]["minimum"].get(
+                "additional_occurrences", []
+            )
+            checker.expect(
+                f"{month}月月別 temperature.extremes.minimum.additional_occurrences件数",
+                len(additional),
+                0 if extra_day == "" else 1,
+            )
+            if additional:
+                checker.expect(
+                    f"{month}月月別 additional_occurrences.day",
+                    additional[0]["day"], int(extra_day),
+                )
+                checker.expect(
+                    f"{month}月月別 additional_occurrences.time",
+                    additional[0]["time"],
+                    str(sheet.cell_value(extreme + 1, 8)).strip(),
+                )
+        elif source_element == "humidity":
+            for day in range(1, days + 1):
+                row = start + day - 1
+                for path_name, column, conv in (
+                    ("humidity.mean_percent", 25, expected_numeric),
+                    ("humidity.minimum.value_percent", 26, expected_numeric),
+                    ("humidity.minimum.time", 27, expected_time),
+                ):
+                    check_daily_or_monthly(
+                        checker, f"{month}月{day}日", daily[day - 1],
+                        path_name, conv(sheet.cell_value(row, column)),
+                    )
+            row = footer(sheet, "月平均")
+            for path_name, column in (
+                ("humidity.mean_percent", 25),
+                ("humidity.mean_daily_minimum_percent", 26),
+            ):
+                check_daily_or_monthly(
+                    checker, f"{month}月月別", monthly, path_name,
+                    expected_numeric(sheet.cell_value(row, column)),
+                )
+            for hour in range(1, 25):
+                checker.expect(
+                    f"{month}月月別 humidity.hourly_mean_percent.{hour}",
+                    monthly["humidity"]["hourly_mean_percent"][hour],
+                    float(sheet.cell_value(row, hour)),
+                )
+            extreme = footer(sheet, "極値") + 2
+            check_daily_or_monthly(
+                checker, f"{month}月月別", monthly,
+                "humidity.extremes.minimum.value_percent",
+                expected_numeric(sheet.cell_value(extreme, 1)),
+            )
+            checker.expect(
+                f"{month}月月別 humidity.extremes.minimum.day",
+                monthly["humidity"]["extremes"]["minimum"]["day"],
+                int(sheet.cell_value(extreme, 2)),
+            )
+            check_daily_or_monthly(
+                checker, f"{month}月月別", monthly,
+                "humidity.extremes.minimum.time",
+                expected_time(sheet.cell_value(extreme, 3)),
+            )
+            checker.expect(
+                f"{month}月月別 humidity.class_day_counts.minimum_below_40_percent_days",
+                monthly["humidity"]["class_day_counts"][
+                    "minimum_below_40_percent_days"
+                ],
+                int(sheet.cell_value(footer(sheet, "最小湿度40％未満"), 3)),
+            )
+        elif source_element == "precipitation":
+            for day in range(1, days + 1):
+                row = start + day - 1
+                for path_name, column, conv in (
+                    ("precipitation.total_mm", 25, expected_numeric),
+                    ("precipitation.maximum_one_hour.value_mm", 27, expected_numeric),
+                    ("precipitation.maximum_one_hour.time", 28, expected_time),
+                    ("precipitation.maximum_ten_minutes.value_mm", 30, expected_numeric),
+                    ("precipitation.maximum_ten_minutes.time", 31, expected_time),
+                ):
+                    check_daily_or_monthly(
+                        checker, f"{month}月{day}日", daily[day - 1],
+                        path_name, conv(sheet.cell_value(row, column)),
+                    )
+            row = footer(sheet, "月合計")
+            check_daily_or_monthly(
+                checker, f"{month}月月別", monthly, "precipitation.total_mm",
+                expected_numeric(sheet.cell_value(row, 25)),
+            )
+            for hour in range(1, 25):
+                check_daily_or_monthly(
+                    checker, f"{month}月月別", monthly,
+                    f"precipitation.hourly_total_mm.{hour}",
+                    expected_numeric(sheet.cell_value(row, hour)),
+                )
+            extreme = footer(sheet, "日降水量1.0mm以上")
+            for path_name, column, conv in (
+                ("precipitation.extremes.maximum_one_hour.value_mm", 7, expected_numeric),
+                ("precipitation.extremes.maximum_one_hour.time", 9, expected_time),
+                ("precipitation.extremes.maximum_ten_minutes.value_mm", 13, expected_numeric),
+                ("precipitation.extremes.maximum_ten_minutes.time", 15, expected_time),
+                ("precipitation.extremes.maximum_daily_total.value_mm", 19, expected_numeric),
+            ):
+                check_daily_or_monthly(
+                    checker, f"{month}月月別", monthly, path_name,
+                    conv(sheet.cell_value(extreme, column)),
+                )
+            for path_name, column in (
+                ("precipitation.extremes.maximum_one_hour.day", 8),
+                ("precipitation.extremes.maximum_ten_minutes.day", 14),
+                ("precipitation.extremes.maximum_daily_total.day", 20),
+            ):
+                raw_day = sheet.cell_value(extreme, column)
+                checker.expect(
+                    f"{month}月月別 {path_name}",
+                    dig(monthly, path_name),
+                    int(raw_day) if isinstance(raw_day, (int, float)) else raw_day,
+                )
+            for label, key in (
+                ("日降水量0.5mm以上", "at_least_0_5mm_days"),
+                ("日降水量1.0mm以上", "at_least_1mm_days"),
+                ("日降水量10mm以上", "at_least_10mm_days"),
+                ("日降水量30mm以上", "at_least_30mm_days"),
+            ):
+                checker.expect(
+                    f"{month}月月別 precipitation.class_day_counts.{key}",
+                    monthly["precipitation"]["class_day_counts"][key],
+                    int(sheet.cell_value(footer(sheet, label), 3)),
+                )
+        elif source_element == "wind_speed":
+            for day in range(1, days + 1):
+                row = start + day - 1
+                for path_name, column, conv in (
+                    ("wind.mean_speed_m_s", 25, expected_numeric),
+                    ("wind.maximum_10_minute.direction", 26, expected_direction),
+                    ("wind.maximum_10_minute.speed_m_s", 27, expected_numeric),
+                    ("wind.maximum_10_minute.time", 28, expected_time),
+                    ("wind.maximum_instantaneous.direction", 29, expected_direction),
+                    ("wind.maximum_instantaneous.speed_m_s", 30, expected_numeric),
+                    ("wind.maximum_instantaneous.time", 31, expected_time),
+                ):
+                    check_daily_or_monthly(
+                        checker, f"{month}月{day}日", daily[day - 1],
+                        path_name, conv(sheet.cell_value(row, column)),
+                    )
+            row = footer(sheet, "月平均")
+            for path_name, column in (
+                ("wind.mean_speed_m_s", 25),
+                ("wind.mean_daily_maximum_10_minute_speed_m_s", 27),
+                ("wind.mean_daily_maximum_instantaneous_speed_m_s", 30),
+            ):
+                check_daily_or_monthly(
+                    checker, f"{month}月月別", monthly, path_name,
+                    expected_numeric(sheet.cell_value(row, column)),
+                )
+            for hour in range(1, 25):
+                checker.expect(
+                    f"{month}月月別 wind.hourly_mean_speed_m_s.{hour}",
+                    monthly["wind"]["hourly_mean_speed_m_s"][hour],
+                    float(sheet.cell_value(row, hour)),
+                )
+            extreme = row + 3
+            for path_name, column, conv in (
+                ("wind.extremes.maximum_10_minute.speed_m_s", 13, expected_numeric),
+                ("wind.extremes.maximum_10_minute.direction", 14, expected_direction),
+                ("wind.extremes.maximum_10_minute.time", 16, expected_time),
+                ("wind.extremes.maximum_instantaneous.speed_m_s", 19, expected_numeric),
+                ("wind.extremes.maximum_instantaneous.direction", 20, expected_direction),
+                ("wind.extremes.maximum_instantaneous.time", 22, expected_time),
+            ):
+                check_daily_or_monthly(
+                    checker, f"{month}月月別", monthly, path_name,
+                    conv(sheet.cell_value(extreme, column)),
+                )
+            checker.expect(
+                f"{month}月月別 wind.extremes.maximum_10_minute.day",
+                monthly["wind"]["extremes"]["maximum_10_minute"]["day"],
+                int(sheet.cell_value(extreme, 15)),
+            )
+            checker.expect(
+                f"{month}月月別 wind.extremes.maximum_instantaneous.day",
+                monthly["wind"]["extremes"]["maximum_instantaneous"]["day"],
+                int(sheet.cell_value(extreme, 21)),
+            )
+            for offset, key in (
+                (2, "maximum_10_minute_at_least_10_m_s_days"),
+                (3, "maximum_10_minute_at_least_15_m_s_days"),
+                (4, "maximum_10_minute_at_least_30_m_s_days"),
+            ):
+                checker.expect(
+                    f"{month}月月別 wind.class_day_counts.{key}",
+                    monthly["wind"]["class_day_counts"][key],
+                    int(sheet.cell_value(row + offset, 10)),
+                )
+        elif source_element == "wind_direction":
+            header_row = None
+            for row in range(sheet.nrows):
+                if str(sheet.cell_value(row, 18)).strip() == "最多風向":
+                    header_row = row
+                    break
+            if header_row is None:
+                raise ValueError(f"{sheet.name!r}: 風向頻度表が見つかりません")
+            for day in range(1, days + 1):
+                row = header_row + day
+                counts = daily[day - 1]["wind_direction"]["counts"]
+                for offset, code in enumerate(DIRECTION_ORDER):
+                    checker.expect(
+                        f"{month}月{day}日 wind_direction.counts.{code}",
+                        counts[code],
+                        int(sheet.cell_value(row, 1 + offset)),
+                    )
+                check_daily_or_monthly(
+                    checker, f"{month}月{day}日", daily[day - 1],
+                    "wind_direction.most_frequent",
+                    expected_direction(sheet.cell_value(row, 18)),
+                )
+                checker.expect(
+                    f"{month}月{day}日 wind_direction.total_count",
+                    daily[day - 1]["wind_direction"]["total_count"],
+                    int(sheet.cell_value(row, 30)),
+                )
+            total_row = header_row + 32
+            rate_row = header_row + 33
+            for offset, code in enumerate(DIRECTION_ORDER):
+                checker.expect(
+                    f"{month}月月別 wind_direction.counts.{code}",
+                    monthly["wind_direction"]["counts"][code],
+                    int(sheet.cell_value(total_row, 1 + offset)),
+                )
+                checker.expect(
+                    f"{month}月月別 wind_direction.occurrence_rate_percent.{code}",
+                    monthly["wind_direction"]["occurrence_rate_percent"][code],
+                    float(sheet.cell_value(rate_row, 1 + offset)),
+                )
+            checker.expect(
+                f"{month}月月別 wind_direction.most_frequent",
+                monthly["wind_direction"]["most_frequent"],
+                DIRECTIONS[str(sheet.cell_value(total_row, 18)).strip()],
+            )
+            checker.expect(
+                f"{month}月月別 wind_direction.total_count",
+                monthly["wind_direction"]["total_count"],
+                int(sheet.cell_value(total_row, 30)),
+            )
+
+
+def verify_annual_workbook_summaries(
+    checker: Checker,
+    station_id: str,
+    year: int,
+    source_paths: dict[str, Path],
+) -> None:
+    """年次集計シートの正本を原Excelと独立に照合する（AUD-01）。"""
+
+    yaml_path = (
+        REPOSITORY_ROOT
+        / "data"
+        / station_id
+        / str(year)
+        / "annual-workbook-summaries.yaml"
+    )
+    document = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+    sheets = {
+        (sheet["source_element"], sheet["sheet_name"]): sheet
+        for sheet in document["annual_sheets"]
+    }
+    for source_element, path in source_paths.items():
+        workbook = xlrd.open_workbook(path)
+        for index in range(12, workbook.nsheets):
+            sheet = workbook.sheet_by_index(index)
+            record = sheets.get((source_element, sheet.name))
+            checker.expect(
+                f"年次集計 {source_element} {sheet.name} 存在",
+                record is not None,
+                True,
+            )
+            if record is None:
+                continue
+            if sheet.ncols > 13 and str(sheet.cell_value(2, 13)).strip() == "全年":
+                rows = {row["direction"]: row for row in record["frequency_rows"]}
+                for row in range(3, sheet.nrows):
+                    label = sheet.cell_value(row, 0)
+                    if not isinstance(label, str) or not label.strip():
+                        continue
+                    if label.strip() == "風向":
+                        continue
+                    entry = rows[label.strip()]
+                    for month in range(1, 13):
+                        checker.expect(
+                            f"風向頻度 {label.strip()} {month}月",
+                            entry["monthly_percent"][month],
+                            float(sheet.cell_value(row, month)),
+                        )
+                    checker.expect(
+                        f"風向頻度 {label.strip()} 全年",
+                        entry["annual_percent"],
+                        float(sheet.cell_value(row, 13)),
+                    )
+                    # 全年値は月別出現率の単純平均であり、日数・総数で
+                    # 加重した年間出現率ではない（AUD-01b）。
+                    monthly = [
+                        float(sheet.cell_value(row, month))
+                        for month in range(1, 13)
+                    ]
+                    checker.expect_close(
+                        f"風向頻度 {label.strip()} 全年（月別単純平均の再計算）",
+                        entry["annual_percent"],
+                        sum(monthly) / len(monthly),
+                        1e-12,
+                    )
+                continue
+            daily = {entry["date"]: entry for entry in record["daily_values"]}
+            summary_rows = record["summary_rows"]
+            summary_index = 0
+            preceding_label: str | None = None
+            for row in range(3, sheet.nrows):
+                label = sheet.cell_value(row, 0)
+                day = (
+                    int(label)
+                    if isinstance(label, (int, float))
+                    and float(label).is_integer()
+                    and 1 <= int(label) <= 31
+                    else None
+                )
+                if day is not None:
+                    for month in range(1, 13):
+                        if day > calendar.monthrange(year, month)[1]:
+                            continue
+                        date_text = f"{year}-{month:02d}-{day:02d}"
+                        entry = daily[date_text]
+                        expected_value, expected_flag, expected_raw = (
+                            expected_numeric(sheet.cell_value(row, month))
+                        )
+                        # 文字列の原表記は年次シートでは値として保持される場合がある
+                        if (
+                            expected_flag == "unrecognized_source_value"
+                            and isinstance(sheet.cell_value(row, month), str)
+                        ):
+                            expected_value = sheet.cell_value(row, month).strip()
+                            expected_flag = None
+                            expected_raw = sheet.cell_value(row, month)
+                        check_cell(
+                            checker,
+                            f"年次集計 {sheet.name} {date_text}",
+                            entry["value"],
+                            entry.get("flag"),
+                            entry.get("raw_value"),
+                            (expected_value, expected_flag, expected_raw),
+                        )
+                    continue
+                if isinstance(label, str) and label.strip():
+                    if label.strip() == "日":
+                        continue
+                    expected_label: str | None = label.strip()
+                elif (label == "" or label is None or (
+                    isinstance(label, str) and not label.strip()
+                )) and any(
+                    sheet.cell_value(row, month) != ""
+                    for month in range(1, 13)
+                ):
+                    # 行見出しのない条件式などの行（AUD-01a）。
+                    expected_label = None
+                else:
+                    continue
+                summary = summary_rows[summary_index]
+                summary_index += 1
+                checker.expect(
+                    f"年次集計 {sheet.name} 行ラベル{summary_index}",
+                    summary["label_ja"],
+                    expected_label,
+                )
+                if expected_label is None:
+                    checker.expect(
+                        f"年次集計 {sheet.name} 行見出しなし行の原資料行位置"
+                        f"{summary_index}",
+                        summary.get("source_row"),
+                        row + 1,
+                    )
+                    checker.expect(
+                        f"年次集計 {sheet.name} 行見出しなし行の直前見出し"
+                        f"{summary_index}",
+                        summary.get("preceding_label_ja"),
+                        preceding_label,
+                    )
+                row_name = expected_label or f"行見出しなし（{row + 1}行目）"
+                for month in range(1, 13):
+                    raw_cell = sheet.cell_value(row, month)
+                    expected_value, expected_flag, expected_raw = (
+                        expected_numeric(raw_cell)
+                    )
+                    if (
+                        expected_flag == "unrecognized_source_value"
+                        and isinstance(raw_cell, str)
+                    ):
+                        expected_value = raw_cell.strip()
+                        expected_flag = None
+                        expected_raw = raw_cell
+                    check_cell(
+                        checker,
+                        f"年次集計 {sheet.name} {row_name} {month}月",
+                        summary["values_by_month"][month],
+                        summary.get("flags_by_month", {}).get(month),
+                        summary.get("raw_values_by_month", {}).get(month),
+                        (expected_value, expected_flag, expected_raw),
+                    )
+                if expected_label is not None:
+                    preceding_label = expected_label
+            checker.expect(
+                f"年次集計 {sheet.name} 集計行数",
+                summary_index,
+                len(summary_rows),
+            )
+
+
+
+def parse_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="その他の観測所の正本YAMLを原Excelと照合する。"
+    )
+    parser.add_argument("--station", required=True)
+    parser.add_argument("--year", type=int, required=True)
+    parser.add_argument("--month", type=int, choices=range(1, 13))
+    parser.add_argument("--source-directory", type=Path)
+    parser.add_argument("--download-missing", action="store_true")
+    return parser.parse_args()
+
+
+def main() -> int:
+    arguments = parse_arguments()
+    manifest_path = (
+        REPOSITORY_ROOT
+        / "metadata"
+        / "sources"
+        / f"{arguments.station}-{arguments.year}.yaml"
+    )
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    source_directory = arguments.source_directory or (
+        REPOSITORY_ROOT
+        / "build"
+        / f"source-{arguments.station}-{arguments.year}"
+    )
+    source_directory.mkdir(parents=True, exist_ok=True)
+    seen_urls: dict[str, str] = {}
+    for entry in manifest["files"]:
+        if entry["url"] in seen_urls:
+            raise ValueError(
+                f"要素 {seen_urls[entry['url']]} と {entry['element']} が"
+                f"同一URLを指しています: {entry['url']}"
+            )
+        seen_urls[entry["url"]] = entry["element"]
+    source_paths: dict[str, Path] = {}
+    for entry in manifest["files"]:
+        path = source_directory / f"{entry['element']}.xls"
+        if not path.exists():
+            if not arguments.download_missing:
+                raise FileNotFoundError(f"Source file is missing: {path}")
+            urllib.request.urlretrieve(entry["url"], path)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if digest != entry["sha256"]:
+            raise ValueError(f"SHA-256 mismatch for {path.name}")
+        source_paths[entry["element"]] = path
+
+    checker = Checker()
+    months = [arguments.month] if arguments.month else list(range(1, 13))
+    for month in months:
+        verify_month(
+            checker, arguments.station, arguments.year, month, source_paths
+        )
+    if arguments.month is None:
+        verify_annual_workbook_summaries(
+            checker, arguments.station, arguments.year, source_paths
+        )
+    print(f"照合件数: {checker.checked}")
+    print(f"不一致: {len(checker.mismatches)}")
+    for mismatch in checker.mismatches[:50]:
+        print(f"  {mismatch}")
+    return 1 if checker.mismatches else 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (FileNotFoundError, TypeError, ValueError, xlrd.XLRDError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        raise SystemExit(1)

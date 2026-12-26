@@ -6,7 +6,7 @@ scope:
     status: planned
     source:
       landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
-      checked_on: "2026-12-26"
+      checked_on: "2026-12-27"
       page_updated_on: "2026-01-23"
       latest_published_year: 2025
       coverage_basis: annual_file_listing
@@ -19,9 +19,10 @@ scope:
       year_order: descending
       unit: station_year
       pilot:
+        station_id: juo-community-center
         station_name_ja: 十王交流センター観測所
         year: 2025
-        status: planned
+        status: pilot_implemented_pending_independent_revalidation
       require_independent_validation_before_expansion: true
       preserve_existing_city_hall_data: true
     responsibilities:
@@ -33,8 +34,10 @@ scope:
         description_ja: 観測装置の更新。2014年資料は同日から新装置による観測結果。
     # リストの順序が作業順。要素IDは elements.yaml に従う。
     stations:
-      - name_ja: 十王交流センター観測所
-        status: planned
+      - id: juo-community-center
+        name_ja: 十王交流センター観測所
+        status: pilot_implemented_pending_independent_revalidation
+        collected_years: [2025]
         listed_from_year: 2008
         listed_through_year: 2025
         listed_element_periods:
