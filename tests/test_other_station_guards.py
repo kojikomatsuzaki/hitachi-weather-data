@@ -343,5 +343,214 @@ class MergedAnnualTitleTest(unittest.TestCase):
         )
 
 
+
+
+class PrecipitationClassLabelTest(unittest.TestCase):
+    """AUD-07-01: 降水量階級別日数の欠落・重複・未知行を検出する。"""
+
+    BASE = [
+        "月合計",
+        "日降水量0.5mm以上",
+        "日降水量1.0mm以上",
+        "日降水量10mm以上",
+        "日降水量30mm以上",
+    ]
+
+    def test_complete_labels_accepted_both_lowest_variants(self) -> None:
+        result = importer.validate_precipitation_class_labels(self.BASE)
+        self.assertEqual(result["日降水量0.5mm以上"], "at_least_0_5mm_days")
+        variant = [
+            "日降水量0.0mm以上" if label == "日降水量0.5mm以上" else label
+            for label in self.BASE
+        ]
+        result = importer.validate_precipitation_class_labels(variant)
+        self.assertEqual(result["日降水量0.0mm以上"], "at_least_0mm_days")
+
+    def test_missing_class_row_rejected(self) -> None:
+        for missing in self.BASE[1:]:
+            labels = [label for label in self.BASE if label != missing]
+            with self.assertRaises(ValueError, msg=missing):
+                importer.validate_precipitation_class_labels(labels)
+
+    def test_duplicate_and_unknown_and_both_lowest_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            importer.validate_precipitation_class_labels(
+                [*self.BASE, "日降水量10mm以上"]
+            )
+        with self.assertRaises(ValueError):
+            importer.validate_precipitation_class_labels(
+                [*self.BASE, "日降水量50mm以上"]
+            )
+        with self.assertRaises(ValueError):
+            importer.validate_precipitation_class_labels(
+                [*self.BASE, "日降水量0.0mm以上"]
+            )
+
+
+class DuplicateDayExceptionTest(unittest.TestCase):
+    """AUD-07-02: 既知の誤記だけを許容し、未知の不一致は停止する。"""
+
+    def extraction(self):
+        return importer.MonthExtraction(
+            source_element="precipitation", element_id="precipitation_mm"
+        )
+
+    def test_known_exception_2014_to_2019_noted(self) -> None:
+        for year in range(2014, 2020):
+            extraction = self.extraction()
+            importer.check_duplicate_day(
+                extraction, year=year, month=7,
+                source_element="precipitation", column=29, day=16,
+                duplicate=15,
+            )
+            self.assertEqual(len(extraction.notes), 1)
+            self.assertIn("2014〜2019年", extraction.notes[0])
+
+    def test_blank_precipitation_duplicate_is_normal(self) -> None:
+        extraction = self.extraction()
+        importer.check_duplicate_day(
+            extraction, year=2024, month=2,
+            source_element="precipitation", column=29, day=1,
+            duplicate=None,
+        )
+        self.assertEqual(extraction.notes, [])
+
+    def test_unknown_mismatch_rejected(self) -> None:
+        cases = [
+            # 既知例外の範囲外の年・月・列・値。
+            (2020, 7, "precipitation", 29, 16, 15),
+            (2019, 8, "precipitation", 29, 16, 15),
+            (2019, 7, "precipitation", 26, 16, 15),
+            (2019, 7, "precipitation", 29, 16, 14),
+            (2019, 7, "humidity", 28, 16, 15),
+            (2019, 7, "humidity", 28, 16, None),
+        ]
+        for year, month, element, column, day, duplicate in cases:
+            with self.assertRaises(ValueError, msg=str(cases)):
+                importer.check_duplicate_day(
+                    self.extraction(), year=year, month=month,
+                    source_element=element, column=column, day=day,
+                    duplicate=duplicate,
+                )
+
+
+class WindDirectionBlankTotalTest(unittest.TestCase):
+    """AUD-07-03: 風向頻度合計欄の空欄にsource_blankを付与する。"""
+
+    def test_blank_total_count_flagged(self) -> None:
+        # 風向頻度表: 見出し行 + 29日分 + 合計行 + 出現率行。
+        rows: list[list] = []
+        header = [""] * 31
+        header[1] = "北"
+        for offset, japanese in enumerate(importer.WIND_DIRECTION_CODES):
+            header[1 + offset] = japanese
+        header[18] = "最多風向"
+        rows.append(header)
+        for day in range(1, 30):
+            row = [0.0] * 31
+            row[0] = float(day)
+            row[1] = 24.0
+            row[18] = "北"
+            row[30] = 24.0
+            rows.append(row)
+        rows[29][30] = ""  # 29日の合計欄が空欄
+        total = [0.0] * 31
+        total[0] = "合計"
+        total[1] = 696.0
+        total[18] = "北"
+        total[30] = ""
+        rows.append(total)
+        rate = [0.0] * 31
+        rate[1] = 100.0
+        rows.append(rate)
+        # header_row+32/+33 に合わせるため空行で調整する。
+        while len(rows) < 34:
+            rows.insert(30, [""] * 31)
+
+        class FakeSheet:
+            name = "2月"
+            nrows = len(rows)
+            ncols = 31
+
+            @staticmethod
+            def cell_value(row: int, column: int):
+                return rows[row][column]
+
+        extraction = importer.MonthExtraction(
+            source_element="wind_direction", element_id="wind_direction"
+        )
+        extraction.hourly = {
+            (day, hour): importer.SourceCell("N")
+            for day in range(1, 30)
+            for hour in importer.HOURS
+        }
+        importer.extract_wind_direction(FakeSheet(), 0, 2024, 2, extraction)
+        self.assertIsNone(extraction.daily[28]["wind_direction"]["total_count"])
+        self.assertEqual(
+            extraction.daily_flags[28]["wind_direction.total_count"],
+            "source_blank",
+        )
+        self.assertIsNone(extraction.monthly["wind_direction"]["total_count"])
+        self.assertEqual(
+            extraction.monthly_flags["wind_direction.total_count"],
+            "source_blank",
+        )
+
+
+class PlaceholderQualityTest(unittest.TestCase):
+    """AUD-07-04: 観測開始前の集計値へ品質情報を付与し値は変えない。"""
+
+    STATION_WITH_HISTORY = {
+        **STATION,
+        "observation_history": [
+            {
+                "effective_date": "2014-08-27",
+                "first_valid_hourly_observation": {
+                    "source_date": "2014-08-27",
+                    "source_hour": 17,
+                    "element_ids": ["temperature_c"],
+                    "basis_ja": "試験用",
+                },
+            }
+        ],
+    }
+
+    def test_pre_observation_aggregate_flagged_value_kept(self) -> None:
+        extraction = importer.MonthExtraction(
+            source_element="temperature", element_id="temperature_c"
+        )
+        for day in range(1, 32):
+            for hour in importer.HOURS:
+                extraction.hourly[(day, hour)] = importer.SourceCell(
+                    None, "source_blank"
+                )
+            extraction.daily.append({"temperature": {"mean_c": 7.0}})
+            extraction.daily_flags.append({})
+            extraction.daily_raw.append({})
+        extraction.monthly = {"temperature": {"mean_c": 7.0}}
+        document = importer.assemble_month_document(
+            "test-station", 2014, 1, [extraction],
+            self.STATION_WITH_HISTORY,
+        )
+        self.assertEqual(
+            document["daily_summaries"][0]["temperature"]["mean_c"], 7.0
+        )
+        self.assertEqual(
+            document["daily_summaries"][0]["quality_flags"][
+                "temperature.mean_c"
+            ],
+            "suspected_placeholder_pre_observation",
+        )
+        self.assertEqual(
+            document["monthly_summary"]["quality_flags"]["temperature.mean_c"],
+            "suspected_placeholder_pre_observation",
+        )
+        first = document["dataset"]["quality_provenance"][
+            "first_valid_hourly_observation"
+        ]
+        self.assertEqual(first["source_date"], "2014-08-27")
+        self.assertEqual(first["source_hour"], 17)
+
+
 if __name__ == "__main__":
     unittest.main()

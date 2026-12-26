@@ -68,6 +68,11 @@ scope:
     equipment_changes:
       - effective_date: "2014-08-27"
         description_ja: 観測装置の更新。2014年資料は同日から新装置による観測結果。
+        first_valid_hourly_observation:
+          source_date: "2014-08-27"
+          source_hour: 17
+          element_ids: [temperature_c, relative_humidity_percent, wind_speed_m_s, wind_direction]
+        pre_observation_aggregate_quality_flag: suspected_placeholder_pre_observation
     # リストの順序が作業順。要素IDは elements.yaml に従う。
     stations:
       - id: juo-community-center
