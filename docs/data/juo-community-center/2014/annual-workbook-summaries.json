@@ -27,6 +27,23 @@
       "weather_code": {
         "status": "not_available_for_period"
       }
+    },
+    "quality_provenance": {
+      "equipment_change_date": "2014-08-27",
+      "first_valid_hourly_observation": {
+        "source_date": "2014-08-27",
+        "source_hour": 17,
+        "element_ids": [
+          "temperature_c",
+          "relative_humidity_percent",
+          "wind_speed_m_s",
+          "wind_direction"
+        ],
+        "basis_ja": "2014年8月シートで気温・湿度・風速・風向の時刻別欄に 最初に値が記録されているのは8月27日17時欄であり、 それ以前は空欄またはハイフン表記であることを原Excelで確認した。"
+      },
+      "pre_observation_aggregate_quality_flag": "suspected_placeholder_pre_observation",
+      "partial_period_aggregate_quality_flag": "aggregate_includes_pre_observation_period",
+      "policy_ja": "観測開始前の日別・月別・年次集計欄に残る数値（7や42など）は原数値を変更せず保持し、quality_flagsでsuspected_placeholder_pre_observationと明示する。観測開始月・開始日の集計はaggregate_includes_pre_observation_periodと明示する。"
     }
   },
   "aggregation_provenance": {
@@ -1474,7 +1491,8 @@
         {
           "date": "2014-08-27",
           "value": "**",
-          "raw_value": "**"
+          "raw_value": "**",
+          "quality_flag": "aggregate_includes_pre_observation_period"
         },
         {
           "date": "2014-08-28",
@@ -2017,6 +2035,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -2130,6 +2151,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -3605,7 +3629,8 @@
         {
           "date": "2014-08-27",
           "value": "**",
-          "raw_value": "**"
+          "raw_value": "**",
+          "quality_flag": "aggregate_includes_pre_observation_period"
         },
         {
           "date": "2014-08-28",
@@ -4148,6 +4173,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -4185,6 +4213,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -4298,6 +4329,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -4334,6 +4368,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -4370,6 +4407,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -4406,6 +4446,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -6073,7 +6116,8 @@
         {
           "date": "2014-08-27",
           "value": "**",
-          "raw_value": "**"
+          "raw_value": "**",
+          "quality_flag": "aggregate_includes_pre_observation_period"
         },
         {
           "date": "2014-08-28",
@@ -6616,6 +6660,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -6653,6 +6700,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -6766,6 +6816,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -6801,6 +6854,9 @@
             "5": "-",
             "6": "-",
             "7": "-"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -6836,6 +6892,9 @@
             "5": "-",
             "6": "-",
             "7": "-"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -8439,7 +8498,8 @@
         {
           "date": "2014-08-27",
           "value": "**",
-          "raw_value": "**"
+          "raw_value": "**",
+          "quality_flag": "aggregate_includes_pre_observation_period"
         },
         {
           "date": "2014-08-28",
@@ -8982,6 +9042,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -9095,6 +9158,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         }
       ]
@@ -10539,7 +10605,8 @@
         {
           "date": "2014-08-27",
           "value": "**",
-          "raw_value": "**"
+          "raw_value": "**",
+          "quality_flag": "aggregate_includes_pre_observation_period"
         },
         {
           "date": "2014-08-28",
@@ -11082,6 +11149,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -11119,6 +11189,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -11232,6 +11305,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -11268,6 +11344,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         }
       ]
@@ -14391,7 +14470,8 @@
         {
           "date": "2014-08-27",
           "value": "**",
-          "raw_value": "**"
+          "raw_value": "**",
+          "quality_flag": "aggregate_includes_pre_observation_period"
         },
         {
           "date": "2014-08-28",
@@ -14934,6 +15014,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -15047,6 +15130,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         }
       ]
@@ -16491,7 +16577,8 @@
         {
           "date": "2014-08-27",
           "value": "**",
-          "raw_value": "**"
+          "raw_value": "**",
+          "quality_flag": "aggregate_includes_pre_observation_period"
         },
         {
           "date": "2014-08-28",
@@ -17034,6 +17121,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -17070,6 +17160,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -17111,6 +17204,9 @@
             "10": "北西",
             "11": "北",
             "12": "西北西"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -17147,6 +17243,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         }
       ]
@@ -18591,7 +18690,8 @@
         {
           "date": "2014-08-27",
           "value": "**",
-          "raw_value": "**"
+          "raw_value": "**",
+          "quality_flag": "aggregate_includes_pre_observation_period"
         },
         {
           "date": "2014-08-28",
@@ -19134,6 +19234,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -19170,6 +19273,9 @@
             "6": "-",
             "7": "-",
             "8": "**"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         },
         {
@@ -19211,6 +19317,9 @@
             "10": "北西",
             "11": "北",
             "12": "西"
+          },
+          "quality_flags_by_month": {
+            "8": "aggregate_includes_pre_observation_period"
           }
         }
       ]
@@ -19240,7 +19349,18 @@
             "11": 14.166666666666666,
             "12": 5.241935483870968
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "NNE",
@@ -19258,7 +19378,18 @@
             "11": 4.444444444444445,
             "12": 1.6129032258064515
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "NE",
@@ -19276,7 +19407,18 @@
             "11": 3.194444444444444,
             "12": 1.2096774193548387
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "ENE",
@@ -19294,7 +19436,18 @@
             "11": 1.9444444444444444,
             "12": 0.4032258064516129
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "E",
@@ -19312,7 +19465,18 @@
             "11": 0.9722222222222222,
             "12": 0.9408602150537635
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "ESE",
@@ -19330,7 +19494,18 @@
             "11": 1.25,
             "12": 2.82258064516129
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "SE",
@@ -19348,7 +19523,18 @@
             "11": 2.5,
             "12": 4.301075268817205
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "SSE",
@@ -19366,7 +19552,18 @@
             "11": 1.25,
             "12": 2.28494623655914
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "S",
@@ -19384,7 +19581,18 @@
             "11": 0.6944444444444444,
             "12": 0.8064516129032258
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "SSW",
@@ -19402,7 +19610,18 @@
             "11": 1.5277777777777777,
             "12": 1.881720430107527
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "SW",
@@ -19420,7 +19639,18 @@
             "11": 1.8055555555555554,
             "12": 7.123655913978495
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "WSW",
@@ -19438,7 +19668,18 @@
             "11": 2.5,
             "12": 7.661290322580645
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "W",
@@ -19456,7 +19697,18 @@
             "11": 8.194444444444445,
             "12": 15.86021505376344
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "WNW",
@@ -19474,7 +19726,18 @@
             "11": 20.27777777777778,
             "12": 22.177419354838708
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "NW",
@@ -19492,7 +19755,18 @@
             "11": 20.97222222222222,
             "12": 17.607526881720432
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "NNW",
@@ -19510,7 +19784,18 @@
             "11": 13.194444444444445,
             "12": 6.586021505376344
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         },
         {
           "direction": "C",
@@ -19528,7 +19813,18 @@
             "11": 1.1111111111111112,
             "12": 1.478494623655914
           },
-          "annual_percent": 7.0
+          "annual_percent": 7.0,
+          "monthly_quality_flags": {
+            "1": "suspected_placeholder_pre_observation",
+            "2": "suspected_placeholder_pre_observation",
+            "3": "suspected_placeholder_pre_observation",
+            "4": "suspected_placeholder_pre_observation",
+            "5": "suspected_placeholder_pre_observation",
+            "6": "suspected_placeholder_pre_observation",
+            "7": "suspected_placeholder_pre_observation",
+            "8": "aggregate_includes_pre_observation_period"
+          },
+          "annual_quality_flag": "suspected_placeholder_pre_observation"
         }
       ],
       "aggregation_method_ja": "全年値が月別出現率12か月分の単純平均とは一致しないため、集計方法は確認できていない。観測開始前などの月にプレースホルダとみられる値が残っている可能性がある。原資料の値をそのまま保持した。"
@@ -19539,6 +19835,7 @@
     "行見出しが空欄で月列に条件式などの値がある行は、label_jaをnullとし、原資料上の行位置（source_row、1始まり）と直前の見出し（preceding_label_ja）を添えて記録した。",
     "風向別出現頻度の全年値は月別出現率の単純平均とは一致せず、集計方法を確認できていない。原資料どおり保持し、統合・置換しない。",
     "平年値の行は原資料で値が空欄であるため、そのまま記録した。",
-    "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。"
+    "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。",
+    "観測開始前の集計値には原数値を変更せずsuspected_placeholder_pre_observationの品質情報を付与した。最初の有効な時刻別観測値は2014-08-27 17時欄である。"
   ]
 }

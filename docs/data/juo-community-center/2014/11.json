@@ -159,6 +159,23 @@
       "weather_code": {
         "status": "not_available_for_period"
       }
+    },
+    "quality_provenance": {
+      "equipment_change_date": "2014-08-27",
+      "first_valid_hourly_observation": {
+        "source_date": "2014-08-27",
+        "source_hour": 17,
+        "element_ids": [
+          "temperature_c",
+          "relative_humidity_percent",
+          "wind_speed_m_s",
+          "wind_direction"
+        ],
+        "basis_ja": "2014年8月シートで気温・湿度・風速・風向の時刻別欄に 最初に値が記録されているのは8月27日17時欄であり、 それ以前は空欄またはハイフン表記であることを原Excelで確認した。"
+      },
+      "pre_observation_aggregate_quality_flag": "suspected_placeholder_pre_observation",
+      "partial_period_aggregate_quality_flag": "aggregate_includes_pre_observation_period",
+      "policy_ja": "観測開始前の日別・月別・年次集計欄に残る数値（7や42など）は原数値を変更せず保持し、quality_flagsでsuspected_placeholder_pre_observationと明示する。観測開始月・開始日の集計はaggregate_includes_pre_observation_periodと明示する。"
     }
   },
   "observations": [
@@ -10477,6 +10494,7 @@
     "空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。",
     "時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。",
     "この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。",
-    "降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。"
+    "降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。",
+    "観測開始前の日別・月別集計欄の数値（7や42など）は原数値を変更せず保持し、quality_flagsでsuspected_placeholder_pre_observationと明示した。最初の有効な時刻別観測値は2014-08-27 17時欄である。"
   ]
 }
