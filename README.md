@@ -145,6 +145,12 @@ python scripts/import_hitachi_city_hall_year.py --year 2025 --month 1 --download
 
 十王交流センター観測所2025年分は、観測所IDと年を指定できる共通処理で生成します。
 時刻別観測値に加え、原資料の日別集計と月別集計も区別して採録します。
+要素別帳票の年次集計シート（月平均・旬平均・旬合計・階級別日数・平年値行・
+風向別出現頻度の月別と全年など）は、月シート集計と集計方法が異なる場合が
+あるため、上書き・統合せず年単位の正本
+`data/juo-community-center/2025/annual-workbook-summaries.yaml`へ
+出典と集計方法を明示して分けて採録します。例えば平均気温の月平均は、
+月シートでは時刻別気温の平均、年次集計シートでは日平均気温の平均です。
 2025年2月の降水量は時刻別欄が全て空欄で日合計がハイフン表記である一方、
 月合計欄には0.0と記録されています。いずれも原資料どおり記録し、
 月合計を日別・時刻別へ展開していません。
@@ -154,9 +160,16 @@ python scripts/discover_other_station_sources.py --station juo-community-center 
 python scripts/import_other_station_year.py --station juo-community-center --year 2025 --download-missing
 python scripts/verify_other_station_year.py --station juo-community-center --year 2025 --download-missing
 python scripts/generate_web_data.py --station juo-community-center --year 2025
+python -m unittest discover -s tests -v
 ```
 
-- `data/juo-community-center/2025/01.yaml`–`12.yaml`
+出典発見・取込では、複数要素が同一URLを指す場合に取得前に停止します。
+既存の出典マニフェストとURLまたはSHA-256が異なる場合は、原資料の
+差し替えを疑ってマニフェストを上書きせず停止し、変更前後の来歴を
+別ファイルへ記録します。提供対象外要素は観測所・年ごとに実際に
+提供された要素との差分で記録します。
+
+- `data/juo-community-center/2025/01.yaml`–`12.yaml`と`annual-workbook-summaries.yaml`
 - `reports/validation-juo-community-center-2025-01.md`–`validation-juo-community-center-2025-12.md`
 - `docs/data/juo-community-center/2025/`（表示用JSON。市役所用の既存URLとindexは不変）
 

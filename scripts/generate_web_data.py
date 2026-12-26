@@ -82,8 +82,23 @@ def main() -> None:
     available_datasets = []
     for source_path in source_paths:
         year = int(source_path.parent.name)
-        month = int(source_path.stem)
         output_path = output_root / source_path.relative_to(source_root).with_suffix(".json")
+        if not source_path.stem.isdigit():
+            # 年次集計シートの正本など、月単位でない文書。
+            # JSONは生成するが、月別indexには混在させず種別を明示する。
+            available_datasets.append(
+                {
+                    "station_id": station_id,
+                    "year": year,
+                    "month": None,
+                    "document_type": source_path.stem,
+                    "label": f"{year}年 年次集計シート",
+                    "data_path": str(output_path.relative_to(output_root)),
+                    "yaml_path": str(source_path.relative_to(REPOSITORY_ROOT)),
+                }
+            )
+            continue
+        month = int(source_path.stem)
         if station_id == DEFAULT_STATION_ID:
             entry = {
                 "year": year,

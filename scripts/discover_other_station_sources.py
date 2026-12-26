@@ -5,6 +5,13 @@
 metadata/stations/<station_id>.yaml から読む。表の列見出しから
 要素との対応を決め、「-」の列はその年に提供されていない要素として扱う。
 原Excel自体は保存せず、URLと取得時のSHA-256を出典マニフェストへ記録する。
+
+安全装置（AUD-02・AUD-03）：
+- 複数の要素が同一URLを指す場合は、リンクの貼り間違いを疑って
+  取得前に停止する（日立市役所2018年の風速・風向同一URL問題の再発防止）。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は、原資料が
+  差し替えられた可能性を疑って停止し、既存マニフェストを上書きしない。
+  変更前後の来歴は別ファイルへ記録する。
 """
 
 from __future__ import annotations
@@ -153,6 +160,69 @@ def parse_listing(
     return years, updated_date
 
 
+def validate_entries(entries: list[tuple[str, str]]) -> None:
+    """要素の重複とURLの重複を取得前に検知して停止する（AUD-03）。"""
+
+    seen_elements: dict[str, str] = {}
+    seen_urls: dict[str, str] = {}
+    for element, url in entries:
+        if element in seen_elements:
+            raise SystemExit(
+                f"要素 {element} が重複しています。取り込みを停止します。"
+            )
+        seen_elements[element] = url
+        if url in seen_urls:
+            raise SystemExit(
+                f"要素 {seen_urls[url]} と {element} が同一URLを指しています: "
+                f"{url}。リンクの貼り間違いを疑い、取得前に停止します。"
+            )
+        seen_urls[url] = element
+
+
+def record_source_change(
+    station_id: str,
+    year: int,
+    previous: dict,
+    detected_files: list[dict],
+    updated_date: str | None,
+) -> Path:
+    """原資料の変更検知時に、変更前後の来歴を別ファイルへ残す（AUD-02）。"""
+
+    detected_date = datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
+    path = (
+        REPOSITORY_ROOT
+        / "metadata"
+        / "sources"
+        / f"{station_id}-{year}.source-change-{detected_date}.yaml"
+    )
+    document = {
+        "schema_version": "0.2.0",
+        "source_change_detection": {
+            "station_id": station_id,
+            "year": year,
+            "detected_date": detected_date,
+            "published_update_date": updated_date,
+            "action": "stopped_without_overwriting_manifest",
+            "previous_source_collection": previous.get("source_collection"),
+            "previous_files": previous.get("files"),
+            "detected_files": detected_files,
+        },
+        "notes": [
+            "既存の出典マニフェストとURLまたはSHA-256が異なったため、"
+            "原資料の差し替えを疑って処理を停止した。",
+            "既存マニフェストは上書きしていない。変更の経緯を確認し、"
+            "新しい原資料を採用する場合は来歴を明記してマニフェストを更新すること。",
+        ],
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists():
+        path.write_text(
+            yaml.safe_dump(document, allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
+    return path
+
+
 def write_manifest(
     station_id: str,
     station: dict,
@@ -160,6 +230,7 @@ def write_manifest(
     entries: list[tuple[str, str]],
     updated_date: str | None,
 ) -> Path:
+    validate_entries(entries)
     files = []
     for element, url in entries:
         files.append(
@@ -179,6 +250,15 @@ def write_manifest(
     previous = (
         yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
     )
+    if previous is not None and previous.get("files") != files:
+        record_path = record_source_change(
+            station_id, year, previous, files, updated_date
+        )
+        raise SystemExit(
+            "既存の出典マニフェストとURLまたはSHA-256が異なります。"
+            "原資料の差し替えを疑い、マニフェストを上書きせず停止します。"
+            f"変更前後の来歴: {record_path.relative_to(REPOSITORY_ROOT)}"
+        )
     unchanged_sources = previous and previous.get("files") == files
     previous_collection = previous.get("source_collection", {}) if previous else {}
     retrieved_date = (
@@ -203,6 +283,9 @@ def write_manifest(
             "公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。",
             "URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。",
             "原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。",
+            "複数要素が同一URLを指す場合は取得前に停止する。",
+            "既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、"
+            "変更前後の来歴を別ファイルへ記録する。",
         ],
     }
     path.parent.mkdir(parents=True, exist_ok=True)

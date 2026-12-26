@@ -2,7 +2,8 @@
 """その他の観測所の正本YAMLを原Excelと独立に照合する。
 
 取込スクリプトの抽出処理を再利用せず、原Excelのセル位置から直接
-期待値を組み立ててYAMLと比較する。時刻別・日別・月別の全採録セルが
+期待値を組み立ててYAMLと比較する。時刻別・日別・月別の全採録セルと、
+年次集計シートの正本（annual-workbook-summaries.yaml）の全採録セルが
 対象であり、不一致が1件でもあれば終了コード1で報告する。
 """
 
@@ -523,6 +524,135 @@ def verify_month(
             )
 
 
+def verify_annual_workbook_summaries(
+    checker: Checker,
+    station_id: str,
+    year: int,
+    source_paths: dict[str, Path],
+) -> None:
+    """年次集計シートの正本を原Excelと独立に照合する（AUD-01）。"""
+
+    yaml_path = (
+        REPOSITORY_ROOT
+        / "data"
+        / station_id
+        / str(year)
+        / "annual-workbook-summaries.yaml"
+    )
+    document = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+    sheets = {
+        (sheet["source_element"], sheet["sheet_name"]): sheet
+        for sheet in document["annual_sheets"]
+    }
+    for source_element, path in source_paths.items():
+        workbook = xlrd.open_workbook(path)
+        for index in range(12, workbook.nsheets):
+            sheet = workbook.sheet_by_index(index)
+            record = sheets.get((source_element, sheet.name))
+            checker.expect(
+                f"年次集計 {source_element} {sheet.name} 存在",
+                record is not None,
+                True,
+            )
+            if record is None:
+                continue
+            if sheet.ncols > 13 and str(sheet.cell_value(2, 13)).strip() == "全年":
+                rows = {row["direction"]: row for row in record["frequency_rows"]}
+                for row in range(3, sheet.nrows):
+                    label = sheet.cell_value(row, 0)
+                    if not isinstance(label, str) or not label.strip():
+                        continue
+                    if label.strip() == "風向":
+                        continue
+                    entry = rows[label.strip()]
+                    for month in range(1, 13):
+                        checker.expect(
+                            f"風向頻度 {label.strip()} {month}月",
+                            entry["monthly_percent"][month],
+                            float(sheet.cell_value(row, month)),
+                        )
+                    checker.expect(
+                        f"風向頻度 {label.strip()} 全年",
+                        entry["annual_percent"],
+                        float(sheet.cell_value(row, 13)),
+                    )
+                continue
+            daily = {entry["date"]: entry for entry in record["daily_values"]}
+            summary_rows = record["summary_rows"]
+            summary_index = 0
+            for row in range(3, sheet.nrows):
+                label = sheet.cell_value(row, 0)
+                day = (
+                    int(label)
+                    if isinstance(label, (int, float))
+                    and float(label).is_integer()
+                    and 1 <= int(label) <= 31
+                    else None
+                )
+                if day is not None:
+                    for month in range(1, 13):
+                        if day > calendar.monthrange(year, month)[1]:
+                            continue
+                        date_text = f"{year}-{month:02d}-{day:02d}"
+                        entry = daily[date_text]
+                        expected_value, expected_flag, expected_raw = (
+                            expected_numeric(sheet.cell_value(row, month))
+                        )
+                        # 文字列の原表記は年次シートでは値として保持される場合がある
+                        if (
+                            expected_flag == "unrecognized_source_value"
+                            and isinstance(sheet.cell_value(row, month), str)
+                        ):
+                            expected_value = sheet.cell_value(row, month).strip()
+                            expected_flag = None
+                            expected_raw = sheet.cell_value(row, month)
+                        check_cell(
+                            checker,
+                            f"年次集計 {sheet.name} {date_text}",
+                            entry["value"],
+                            entry.get("flag"),
+                            entry.get("raw_value"),
+                            (expected_value, expected_flag, expected_raw),
+                        )
+                    continue
+                if isinstance(label, str) and label.strip():
+                    if label.strip() == "日":
+                        continue
+                    summary = summary_rows[summary_index]
+                    summary_index += 1
+                    checker.expect(
+                        f"年次集計 {sheet.name} 行ラベル{summary_index}",
+                        summary["label_ja"],
+                        label.strip(),
+                    )
+                    for month in range(1, 13):
+                        raw_cell = sheet.cell_value(row, month)
+                        expected_value, expected_flag, expected_raw = (
+                            expected_numeric(raw_cell)
+                        )
+                        if (
+                            expected_flag == "unrecognized_source_value"
+                            and isinstance(raw_cell, str)
+                        ):
+                            expected_value = raw_cell.strip()
+                            expected_flag = None
+                            expected_raw = raw_cell
+                        check_cell(
+                            checker,
+                            f"年次集計 {sheet.name} {label.strip()} {month}月",
+                            summary["values_by_month"][month],
+                            summary.get("flags_by_month", {}).get(month),
+                            summary.get("raw_values_by_month", {}).get(month),
+                            (expected_value, expected_flag, expected_raw),
+                        )
+            checker.expect(
+                f"年次集計 {sheet.name} 集計行数",
+                summary_index,
+                len(summary_rows),
+            )
+
+
+
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="その他の観測所の正本YAMLを原Excelと照合する。"
@@ -550,6 +680,14 @@ def main() -> int:
         / f"source-{arguments.station}-{arguments.year}"
     )
     source_directory.mkdir(parents=True, exist_ok=True)
+    seen_urls: dict[str, str] = {}
+    for entry in manifest["files"]:
+        if entry["url"] in seen_urls:
+            raise ValueError(
+                f"要素 {seen_urls[entry['url']]} と {entry['element']} が"
+                f"同一URLを指しています: {entry['url']}"
+            )
+        seen_urls[entry["url"]] = entry["element"]
     source_paths: dict[str, Path] = {}
     for entry in manifest["files"]:
         path = source_directory / f"{entry['element']}.xls"
@@ -567,6 +705,10 @@ def main() -> int:
     for month in months:
         verify_month(
             checker, arguments.station, arguments.year, month, source_paths
+        )
+    if arguments.month is None:
+        verify_annual_workbook_summaries(
+            checker, arguments.station, arguments.year, source_paths
         )
     print(f"照合件数: {checker.checked}")
     print(f"不一致: {len(checker.mismatches)}")

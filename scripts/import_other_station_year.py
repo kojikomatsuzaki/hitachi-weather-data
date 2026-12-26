@@ -11,6 +11,11 @@ metadata/sources/<station_id>-<year>.yaml から読む。
 時刻別観測値（observations）、日別集計（daily_summaries）、
 月別集計（monthly_summary）は分けて保存する。帳票の題字・見出し・
 シート構成が想定と異なる場合は、取り違えを疑って処理を停止する。
+
+要素別帳票の年次集計シート（平均気温・旬平均・風向頻度など）は
+月シート集計と集計方法が異なる場合があるため、上書き・統合せず、
+年単位の正本 annual-workbook-summaries.yaml へ出典と集計方法を
+明示して分けて保存する（AUD-01）。
 """
 
 from __future__ import annotations
@@ -87,6 +92,14 @@ NOT_PROVIDED_ELEMENTS = [
     "weather_code",
 ]
 
+# 正本が扱う全要素。提供対象外の判定は観測所・年ごとに
+# 実際に提供された要素との差分で動的に行う（AUD-04）。
+# 例：降水量のみ提供される年では、気温・湿度・風速・風向も
+# not_available_for_period として記録される。
+ALL_ELEMENT_IDS = [
+    spec["element_id"] for spec in ELEMENT_SPECS.values()
+] + NOT_PROVIDED_ELEMENTS
+
 WIND_DIRECTION_CODES = {
     "北": "N",
     "北北東": "NNE",
@@ -161,6 +174,23 @@ def prepare_source_files(
     download_missing: bool,
 ) -> tuple[dict[str, Path], list[dict[str, str]]]:
     """必要なExcelを揃え、マニフェストのSHA-256と照合する。"""
+
+    # 複数要素が同一URLを指すマニフェストは、リンクの貼り間違いを
+    # 疑って取得前に停止する（AUD-03）。
+    seen_urls: dict[str, str] = {}
+    seen_elements: set[str] = set()
+    for source_entry in manifest["files"]:
+        element = source_entry["element"]
+        url = source_entry["url"]
+        if element in seen_elements:
+            raise ValueError(f"出典マニフェストで要素 {element} が重複しています。")
+        seen_elements.add(element)
+        if url in seen_urls:
+            raise ValueError(
+                f"要素 {seen_urls[url]} と {element} が同一URLを指しています: "
+                f"{url}。リンクの貼り間違いを疑い、取り込みを停止します。"
+            )
+        seen_urls[url] = element
 
     source_directory.mkdir(parents=True, exist_ok=True)
     source_paths: dict[str, Path] = {}
@@ -951,6 +981,242 @@ def extract_month(
     return extractions
 
 
+
+# ==========================================
+# Annual workbook summary sheets (AUD-01)
+# ==========================================
+
+# 年次集計シートの行ラベルから集計方法への対応。再計算照合で
+# 確認できた方法だけを明示し、確認できないものは原ラベルのまま残す。
+ANNUAL_ROW_METHODS = {
+    "月平均": "日別値の平均（年次集計シートの日別値から再計算して確認）",
+    "月 平 均": "日別値の平均（年次集計シートの日別値から再計算して確認）",
+    "上旬平均": "1日から10日までの日別値の平均（再計算して確認）",
+    "中旬平均": "11日から20日までの日別値の平均（再計算して確認）",
+    "下旬平均": "21日から月末までの日別値の平均（再計算して確認）",
+    "月合計": "日別値の合計（再計算して確認。日別値が全て特殊表記の月を除く）",
+    "上旬合計": "1日から10日までの日別値の合計（再計算して確認）",
+    "中旬合計": "11日から20日までの日別値の合計（再計算して確認）",
+    "下旬合計": "21日から月末までの日別値の合計（再計算して確認）",
+    "月最高": "日別値の最大値（再計算して確認）",
+    "月最低": "日別値の最小値（再計算して確認）",
+    "日最大": "日別値の最大値（再計算して確認）",
+    "同風向": "月最大風速が発生したときの風向（原表記のまま）",
+}
+
+
+def annual_cell_record(value: Any) -> dict[str, Any]:
+    """年次集計シートの1セルを値・フラグ・原表記へ分ける。"""
+
+    cell = source_cell(value)
+    record: dict[str, Any] = {"value": cell.value}
+    if cell.flag is not None:
+        record["flag"] = cell.flag
+    if cell.has_raw_value:
+        record["raw_value"] = cell.raw_value
+    return record
+
+
+def extract_annual_sheet(
+    sheet: xlrd.sheet.Sheet,
+    source_element: str,
+    year: int,
+    station_title_fragment: str,
+) -> dict[str, Any]:
+    """要素別帳票の年次集計シート1枚を全項目そのまま抽出する。
+
+    日別値の行列、月平均・旬平均などの集計行、平年値・条件行まで
+    含め、空欄や特殊表記も落とさず記録する。月シート集計とは
+    区別し、上書き・統合はしない。
+    """
+
+    if str(sheet.cell_value(0, 0)).strip() != station_title_fragment:
+        raise ValueError(
+            f"{sheet.name!r}: 年次集計シートの題字の観測所名が"
+            f"{station_title_fragment!r}ではありません: {sheet.cell_value(0, 0)!r}"
+        )
+    title_values = [sheet.cell_value(0, column) for column in range(sheet.ncols)]
+    if float(year) not in title_values:
+        raise ValueError(
+            f"{sheet.name!r}: 年次集計シートの題字の年が{year}年と"
+            f"一致しません: {title_values!r}"
+        )
+    month_headers = [
+        str(sheet.cell_value(2, column)).strip() for column in range(1, 13)
+    ]
+    if month_headers != [str(month) for month in range(1, 13)]:
+        raise ValueError(
+            f"{sheet.name!r}: 年次集計シートの月見出しが想定と異なります: "
+            f"{month_headers!r}"
+        )
+    has_annual_column = (
+        sheet.ncols > 13 and str(sheet.cell_value(2, 13)).strip() == "全年"
+    )
+
+    record: dict[str, Any] = {
+        "source_element": source_element,
+        "element_id": ELEMENT_SPECS[source_element]["element_id"],
+        "sheet_name": sheet.name,
+        "sheet_title_ja": str(sheet.cell_value(0, 1)).strip(),
+        "source_location": (
+            "要素別帳票の年次集計シート"
+            f"（{source_element}ファイル、シート「{sheet.name}」）"
+        ),
+    }
+
+    if has_annual_column:
+        # 風向頻度シート：行は風向、列は月と全年。出現頻度（％）を保持する。
+        record["table_type"] = "direction_frequency_percent"
+        record["aggregation_method_ja"] = (
+            "時刻別風向の出現回数を総数で割った百分率"
+            "（月別・全年。原資料の値をそのまま保持）"
+        )
+        rows = []
+        for row in range(3, sheet.nrows):
+            label = sheet.cell_value(row, 0)
+            if not isinstance(label, str) or not label.strip():
+                continue
+            if label.strip() == "風向":
+                continue
+            rows.append(
+                {
+                    "direction": label.strip(),
+                    "monthly_percent": {
+                        month: annual_cell_record(sheet.cell_value(row, month))[
+                            "value"
+                        ]
+                        for month in range(1, 13)
+                    },
+                    "annual_percent": annual_cell_record(
+                        sheet.cell_value(row, 13)
+                    )["value"],
+                }
+            )
+        record["frequency_rows"] = rows
+        return record
+
+    # 日別値の行列（行ラベルが日）＋集計行（行ラベルが文字列）。
+    record["table_type"] = "daily_matrix_with_summary_rows"
+    daily_values: list[dict[str, Any]] = []
+    summary_rows: list[dict[str, Any]] = []
+    for row in range(3, sheet.nrows):
+        label = sheet.cell_value(row, 0)
+        day = integer_cell(sheet, row, 0)
+        if day is not None and 1 <= day <= 31:
+            for month in range(1, 13):
+                if day > calendar.monthrange(year, month)[1]:
+                    continue
+                cell_record = annual_cell_record(sheet.cell_value(row, month))
+                entry: dict[str, Any] = {
+                    "date": date(year, month, day).isoformat(),
+                    "value": cell_record["value"],
+                }
+                if "flag" in cell_record:
+                    entry["flag"] = cell_record["flag"]
+                if "raw_value" in cell_record:
+                    entry["raw_value"] = cell_record["raw_value"]
+                daily_values.append(entry)
+            continue
+        if isinstance(label, str) and label.strip():
+            label_ja = label.strip()
+            if label_ja == "日":
+                # 日別値行列の見出し行であり、集計行ではない。
+                continue
+            values_by_month: dict[int, Any] = {}
+            flags_by_month: dict[int, str] = {}
+            raw_by_month: dict[int, Any] = {}
+            for month in range(1, 13):
+                cell_record = annual_cell_record(sheet.cell_value(row, month))
+                values_by_month[month] = cell_record["value"]
+                if "flag" in cell_record:
+                    flags_by_month[month] = cell_record["flag"]
+                if "raw_value" in cell_record:
+                    raw_by_month[month] = cell_record["raw_value"]
+            summary: dict[str, Any] = {
+                "label_ja": label_ja,
+                "values_by_month": values_by_month,
+            }
+            if label_ja in ANNUAL_ROW_METHODS:
+                summary["aggregation_method_ja"] = ANNUAL_ROW_METHODS[label_ja]
+            if flags_by_month:
+                summary["flags_by_month"] = flags_by_month
+            if raw_by_month:
+                summary["raw_values_by_month"] = raw_by_month
+            summary_rows.append(summary)
+    daily_values.sort(key=lambda entry: entry["date"])
+    record["daily_values"] = daily_values
+    record["summary_rows"] = summary_rows
+    return record
+
+
+def assemble_annual_document(
+    station_id: str,
+    year: int,
+    source_paths: dict[str, Path],
+    station: dict[str, Any],
+) -> dict[str, Any]:
+    """年次集計シート全枚分の年単位正本を組み立てる。"""
+
+    sheets: list[dict[str, Any]] = []
+    for source_element in ELEMENT_SPECS:
+        if source_element not in source_paths:
+            continue
+        workbook = xlrd.open_workbook(source_paths[source_element])
+        if workbook.nsheets <= 12:
+            raise ValueError(
+                f"{source_paths[source_element].name}: 年次集計シートがありません"
+                f"（{workbook.nsheets}枚）。取り込みを保留します。"
+            )
+        for index in range(12, workbook.nsheets):
+            sheets.append(
+                extract_annual_sheet(
+                    workbook.sheet_by_index(index),
+                    source_element,
+                    year,
+                    station["source"]["workbook_title_fragment_ja"],
+                )
+            )
+    provided = {
+        ELEMENT_SPECS[element]["element_id"] for element in source_paths
+    }
+    return {
+        "schema_version": "0.2.0",
+        "dataset": {
+            "station_id": station_id,
+            "year": year,
+            "document_type": "annual_workbook_summaries",
+            "timezone": "Asia/Tokyo",
+            "source_period_id": SOURCE_PERIOD_ID,
+            "source_manifest": (
+                f"../../../metadata/sources/{station_id}-{year}.yaml"
+            ),
+            "generator": GENERATOR_PATH,
+            "element_availability": {
+                element_id: {"status": "not_available_for_period"}
+                for element_id in ALL_ELEMENT_IDS
+                if element_id not in provided
+            },
+        },
+        "aggregation_provenance": {
+            "source": "要素別帳票の年次集計シート（月シートとは別のシート）",
+            "separation_policy_ja": (
+                "月シートの月別集計（monthly_summary）と年次集計シートの値は"
+                "集計方法が異なる場合があるため、上書き・統合せず分けて保持する。"
+                "例えば平均気温の月平均は、月シートでは時刻別気温の平均、"
+                "年次集計シートでは日平均気温の平均である（再計算で確認）。"
+            ),
+        },
+        "annual_sheets": sheets,
+        "notes": [
+            "年次集計シートの全項目（日別値、月平均・旬平均・月合計・旬合計、"
+            "極値、階級別日数、平年値・条件行、風向別出現頻度の月別・全年）を"
+            "原資料どおり記録した。空欄はnullとsource_blankで保持した。",
+            "平年値の行は原資料で値が空欄であるため、そのまま記録した。",
+            "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。",
+        ],
+    }
+
+
 # ==========================================
 # Canonical YAML assembly
 # ==========================================
@@ -1066,7 +1332,9 @@ def assemble_month_document(
             },
             "element_availability": {
                 element_id: {"status": "not_available_for_period"}
-                for element_id in NOT_PROVIDED_ELEMENTS
+                for element_id in ALL_ELEMENT_IDS
+                if element_id
+                not in {extraction.element_id for extraction in extractions}
             },
         },
         "observations": observations,
@@ -1188,8 +1456,9 @@ def write_validation_report(
             "",
             "- 1時から24時の各値が示す観測・集計区間は、原資料の表記を維持した。",
             "- 空欄は0と断定せず、`null`と`source_blank`で保存した。",
-            "- 要素別帳票の集計シート（年間の日別集計表など）は、月シートの"
-            "日別・月別集計と重複するため正本へは採録していない。",
+            "- 要素別帳票の年次集計シートは、月シート集計と集計方法が"
+            "異なる場合があるため、年単位の正本"
+            "annual-workbook-summaries.yamlへ分けて採録した。",
             "",
         ]
     )
@@ -1283,6 +1552,20 @@ def main() -> int:
         )
         print(f"Generated: {yaml_path.relative_to(REPOSITORY_ROOT)}")
         print(f"Validated: {report_path.relative_to(REPOSITORY_ROOT)}")
+
+    annual_document = assemble_annual_document(
+        arguments.station, arguments.year, source_paths, station
+    )
+    annual_path = (
+        REPOSITORY_ROOT
+        / "data"
+        / arguments.station
+        / str(arguments.year)
+        / "annual-workbook-summaries.yaml"
+    )
+    write_yaml(annual_path, annual_document)
+    validate_round_trip(annual_path, annual_document)
+    print(f"Generated: {annual_path.relative_to(REPOSITORY_ROOT)}")
     return 0
 
 
