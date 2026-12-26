@@ -1,0 +1,62 @@
+schema_version: 0.2.0
+source_collection:
+  id: hitachi-city-hall-1958
+  station_id: hitachi-city-hall
+  year: 1958
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/920
+  published_update_date: '2010-03-30'
+  retrieved_date: '2026-12-13'
+  container_format: application/zip
+  workbook_format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000586.zip
+  archive_sha256: 7dc3c5078eb87370eb55911c15bdd8124b8f35927cefa120772a380258087292
+  archive_member: temp1958.xls
+  member_sha256: 666c2be099e8ce5178e7f7478a5be8b7073528b823681acf2701893cd7d28f83
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000471.zip
+  archive_sha256: 5e18b17b46d494d920901513c89f5d9cf9f75ba07c24d03607eeb3db6f4a65b4
+  archive_member: humi1958.xls
+  member_sha256: c26b9a771fd22c197a8deb434c1c7d7aa83db577b3af76dfdc5c8438c1bcb996
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000494.zip
+  archive_sha256: 716c1ef34a34d0308d5352674b4bac94e20d2d770ffc11b83e971745828ea6d5
+  archive_member: prec1958.xls
+  member_sha256: 12d8135d32c53f16eae4e63f479207037f9ec6ffa4c54312c46c7a85895818fd
+- element: pressure
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000539.zip
+  archive_sha256: 36b2f96654092b8d794401208fb849d856772debdc9195be87a44aea2ba8632c
+  archive_member: pres1958.xls
+  member_sha256: 6c50cc82cefb9ebcb9eea3add7f128d6d75b2bc03b0b07cfddb08f847c035b3a
+- element: sunshine_duration
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000563.zip
+  archive_sha256: 19b99d40c215cf344c3ff35f3c8ba5cd7695f98c93b6295ce291740a7605ed08
+  archive_member: sunL1958.xls
+  member_sha256: 423d06f7a34c5ac3a1ded728951308dee12608c87099dd0aef7cc2dbf37f892e
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000655.zip
+  archive_sha256: 616710658b0cd8ef4887fc5a7e7d94a8f818e3a8675f05a4639a8829a736aa21
+  archive_member: wv1958.xls
+  member_sha256: 8d815e7878c9f864c556a250a4632307c728479785d6147cd80558727fbfabd4
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000609.zip
+  archive_sha256: 44d89d7328636f56afcc7f78ebea68797faedf9ec415b3098b1340a49bdf3e5d
+  archive_member: wd1958.xls
+  member_sha256: 988f04c06cad0890ffba000de5372cb1852838793ae21f802bea56ffb31374d2
+- element: weather_code
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000654.zip
+  archive_sha256: b3d1d73ad8d066eebea448eeae55ac3ffc9ee1a8b2ae6632eab294a69417846c
+  archive_member: weat1958.xls
+  member_sha256: 3fdc4c381e2c78773284f67eab16e46108fc5a9d9c9744754cfc570338b4c9e0
+not_available_for_period:
+  global_solar_radiation_mj_m2:
+    source_available_from_year: 1981
+  dew_point_temperature_c:
+    source_available_from_year: 1983
+notes:
+- 1953–2007年一括資料の要素別ZIPを原資料とする。
+- 原ZIPは2026-12-13に公式サイトから取得したものを2026-12-24に再利用し、SHA-256の一致を再確認した（retrieved_dateは取得日）。
+- 原ZIPとZIP内部の年別ExcelをそれぞれSHA-256で検証する。
+- 全天日射量と露点温度は対象年の年別ExcelがZIPに存在しない。
