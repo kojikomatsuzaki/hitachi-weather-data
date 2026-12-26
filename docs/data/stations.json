@@ -1,0 +1,18 @@
+[
+  {
+    "id": "hitachi-city-hall",
+    "name_ja": "日立市役所観測所",
+    "source_title_ja": "気象観測データ（日立市役所）",
+    "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/919",
+    "index_path": "index.json",
+    "data_path_prefix": ""
+  },
+  {
+    "id": "juo-community-center",
+    "name_ja": "十王交流センター観測所",
+    "source_title_ja": "1時間値観測データ：その他の観測所（2000年以降）",
+    "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#jyuuou",
+    "index_path": "juo-community-center/index.json",
+    "data_path_prefix": "juo-community-center/"
+  }
+]

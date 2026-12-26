@@ -24,6 +24,14 @@ const chartElements = {
 };
 
 const elementNames = {
+  temperature_c: "気温",
+  relative_humidity_percent: "相対湿度",
+  precipitation_mm: "降水量",
+  wind_speed_m_s: "風速",
+  wind_direction: "風向",
+  station_pressure_hpa: "現地気圧",
+  sea_level_pressure_hpa: "海面気圧",
+  weather_code: "天気",
   global_solar_radiation_mj_m2: "全天日射量",
   dew_point_temperature_c: "露点温度",
   sunshine_duration_h: "日照時間",
@@ -35,6 +43,9 @@ const elementNames = {
 ========================================== */
 
 const state = {
+  stations: [],
+  selectedStation: null,
+  annualDatasets: [],
   availableDatasets: [],
   selectedDataset: null,
   datasetMetadata: {},
@@ -48,6 +59,7 @@ const state = {
 };
 
 const elements = {
+  stationSelect: document.querySelector("#station-select"),
   yearSelect: document.querySelector("#year-select"),
   monthSelect: document.querySelector("#month-select"),
   dateSelect: document.querySelector("#date-select"),
@@ -67,6 +79,14 @@ const elements = {
   availabilityMessage: document.querySelector("#availability-message"),
   availabilityMessageText: document.querySelector("#availability-message-text"),
   weatherLabel: document.querySelector("#weather-label"),
+  sourceTitle: document.querySelector("#source-title"),
+  officialSourceLink: document.querySelector("#official-source-link"),
+  annualSummaryLinks: document.querySelector("#annual-summary-links"),
+  annualYamlLink: document.querySelector("#annual-yaml-link"),
+  annualJsonLink: document.querySelector("#annual-json-link"),
+  detailPanel: document.querySelector(".detail-panel"),
+  chartSection: document.querySelector(".daily-chart-section"),
+  provenanceSection: document.querySelector(".provenance-section"),
 };
 
 
@@ -74,57 +94,86 @@ const elements = {
    Data loading
 ========================================== */
 
+async function fetchJson(path) {
+  const response = await fetch(path, { cache: "no-cache" });
+  if (!response.ok) throw new Error(`HTTP ${response.status}: ${path}`);
+  return response.json();
+}
+
+// A station's annual summaries are deliberately separate from the month selector.
 async function initializeApplication() {
   try {
-    // Revalidate the index so newly published years appear after a page refresh.
-    const response = await fetch("data/index.json?v=20261014-1986", { cache: "no-cache" });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    state.stations = await fetchJson("data/stations.json");
+    if (!state.stations.length) throw new Error("No stations are available");
+    elements.stationSelect.replaceChildren();
+    for (const station of state.stations) {
+      elements.stationSelect.append(new Option(station.name_ja, station.id));
     }
-
-    state.availableDatasets = await response.json();
-    if (!state.availableDatasets.length) {
-      throw new Error("No datasets are available");
-    }
-
-    state.selectedDataset = state.availableDatasets.at(-1);
-    const availableYears = [...new Set(state.availableDatasets.map((dataset) => dataset.year))];
-    elements.yearSelect.replaceChildren();
-    for (const year of availableYears) {
-      const option = document.createElement("option");
-      option.value = String(year);
-      option.textContent = `${year}年`;
-      elements.yearSelect.append(option);
-    }
-    elements.yearSelect.value = String(state.selectedDataset.year);
-    populateMonthOptions(state.selectedDataset.month);
-    elements.yearSelect.disabled = false;
+    elements.stationSelect.addEventListener("change", selectStationFromControls);
     elements.yearSelect.addEventListener("change", async () => {
-      // 年をまたいで比較しやすいよう、収録されていれば同じ月を引き継ぐ。
       populateMonthOptions(state.selectedDataset.month);
       await selectDatasetFromControls();
     });
     elements.monthSelect.addEventListener("change", selectDatasetFromControls);
-
     initializeControls();
-    await loadSelectedDataset();
+    await selectStationFromControls();
   } catch (error) {
     showLoadError(error);
   }
 }
 
-async function loadSelectedDataset() {
+function beginLoading() {
+  for (const control of [elements.stationSelect, elements.yearSelect,
+    elements.monthSelect, elements.dateSelect, elements.hourRange, elements.chartElementSelect]) {
+    control.disabled = true;
+  }
   elements.loadingMessage.hidden = false;
   elements.errorMessage.hidden = true;
   elements.observationGrid.hidden = true;
+  elements.detailPanel.hidden = true;
+  elements.chartSection.hidden = true;
+  elements.provenanceSection.hidden = true;
+  elements.availabilityMessage.hidden = true;
+  elements.selectedMoment.textContent = "読み込み中です";
+}
+
+async function selectStationFromControls() {
+  const station = state.stations.find((item) => item.id === elements.stationSelect.value);
+  const previousDataset = state.selectedDataset;
+  beginLoading();
+  try {
+    const datasets = await fetchJson(`data/${station.index_path}`);
+    const months = datasets.filter((dataset) => Number.isInteger(dataset.month)
+      && dataset.month >= 1 && dataset.month <= 12)
+      .sort((first, second) => first.year - second.year || first.month - second.month);
+    if (!months.length) throw new Error("No monthly datasets are available");
+    state.selectedStation = station;
+    state.availableDatasets = months;
+    state.annualDatasets = datasets.filter((dataset) => dataset.document_type === "annual-workbook-summaries");
+    state.selectedDataset = months.find((dataset) => dataset.year === previousDataset?.year
+      && dataset.month === previousDataset?.month) ?? months.at(-1);
+    const years = [...new Set(months.map((dataset) => dataset.year))];
+    elements.yearSelect.replaceChildren(...years.map((year) => new Option(`${year}年`, String(year))));
+    elements.yearSelect.value = String(state.selectedDataset.year);
+    populateMonthOptions(state.selectedDataset.month);
+    await loadSelectedDataset();
+  } catch (error) {
+    showLoadError(error);
+  } finally {
+    elements.stationSelect.disabled = false;
+  }
+}
+
+async function loadSelectedDataset() {
+  beginLoading();
 
   try {
-    const response = await fetch(`data/${state.selectedDataset.data_path}`);
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    const documentData = await fetchJson(`data/${state.selectedStation.data_path_prefix}${state.selectedDataset.data_path}`);
+    if (documentData.dataset.station_id !== state.selectedStation.id
+      || documentData.dataset.year !== state.selectedDataset.year
+      || documentData.dataset.month !== state.selectedDataset.month) {
+      throw new Error("Dataset identity does not match selection");
     }
-
-    const documentData = await response.json();
     state.datasetMetadata = documentData.dataset;
     state.observations = documentData.observations;
     state.availableDates = [...new Set(state.observations.map((item) => item.source_date))];
@@ -148,11 +197,20 @@ async function loadSelectedDataset() {
     populateObservedHourOptions();
     updateProvenanceLinks();
     renderAvailabilityMessage();
+    configureAvailableElements();
     elements.loadingMessage.hidden = true;
     elements.observationGrid.hidden = false;
+    elements.chartSection.hidden = false;
+    elements.provenanceSection.hidden = false;
+    elements.dateSelect.disabled = false;
+    elements.chartElementSelect.disabled = false;
     renderSelectedObservation();
   } catch (error) {
     showLoadError(error);
+  } finally {
+    elements.stationSelect.disabled = false;
+    elements.yearSelect.disabled = false;
+    elements.monthSelect.disabled = false;
   }
 }
 
@@ -172,7 +230,6 @@ function populateMonthOptions(preferredMonth) {
   const selectedMonth = datasetsForYear.find((dataset) => dataset.month === preferredMonth)
     ?? datasetsForYear[0];
   elements.monthSelect.value = String(selectedMonth.month);
-  elements.monthSelect.disabled = false;
 }
 
 async function selectDatasetFromControls() {
@@ -187,6 +244,7 @@ function showLoadError(error) {
   elements.loadingMessage.hidden = true;
   elements.errorMessage.hidden = false;
   elements.errorMessage.textContent = "観測データを読み込めませんでした。時間をおいて再度お試しください。";
+  elements.selectedMoment.textContent = "読み込みに失敗しました";
   console.error(error);
 }
 
@@ -196,10 +254,6 @@ function showLoadError(error) {
 ========================================== */
 
 function initializeControls() {
-  elements.dateSelect.disabled = false;
-  elements.hourRange.disabled = false;
-  elements.chartElementSelect.disabled = false;
-
   elements.dateSelect.addEventListener("change", (event) => {
     state.selectedDate = event.target.value;
     populateObservedHourOptions();
@@ -262,6 +316,14 @@ function updateProvenanceLinks() {
   const repositoryBaseUrl = "https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/";
   elements.canonicalDataLink.href = repositoryBaseUrl + state.selectedDataset.yaml_path;
   elements.validationReportLink.href = repositoryBaseUrl + state.selectedDataset.report_path;
+  elements.sourceTitle.textContent = `日立市天気相談所「${state.selectedStation.source_title_ja}」`;
+  elements.officialSourceLink.href = state.selectedStation.source_url;
+  const annual = state.annualDatasets.find((dataset) => dataset.year === state.selectedDataset.year);
+  elements.annualSummaryLinks.hidden = !annual;
+  if (annual) {
+    elements.annualYamlLink.href = repositoryBaseUrl + annual.yaml_path;
+    elements.annualJsonLink.href = `data/${state.selectedStation.data_path_prefix}${annual.data_path}`;
+  }
 }
 
 
@@ -276,7 +338,7 @@ function renderSelectedObservation() {
 
   const hourLabel = state.selectedHour === null ? "時刻別記録なし" : `${state.selectedHour}時`;
   elements.hourOutput.textContent = hourLabel;
-  elements.selectedMoment.textContent = `${formatJapaneseDate(state.selectedDate)} ${hourLabel}`;
+  elements.selectedMoment.textContent = `${state.selectedStation.name_ja} · ${formatJapaneseDate(state.selectedDate)} ${hourLabel}`;
 
   const displayValues = {
     ...observation.values,
@@ -329,6 +391,9 @@ function formatSourceValue(value, flag, rawValue) {
   if (flag === "source_blank" || flag === "source_whitespace") {
     return "元データに記載なし";
   }
+  if (value === null || value === undefined) {
+    return formatSourceFlag(flag) || formatValue(value);
+  }
   return formatValue(value);
 }
 
@@ -346,6 +411,25 @@ function formatWeather(code) {
 function isUnavailableForPeriod(elementId) {
   return state.datasetMetadata.element_availability?.[elementId]?.status
     === "not_available_for_period";
+}
+
+function configureAvailableElements() {
+  // City Hall retains its existing layout; other stations show only published elements.
+  const isPrimary = state.selectedStation.id === "hitachi-city-hall";
+  for (const card of document.querySelectorAll(".observation-card, .detail-values > div")) {
+    const values = [...card.querySelectorAll("[data-value]")];
+    card.hidden = !isPrimary && values.every((target) => isUnavailableForPeriod(target.dataset.value));
+  }
+  elements.detailPanel.hidden = !isPrimary
+    && [...elements.detailPanel.querySelectorAll(".detail-values > div")].every((item) => item.hidden);
+  for (const option of elements.chartElementSelect.options) {
+    option.disabled = !isPrimary && isUnavailableForPeriod(option.value);
+  }
+  const selectedOption = elements.chartElementSelect.selectedOptions[0];
+  if (selectedOption?.disabled) {
+    state.selectedChartElement = [...elements.chartElementSelect.options].find((option) => !option.disabled).value;
+    elements.chartElementSelect.value = state.selectedChartElement;
+  }
 }
 
 function renderAvailabilityMessage() {
@@ -382,6 +466,8 @@ function renderAvailabilityMessage() {
 
 function formatSourceFlag(flag) {
   const flagLabels = {
+    source_missing: "欠測",
+    not_scheduled: "観測予定なし",
     source_blank: "元データに記載なし",
     source_whitespace: "元データに記載なし",
     source_dash: "原資料では「-」",

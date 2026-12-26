@@ -46,6 +46,44 @@ def generate_month_json(station_id: str, source_path: Path) -> Path:
     return output_path
 
 
+def generate_station_index() -> Path:
+    """観測所メタデータと公開済み月別indexから観測所一覧を生成する。"""
+    data_root = REPOSITORY_ROOT / "docs" / "data"
+    metadata_root = REPOSITORY_ROOT / "metadata"
+    collection = yaml.safe_load((metadata_root / "collection-status.yaml").read_text(encoding="utf-8"))
+    station_order = [collection["scope"]["primary_station_id"]]
+    station_order.extend(
+        station["id"] for station in collection["scope"]["other_stations"]["stations"]
+        if "id" in station
+    )
+    stations = []
+    for station_id in station_order:
+        metadata_path = metadata_root / "stations" / f"{station_id}.yaml"
+        index_path = web_data_root(station_id) / "index.json"
+        if not metadata_path.exists() or not index_path.exists():
+            continue
+        datasets = json.loads(index_path.read_text(encoding="utf-8"))
+        if not any(isinstance(dataset.get("month"), int) for dataset in datasets):
+            continue
+        metadata = yaml.safe_load(metadata_path.read_text(encoding="utf-8"))
+        source = metadata["source"]
+        source_url = source.get("url") or source["landing_page"]
+        if source.get("section_anchor"):
+            source_url += "#" + source["section_anchor"]
+        prefix = "" if station_id == DEFAULT_STATION_ID else f"{station_id}/"
+        stations.append({
+            "id": station_id,
+            "name_ja": metadata["station"]["name_ja"],
+            "source_title_ja": source["title_ja"],
+            "source_url": source_url,
+            "index_path": prefix + "index.json",
+            "data_path_prefix": prefix,
+        })
+    output_path = data_root / "stations.json"
+    output_path.write_text(json.dumps(stations, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return output_path
+
+
 def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -131,6 +169,8 @@ def main() -> None:
         encoding="utf-8",
     )
     print(f"Generated: {index_path.relative_to(REPOSITORY_ROOT)}")
+    station_index_path = generate_station_index()
+    print(f"Generated: {station_index_path.relative_to(REPOSITORY_ROOT)}")
 
 
 if __name__ == "__main__":

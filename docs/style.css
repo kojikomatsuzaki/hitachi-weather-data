@@ -227,6 +227,10 @@ h2 {
   border-radius: var(--radius-medium);
 }
 
+.station-control {
+  grid-column: 1 / -1;
+}
+
 .control-field,
 .hour-control {
   display: grid;
