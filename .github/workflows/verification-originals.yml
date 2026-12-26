@@ -1,0 +1,64 @@
+name: Independent original-data verification
+'on':
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Reviewed profile name
+        type: string
+        required: true
+        default: pr9-juo-io
+      target_commit:
+        description: Exact reviewed 40-character commit SHA
+        required: true
+        type: string
+        default: "70585f4af23c9a65f0b41953a6a4d7df33c082d8"
+permissions: {}
+concurrency:
+  group: independent-original-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    # The independently reviewed controller must be run from main.
+    if: github.ref == 'refs/heads/main' && github.event.repository.visibility == 'public'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PROFILE: ${{ inputs.profile }}
+      TARGET_COMMIT: ${{ inputs.target_commit }}
+    steps:
+      - name: Checkout trusted controller from main
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: control
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12.16"
+      - name: Install trusted pinned dependencies
+        run: python -m pip install --disable-pip-version-check -r control/config/verification-requirements.txt
+      - name: Test CI controller
+        run: python -m unittest discover -s control/tests -p test_ci_verification.py -v
+      - name: Authorize only a reviewed fixed profile and commit
+        run: python control/scripts/ci_verify.py validate-profile --profile "$PROFILE" --commit "$TARGET_COMMIT"
+      - name: Checkout exact reviewed target separately
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: target
+          ref: ${{ inputs.target_commit }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test, verify sources and regeneration
+        run: |
+          python control/scripts/ci_verify.py full --target "$GITHUB_WORKSPACE/target" --profile "$PROFILE" --commit "$TARGET_COMMIT" --out "$RUNNER_TEMP/verification-evidence" --workflow "$GITHUB_WORKSPACE/control/.github/workflows/verification-originals.yml"
+      - name: Upload verification evidence only
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: original-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verification-evidence/
+          retention-days: 3
+          if-no-files-found: error
