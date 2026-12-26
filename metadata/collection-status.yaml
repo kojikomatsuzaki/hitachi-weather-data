@@ -69,9 +69,13 @@ scope:
         station_id: juo-community-center
         year: 2013
         elements: [precipitation_mm]
-        status: pending_independent_validation
+        status: trial_accepted
         automatic_validation: passed
-        independent_validation: pending
+        independent_validation: passed
+        validation_note_ja: 初回独立検収後、疑義対応の実装と再検証は同一担当者が実施。取込とは別の原セル照合で確認し、オーナーが受入承認。
+        accepted_on: "2026-12-27"
+        reviewed_commit: 3ba2d5566050eddbe4a4af686030dc325327e4ee
+        pull_request: 8
         authorized_on: "2026-12-27"
         authorization:
           # この試行のみ、原資料取得・実装・自動検証・ブランチ・commit・
@@ -102,12 +106,11 @@ scope:
       - id: juo-community-center
         name_ja: 十王交流センター観測所
         status: batch_accepted
-        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013]
         batch_collected_years_pending_validation: []
         batch_held_years: []
-        # 2013年（降水量のみ）は試行採録済みで独立検収・受入待ち。
-        # 受入まではcollected_yearsへ含めない。
-        trial_collected_years_pending_validation: [2013]
+        # 2013年（降水量のみ）は試行採録・検収・受入済み。
+        trial_collected_years_pending_validation: []
         listed_from_year: 2008
         listed_through_year: 2025
         listed_element_periods:
