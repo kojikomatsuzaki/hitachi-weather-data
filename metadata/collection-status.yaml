@@ -48,7 +48,7 @@ scope:
         from_year: 2024
         through_year: 2014
         year_order: descending
-        status: authorized_pending_implementation
+        status: implemented_pending_independent_validation
         authorized_on: "2026-12-27"
         authorization:
           # このバッチのみ、実装・検証・ブランチ・commit・push・PR作成を事前承認。
@@ -74,6 +74,8 @@ scope:
         name_ja: 十王交流センター観測所
         status: pilot_accepted
         collected_years: [2025]
+        batch_collected_years_pending_validation: [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_held_years: []
         listed_from_year: 2008
         listed_through_year: 2025
         listed_element_periods:

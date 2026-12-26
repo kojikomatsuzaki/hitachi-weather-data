@@ -313,5 +313,35 @@ class ElementAvailabilityTest(unittest.TestCase):
         )
 
 
+class MergedAnnualTitleTest(unittest.TestCase):
+    """年次シート題字が1セルに統合された年（2014〜2024年）を受理する。"""
+
+    def test_merged_title_keeps_raw(self) -> None:
+        rows = [
+            ["試験\u3000平均気温(℃)"] + [""] * 7 + [2024.0, "年", "", "", ""],
+            ["月"] + [""] * 12,
+            [""] + [str(month) for month in range(1, 13)],
+            ["日"] + [1.0] * 12,
+            ["月平均"] + [2.0] * 12,
+        ]
+
+        class FakeSheet:
+            name = "平均気温"
+            nrows = len(rows)
+            ncols = 13
+
+            @staticmethod
+            def cell_value(row: int, column: int):
+                return rows[row][column]
+
+        record = importer.extract_annual_sheet(
+            FakeSheet(), "temperature", 2024, "試験"
+        )
+        self.assertEqual(record["sheet_title_ja"], "平均気温(℃)")
+        self.assertEqual(
+            record["sheet_title_raw_ja"], "試験\u3000平均気温(℃)"
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

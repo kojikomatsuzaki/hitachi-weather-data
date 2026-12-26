@@ -73,6 +73,13 @@ class Checker:
             )
 
 
+def expected_int(value):
+    """整数欄。空欄・ハイフンはNone（原資料の空欄を保持）。"""
+    if isinstance(value, (int, float)):
+        return int(value)
+    return None
+
+
 def expected_numeric(value: Any) -> tuple[Any, str | None, Any]:
     """(値, フラグ, 原表記) を返す。原表記がない場合はNone。"""
     if value == "" or value is None:
@@ -273,12 +280,12 @@ def verify_month(
             checker.expect(
                 f"{month}月月別 temperature.extremes.maximum.day",
                 monthly["temperature"]["extremes"]["maximum"]["day"],
-                int(sheet.cell_value(extreme, 2)),
+                expected_int(sheet.cell_value(extreme, 2)),
             )
             checker.expect(
                 f"{month}月月別 temperature.extremes.minimum.day",
                 monthly["temperature"]["extremes"]["minimum"]["day"],
-                int(sheet.cell_value(extreme, 7)),
+                expected_int(sheet.cell_value(extreme, 7)),
             )
             for label, key in (
                 ("平均気温 0℃未満", "mean_below_0c_days"),
@@ -306,12 +313,15 @@ def verify_month(
             if additional:
                 checker.expect(
                     f"{month}月月別 additional_occurrences.day",
-                    additional[0]["day"], int(extra_day),
+                    additional[0]["day"], expected_int(extra_day),
                 )
                 checker.expect(
                     f"{month}月月別 additional_occurrences.time",
                     additional[0]["time"],
-                    str(sheet.cell_value(extreme + 1, 8)).strip(),
+                    # 時刻欄の数値（Excel時刻小数）は数値のまま保持する。
+                    float(sheet.cell_value(extreme + 1, 8))
+                    if isinstance(sheet.cell_value(extreme + 1, 8), (int, float))
+                    else str(sheet.cell_value(extreme + 1, 8)).strip(),
                 )
         elif source_element == "humidity":
             for day in range(1, days + 1):
@@ -349,7 +359,7 @@ def verify_month(
             checker.expect(
                 f"{month}月月別 humidity.extremes.minimum.day",
                 monthly["humidity"]["extremes"]["minimum"]["day"],
-                int(sheet.cell_value(extreme, 2)),
+                expected_int(sheet.cell_value(extreme, 2)),
             )
             check_daily_or_monthly(
                 checker, f"{month}月月別", monthly,
@@ -409,18 +419,24 @@ def verify_month(
                 checker.expect(
                     f"{month}月月別 {path_name}",
                     dig(monthly, path_name),
-                    int(raw_day) if isinstance(raw_day, (int, float)) else raw_day,
+                    expected_int(raw_day),
                 )
             for label, key in (
+                ("日降水量0.0mm以上", "at_least_0mm_days"),
                 ("日降水量0.5mm以上", "at_least_0_5mm_days"),
                 ("日降水量1.0mm以上", "at_least_1mm_days"),
                 ("日降水量10mm以上", "at_least_10mm_days"),
                 ("日降水量30mm以上", "at_least_30mm_days"),
             ):
+                if key not in monthly["precipitation"]["class_day_counts"]:
+                    continue
+                raw_count = sheet.cell_value(footer(sheet, label), 3)
                 checker.expect(
                     f"{month}月月別 precipitation.class_day_counts.{key}",
                     monthly["precipitation"]["class_day_counts"][key],
-                    int(sheet.cell_value(footer(sheet, label), 3)),
+                    expected_int(raw_count)
+                    if isinstance(raw_count, (int, float))
+                    else None,
                 )
         elif source_element == "wind_speed":
             for day in range(1, days + 1):
@@ -470,12 +486,12 @@ def verify_month(
             checker.expect(
                 f"{month}月月別 wind.extremes.maximum_10_minute.day",
                 monthly["wind"]["extremes"]["maximum_10_minute"]["day"],
-                int(sheet.cell_value(extreme, 15)),
+                expected_int(sheet.cell_value(extreme, 15)),
             )
             checker.expect(
                 f"{month}月月別 wind.extremes.maximum_instantaneous.day",
                 monthly["wind"]["extremes"]["maximum_instantaneous"]["day"],
-                int(sheet.cell_value(extreme, 21)),
+                expected_int(sheet.cell_value(extreme, 21)),
             )
             for offset, key in (
                 (2, "maximum_10_minute_at_least_10_m_s_days"),
@@ -485,7 +501,7 @@ def verify_month(
                 checker.expect(
                     f"{month}月月別 wind.class_day_counts.{key}",
                     monthly["wind"]["class_day_counts"][key],
-                    int(sheet.cell_value(row + offset, 10)),
+                    expected_int(sheet.cell_value(row + offset, 10)),
                 )
         elif source_element == "wind_direction":
             header_row = None
@@ -502,7 +518,7 @@ def verify_month(
                     checker.expect(
                         f"{month}月{day}日 wind_direction.counts.{code}",
                         counts[code],
-                        int(sheet.cell_value(row, 1 + offset)),
+                        expected_int(sheet.cell_value(row, 1 + offset)),
                     )
                 check_daily_or_monthly(
                     checker, f"{month}月{day}日", daily[day - 1],
@@ -512,7 +528,7 @@ def verify_month(
                 checker.expect(
                     f"{month}月{day}日 wind_direction.total_count",
                     daily[day - 1]["wind_direction"]["total_count"],
-                    int(sheet.cell_value(row, 30)),
+                    (None if sheet.cell_value(row, 30) == "" else expected_int(sheet.cell_value(row, 30))),
                 )
             total_row = header_row + 32
             rate_row = header_row + 33
@@ -520,7 +536,7 @@ def verify_month(
                 checker.expect(
                     f"{month}月月別 wind_direction.counts.{code}",
                     monthly["wind_direction"]["counts"][code],
-                    int(sheet.cell_value(total_row, 1 + offset)),
+                    expected_int(sheet.cell_value(total_row, 1 + offset)),
                 )
                 checker.expect(
                     f"{month}月月別 wind_direction.occurrence_rate_percent.{code}",
@@ -535,7 +551,7 @@ def verify_month(
             checker.expect(
                 f"{month}月月別 wind_direction.total_count",
                 monthly["wind_direction"]["total_count"],
-                int(sheet.cell_value(total_row, 30)),
+                (None if sheet.cell_value(total_row, 30) == "" else expected_int(sheet.cell_value(total_row, 30))),
             )
 
 
@@ -573,6 +589,23 @@ def verify_annual_workbook_summaries(
                 continue
             if sheet.ncols > 13 and str(sheet.cell_value(2, 13)).strip() == "全年":
                 rows = {row["direction"]: row for row in record["frequency_rows"]}
+                # 月別出現率の合計が全月ほぼ100%の場合にだけ単純平均の
+                # 再計算照合を行う（2014年の観測開始前月は合計119%の
+                # プレースホルダ値であり、集計方法を確認できない）。
+                monthly_sums = [
+                    sum(
+                        float(sheet.cell_value(row, month))
+                        for row in range(3, sheet.nrows)
+                        if isinstance(sheet.cell_value(row, 0), str)
+                        and sheet.cell_value(row, 0).strip()
+                        not in ("", "風向")
+                        and isinstance(sheet.cell_value(row, month), (int, float))
+                    )
+                    for month in range(1, 13)
+                ]
+                simple_mean_applicable = all(
+                    abs(total - 100.0) <= 1e-6 for total in monthly_sums
+                )
                 for row in range(3, sheet.nrows):
                     label = sheet.cell_value(row, 0)
                     if not isinstance(label, str) or not label.strip():
@@ -597,6 +630,8 @@ def verify_annual_workbook_summaries(
                         float(sheet.cell_value(row, month))
                         for month in range(1, 13)
                     ]
+                    if not simple_mean_applicable:
+                        continue
                     checker.expect_close(
                         f"風向頻度 {label.strip()} 全年（月別単純平均の再計算）",
                         entry["annual_percent"],

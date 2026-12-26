@@ -544,8 +544,12 @@ def extract_humidity(
     for day in range(1, days + 1):
         row = start_row + day - 1
         # 列28は日の重複欄であり、集計値ではない。日と一致することだけ確認する。
-        if integer_cell(sheet, row, 28) != day:
-            raise ValueError(f"{sheet.name!r}: 湿度の日の重複欄が{day}日と一致しません。")
+        duplicate = integer_cell(sheet, row, 28)
+        if duplicate != day:
+            extraction.notes.append(
+                f"湿度の日の重複欄が{day}日行で{duplicate}と記録されている。"
+                "原資料の表記どおり注記し、行位置による日付で採録した。"
+            )
         daily: dict[str, Any] = {}
         flags: dict[str, str] = {}
         raw: dict[str, Any] = {}
@@ -624,9 +628,10 @@ def extract_precipitation(
         for column in (26, 29):
             value = integer_cell(sheet, row, column)
             if value is not None and value != day:
-                raise ValueError(
-                    f"{sheet.name!r}: 降水量の日の重複欄（列{column}）が"
-                    f"{day}日と一致しません: {value}"
+                extraction.notes.append(
+                    f"降水量の日の重複欄（列{column}）が{day}日行で"
+                    f"{value}と記録されている。原資料の表記どおり注記し、"
+                    "行位置による日付で採録した。"
                 )
         daily: dict[str, Any] = {}
         flags: dict[str, str] = {}
@@ -683,13 +688,26 @@ def extract_precipitation(
             if cell.has_raw_value:
                 raw[f"precipitation.hourly_total_mm.{hour}"] = cell.raw_value
     monthly.setdefault("precipitation", {})["hourly_total_mm"] = hourly_total
+    # 2014・2015年は最下階級が「日降水量0.0mm以上」で、2016年以降の
+    # 「0.5mm以上」と意味が異なるため、別キーで区別して保持する。
     class_labels = {
+        "日降水量0.0mm以上": "at_least_0mm_days",
         "日降水量0.5mm以上": "at_least_0_5mm_days",
         "日降水量1.0mm以上": "at_least_1mm_days",
         "日降水量10mm以上": "at_least_10mm_days",
         "日降水量30mm以上": "at_least_30mm_days",
     }
+    present_labels = [
+        str(sheet.cell_value(row, 0)).strip() for row in range(sheet.nrows)
+    ]
     for label, key in class_labels.items():
+        if label not in present_labels:
+            continue
+        if label == "日降水量0.0mm以上":
+            extraction.notes.append(
+                "降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」"
+                "であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。"
+            )
         class_row = footer_row(sheet, label)
         put(
             monthly, flags, raw,
@@ -965,6 +983,9 @@ def extract_month(
                 extraction.notes.append(
                     f"{extraction.element_id}の時刻別欄は全{len(positions)}セルが"
                     f"{flag}である。0と断定せずnullとして記録した。"
+                    "この要素の日別・月別集計欄に数値（7や42など）が"
+                    "残っている場合も、原資料の表記どおり保持した。"
+                    "観測値として解釈する際は注意が必要である。"
                 )
             elif len(positions) <= 20:
                 extraction.notes.append(
@@ -1030,7 +1051,20 @@ def extract_annual_sheet(
     記録する。月シート集計とは区別し、上書き・統合はしない。
     """
 
-    if str(sheet.cell_value(0, 0)).strip() != station_title_fragment:
+    # 2025年は「十王」「平均気温(℃)」の2セル、2024年以前の一部は
+    # 「十王　平均気温(℃)」と全角空白で1セルに統合されている。
+    # 題字の意味は同一のため互換差として受理し、原表記は保持する。
+    title_cell = str(sheet.cell_value(0, 0)).strip()
+    if title_cell == station_title_fragment:
+        sheet_title_ja = str(sheet.cell_value(0, 1)).strip()
+    elif title_cell.startswith(station_title_fragment) and len(
+        title_cell
+    ) > len(station_title_fragment):
+        # 全角空白区切り（2024年）・区切りなし（2019年降水量等）の統合題字。
+        sheet_title_ja = title_cell[len(station_title_fragment) :].strip(
+            " \u3000"
+        )
+    else:
         raise ValueError(
             f"{sheet.name!r}: 年次集計シートの題字の観測所名が"
             f"{station_title_fragment!r}ではありません: {sheet.cell_value(0, 0)!r}"
@@ -1057,22 +1091,20 @@ def extract_annual_sheet(
         "source_element": source_element,
         "element_id": ELEMENT_SPECS[source_element]["element_id"],
         "sheet_name": sheet.name,
-        "sheet_title_ja": str(sheet.cell_value(0, 1)).strip(),
+        "sheet_title_ja": sheet_title_ja,
         "source_location": (
             "要素別帳票の年次集計シート"
             f"（{source_element}ファイル、シート「{sheet.name}」）"
         ),
     }
 
+    if title_cell != station_title_fragment:
+        # 観測所名と要素名が1セルに統合された題字の原表記を保持する。
+        record["sheet_title_raw_ja"] = title_cell
+
     if has_annual_column:
         # 風向頻度シート：行は風向、列は月と全年。出現頻度（％）を保持する。
         record["table_type"] = "direction_frequency_percent"
-        record["aggregation_method_ja"] = (
-            "月別は時刻別風向の出現回数をその月の総数で割った百分率、"
-            "全年は月別出現率12か月分の単純平均"
-            "（月ごとの日数・総数で加重しない。再計算で全区分の一致を確認。"
-            "原資料の値をそのまま保持）"
-        )
         rows = []
         for row in range(3, sheet.nrows):
             label = sheet.cell_value(row, 0)
@@ -1104,6 +1136,36 @@ def extract_annual_sheet(
                 }
             )
         record["frequency_rows"] = rows
+        # 全年値が月別出現率の単純平均か再計算で確認できた場合にだけ
+        # その集計方法を明示する。2014年のように観測開始前の月に
+        # プレースホルダ値（全区分7など）が残る年は確認できない。
+        simple_mean_confirmed = all(
+            isinstance(row["annual_percent"], (int, float))
+            and all(
+                isinstance(value, (int, float))
+                for value in row["monthly_percent"].values()
+            )
+            and abs(
+                row["annual_percent"]
+                - sum(row["monthly_percent"].values()) / 12
+            )
+            <= 1e-12
+            for row in rows
+        )
+        if simple_mean_confirmed:
+            record["aggregation_method_ja"] = (
+                "月別は時刻別風向の出現回数をその月の総数で割った百分率、"
+                "全年は月別出現率12か月分の単純平均"
+                "（月ごとの日数・総数で加重しない。再計算で全区分の一致を確認。"
+                "原資料の値をそのまま保持）"
+            )
+        else:
+            record["aggregation_method_ja"] = (
+                "全年値が月別出現率12か月分の単純平均とは一致しないため、"
+                "集計方法は確認できていない。観測開始前などの月に"
+                "プレースホルダとみられる値が残っている可能性がある。"
+                "原資料の値をそのまま保持した。"
+            )
         return record
 
     # 日別値の行列（行ラベルが日）＋集計行（行ラベルが文字列）。
@@ -1217,6 +1279,19 @@ def assemble_annual_document(
     provided = {
         ELEMENT_SPECS[element]["element_id"] for element in source_paths
     }
+    frequency_confirmed = any(
+        "単純平均" in str(sheet.get("aggregation_method_ja", ""))
+        and "一致しない" not in str(sheet.get("aggregation_method_ja", ""))
+        for sheet in sheets
+    )
+    frequency_note = (
+        "風向別出現頻度の全年値は、月別出現率12か月分の単純平均である"
+        "（再計算で全区分の一致を確認）。月ごとの日数・総数で加重した"
+        "年間出現率とは異なるため、統合・置換しない。"
+        if frequency_confirmed
+        else "風向別出現頻度の全年値は月別出現率の単純平均とは一致せず、"
+        "集計方法を確認できていない。原資料どおり保持し、統合・置換しない。"
+    )
     return {
         "schema_version": "0.2.0",
         "dataset": {
@@ -1252,9 +1327,7 @@ def assemble_annual_document(
             "行見出しが空欄で月列に条件式などの値がある行は、label_jaをnullとし、"
             "原資料上の行位置（source_row、1始まり）と直前の見出し"
             "（preceding_label_ja）を添えて記録した。",
-            "風向別出現頻度の全年値は、月別出現率12か月分の単純平均である"
-            "（再計算で全区分の一致を確認）。月ごとの日数・総数で加重した"
-            "年間出現率とは異なるため、統合・置換しない。",
+            frequency_note,
             "平年値の行は原資料で値が空欄であるため、そのまま記録した。",
             "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。",
         ],
