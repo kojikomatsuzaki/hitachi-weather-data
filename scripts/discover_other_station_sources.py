@@ -22,7 +22,6 @@ import argparse
 import hashlib
 import json
 import re
-import urllib.request
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -30,6 +29,8 @@ from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 import yaml
+
+from other_station_safety import checked_path, validate_station_id, validate_year, validate_official_url, fetch_official_bytes
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -104,15 +105,12 @@ class SectionTableParser(HTMLParser):
 
 
 def fetch(url: str) -> bytes:
-    request = urllib.request.Request(
-        url, headers={"User-Agent": "hitachi-weather-data/1.0"}
-    )
-    with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read()
+    return fetch_official_bytes(url)
 
 
 def load_station(station_id: str) -> dict:
-    path = REPOSITORY_ROOT / "metadata" / "stations" / f"{station_id}.yaml"
+    validate_station_id(station_id)
+    path = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata" / "stations" / f"{station_id}.yaml")
     if not path.exists():
         raise SystemExit(f"観測所メタデータがありません: {path}")
     document = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -149,7 +147,9 @@ def parse_listing(
                 raise SystemExit(
                     f"{cells[0]}年 {element} のセルにリンクがありません: {cell!r}"
                 )
-            entries.append((element, urljoin(landing_page, link)))
+            url = urljoin(landing_page, link)
+            validate_official_url(url)
+            entries.append((element, url))
         years[int(cells[0])] = entries
 
     page_text = " ".join(parser.page_text)
@@ -240,14 +240,14 @@ def record_source_change(
         ],
     }
     text = yaml.safe_dump(document, allow_unicode=True, sort_keys=False)
-    directory = REPOSITORY_ROOT / "metadata" / "sources"
+    directory = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata" / "sources")
     directory.mkdir(parents=True, exist_ok=True)
     stem = f"{station_id}-{year}.source-change-{detected_date}-{digest[:12]}"
     # ハッシュの衝突や手作業で置かれた同名ファイルがあっても、
     # 既存の履歴を上書きせず、決定的な連番で回避する。
     for sequence in range(1, 1000):
         suffix = "" if sequence == 1 else f"-{sequence}"
-        path = directory / f"{stem}{suffix}.yaml"
+        path = checked_path(REPOSITORY_ROOT, directory / f"{stem}{suffix}.yaml")
         if not path.exists():
             path.write_text(text, encoding="utf-8")
             return path
@@ -266,7 +266,11 @@ def write_manifest(
     entries: list[tuple[str, str]],
     updated_date: str | None,
 ) -> Path:
+    validate_station_id(station_id)
+    validate_year(year)
     validate_entries(entries)
+    for _, url in entries:
+        validate_official_url(url)
     files = []
     for element, url in entries:
         files.append(
@@ -283,6 +287,7 @@ def write_manifest(
         / "sources"
         / f"{station_id}-{year}.yaml"
     )
+    path = checked_path(REPOSITORY_ROOT, path)
     previous = (
         yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
     )
@@ -351,7 +356,8 @@ def main() -> int:
     )
     if not years:
         raise SystemExit("公式ページから年別Excelの一覧を取得できませんでした。")
-    year = arguments.year or max(years)
+    year = arguments.year if arguments.year is not None else max(years)
+    validate_year(year)
     if year not in years:
         raise SystemExit(
             f"{year}年は公式ページにありません。公開年: {min(years)}-{max(years)}"

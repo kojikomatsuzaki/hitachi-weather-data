@@ -16,6 +16,8 @@ from typing import Any
 
 import yaml
 
+from other_station_safety import checked_path, validate_station_id, validate_year
+
 ROOT = Path(__file__).resolve().parent.parent
 REGISTER = Path("metadata/anomaly-register.yaml")
 REPORT = Path("reports/cross-station-validation.yaml")
@@ -53,7 +55,9 @@ def same(a: Any, b: Any) -> bool:
 
 
 def precipitation_source(root: Path, station: str, year: int) -> dict[str, Any] | None:
-    path = root / "metadata/sources" / f"{station}-{year}.yaml"
+    validate_station_id(station)
+    validate_year(year)
+    path = checked_path(root, root / "metadata/sources" / f"{station}-{year}.yaml")
     if not path.is_file():
         return None
     manifest = load_yaml(path)
@@ -138,7 +142,7 @@ def inspect_month(document: dict[str, Any], source: dict[str, Any],
 
 
 def load_register(root: Path) -> dict[str, Any]:
-    path = root / REGISTER
+    path = checked_path(root, root / REGISTER)
     return load_yaml(path) if path.is_file() else {"schema_version": "0.1.0", "scans": [], "findings": []}
 
 
@@ -164,7 +168,7 @@ def register_findings(root: Path, findings: list[dict[str, Any]], scan: dict[str
             scans.append(scan)
         elif previous["finding_ids"] != scan["finding_ids"]:
             raise ValueError(f"同一版の検出結果が変化: {scan['id']}")
-    write_yaml(root / REGISTER, register)
+    write_yaml(checked_path(root, root / REGISTER), register)
     return register
 
 
@@ -225,10 +229,14 @@ def day_evidence(document: dict[str, Any], date: str) -> dict[str, Any]:
 def compare_register(root: Path, register: dict[str, Any], checked_at: str) -> dict[str, Any]:
     @lru_cache(maxsize=256)
     def month(station: str, year: str, mm: str) -> dict[str, Any] | None:
-        path = root / "data" / station / year / f"{mm}.yaml"
+        validate_station_id(station)
+        validate_year(int(year))
+        if mm not in {f"{month:02}" for month in range(1, 13)}:
+            raise ValueError(f"Invalid month: {mm!r}")
+        path = checked_path(root, root / "data" / station / year / f"{mm}.yaml")
         return load_yaml(path) if path.is_file() else None
 
-    stations = sorted(p.name for p in (root / "data").iterdir() if p.is_dir())
+    stations = sorted(p.name for p in checked_path(root, root / "data").iterdir() if p.is_dir())
     dates: dict[str, set[str]] = {}
     skipped = []
     for f in register["findings"]:
@@ -293,12 +301,14 @@ def main() -> None:
     if args.register_detected:
         if not args.detect_station or args.year is None:
             parser.error("--register-detected には --detect-station と --year が必要")
+        validate_station_id(args.detect_station)
+        validate_year(args.year)
         source = precipitation_source(ROOT, args.detect_station, args.year)
         if not source:
             parser.error("降水量の出典が確認できない")
         findings = []
         for m in range(1, 13):
-            path = ROOT / "data" / args.detect_station / str(args.year) / f"{m:02}.yaml"
+            path = checked_path(ROOT, ROOT / "data" / args.detect_station / str(args.year) / f"{m:02}.yaml")
             if not path.is_file():
                 parser.error(f"月正本がない: {path}")
             findings.extend(inspect_month(load_yaml(path), source, args.checked_at))
@@ -313,8 +323,8 @@ def main() -> None:
     elif args.detect_station or args.year:
         parser.error("検出には --register-detected が必要（照合のみの場合は指定不要）")
     report = compare_register(ROOT, register, args.checked_at)
-    write_yaml(ROOT / REPORT, report)
-    (ROOT / REPORT_MD).write_text(render_report(report, register), encoding="utf-8")
+    write_yaml(checked_path(ROOT, ROOT / REPORT), report)
+    checked_path(ROOT, ROOT / REPORT_MD).write_text(render_report(report, register), encoding="utf-8")
     print(f"照合 {len(report['dates'])}日、検知済み疑義 {len(register['findings'])}件。観測値は変更していない。")
 
 

@@ -26,7 +26,6 @@ import hashlib
 import math
 import statistics
 import sys
-import urllib.request
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -36,6 +35,7 @@ import xlrd
 import yaml
 
 from verify_cross_station import annotate_registered_findings
+from other_station_safety import checked_path, validate_station_id, validate_year, validate_official_url, download_verified_source
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -200,6 +200,7 @@ def sha256_digest(path: Path) -> str:
 
 
 def load_yaml(path: Path) -> dict[str, Any]:
+    path = checked_path(REPOSITORY_ROOT, path)
     if not path.exists():
         raise FileNotFoundError(f"必要なファイルがありません: {path}")
     return yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -229,6 +230,9 @@ def prepare_source_files(
             )
         seen_urls[url] = element
 
+    for source_entry in manifest["files"]:
+        validate_official_url(source_entry["url"])
+    source_directory = checked_path(REPOSITORY_ROOT, source_directory)
     source_directory.mkdir(parents=True, exist_ok=True)
     source_paths: dict[str, Path] = {}
     verification_rows: list[dict[str, str]] = []
@@ -240,14 +244,14 @@ def prepare_source_files(
                 f"未知の要素 {source_element!r} です。帳票構造を確認するまで"
                 "取り込みを保留します。"
             )
-        source_path = source_directory / f"{source_element}.xls"
+        source_path = checked_path(REPOSITORY_ROOT, source_directory / f"{source_element}.xls")
         if not source_path.exists():
             if not download_missing:
                 raise FileNotFoundError(
                     f"Source file is missing: {source_path}. "
                     "Use --download-missing to retrieve it from the manifest URL."
                 )
-            urllib.request.urlretrieve(source_entry["url"], source_path)
+            download_verified_source(REPOSITORY_ROOT, source_path, source_entry["url"], source_entry["sha256"])
 
         actual_digest = sha256_digest(source_path)
         if actual_digest != source_entry["sha256"]:
@@ -1903,6 +1907,7 @@ def assemble_month_document(
 
 
 def write_yaml(path: Path, document: dict[str, Any]) -> None:
+    path = checked_path(REPOSITORY_ROOT, path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         yaml.dump(
@@ -2020,6 +2025,7 @@ def write_validation_report(
             "",
         ]
     )
+    report_path = checked_path(REPOSITORY_ROOT, report_path)
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -2050,6 +2056,8 @@ def parse_arguments() -> argparse.Namespace:
 
 def main() -> int:
     arguments = parse_arguments()
+    validate_station_id(arguments.station)
+    validate_year(arguments.year)
     station = load_yaml(
         REPOSITORY_ROOT / "metadata" / "stations" / f"{arguments.station}.yaml"
     )
