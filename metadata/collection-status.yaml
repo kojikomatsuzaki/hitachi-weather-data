@@ -3,9 +3,121 @@ schema_version: 0.2.0
 scope:
   primary_station_id: hitachi-city-hall
   other_stations:
-    status: deferred
-    review_after: hitachi-city-hall-1953-to-latest-completed
+    status: planned
+    source:
+      landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+      checked_on: "2026-12-26"
+      page_updated_on: "2026-01-23"
+      latest_published_year: 2025
+      coverage_basis: annual_file_listing
+      # 一覧の掲載範囲であり、観測開始年や原ファイルの取得成功を意味しない。
+      bulk_archive:
+        through_year: 2007
+        coverage_status: unverified
+    backfill:
+      station_order: source_listing_order
+      year_order: descending
+      unit: station_year
+      pilot:
+        station_name_ja: 十王交流センター観測所
+        year: 2025
+        status: planned
+      require_independent_validation_before_expansion: true
+      preserve_existing_city_hall_data: true
+    responsibilities:
+      implementation: ごまちゃん
+      independent_validation: さやか
+      acceptance: project_owner
+    equipment_changes:
+      - effective_date: "2014-08-27"
+        description_ja: 観測装置の更新。2014年資料は同日から新装置による観測結果。
+    # リストの順序が作業順。要素IDは elements.yaml に従う。
+    stations:
+      - name_ja: 十王交流センター観測所
+        status: planned
+        listed_from_year: 2008
+        listed_through_year: 2025
+        listed_element_periods:
+          - from_year: 2008
+            through_year: 2013
+            elements: [precipitation_mm]
+          - from_year: 2014
+            through_year: 2025
+            elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+      - name_ja: 北部消防署観測所
+        status: planned
+        listed_from_year: 2000
+        listed_through_year: 2025
+        listed_element_periods:
+          - from_year: 2000
+            through_year: 2013
+            elements: [precipitation_mm]
+          - from_year: 2014
+            through_year: 2025
+            elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+      - name_ja: 本山観測所
+        status: planned
+        listed_from_year: 2000
+        listed_through_year: 2025
+        listed_element_periods:
+          - from_year: 2000
+            through_year: 2000
+            elements: [precipitation_mm]
+          - from_year: 2001
+            through_year: 2011
+            elements: [temperature_c, precipitation_mm]
+          - from_year: 2012
+            through_year: 2013
+            elements: [precipitation_mm]
+          - from_year: 2014
+            through_year: 2025
+            elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+        site_history:
+          - through_year: 2011
+            name_ja: あかさわ山荘
+          - from_year: 2012
+            through_month: "2014-07"
+            name_ja: もとやま自然の村キャンプ場
+          - from_month: "2014-08"
+            name_ja: 旧本山中学校敷地
+      - name_ja: 西部支所観測所
+        status: planned
+        listed_from_year: 2000
+        listed_through_year: 2025
+        listed_element_periods:
+          - from_year: 2000
+            through_year: 2013
+            elements: [precipitation_mm]
+          - from_year: 2014
+            through_year: 2025
+            elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+      - name_ja: 諏訪スポーツ広場観測所
+        status: planned
+        listed_from_year: 2002
+        listed_through_year: 2025
+        listed_element_periods:
+          - from_year: 2002
+            through_year: 2013
+            elements: [precipitation_mm]
+          - from_year: 2014
+            through_year: 2025
+            elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+      - name_ja: 南部支所観測所
+        status: planned
+        listed_from_year: 2000
+        listed_through_year: 2025
+        listed_element_periods:
+          - from_year: 2000
+            through_year: 2000
+            elements: [precipitation_mm]
+          - from_year: 2001
+            through_year: 2013
+            elements: [temperature_c, precipitation_mm, wind_speed_m_s, wind_direction]
+          - from_year: 2014
+            through_year: 2025
+            elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
 
+# 日立市役所観測所の採録区分。
 source_periods:
   - id: historical_annual_workbooks
     from_year: 1953
@@ -25,6 +137,7 @@ collection_policy:
   source_check_frequency: monthly
   realtime_collection: false
 
+# 日立市役所観測所の公開状況。
 publication_status:
   latest_published_year: 2025
   checked_on: "2026-10-08"
