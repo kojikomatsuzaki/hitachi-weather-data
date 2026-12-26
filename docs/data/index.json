@@ -1440,6 +1440,102 @@
     "report_path": "reports/validation-1967-12.md"
   },
   {
+    "year": 1968,
+    "month": 1,
+    "label": "1968年1月",
+    "data_path": "1968/01.json",
+    "yaml_path": "data/hitachi-city-hall/1968/01.yaml",
+    "report_path": "reports/validation-1968-01.md"
+  },
+  {
+    "year": 1968,
+    "month": 2,
+    "label": "1968年2月",
+    "data_path": "1968/02.json",
+    "yaml_path": "data/hitachi-city-hall/1968/02.yaml",
+    "report_path": "reports/validation-1968-02.md"
+  },
+  {
+    "year": 1968,
+    "month": 3,
+    "label": "1968年3月",
+    "data_path": "1968/03.json",
+    "yaml_path": "data/hitachi-city-hall/1968/03.yaml",
+    "report_path": "reports/validation-1968-03.md"
+  },
+  {
+    "year": 1968,
+    "month": 4,
+    "label": "1968年4月",
+    "data_path": "1968/04.json",
+    "yaml_path": "data/hitachi-city-hall/1968/04.yaml",
+    "report_path": "reports/validation-1968-04.md"
+  },
+  {
+    "year": 1968,
+    "month": 5,
+    "label": "1968年5月",
+    "data_path": "1968/05.json",
+    "yaml_path": "data/hitachi-city-hall/1968/05.yaml",
+    "report_path": "reports/validation-1968-05.md"
+  },
+  {
+    "year": 1968,
+    "month": 6,
+    "label": "1968年6月",
+    "data_path": "1968/06.json",
+    "yaml_path": "data/hitachi-city-hall/1968/06.yaml",
+    "report_path": "reports/validation-1968-06.md"
+  },
+  {
+    "year": 1968,
+    "month": 7,
+    "label": "1968年7月",
+    "data_path": "1968/07.json",
+    "yaml_path": "data/hitachi-city-hall/1968/07.yaml",
+    "report_path": "reports/validation-1968-07.md"
+  },
+  {
+    "year": 1968,
+    "month": 8,
+    "label": "1968年8月",
+    "data_path": "1968/08.json",
+    "yaml_path": "data/hitachi-city-hall/1968/08.yaml",
+    "report_path": "reports/validation-1968-08.md"
+  },
+  {
+    "year": 1968,
+    "month": 9,
+    "label": "1968年9月",
+    "data_path": "1968/09.json",
+    "yaml_path": "data/hitachi-city-hall/1968/09.yaml",
+    "report_path": "reports/validation-1968-09.md"
+  },
+  {
+    "year": 1968,
+    "month": 10,
+    "label": "1968年10月",
+    "data_path": "1968/10.json",
+    "yaml_path": "data/hitachi-city-hall/1968/10.yaml",
+    "report_path": "reports/validation-1968-10.md"
+  },
+  {
+    "year": 1968,
+    "month": 11,
+    "label": "1968年11月",
+    "data_path": "1968/11.json",
+    "yaml_path": "data/hitachi-city-hall/1968/11.yaml",
+    "report_path": "reports/validation-1968-11.md"
+  },
+  {
+    "year": 1968,
+    "month": 12,
+    "label": "1968年12月",
+    "data_path": "1968/12.json",
+    "yaml_path": "data/hitachi-city-hall/1968/12.yaml",
+    "report_path": "reports/validation-1968-12.md"
+  },
+  {
     "year": 1971,
     "month": 1,
     "label": "1971年1月",
