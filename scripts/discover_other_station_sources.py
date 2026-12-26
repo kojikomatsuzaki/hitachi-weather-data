@@ -11,13 +11,16 @@ metadata/stations/<station_id>.yaml から読む。表の列見出しから
   取得前に停止する（日立市役所2018年の風速・風向同一URL問題の再発防止）。
 - 既存マニフェストとURLまたはSHA-256が異なる場合は、原資料が
   差し替えられた可能性を疑って停止し、既存マニフェストを上書きしない。
-  変更前後の来歴は別ファイルへ記録する。
+  変更前後の来歴は、検知日と変更内容のハッシュで識別する別ファイルへ
+  記録する。同日に複数回変更があっても既存の履歴を上書きしない
+  （AUD-02a）。同じ変更を再検知した場合は同じファイルを指す。
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import re
 import urllib.request
 from datetime import datetime
@@ -186,18 +189,38 @@ def record_source_change(
     detected_files: list[dict],
     updated_date: str | None,
 ) -> Path:
-    """原資料の変更検知時に、変更前後の来歴を別ファイルへ残す（AUD-02）。"""
+    """原資料の変更検知時に、変更前後の来歴を別ファイルへ残す（AUD-02）。
+
+    ファイル名は検知日と、変更前後の内容から決定的に計算する
+    ハッシュで識別する（AUD-02a）。同日に異なる変更が複数回
+    あっても別ファイルになり、既存の履歴を上書きしない。同じ
+    変更を再検知した場合は既存の同じファイルを指し、重複して
+    作らない。
+    """
 
     detected_date = datetime.now(ZoneInfo("Asia/Tokyo")).date().isoformat()
-    path = (
-        REPOSITORY_ROOT
-        / "metadata"
-        / "sources"
-        / f"{station_id}-{year}.source-change-{detected_date}.yaml"
-    )
+    identity = {
+        "station_id": station_id,
+        "year": year,
+        "detected_date": detected_date,
+        "published_update_date": updated_date,
+        "previous_source_collection": previous.get("source_collection"),
+        "previous_files": previous.get("files"),
+        "detected_files": detected_files,
+    }
+    digest = hashlib.sha256(
+        json.dumps(
+            identity,
+            ensure_ascii=False,
+            sort_keys=True,
+            separators=(",", ":"),
+            default=str,
+        ).encode("utf-8")
+    ).hexdigest()
     document = {
         "schema_version": "0.2.0",
         "source_change_detection": {
+            "record_id": digest,
             "station_id": station_id,
             "year": year,
             "detected_date": detected_date,
@@ -212,15 +235,28 @@ def record_source_change(
             "原資料の差し替えを疑って処理を停止した。",
             "既存マニフェストは上書きしていない。変更の経緯を確認し、"
             "新しい原資料を採用する場合は来歴を明記してマニフェストを更新すること。",
+            "この履歴ファイルは検知日と変更内容のハッシュ（record_id）で"
+            "識別する。同日の別の変更は別ファイルとして記録される。",
         ],
     }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    if not path.exists():
-        path.write_text(
-            yaml.safe_dump(document, allow_unicode=True, sort_keys=False),
-            encoding="utf-8",
-        )
-    return path
+    text = yaml.safe_dump(document, allow_unicode=True, sort_keys=False)
+    directory = REPOSITORY_ROOT / "metadata" / "sources"
+    directory.mkdir(parents=True, exist_ok=True)
+    stem = f"{station_id}-{year}.source-change-{detected_date}-{digest[:12]}"
+    # ハッシュの衝突や手作業で置かれた同名ファイルがあっても、
+    # 既存の履歴を上書きせず、決定的な連番で回避する。
+    for sequence in range(1, 1000):
+        suffix = "" if sequence == 1 else f"-{sequence}"
+        path = directory / f"{stem}{suffix}.yaml"
+        if not path.exists():
+            path.write_text(text, encoding="utf-8")
+            return path
+        if path.read_text(encoding="utf-8") == text:
+            return path
+    raise SystemExit(
+        "原資料変更履歴の保存先を確保できませんでした。"
+        "既存の履歴は上書きしていません。"
+    )
 
 
 def write_manifest(
@@ -286,6 +322,8 @@ def write_manifest(
             "複数要素が同一URLを指す場合は取得前に停止する。",
             "既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、"
             "変更前後の来歴を別ファイルへ記録する。",
+            "原資料変更履歴は検知日と変更内容のハッシュで識別し、"
+            "同日複数回の変更でも既存の履歴を上書きしない。",
         ],
     }
     path.parent.mkdir(parents=True, exist_ok=True)

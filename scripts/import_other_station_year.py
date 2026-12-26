@@ -1025,9 +1025,9 @@ def extract_annual_sheet(
 ) -> dict[str, Any]:
     """要素別帳票の年次集計シート1枚を全項目そのまま抽出する。
 
-    日別値の行列、月平均・旬平均などの集計行、平年値・条件行まで
-    含め、空欄や特殊表記も落とさず記録する。月シート集計とは
-    区別し、上書き・統合はしない。
+    日別値の行列、月平均・旬平均などの集計行、平年値・条件行、
+    行見出しのない条件式の行まで含め、空欄や特殊表記も落とさず
+    記録する。月シート集計とは区別し、上書き・統合はしない。
     """
 
     if str(sheet.cell_value(0, 0)).strip() != station_title_fragment:
@@ -1068,13 +1068,24 @@ def extract_annual_sheet(
         # 風向頻度シート：行は風向、列は月と全年。出現頻度（％）を保持する。
         record["table_type"] = "direction_frequency_percent"
         record["aggregation_method_ja"] = (
-            "時刻別風向の出現回数を総数で割った百分率"
-            "（月別・全年。原資料の値をそのまま保持）"
+            "月別は時刻別風向の出現回数をその月の総数で割った百分率、"
+            "全年は月別出現率12か月分の単純平均"
+            "（月ごとの日数・総数で加重しない。再計算で全区分の一致を確認。"
+            "原資料の値をそのまま保持）"
         )
         rows = []
         for row in range(3, sheet.nrows):
             label = sheet.cell_value(row, 0)
             if not isinstance(label, str) or not label.strip():
+                if any(
+                    not is_blank(sheet.cell_value(row, column))
+                    for column in range(1, 14)
+                ):
+                    raise ValueError(
+                        f"{sheet.name!r}: 風向頻度シートの{row + 1}行目に"
+                        "行見出しのない値があります。帳票構造を確認するまで"
+                        "取り込みを保留します。"
+                    )
                 continue
             if label.strip() == "風向":
                 continue
@@ -1096,9 +1107,14 @@ def extract_annual_sheet(
         return record
 
     # 日別値の行列（行ラベルが日）＋集計行（行ラベルが文字列）。
+    # 行見出しが空欄でも月列に値がある行（条件見出しの次行にある
+    # 条件式など）は落とさず、原資料上の行位置と直前の見出しを
+    # 添えて集計行として採録する（AUD-01a）。分類できない行に
+    # 値がある場合は帳票構造の不一致として停止する。
     record["table_type"] = "daily_matrix_with_summary_rows"
     daily_values: list[dict[str, Any]] = []
     summary_rows: list[dict[str, Any]] = []
+    preceding_label_ja: str | None = None
     for row in range(3, sheet.nrows):
         label = sheet.cell_value(row, 0)
         day = integer_cell(sheet, row, 0)
@@ -1117,32 +1133,54 @@ def extract_annual_sheet(
                     entry["raw_value"] = cell_record["raw_value"]
                 daily_values.append(entry)
             continue
+        month_values = [sheet.cell_value(row, month) for month in range(1, 13)]
+        has_month_value = any(not is_blank(value) for value in month_values)
         if isinstance(label, str) and label.strip():
-            label_ja = label.strip()
+            label_ja: str | None = label.strip()
             if label_ja == "日":
                 # 日別値行列の見出し行であり、集計行ではない。
                 continue
-            values_by_month: dict[int, Any] = {}
-            flags_by_month: dict[int, str] = {}
-            raw_by_month: dict[int, Any] = {}
-            for month in range(1, 13):
-                cell_record = annual_cell_record(sheet.cell_value(row, month))
-                values_by_month[month] = cell_record["value"]
-                if "flag" in cell_record:
-                    flags_by_month[month] = cell_record["flag"]
-                if "raw_value" in cell_record:
-                    raw_by_month[month] = cell_record["raw_value"]
-            summary: dict[str, Any] = {
-                "label_ja": label_ja,
-                "values_by_month": values_by_month,
-            }
-            if label_ja in ANNUAL_ROW_METHODS:
-                summary["aggregation_method_ja"] = ANNUAL_ROW_METHODS[label_ja]
-            if flags_by_month:
-                summary["flags_by_month"] = flags_by_month
-            if raw_by_month:
-                summary["raw_values_by_month"] = raw_by_month
-            summary_rows.append(summary)
+        elif is_blank(label) or (isinstance(label, str) and not label.strip()):
+            if not has_month_value:
+                # 全列空欄の区切り行であり、採録対象ではない。
+                continue
+            if preceding_label_ja is None:
+                raise ValueError(
+                    f"{sheet.name!r}: 行見出しのない値行（{row + 1}行目）の"
+                    "直前に見出し行がありません。帳票構造を確認するまで"
+                    "取り込みを保留します。"
+                )
+            label_ja = None
+        else:
+            raise ValueError(
+                f"{sheet.name!r}: 年次集計シートの{row + 1}行目の行見出しが"
+                f"想定と異なります: {label!r}。取り込みを保留します。"
+            )
+        values_by_month: dict[int, Any] = {}
+        flags_by_month: dict[int, str] = {}
+        raw_by_month: dict[int, Any] = {}
+        for month, raw_value in enumerate(month_values, start=1):
+            cell_record = annual_cell_record(raw_value)
+            values_by_month[month] = cell_record["value"]
+            if "flag" in cell_record:
+                flags_by_month[month] = cell_record["flag"]
+            if "raw_value" in cell_record:
+                raw_by_month[month] = cell_record["raw_value"]
+        summary: dict[str, Any] = {"label_ja": label_ja}
+        if label_ja is None:
+            # 原資料上の行位置（1始まり）と対応する直前の見出し。
+            summary["source_row"] = row + 1
+            summary["preceding_label_ja"] = preceding_label_ja
+        summary["values_by_month"] = values_by_month
+        if label_ja is not None and label_ja in ANNUAL_ROW_METHODS:
+            summary["aggregation_method_ja"] = ANNUAL_ROW_METHODS[label_ja]
+        if flags_by_month:
+            summary["flags_by_month"] = flags_by_month
+        if raw_by_month:
+            summary["raw_values_by_month"] = raw_by_month
+        summary_rows.append(summary)
+        if label_ja is not None:
+            preceding_label_ja = label_ja
     daily_values.sort(key=lambda entry: entry["date"])
     record["daily_values"] = daily_values
     record["summary_rows"] = summary_rows
@@ -1211,6 +1249,12 @@ def assemble_annual_document(
             "年次集計シートの全項目（日別値、月平均・旬平均・月合計・旬合計、"
             "極値、階級別日数、平年値・条件行、風向別出現頻度の月別・全年）を"
             "原資料どおり記録した。空欄はnullとsource_blankで保持した。",
+            "行見出しが空欄で月列に条件式などの値がある行は、label_jaをnullとし、"
+            "原資料上の行位置（source_row、1始まり）と直前の見出し"
+            "（preceding_label_ja）を添えて記録した。",
+            "風向別出現頻度の全年値は、月別出現率12か月分の単純平均である"
+            "（再計算で全区分の一致を確認）。月ごとの日数・総数で加重した"
+            "年間出現率とは異なるため、統合・置換しない。",
             "平年値の行は原資料で値が空欄であるため、そのまま記録した。",
             "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。",
         ],

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""その他の観測所共通処理の安全装置テスト（AUD-02〜04）。
+"""その他の観測所共通処理の安全装置テスト（AUD-01a・AUD-02〜04）。
 
 実行: python3 -m unittest discover -s tests -v
 依存: requirements.txt（PyYAML、xlrd）
@@ -139,6 +139,71 @@ class SourceChangeDetectionTest(unittest.TestCase):
             discover.fetch = original_fetch
             discover.REPOSITORY_ROOT = REPOSITORY_ROOT
 
+    def test_multiple_changes_on_same_day_keep_all_records(self) -> None:
+        """AUD-02a: 同日複数回の変更でも履歴が上書き・衝突しない。"""
+
+        contents = {"https://example.invalid/a.xls": b"original"}
+        original_fetch = discover.fetch
+        discover.fetch = lambda url: contents[url]
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                discover.REPOSITORY_ROOT = Path(directory)
+                entries = [("temperature", "https://example.invalid/a.xls")]
+                manifest_path = discover.write_manifest(
+                    "test-station", STATION, 2025, entries, None
+                )
+                original_text = manifest_path.read_text(encoding="utf-8")
+
+                for replaced in (b"replaced-1", b"replaced-2"):
+                    contents["https://example.invalid/a.xls"] = replaced
+                    with self.assertRaises(SystemExit):
+                        discover.write_manifest(
+                            "test-station", STATION, 2025, entries, None
+                        )
+                # 同じ変更の再検知では履歴を重複して作らない。
+                with self.assertRaises(SystemExit):
+                    discover.write_manifest(
+                        "test-station", STATION, 2025, entries, None
+                    )
+
+                self.assertEqual(
+                    manifest_path.read_text(encoding="utf-8"), original_text
+                )
+                records = sorted(
+                    (Path(directory) / "metadata" / "sources").glob(
+                        "*.source-change-*.yaml"
+                    )
+                )
+                self.assertEqual(len(records), 2)
+                detections = [
+                    yaml.safe_load(path.read_text(encoding="utf-8"))[
+                        "source_change_detection"
+                    ]
+                    for path in records
+                ]
+                # 検知日は同じでも、内容ハッシュで識別され両方残る。
+                self.assertEqual(
+                    len({d["detected_date"] for d in detections}), 1
+                )
+                self.assertEqual(
+                    len({d["record_id"] for d in detections}), 2
+                )
+                self.assertEqual(
+                    len(
+                        {
+                            d["detected_files"][0]["sha256"]
+                            for d in detections
+                        }
+                    ),
+                    2,
+                )
+                for path, detection in zip(records, detections, strict=True):
+                    self.assertIn(detection["detected_date"], path.name)
+                    self.assertIn(detection["record_id"][:12], path.name)
+        finally:
+            discover.fetch = original_fetch
+            discover.REPOSITORY_ROOT = REPOSITORY_ROOT
+
     def test_unchanged_content_keeps_manifest(self) -> None:
         original_fetch = discover.fetch
         discover.fetch = lambda url: b"same"
@@ -156,6 +221,54 @@ class SourceChangeDetectionTest(unittest.TestCase):
         finally:
             discover.fetch = original_fetch
             discover.REPOSITORY_ROOT = REPOSITORY_ROOT
+
+
+class AnnualUnlabeledRowTest(unittest.TestCase):
+    """AUD-01a: 行見出しのない条件式の行を落とさず採録する。"""
+
+    def test_unlabeled_condition_row_is_kept_with_provenance(self) -> None:
+        rows: list[list] = [
+            ["試験", "最高気温（℃）", "", "", "", "", "", "", 2025.0, "年", "", "", ""],
+            ["月"] + [""] * 12,
+            [""] + [str(month) for month in range(1, 13)],
+            [" 日"] + [""] * 12,
+        ]
+        for day in range(1, 32):
+            rows.append([float(day)] + [float(day)] * 12)
+        rows.append(["月平均"] + [10.0] * 12)
+        rows.append(["条件１"] + [str(month) for month in range(1, 13)])
+        condition_row_index = len(rows)
+        rows.append([""] + ["<0"] * 12)
+        rows.append([""] + [""] * 12)
+
+        class FakeSheet:
+            name = "最高気温"
+            nrows = len(rows)
+            ncols = 13
+
+            @staticmethod
+            def cell_value(row: int, column: int):
+                return rows[row][column]
+
+        record = importer.extract_annual_sheet(
+            FakeSheet(), "temperature", 2025, "試験"
+        )
+        summary_rows = record["summary_rows"]
+        self.assertEqual(
+            [row["label_ja"] for row in summary_rows],
+            ["月平均", "条件１", None],
+        )
+        unlabeled = summary_rows[-1]
+        self.assertEqual(unlabeled["source_row"], condition_row_index + 1)
+        self.assertEqual(unlabeled["preceding_label_ja"], "条件１")
+        self.assertEqual(
+            unlabeled["values_by_month"],
+            {month: "<0" for month in range(1, 13)},
+        )
+        self.assertEqual(
+            unlabeled["raw_values_by_month"],
+            {month: "<0" for month in range(1, 13)},
+        )
 
 
 class ElementAvailabilityTest(unittest.TestCase):

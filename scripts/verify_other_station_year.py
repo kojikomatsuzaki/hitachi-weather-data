@@ -57,6 +57,21 @@ class Checker:
                 f"{label}: YAML={actual!r} 原資料={expected!r}"
             )
 
+    def expect_close(
+        self, label: str, actual: Any, expected: Any, tolerance: float
+    ) -> None:
+        """再計算値との照合。浮動小数点の丸め差だけを許容する。"""
+
+        self.checked += 1
+        if not (
+            isinstance(actual, (int, float))
+            and isinstance(expected, (int, float))
+            and abs(float(actual) - float(expected)) <= tolerance
+        ):
+            self.mismatches.append(
+                f"{label}: YAML={actual!r} 再計算={expected!r}"
+            )
+
 
 def expected_numeric(value: Any) -> tuple[Any, str | None, Any]:
     """(値, フラグ, 原表記) を返す。原表記がない場合はNone。"""
@@ -576,10 +591,23 @@ def verify_annual_workbook_summaries(
                         entry["annual_percent"],
                         float(sheet.cell_value(row, 13)),
                     )
+                    # 全年値は月別出現率の単純平均であり、日数・総数で
+                    # 加重した年間出現率ではない（AUD-01b）。
+                    monthly = [
+                        float(sheet.cell_value(row, month))
+                        for month in range(1, 13)
+                    ]
+                    checker.expect_close(
+                        f"風向頻度 {label.strip()} 全年（月別単純平均の再計算）",
+                        entry["annual_percent"],
+                        sum(monthly) / len(monthly),
+                        1e-12,
+                    )
                 continue
             daily = {entry["date"]: entry for entry in record["daily_values"]}
             summary_rows = record["summary_rows"]
             summary_index = 0
+            preceding_label: str | None = None
             for row in range(3, sheet.nrows):
                 label = sheet.cell_value(row, 0)
                 day = (
@@ -618,33 +646,60 @@ def verify_annual_workbook_summaries(
                 if isinstance(label, str) and label.strip():
                     if label.strip() == "日":
                         continue
-                    summary = summary_rows[summary_index]
-                    summary_index += 1
+                    expected_label: str | None = label.strip()
+                elif (label == "" or label is None or (
+                    isinstance(label, str) and not label.strip()
+                )) and any(
+                    sheet.cell_value(row, month) != ""
+                    for month in range(1, 13)
+                ):
+                    # 行見出しのない条件式などの行（AUD-01a）。
+                    expected_label = None
+                else:
+                    continue
+                summary = summary_rows[summary_index]
+                summary_index += 1
+                checker.expect(
+                    f"年次集計 {sheet.name} 行ラベル{summary_index}",
+                    summary["label_ja"],
+                    expected_label,
+                )
+                if expected_label is None:
                     checker.expect(
-                        f"年次集計 {sheet.name} 行ラベル{summary_index}",
-                        summary["label_ja"],
-                        label.strip(),
+                        f"年次集計 {sheet.name} 行見出しなし行の原資料行位置"
+                        f"{summary_index}",
+                        summary.get("source_row"),
+                        row + 1,
                     )
-                    for month in range(1, 13):
-                        raw_cell = sheet.cell_value(row, month)
-                        expected_value, expected_flag, expected_raw = (
-                            expected_numeric(raw_cell)
-                        )
-                        if (
-                            expected_flag == "unrecognized_source_value"
-                            and isinstance(raw_cell, str)
-                        ):
-                            expected_value = raw_cell.strip()
-                            expected_flag = None
-                            expected_raw = raw_cell
-                        check_cell(
-                            checker,
-                            f"年次集計 {sheet.name} {label.strip()} {month}月",
-                            summary["values_by_month"][month],
-                            summary.get("flags_by_month", {}).get(month),
-                            summary.get("raw_values_by_month", {}).get(month),
-                            (expected_value, expected_flag, expected_raw),
-                        )
+                    checker.expect(
+                        f"年次集計 {sheet.name} 行見出しなし行の直前見出し"
+                        f"{summary_index}",
+                        summary.get("preceding_label_ja"),
+                        preceding_label,
+                    )
+                row_name = expected_label or f"行見出しなし（{row + 1}行目）"
+                for month in range(1, 13):
+                    raw_cell = sheet.cell_value(row, month)
+                    expected_value, expected_flag, expected_raw = (
+                        expected_numeric(raw_cell)
+                    )
+                    if (
+                        expected_flag == "unrecognized_source_value"
+                        and isinstance(raw_cell, str)
+                    ):
+                        expected_value = raw_cell.strip()
+                        expected_flag = None
+                        expected_raw = raw_cell
+                    check_cell(
+                        checker,
+                        f"年次集計 {sheet.name} {row_name} {month}月",
+                        summary["values_by_month"][month],
+                        summary.get("flags_by_month", {}).get(month),
+                        summary.get("raw_values_by_month", {}).get(month),
+                        (expected_value, expected_flag, expected_raw),
+                    )
+                if expected_label is not None:
+                    preceding_label = expected_label
             checker.expect(
                 f"年次集計 {sheet.name} 集計行数",
                 summary_index,
