@@ -7214,6 +7214,7 @@ daily_summaries:
       total_count: null
       most_frequent: null
     flags:
+      wind_direction.total_count: source_blank
       wind_direction.most_frequent: source_blank
 monthly_summary:
   temperature:

@@ -7296,6 +7296,7 @@ daily_summaries:
       precipitation.maximum_one_hour.time: source_blank
       precipitation.maximum_ten_minutes.value_mm: source_blank
       precipitation.maximum_ten_minutes.time: source_blank
+      wind_direction.total_count: source_blank
 monthly_summary:
   temperature:
     mean_c: 6.334782608695656
