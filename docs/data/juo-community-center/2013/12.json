@@ -5920,6 +5920,14 @@
     "flags": {
       "precipitation.extremes.maximum_ten_minutes.day": "source_blank",
       "precipitation.extremes.maximum_ten_minutes.time": "source_blank"
+    },
+    "quality_flags": {
+      "precipitation.extremes.maximum_daily_total.day": "suspected_source_extreme_occurrence_inconsistent",
+      "precipitation.extremes.maximum_one_hour.day": "suspected_source_extreme_occurrence_inconsistent"
+    },
+    "quality_finding_refs": {
+      "precipitation.extremes.maximum_daily_total.day": "juo-community-center-2013-12-maximum_daily_total-1aa3701211af",
+      "precipitation.extremes.maximum_one_hour.day": "juo-community-center-2013-12-maximum_one_hour-1aa3701211af"
     }
   },
   "notes": [

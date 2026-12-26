@@ -35,6 +35,8 @@ from typing import Any
 import xlrd
 import yaml
 
+from verify_cross_station import annotate_registered_findings
+
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 GENERATOR_PATH = "scripts/import_other_station_year.py"
@@ -2083,6 +2085,8 @@ def main() -> int:
         document = assemble_month_document(
             arguments.station, arguments.year, month, extractions, station
         )
+        # 原資料版と結び付いた疑義の参照だけを付与する。採録セルは変更しない。
+        annotate_registered_findings(document, REPOSITORY_ROOT)
         yaml_path = (
             REPOSITORY_ROOT
             / "data"

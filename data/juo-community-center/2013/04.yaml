@@ -3340,6 +3340,12 @@ monthly_summary:
   flags:
     precipitation.extremes.maximum_ten_minutes.day: source_blank
     precipitation.extremes.maximum_ten_minutes.time: source_blank
+  quality_flags:
+    precipitation.extremes.maximum_daily_total.day: suspected_source_extreme_occurrence_inconsistent
+    precipitation.extremes.maximum_one_hour.day: suspected_source_extreme_occurrence_inconsistent
+  quality_finding_refs:
+    precipitation.extremes.maximum_daily_total.day: juo-community-center-2013-04-maximum_daily_total-1aa3701211af
+    precipitation.extremes.maximum_one_hour.day: juo-community-center-2013-04-maximum_one_hour-1aa3701211af
 notes:
   - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
   - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。

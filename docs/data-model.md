@@ -527,3 +527,46 @@ dataset:
 ### 1971–1980年の原資料構造
 
 露点（1971–1982）、全天日射量（1971–1980）、日照時間（1977）の年別原ファイルは、照合済み公開ZIPに存在しない。上述のファイル未収録の規則を適用する。1971–1977年の気温・湿度は3・9・15・21時の6時間観測で、1978年以降は3時間観測の欄がある。1971・1973年の天気は帳票表題の9時、1972年および1974年以降は12時を保持する。欄があるが空白のセルと、観測欄がない時刻を区別する。
+
+## 10. 疑義台帳と観測所間の照合
+
+`metadata/anomaly-register.yaml`（schema 0.1.0）は原資料の疑義と根拠を記録する
+正本。原資料の採録値・原表記は既存の月別・年次YAMLにそのまま保持する。
+
+| フィールド | 意味 |
+| --- | --- |
+| `id` | 観測所・年月・対象項目・出典SHA-256に基づく識別子 |
+| `station_id`, `year`, `month`, `element_id`, `field` | 対象と正本内の位置 |
+| `reported_occurrence` | 原資料の発生日、時刻（原表記）、極値 |
+| `recalculated.candidate_occurrences` | 再計算で確認した候補日・時刻欄。同値候補も保持 |
+| `recalculated.value_mm`, `reported_date_value_mm` | 再計算極値と原資料発生日の実際の値 |
+| `quality_flag`, `status`, `reason_ja` | 品質上の疑義、状態、判断根拠 |
+| `detected_at` | 再現検知・登録日時（ISO 8601、タイムゾーン付き）。観測日時ではない |
+| `source_revision`, `canonical_path` | 出典マニフェスト、URL、SHA-256、取得日、月正本 |
+
+`monthly_summary.quality_flags` には対象のドット区切りパスに
+`suspected_source_extreme_occurrence_inconsistent` を付し、
+`monthly_summary.quality_finding_refs` に疑義IDを記録する。
+原値を変更せず、出典SHA-256が一致する疑義だけを参照する。
+異なる出典版の記録を上書きせず、照合時は現行版と区別する。
+
+2013年十王の最大1時間降水量・最大日降水量は、月別極値の**値**は再計算と一致したが、
+発生日は全12か月・計24項目で一致しない（AUD-08-01）。原Excelの値・日・時刻は保持する。
+最大1時間の検出は、全時刻が数値で日合計が再計算に一致し、日別最大1時間も固定時刻別最大に
+一致する場合に限定する。移動1時間値など定義が異なる資料に無条件適用しない。
+
+実行例（日時は実行時の日本標準時など、タイムゾーン付き）：
+
+```sh
+python scripts/verify_cross_station.py --detect-station juo-community-center \
+  --year 2013 --register-detected --checked-at "$(TZ=Asia/Tokyo date -Iseconds)"
+python scripts/verify_cross_station.py --checked-at "$(TZ=Asia/Tokyo date -Iseconds)"
+```
+
+初回の検出は年単位の正本から疑義を台帳へ追記する。同じ出典版の再検知は既存記録を変更しない。
+横断照合は台帳から重複を除いた特異日だけを読み、利用可能な観測所の正本を比較する。
+`reports/cross-station-validation.yaml`（派生機械可読結果）と
+`reports/cross-station-validation.md`（派生説明）を生成する。
+数値のある時刻別小計・最大、数値時刻数、非数値時刻、未収録時刻、原資料の日合計欄を分離する。
+未収録・比較不能は状態で表し、観測所間の差で誤りを自動判定しない。
+検出対象外・比較不能な資料は「不整合なし」を意味しない。

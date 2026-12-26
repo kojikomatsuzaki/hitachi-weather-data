@@ -20,6 +20,10 @@
 2013年分（降水量のみ）は試行採録と自動検証を完了し、独立検収・オーナー受入待ちです。
 [Web閲覧画面](https://kojikomatsuzaki.github.io/hitachi-weather-data/)の観測所選択から閲覧できます。
 
+原資料の疑義は [特異日台帳](metadata/anomaly-register.yaml) に記録し、
+[観測所間の横断照合結果](reports/cross-station-validation.md) で確認できます。
+原資料の数値は疑義があっても改変しません。
+
 ## 他の観測所への展開
 
 日立市役所観測所の2018年分は原資料の確認待ちとして継続管理し、それと並行して、

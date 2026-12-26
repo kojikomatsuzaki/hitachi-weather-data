@@ -238,6 +238,67 @@ def check_duplicate_day(
     )
 
 
+def verify_precipitation_occurrence_findings(
+    checker: Checker, station_id: str, year: int, month: int,
+    sheet: Any, start: int, extreme: int, monthly: dict[str, Any],
+    source_path: Path,
+) -> None:
+    """台帳の疑義と月正本の参照を原セルから独立に照合する。"""
+    register_path = REPOSITORY_ROOT / "metadata/anomaly-register.yaml"
+    if not register_path.is_file():
+        return
+    register = yaml.safe_load(register_path.read_text(encoding="utf-8"))
+    sha = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    relevant = [f for f in register["findings"]
+                if f["station_id"] == station_id and f["year"] == year
+                and f["month"] == month and f["source_revision"]["sha256"] == sha]
+    refs = monthly.get("quality_finding_refs", {})
+    expected = {f["field"].removeprefix("monthly_summary."): f["id"] for f in relevant}
+    checker.expect(f"{month}月 疑義参照", refs, expected)
+    if not relevant:
+        return
+    days = calendar.monthrange(year, month)[1]
+    original_hours = [sheet.row_values(start + day - 1)[1:25]
+                      for day in range(1, days + 1)]
+    for f in relevant:
+        label = f"{month}月 {f['id']}"
+        field = f["field"].removeprefix("monthly_summary.")
+        checker.expect(label + " 品質フラグ", monthly.get("quality_flags", {}).get(field),
+                       "suspected_source_extreme_occurrence_inconsistent")
+        is_hour = field == "precipitation.extremes.maximum_one_hour.day"
+        if not is_hour and field != "precipitation.extremes.maximum_daily_total.day":
+            raise ValueError("未知の降水量極値の疑義フィールド")
+        value_column, day_column = (7, 8) if is_hour else (19, 20)
+        source_day = int(sheet.cell_value(extreme, day_column))
+        reported_date = f"{year}-{month:02}-{source_day:02}"
+        source_value = sheet.cell_value(extreme, value_column)
+        checker.expect(label + " 原資料日付", f["reported_occurrence"]["source_date"], reported_date)
+        checker.expect(label + " 原資料日", f["reported_occurrence"]["source_day"], source_day)
+        checker.expect(label + " 原資料値", f["reported_occurrence"]["value_mm"], source_value)
+        if is_hour:
+            checker.expect(label + " 原資料時刻", f["reported_occurrence"]["source_time_raw"],
+                           sheet.cell_value(extreme, 9))
+        daily_values = [max(row) if is_hour else sum(row) for row in original_hours]
+        maximum = max(daily_values)
+        candidates = []
+        for day, amount in enumerate(daily_values, 1):
+            if abs(amount - maximum) > 1e-9:
+                continue
+            day_text = f"{year}-{month:02}-{day:02}"
+            if is_hour:
+                candidates.extend({"source_date": day_text, "source_hour": h}
+                                  for h, v in enumerate(original_hours[day - 1], 1)
+                                  if abs(v - maximum) <= 1e-9)
+            else:
+                candidates.append({"source_date": day_text})
+        checker.expect(label + " 再計算値", f["recalculated"]["value_mm"], maximum)
+        checker.expect(label + " 再計算発生候補", f["recalculated"]["candidate_occurrences"], candidates)
+        checker.expect(label + " 原資料発生日の再計算値", f["recalculated"]["reported_date_value_mm"],
+                       daily_values[source_day - 1])
+        checker.expect(label + " 原資料発生日は候補にない",
+                       all(c["source_date"] != reported_date for c in candidates), True)
+
+
 def verify_month(
     checker: Checker,
     station_id: str,
@@ -513,6 +574,10 @@ def verify_month(
                     dig(monthly, path_name),
                     expected_int(raw_day),
                 )
+            verify_precipitation_occurrence_findings(
+                checker, station_id, year, month, sheet, start, extreme,
+                monthly, path,
+            )
             # 階級別日数行の欠落・重複・未知行を検出する（AUD-07-01）。
             # 正本側のキー集合も原資料の行集合と完全一致を要求する。
             present = [
