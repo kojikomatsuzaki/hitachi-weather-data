@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="日立市天気相談所が公開する日立市役所観測所の気象観測データを、日付と時刻から閲覧できます。">
+    <meta name="description" content="日立市天気相談所が公開する気象観測データを、観測所・日付・時刻から閲覧できます。">
     <title>日立市天気相談所 観測データアーカイブ</title>
-    <link rel="stylesheet" href="style.css?v=20261014-source-contrast">
+    <link rel="stylesheet" href="style.css?v=20261227-stations">
     <link rel="stylesheet" href="site-shell.css?v=1">
-    <script src="site-shell.js?v=1" defer></script>
-    <script src="app.js?v=20261014-observed-hours-fix1" defer></script>
+    <script src="site-shell.js?v=20261227-stations" defer></script>
+    <script src="app.js?v=20261227-stations" defer></script>
   </head>
   <body>
     <div id="site-header-slot"></div>
@@ -23,7 +23,13 @@
           <p id="selected-moment" class="selected-moment" aria-live="polite">読み込み中です</p>
         </div>
 
-        <div class="controls" aria-label="観測日時の選択">
+        <div class="controls" aria-label="観測所と観測日時の選択">
+          <label class="control-field station-control">
+            <span>観測所</span>
+            <select id="station-select" disabled>
+              <option>読み込み中</option>
+            </select>
+          </label>
           <label class="control-field">
             <span>年</span>
             <select id="year-select" disabled>
@@ -83,7 +89,7 @@
           <article class="observation-card">
             <p class="observation-card__label">風</p>
             <p class="observation-card__value observation-card__value--text"><span data-value="wind_direction">—</span></p>
-            <p class="observation-card__note"><span data-value="wind_speed_m_s">—</span> m/s</p>
+            <p class="observation-card__note"><span data-value="wind_speed_m_s">—</span> <span class="unit">m/s</span></p>
           </article>
           <article class="observation-card">
             <p class="observation-card__label" id="weather-label">天気</p>
@@ -92,7 +98,7 @@
           </article>
         </div>
 
-        <details class="detail-panel">
+        <details class="detail-panel" hidden>
           <summary>そのほかの観測値</summary>
           <dl class="detail-values">
             <div><dt>現地気圧</dt><dd><span data-value="station_pressure_hpa">—</span> hPa</dd></div>
@@ -139,8 +145,8 @@
         <div class="provenance-grid">
           <div>
             <h3>出典</h3>
-            <p>日立市天気相談所「気象観測データ（日立市役所）」</p>
-            <a href="https://tenki.city.hitachi.lg.jp/obs/contents/919">公式データページを見る</a>
+            <p id="source-title">日立市天気相談所「気象観測データ（日立市役所）」</p>
+            <a id="official-source-link" href="https://tenki.city.hitachi.lg.jp/obs/contents/919">公式データページを見る</a>
           </div>
           <div>
             <h3>正本と検証</h3>
@@ -148,6 +154,10 @@
             <a id="canonical-data-link" href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/data/hitachi-city-hall/2025/01.yaml">正本YAML</a>
             <span aria-hidden="true"> · </span>
             <a id="validation-report-link" href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/reports/validation-2025-01.md">検証報告</a>
+            <p id="annual-summary-links" hidden>年次集計シート：
+              <a id="annual-yaml-link">正本YAML</a> ·
+              <a id="annual-json-link">派生JSON</a>
+            </p>
           </div>
         </div>
       </section>

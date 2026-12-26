@@ -21,10 +21,10 @@
         <span class="publication-badge">${preview ? "試作プレビュー・正式版ではありません" : "非公式・観測データアーカイブ"}</span>
       </div>
       <p class="site-header__description">
-        日立市天気相談所（気象庁予報業務許可第2号）が公表した、1953年以降の日立市役所観測所の「気象観測データ」を、原資料の観測値・表記を変更することなく収録し、順次公開しています。
-        <a href="https://tenki.city.hitachi.lg.jp/obs/contents/919">出典：日立市天気相談所「気象観測データ」</a>
+        日立市天気相談所（気象庁予報業務許可第2号）が公表した、日立市役所観測所（1953年以降）およびその他の観測所の「気象観測データ」を、原資料の観測値・表記を変更することなく収録し、順次公開しています。
+        <a href="https://tenki.city.hitachi.lg.jp/obs/contents/919">出典：日立市役所</a> · <a href="https://tenki.city.hitachi.lg.jp/obs/contents/921">その他の観測所</a>
       </p>
-      ${preview ? '<p class="site-preview-note">このページは表示・操作を検証する試作版です。</p>' : ""}
+      ${preview ? '<p class="site-preview-note">このページは日立市役所観測所の表示・操作を検証する試作版です。</p>' : ""}
       ${nav}
     </div>
   </header>`;
@@ -32,7 +32,7 @@
     <div class="site-footer__inner">
       <p>本サイトは日立市天気相談所の公式サイトではありません。原資料の公表主体と、本アーカイブの運営主体は異なります。</p>
       <p>アーカイブ制作・運営：Hiroshi Komatsuzaki</p>
-      <p><a href="https://tenki.city.hitachi.lg.jp/obs/contents/919">原資料</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data">GitHubリポジトリ</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/docs/collection-policy.md">採録方針</a></p>
+      <p><a href="https://tenki.city.hitachi.lg.jp/obs/contents/919">原資料（日立市役所）</a> · <a href="https://tenki.city.hitachi.lg.jp/obs/contents/921">原資料（その他の観測所）</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data">GitHubリポジトリ</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/docs/collection-policy.md">採録方針</a></p>
     </div>
   </footer>`;
 })();

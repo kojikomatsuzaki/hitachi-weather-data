@@ -3,7 +3,7 @@ schema_version: 0.2.0
 scope:
   primary_station_id: hitachi-city-hall
   other_stations:
-    status: planned
+    status: in_progress
     source:
       landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
       checked_on: "2026-12-27"
@@ -22,7 +22,10 @@ scope:
         station_id: juo-community-center
         station_name_ja: 十王交流センター観測所
         year: 2025
-        status: pilot_implemented_pending_independent_revalidation
+        status: pilot_accepted
+        independent_validation: passed
+        accepted_on: "2026-12-27"
+        reviewed_commit: f95f0da400d59b5157242c0ac9d987c5c635eae7
       require_independent_validation_before_expansion: true
       preserve_existing_city_hall_data: true
     responsibilities:
@@ -36,7 +39,7 @@ scope:
     stations:
       - id: juo-community-center
         name_ja: 十王交流センター観測所
-        status: pilot_implemented_pending_independent_revalidation
+        status: pilot_accepted
         collected_years: [2025]
         listed_from_year: 2008
         listed_through_year: 2025
