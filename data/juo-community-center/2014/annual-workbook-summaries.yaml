@@ -20,6 +20,20 @@ dataset:
       status: not_available_for_period
     weather_code:
       status: not_available_for_period
+  quality_provenance:
+    equipment_change_date: "2014-08-27"
+    first_valid_hourly_observation:
+      source_date: "2014-08-27"
+      source_hour: 17
+      element_ids:
+        - temperature_c
+        - relative_humidity_percent
+        - wind_speed_m_s
+        - wind_direction
+      basis_ja: 2014年8月シートで気温・湿度・風速・風向の時刻別欄に 最初に値が記録されているのは8月27日17時欄であり、 それ以前は空欄またはハイフン表記であることを原Excelで確認した。
+    pre_observation_aggregate_quality_flag: suspected_placeholder_pre_observation
+    partial_period_aggregate_quality_flag: aggregate_includes_pre_observation_period
+    policy_ja: 観測開始前の日別・月別・年次集計欄に残る数値（7や42など）は原数値を変更せず保持し、quality_flagsでsuspected_placeholder_pre_observationと明示する。観測開始月・開始日の集計はaggregate_includes_pre_observation_periodと明示する。
 aggregation_provenance:
   source: 要素別帳票の年次集計シート（月シートとは別のシート）
   separation_policy_ja: 月シートの月別集計（monthly_summary）と年次集計シートの値は集計方法が異なる場合があるため、上書き・統合せず分けて保持する。例えば平均気温の月平均は、月シートでは時刻別気温の平均、年次集計シートでは日平均気温の平均である（再計算で確認）。
@@ -987,6 +1001,7 @@ annual_sheets:
       - date: "2014-08-27"
         value: '**'
         raw_value: '**'
+        quality_flag: aggregate_includes_pre_observation_period
       - date: "2014-08-28"
         value: 19.908333333333335
       - date: "2014-08-29"
@@ -1272,6 +1287,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 上旬平均
         values_by_month:
           1: null
@@ -1370,6 +1387,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 平年値
         values_by_month:
           1: null
@@ -2360,6 +2379,7 @@ annual_sheets:
       - date: "2014-08-27"
         value: '**'
         raw_value: '**'
+        quality_flag: aggregate_includes_pre_observation_period
       - date: "2014-08-28"
         value: 22.2
       - date: "2014-08-29"
@@ -2645,6 +2665,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 月最高
         values_by_month:
           1: null
@@ -2677,6 +2699,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 上旬平均
         values_by_month:
           1: null
@@ -2775,6 +2799,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 0℃未満
         values_by_month:
           1: null
@@ -2806,6 +2832,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 25℃以上
         values_by_month:
           1: null
@@ -2837,6 +2865,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 30℃以上
         values_by_month:
           1: null
@@ -2868,6 +2898,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 平年値
         values_by_month:
           1: null
@@ -4026,6 +4058,7 @@ annual_sheets:
       - date: "2014-08-27"
         value: '**'
         raw_value: '**'
+        quality_flag: aggregate_includes_pre_observation_period
       - date: "2014-08-28"
         value: 18.3
       - date: "2014-08-29"
@@ -4311,6 +4344,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 月最低
         values_by_month:
           1: null
@@ -4343,6 +4378,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 上旬平均
         values_by_month:
           1: null
@@ -4441,6 +4478,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 0℃未満
         values_by_month:
           1: null
@@ -4471,6 +4510,8 @@ annual_sheets:
           5: '-'
           6: '-'
           7: '-'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 25℃以上
         values_by_month:
           1: null
@@ -4501,6 +4542,8 @@ annual_sheets:
           5: '-'
           6: '-'
           7: '-'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 平年値
         values_by_month:
           1: null
@@ -5603,6 +5646,7 @@ annual_sheets:
       - date: "2014-08-27"
         value: '**'
         raw_value: '**'
+        quality_flag: aggregate_includes_pre_observation_period
       - date: "2014-08-28"
         value: 93.77500000000002
       - date: "2014-08-29"
@@ -5888,6 +5932,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 上旬平均
         values_by_month:
           1: null
@@ -5986,6 +6032,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
   - source_element: humidity
     element_id: relative_humidity_percent
     sheet_name: 最小湿度
@@ -6949,6 +6997,7 @@ annual_sheets:
       - date: "2014-08-27"
         value: '**'
         raw_value: '**'
+        quality_flag: aggregate_includes_pre_observation_period
       - date: "2014-08-28"
         value: 85.2
       - date: "2014-08-29"
@@ -7234,6 +7283,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 月最低
         values_by_month:
           1: null
@@ -7266,6 +7317,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 上旬平均
         values_by_month:
           1: null
@@ -7364,6 +7417,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 40％未満
         values_by_month:
           1: null
@@ -7395,6 +7450,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
   - source_element: precipitation
     element_id: precipitation_mm
     sheet_name: 年降水量
@@ -9269,6 +9326,7 @@ annual_sheets:
       - date: "2014-08-27"
         value: '**'
         raw_value: '**'
+        quality_flag: aggregate_includes_pre_observation_period
       - date: "2014-08-28"
         value: 0.8541666666666666
       - date: "2014-08-29"
@@ -9554,6 +9612,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 上旬平均
         values_by_month:
           1: null
@@ -9652,6 +9712,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
   - source_element: wind_speed
     element_id: wind_speed_m_s
     sheet_name: 最大風速
@@ -10615,6 +10677,7 @@ annual_sheets:
       - date: "2014-08-27"
         value: '**'
         raw_value: '**'
+        quality_flag: aggregate_includes_pre_observation_period
       - date: "2014-08-28"
         value: 2.1
       - date: "2014-08-29"
@@ -10900,6 +10963,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 月最大
         values_by_month:
           1: null
@@ -10931,6 +10996,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 同風向
         values_by_month:
           1: null
@@ -10967,6 +11034,8 @@ annual_sheets:
           10: 北西
           11: 北
           12: 西北西
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 10m/s≦
         values_by_month:
           1: null
@@ -10998,6 +11067,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
   - source_element: wind_speed
     element_id: wind_speed_m_s
     sheet_name: 最大瞬間風速
@@ -11961,6 +12032,7 @@ annual_sheets:
       - date: "2014-08-27"
         value: '**'
         raw_value: '**'
+        quality_flag: aggregate_includes_pre_observation_period
       - date: "2014-08-28"
         value: 3.8
       - date: "2014-08-29"
@@ -12246,6 +12318,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 月最大
         values_by_month:
           1: null
@@ -12277,6 +12351,8 @@ annual_sheets:
           6: '-'
           7: '-'
           8: '**'
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
       - label_ja: 同風向
         values_by_month:
           1: null
@@ -12313,6 +12389,8 @@ annual_sheets:
           10: 北西
           11: 北
           12: 西
+        quality_flags_by_month:
+          8: aggregate_includes_pre_observation_period
   - source_element: wind_direction
     element_id: wind_direction
     sheet_name: 風向頻度
@@ -12336,6 +12414,16 @@ annual_sheets:
           11: 14.166666666666666
           12: 5.241935483870968
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: NNE
         monthly_percent:
           1: 7.0
@@ -12351,6 +12439,16 @@ annual_sheets:
           11: 4.444444444444445
           12: 1.6129032258064515
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: NE
         monthly_percent:
           1: 7.0
@@ -12366,6 +12464,16 @@ annual_sheets:
           11: 3.194444444444444
           12: 1.2096774193548387
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: ENE
         monthly_percent:
           1: 7.0
@@ -12381,6 +12489,16 @@ annual_sheets:
           11: 1.9444444444444444
           12: 0.4032258064516129
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: E
         monthly_percent:
           1: 7.0
@@ -12396,6 +12514,16 @@ annual_sheets:
           11: 0.9722222222222222
           12: 0.9408602150537635
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: ESE
         monthly_percent:
           1: 7.0
@@ -12411,6 +12539,16 @@ annual_sheets:
           11: 1.25
           12: 2.82258064516129
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: SE
         monthly_percent:
           1: 7.0
@@ -12426,6 +12564,16 @@ annual_sheets:
           11: 2.5
           12: 4.301075268817205
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: SSE
         monthly_percent:
           1: 7.0
@@ -12441,6 +12589,16 @@ annual_sheets:
           11: 1.25
           12: 2.28494623655914
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: S
         monthly_percent:
           1: 7.0
@@ -12456,6 +12614,16 @@ annual_sheets:
           11: 0.6944444444444444
           12: 0.8064516129032258
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: SSW
         monthly_percent:
           1: 7.0
@@ -12471,6 +12639,16 @@ annual_sheets:
           11: 1.5277777777777777
           12: 1.881720430107527
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: SW
         monthly_percent:
           1: 7.0
@@ -12486,6 +12664,16 @@ annual_sheets:
           11: 1.8055555555555554
           12: 7.123655913978495
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: WSW
         monthly_percent:
           1: 7.0
@@ -12501,6 +12689,16 @@ annual_sheets:
           11: 2.5
           12: 7.661290322580645
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: W
         monthly_percent:
           1: 7.0
@@ -12516,6 +12714,16 @@ annual_sheets:
           11: 8.194444444444445
           12: 15.86021505376344
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: WNW
         monthly_percent:
           1: 7.0
@@ -12531,6 +12739,16 @@ annual_sheets:
           11: 20.27777777777778
           12: 22.177419354838708
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: NW
         monthly_percent:
           1: 7.0
@@ -12546,6 +12764,16 @@ annual_sheets:
           11: 20.97222222222222
           12: 17.607526881720432
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: NNW
         monthly_percent:
           1: 7.0
@@ -12561,6 +12789,16 @@ annual_sheets:
           11: 13.194444444444445
           12: 6.586021505376344
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
       - direction: C
         monthly_percent:
           1: 7.0
@@ -12576,6 +12814,16 @@ annual_sheets:
           11: 1.1111111111111112
           12: 1.478494623655914
         annual_percent: 7.0
+        monthly_quality_flags:
+          1: suspected_placeholder_pre_observation
+          2: suspected_placeholder_pre_observation
+          3: suspected_placeholder_pre_observation
+          4: suspected_placeholder_pre_observation
+          5: suspected_placeholder_pre_observation
+          6: suspected_placeholder_pre_observation
+          7: suspected_placeholder_pre_observation
+          8: aggregate_includes_pre_observation_period
+        annual_quality_flag: suspected_placeholder_pre_observation
     aggregation_method_ja: 全年値が月別出現率12か月分の単純平均とは一致しないため、集計方法は確認できていない。観測開始前などの月にプレースホルダとみられる値が残っている可能性がある。原資料の値をそのまま保持した。
 notes:
   - 年次集計シートの全項目（日別値、月平均・旬平均・月合計・旬合計、極値、階級別日数、平年値・条件行、風向別出現頻度の月別・全年）を原資料どおり記録した。空欄はnullとsource_blankで保持した。
@@ -12583,3 +12831,4 @@ notes:
   - 風向別出現頻度の全年値は月別出現率の単純平均とは一致せず、集計方法を確認できていない。原資料どおり保持し、統合・置換しない。
   - 平年値の行は原資料で値が空欄であるため、そのまま記録した。
   - 集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。
+  - 観測開始前の集計値には原数値を変更せずsuspected_placeholder_pre_observationの品質情報を付与した。最初の有効な時刻別観測値は2014-08-27 17時欄である。

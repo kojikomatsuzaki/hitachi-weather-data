@@ -31,6 +31,20 @@ dataset:
       status: not_available_for_period
     weather_code:
       status: not_available_for_period
+  quality_provenance:
+    equipment_change_date: "2014-08-27"
+    first_valid_hourly_observation:
+      source_date: "2014-08-27"
+      source_hour: 17
+      element_ids:
+        - temperature_c
+        - relative_humidity_percent
+        - wind_speed_m_s
+        - wind_direction
+      basis_ja: 2014年8月シートで気温・湿度・風速・風向の時刻別欄に 最初に値が記録されているのは8月27日17時欄であり、 それ以前は空欄またはハイフン表記であることを原Excelで確認した。
+    pre_observation_aggregate_quality_flag: suspected_placeholder_pre_observation
+    partial_period_aggregate_quality_flag: aggregate_includes_pre_observation_period
+    policy_ja: 観測開始前の日別・月別・年次集計欄に残る数値（7や42など）は原数値を変更せず保持し、quality_flagsでsuspected_placeholder_pre_observationと明示する。観測開始月・開始日の集計はaggregate_includes_pre_observation_periodと明示する。
 observations:
   - source_date: "2014-08-01"
     source_hour: 1
@@ -11840,6 +11854,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-02"
     temperature:
       mean_c: 7.0
@@ -11912,6 +11948,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-03"
     temperature:
       mean_c: 7.0
@@ -11984,6 +12042,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-04"
     temperature:
       mean_c: 7.0
@@ -12056,6 +12136,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-05"
     temperature:
       mean_c: 7.0
@@ -12128,6 +12230,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-06"
     temperature:
       mean_c: 7.0
@@ -12200,6 +12324,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-07"
     temperature:
       mean_c: 7.0
@@ -12272,6 +12418,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-08"
     temperature:
       mean_c: 7.0
@@ -12343,6 +12511,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-09"
     temperature:
       mean_c: 7.0
@@ -12414,6 +12604,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-10"
     temperature:
       mean_c: 7.0
@@ -12485,6 +12697,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-11"
     temperature:
       mean_c: 7.0
@@ -12557,6 +12791,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-12"
     temperature:
       mean_c: 7.0
@@ -12628,6 +12884,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-13"
     temperature:
       mean_c: 7.0
@@ -12700,6 +12978,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-14"
     temperature:
       mean_c: 7.0
@@ -12771,6 +13071,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-15"
     temperature:
       mean_c: 7.0
@@ -12842,6 +13164,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-16"
     temperature:
       mean_c: 7.0
@@ -12913,6 +13257,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-17"
     temperature:
       mean_c: 7.0
@@ -12985,6 +13351,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-18"
     temperature:
       mean_c: 7.0
@@ -13057,6 +13445,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-19"
     temperature:
       mean_c: 7.0
@@ -13129,6 +13539,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-20"
     temperature:
       mean_c: 7.0
@@ -13200,6 +13632,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-21"
     temperature:
       mean_c: 7.0
@@ -13272,6 +13726,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-22"
     temperature:
       mean_c: 7.0
@@ -13344,6 +13820,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-23"
     temperature:
       mean_c: 7.0
@@ -13416,6 +13914,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-24"
     temperature:
       mean_c: 7.0
@@ -13488,6 +14008,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-25"
     temperature:
       mean_c: 7.0
@@ -13559,6 +14101,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-26"
     temperature:
       mean_c: 7.0
@@ -13630,6 +14194,28 @@ daily_summaries:
       wind_direction.most_frequent: source_dash
     raw_values:
       wind_direction.most_frequent: '-'
+    quality_flags:
+      temperature.mean_c: suspected_placeholder_pre_observation
+      humidity.mean_percent: suspected_placeholder_pre_observation
+      wind.mean_speed_m_s: suspected_placeholder_pre_observation
+      wind_direction.counts.N: suspected_placeholder_pre_observation
+      wind_direction.counts.NNE: suspected_placeholder_pre_observation
+      wind_direction.counts.NE: suspected_placeholder_pre_observation
+      wind_direction.counts.ENE: suspected_placeholder_pre_observation
+      wind_direction.counts.E: suspected_placeholder_pre_observation
+      wind_direction.counts.ESE: suspected_placeholder_pre_observation
+      wind_direction.counts.SE: suspected_placeholder_pre_observation
+      wind_direction.counts.SSE: suspected_placeholder_pre_observation
+      wind_direction.counts.S: suspected_placeholder_pre_observation
+      wind_direction.counts.SSW: suspected_placeholder_pre_observation
+      wind_direction.counts.SW: suspected_placeholder_pre_observation
+      wind_direction.counts.WSW: suspected_placeholder_pre_observation
+      wind_direction.counts.W: suspected_placeholder_pre_observation
+      wind_direction.counts.WNW: suspected_placeholder_pre_observation
+      wind_direction.counts.NW: suspected_placeholder_pre_observation
+      wind_direction.counts.NNW: suspected_placeholder_pre_observation
+      wind_direction.counts.CALM: suspected_placeholder_pre_observation
+      wind_direction.total_count: suspected_placeholder_pre_observation
   - date: "2014-08-27"
     temperature:
       mean_c: 19.912500000000005
@@ -13701,6 +14287,28 @@ daily_summaries:
       wind_direction.most_frequent: unrecognized_source_value
     raw_values:
       wind_direction.most_frequent: '**'
+    quality_flags:
+      temperature.mean_c: aggregate_includes_pre_observation_period
+      humidity.mean_percent: aggregate_includes_pre_observation_period
+      wind.mean_speed_m_s: aggregate_includes_pre_observation_period
+      wind_direction.counts.N: aggregate_includes_pre_observation_period
+      wind_direction.counts.NNE: aggregate_includes_pre_observation_period
+      wind_direction.counts.NE: aggregate_includes_pre_observation_period
+      wind_direction.counts.ENE: aggregate_includes_pre_observation_period
+      wind_direction.counts.E: aggregate_includes_pre_observation_period
+      wind_direction.counts.ESE: aggregate_includes_pre_observation_period
+      wind_direction.counts.SE: aggregate_includes_pre_observation_period
+      wind_direction.counts.SSE: aggregate_includes_pre_observation_period
+      wind_direction.counts.S: aggregate_includes_pre_observation_period
+      wind_direction.counts.SSW: aggregate_includes_pre_observation_period
+      wind_direction.counts.SW: aggregate_includes_pre_observation_period
+      wind_direction.counts.WSW: aggregate_includes_pre_observation_period
+      wind_direction.counts.W: aggregate_includes_pre_observation_period
+      wind_direction.counts.WNW: aggregate_includes_pre_observation_period
+      wind_direction.counts.NW: aggregate_includes_pre_observation_period
+      wind_direction.counts.NNW: aggregate_includes_pre_observation_period
+      wind_direction.counts.CALM: aggregate_includes_pre_observation_period
+      wind_direction.total_count: aggregate_includes_pre_observation_period
   - date: "2014-08-28"
     temperature:
       mean_c: 19.908333333333335
@@ -14126,6 +14734,151 @@ monthly_summary:
       CALM: 2.8846153846153846
     most_frequent: NW
     total_count: 104
+  quality_flags:
+    temperature.mean_c: aggregate_includes_pre_observation_period
+    temperature.mean_daily_maximum_c: aggregate_includes_pre_observation_period
+    temperature.mean_daily_minimum_c: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.1: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.2: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.3: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.4: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.5: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.6: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.7: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.8: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.9: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.10: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.11: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.12: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.13: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.14: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.15: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.16: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.17: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.18: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.19: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.20: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.21: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.22: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.23: aggregate_includes_pre_observation_period
+    temperature.hourly_mean_c.24: aggregate_includes_pre_observation_period
+    temperature.class_day_counts.mean_below_0c_days: aggregate_includes_pre_observation_period
+    temperature.class_day_counts.mean_at_least_25c_days: aggregate_includes_pre_observation_period
+    temperature.class_day_counts.minimum_below_0c_days: aggregate_includes_pre_observation_period
+    temperature.class_day_counts.minimum_at_least_25c_days: aggregate_includes_pre_observation_period
+    temperature.class_day_counts.maximum_below_0c_days: aggregate_includes_pre_observation_period
+    temperature.class_day_counts.maximum_at_least_25c_days: aggregate_includes_pre_observation_period
+    temperature.class_day_counts.maximum_at_least_30c_days: aggregate_includes_pre_observation_period
+    temperature.extremes.maximum.value_c: aggregate_includes_pre_observation_period
+    temperature.extremes.maximum.day: aggregate_includes_pre_observation_period
+    temperature.extremes.maximum.time: aggregate_includes_pre_observation_period
+    temperature.extremes.minimum.value_c: aggregate_includes_pre_observation_period
+    temperature.extremes.minimum.day: aggregate_includes_pre_observation_period
+    temperature.extremes.minimum.time: aggregate_includes_pre_observation_period
+    humidity.mean_percent: aggregate_includes_pre_observation_period
+    humidity.mean_daily_minimum_percent: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.1: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.2: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.3: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.4: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.5: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.6: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.7: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.8: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.9: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.10: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.11: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.12: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.13: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.14: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.15: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.16: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.17: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.18: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.19: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.20: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.21: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.22: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.23: aggregate_includes_pre_observation_period
+    humidity.hourly_mean_percent.24: aggregate_includes_pre_observation_period
+    humidity.class_day_counts.minimum_below_40_percent_days: aggregate_includes_pre_observation_period
+    humidity.extremes.minimum.value_percent: aggregate_includes_pre_observation_period
+    humidity.extremes.minimum.day: aggregate_includes_pre_observation_period
+    humidity.extremes.minimum.time: aggregate_includes_pre_observation_period
+    wind.mean_speed_m_s: suspected_placeholder_pre_observation
+    wind.mean_daily_maximum_10_minute_speed_m_s: aggregate_includes_pre_observation_period
+    wind.mean_daily_maximum_instantaneous_speed_m_s: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.1: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.2: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.3: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.4: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.5: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.6: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.7: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.8: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.9: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.10: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.11: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.12: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.13: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.14: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.15: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.16: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.17: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.18: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.19: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.20: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.21: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.22: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.23: aggregate_includes_pre_observation_period
+    wind.hourly_mean_speed_m_s.24: aggregate_includes_pre_observation_period
+    wind.class_day_counts.maximum_10_minute_at_least_10_m_s_days: aggregate_includes_pre_observation_period
+    wind.class_day_counts.maximum_10_minute_at_least_15_m_s_days: aggregate_includes_pre_observation_period
+    wind.class_day_counts.maximum_10_minute_at_least_30_m_s_days: aggregate_includes_pre_observation_period
+    wind.extremes.maximum_10_minute.speed_m_s: aggregate_includes_pre_observation_period
+    wind.extremes.maximum_10_minute.direction: aggregate_includes_pre_observation_period
+    wind.extremes.maximum_10_minute.day: aggregate_includes_pre_observation_period
+    wind.extremes.maximum_10_minute.time: aggregate_includes_pre_observation_period
+    wind.extremes.maximum_instantaneous.speed_m_s: aggregate_includes_pre_observation_period
+    wind.extremes.maximum_instantaneous.direction: aggregate_includes_pre_observation_period
+    wind.extremes.maximum_instantaneous.day: aggregate_includes_pre_observation_period
+    wind.extremes.maximum_instantaneous.time: aggregate_includes_pre_observation_period
+    wind_direction.counts.N: aggregate_includes_pre_observation_period
+    wind_direction.counts.NNE: aggregate_includes_pre_observation_period
+    wind_direction.counts.NE: aggregate_includes_pre_observation_period
+    wind_direction.counts.ENE: aggregate_includes_pre_observation_period
+    wind_direction.counts.E: aggregate_includes_pre_observation_period
+    wind_direction.counts.ESE: aggregate_includes_pre_observation_period
+    wind_direction.counts.SE: aggregate_includes_pre_observation_period
+    wind_direction.counts.SSE: aggregate_includes_pre_observation_period
+    wind_direction.counts.S: aggregate_includes_pre_observation_period
+    wind_direction.counts.SSW: aggregate_includes_pre_observation_period
+    wind_direction.counts.SW: aggregate_includes_pre_observation_period
+    wind_direction.counts.WSW: aggregate_includes_pre_observation_period
+    wind_direction.counts.W: aggregate_includes_pre_observation_period
+    wind_direction.counts.WNW: aggregate_includes_pre_observation_period
+    wind_direction.counts.NW: aggregate_includes_pre_observation_period
+    wind_direction.counts.NNW: aggregate_includes_pre_observation_period
+    wind_direction.counts.CALM: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.N: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.NNE: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.NE: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.ENE: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.E: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.ESE: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.SE: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.SSE: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.S: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.SSW: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.SW: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.WSW: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.W: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.WNW: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.NW: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.NNW: aggregate_includes_pre_observation_period
+    wind_direction.occurrence_rate_percent.CALM: aggregate_includes_pre_observation_period
+    wind_direction.most_frequent: aggregate_includes_pre_observation_period
+    wind_direction.total_count: aggregate_includes_pre_observation_period
 notes:
   - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
   - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
@@ -14140,3 +14893,5 @@ notes:
   - 風向別出現頻度表の最多風向欄が、出現回数の最大（静穏を含む、同数は表の順で先のもの）と異なる日がある（1日, 2日, 3日, 4日, 5日, 6日, 7日, 8日, 9日, 10日, 11日, 12日,
     13日, 14日, 15日, 16日, 17日, 18日, 19日, 20日, 21日, 22日, 23日, 24日, 25日, 26日, 27日）。最多風向は原資料の欄どおり記録した。
   - wind_directionの時刻別欄にsource_blankが640セルある。nullとして記録した。
+  - 観測開始前の日別・月別集計欄の数値（7や42など）は原数値を変更せず保持し、quality_flagsでsuspected_placeholder_pre_observationと明示した。最初の有効な時刻別観測値は2014-08-27
+    17時欄である。
