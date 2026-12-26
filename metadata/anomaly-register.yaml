@@ -1,0 +1,681 @@
+schema_version: 0.1.0
+findings:
+- id: juo-community-center-2013-01-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    value_mm: 36.5
+  recalculated:
+    value_mm: 36.5
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+    reported_date_value_mm: 15.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/01.yaml
+- id: juo-community-center-2013-01-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    source_time_raw: 0.041666666666666664
+    value_mm: 5.5
+  recalculated:
+    value_mm: 5.5
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+      source_hour: 13
+    - source_date: '2013-01-14'
+      source_hour: 14
+    - source_date: '2013-01-14'
+      source_hour: 15
+    reported_date_value_mm: 4.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/01.yaml
+- id: juo-community-center-2013-02-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    value_mm: 8.5
+  recalculated:
+    value_mm: 8.5
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/02.yaml
+- id: juo-community-center-2013-02-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    source_time_raw: 0.375
+    value_mm: 4.5
+  recalculated:
+    value_mm: 4.5
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+      source_hour: 5
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/02.yaml
+- id: juo-community-center-2013-03-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-31'
+    source_day: 31
+    value_mm: 16.5
+  recalculated:
+    value_mm: 16.5
+    candidate_occurrences:
+    - source_date: '2013-03-18'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/03.yaml
+- id: juo-community-center-2013-03-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-31'
+    source_day: 31
+    source_time_raw: 0.6666666666666666
+    value_mm: 14.5
+  recalculated:
+    value_mm: 14.5
+    candidate_occurrences:
+    - source_date: '2013-03-18'
+      source_hour: 24
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/03.yaml
+- id: juo-community-center-2013-04-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-23'
+    source_day: 23
+    value_mm: 63.5
+  recalculated:
+    value_mm: 63.5
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/04.yaml
+- id: juo-community-center-2013-04-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-23'
+    source_day: 23
+    source_time_raw: 0.9166666666666666
+    value_mm: 29.5
+  recalculated:
+    value_mm: 29.5
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+      source_hour: 24
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/04.yaml
+- id: juo-community-center-2013-05-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-03'
+    source_day: 3
+    value_mm: 30.5
+  recalculated:
+    value_mm: 30.5
+    candidate_occurrences:
+    - source_date: '2013-05-11'
+    reported_date_value_mm: 4.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/05.yaml
+- id: juo-community-center-2013-05-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-29'
+    source_day: 29
+    source_time_raw: 0.75
+    value_mm: 9.0
+  recalculated:
+    value_mm: 9.0
+    candidate_occurrences:
+    - source_date: '2013-05-30'
+      source_hour: 23
+    reported_date_value_mm: 0.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/05.yaml
+- id: juo-community-center-2013-06-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-19'
+    source_day: 19
+    value_mm: 37.5
+  recalculated:
+    value_mm: 37.5
+    candidate_occurrences:
+    - source_date: '2013-06-26'
+    reported_date_value_mm: 5.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/06.yaml
+- id: juo-community-center-2013-06-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-19'
+    source_day: 19
+    source_time_raw: 0.9583333333333334
+    value_mm: 7.5
+  recalculated:
+    value_mm: 7.5
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+      source_hour: 1
+    - source_date: '2013-06-26'
+      source_hour: 20
+    reported_date_value_mm: 1.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/06.yaml
+- id: juo-community-center-2013-07-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-07'
+    source_day: 7
+    value_mm: 28.0
+  recalculated:
+    value_mm: 28.0
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+    reported_date_value_mm: 5.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/07.yaml
+- id: juo-community-center-2013-07-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-07'
+    source_day: 7
+    source_time_raw: 0.08333333333333333
+    value_mm: 8.5
+  recalculated:
+    value_mm: 8.5
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+      source_hour: 21
+    reported_date_value_mm: 5.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/07.yaml
+- id: juo-community-center-2013-08-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    value_mm: 90.0
+  recalculated:
+    value_mm: 90.0
+    candidate_occurrences:
+    - source_date: '2013-08-21'
+    reported_date_value_mm: 5.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/08.yaml
+- id: juo-community-center-2013-08-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    source_time_raw: 0.7916666666666666
+    value_mm: 35.0
+  recalculated:
+    value_mm: 35.0
+    candidate_occurrences:
+    - source_date: '2013-08-21'
+      source_hour: 6
+    reported_date_value_mm: 3.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/08.yaml
+- id: juo-community-center-2013-09-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-23'
+    source_day: 23
+    value_mm: 58.0
+  recalculated:
+    value_mm: 58.0
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/09.yaml
+- id: juo-community-center-2013-09-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-02'
+    source_day: 2
+    source_time_raw: 0.9583333333333334
+    value_mm: 21.0
+  recalculated:
+    value_mm: 21.0
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+      source_hour: 12
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/09.yaml
+- id: juo-community-center-2013-10-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-23'
+    source_day: 23
+    value_mm: 103.5
+  recalculated:
+    value_mm: 103.5
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/10.yaml
+- id: juo-community-center-2013-10-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-23'
+    source_day: 23
+    source_time_raw: 0.5833333333333334
+    value_mm: 19.0
+  recalculated:
+    value_mm: 19.0
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+      source_hour: 7
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/10.yaml
+- id: juo-community-center-2013-11-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    value_mm: 6.0
+  recalculated:
+    value_mm: 6.0
+    candidate_occurrences:
+    - source_date: '2013-11-25'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/11.yaml
+- id: juo-community-center-2013-11-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    source_time_raw: 0.8333333333333334
+    value_mm: 2.5
+  recalculated:
+    value_mm: 2.5
+    candidate_occurrences:
+    - source_date: '2013-11-25'
+      source_hour: 24
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/11.yaml
+- id: juo-community-center-2013-12-maximum_daily_total-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    value_mm: 21.0
+  recalculated:
+    value_mm: 21.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/12.yaml
+- id: juo-community-center-2013-12-maximum_one_hour-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    source_time_raw: 0.8333333333333334
+    value_mm: 4.5
+  recalculated:
+    value_mm: 4.5
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+      source_hour: 7
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-27T07:07:39+09:00'
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  canonical_path: data/juo-community-center/2013/12.yaml
+scans:
+- id: juo-community-center-2013-1aa3701211af
+  station_id: juo-community-center
+  year: 2013
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000077.xls
+    sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
+    retrieved_date: '2026-12-27'
+  detected_at: '2026-12-27T07:07:39+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - juo-community-center-2013-01-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-01-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-02-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-02-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-03-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-03-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-04-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-04-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-05-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-05-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-06-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-06-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-07-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-07-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-08-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-08-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-09-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-09-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-10-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-10-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-11-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-11-maximum_one_hour-1aa3701211af
+  - juo-community-center-2013-12-maximum_daily_total-1aa3701211af
+  - juo-community-center-2013-12-maximum_one_hour-1aa3701211af
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。

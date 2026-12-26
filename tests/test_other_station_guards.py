@@ -406,6 +406,17 @@ class DuplicateDayExceptionTest(unittest.TestCase):
             self.assertEqual(len(extraction.notes), 1)
             self.assertIn("2014〜2019年", extraction.notes[0])
 
+    def test_known_exception_2013_noted(self) -> None:
+        # 2013年試行採録（2026-12-27）で原Excelに同じ誤記を確認した。
+        extraction = self.extraction()
+        importer.check_duplicate_day(
+            extraction, year=2013, month=7,
+            source_element="precipitation", column=29, day=16,
+            duplicate=15,
+        )
+        self.assertEqual(len(extraction.notes), 1)
+        self.assertIn("2013〜2019年", extraction.notes[0])
+
     def test_blank_precipitation_duplicate_is_normal(self) -> None:
         extraction = self.extraction()
         importer.check_duplicate_day(
@@ -418,6 +429,7 @@ class DuplicateDayExceptionTest(unittest.TestCase):
     def test_unknown_mismatch_rejected(self) -> None:
         cases = [
             # 既知例外の範囲外の年・月・列・値。
+            (2012, 7, "precipitation", 29, 16, 15),
             (2020, 7, "precipitation", 29, 16, 15),
             (2019, 8, "precipitation", 29, 16, 15),
             (2019, 7, "precipitation", 26, 16, 15),
@@ -550,6 +562,48 @@ class PlaceholderQualityTest(unittest.TestCase):
         ]
         self.assertEqual(first["source_date"], "2014-08-27")
         self.assertEqual(first["source_hour"], 17)
+
+
+class AnnualDocumentNotesTest(unittest.TestCase):
+    """降水量のみの年の年次注記に存在しない項目への言及を付けない。"""
+
+    def test_precipitation_only_notes(self) -> None:
+        sheets = [{
+            "sheet_name": "年降水量",
+            "summary_rows": [
+                {"label_ja": "月合計"},
+                {"label_ja": "降水量階級別日数"},
+                {"label_ja": "1mm以上"},
+            ],
+        }]
+        notes = importer.annual_document_notes(sheets)
+        joined = "\n".join(notes)
+        self.assertIn("年降水量", joined)
+        self.assertIn("not_available_for_period", joined)
+        self.assertNotIn("風向別出現頻度", joined)
+        self.assertNotIn("平年値", joined)
+        self.assertNotIn("条件式", joined)
+
+    def test_full_year_notes_unchanged(self) -> None:
+        sheets = [
+            {
+                "sheet_name": "最高気温",
+                "summary_rows": [
+                    {"label_ja": "平年値"},
+                    {"label_ja": None},
+                ],
+            },
+            {
+                "sheet_name": "風向頻度",
+                "frequency_rows": [{"label_ja": "北"}],
+                "aggregation_method_ja": "月別出現率の単純平均",
+            },
+        ]
+        notes = importer.annual_document_notes(sheets)
+        self.assertEqual(len(notes), 5)
+        self.assertIn("風向別出現頻度の月別・全年", notes[0])
+        self.assertIn("単純平均である", notes[2])
+        self.assertIn("平年値の行は原資料で値が空欄", notes[3])
 
 
 if __name__ == "__main__":
