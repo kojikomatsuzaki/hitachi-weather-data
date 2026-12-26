@@ -106,5 +106,14 @@
     "data_path": "2025/12.json",
     "yaml_path": "data/juo-community-center/2025/12.yaml",
     "report_path": "reports/validation-juo-community-center-2025-12.md"
+  },
+  {
+    "station_id": "juo-community-center",
+    "year": 2025,
+    "month": null,
+    "document_type": "annual-workbook-summaries",
+    "label": "2025年 年次集計シート",
+    "data_path": "2025/annual-workbook-summaries.json",
+    "yaml_path": "data/juo-community-center/2025/annual-workbook-summaries.yaml"
   }
 ]
