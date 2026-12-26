@@ -26,6 +26,39 @@ scope:
         independent_validation: passed
         accepted_on: "2026-12-27"
         reviewed_commit: f95f0da400d59b5157242c0ac9d987c5c635eae7
+      # 年単位の採録と、検収・受入の単位を分離する。
+      batch_protocol:
+        processing_unit: station_year
+        independent_validation_unit: batch
+        require_automatic_validation_per_year: true
+        require_independent_validation_before_merge: true
+        require_owner_acceptance_before_merge: true
+        # 取得不能・検証失敗と、構造差を混同しない。
+        on_compatible_structure: import_verify_and_continue
+        on_incompatible_structure: hold_year_and_continue
+        consecutive_incompatible_years_to_stop: 2
+        on_source_unavailable: hold_year_and_continue
+        on_year_validation_failure: hold_year_and_continue
+        on_systemic_failure: stop_and_reassess
+        preserve_unaccepted_years_outside_main: true
+        pull_request_unit: batch
+      current_batch:
+        station_id: juo-community-center
+        reference_year: 2025
+        from_year: 2024
+        through_year: 2014
+        year_order: descending
+        status: authorized_pending_implementation
+        authorized_on: "2026-12-27"
+        authorization:
+          # このバッチのみ、実装・検証・ブランチ・commit・push・PR作成を事前承認。
+          routine_manual_approval: not_required
+          allowed_actions: [retrieve_sources, inspect_structure, import, validate, generate_derivatives, create_branch, commit, push, create_pull_request]
+          merge: requires_owner_acceptance
+          platform_required_approval: respect
+          email_send: not_authorized
+          payment: not_authorized
+        out_of_scope: [years_before_2014, other_stations, changes_to_accepted_data]
       require_independent_validation_before_expansion: true
       preserve_existing_city_hall_data: true
     responsibilities:
