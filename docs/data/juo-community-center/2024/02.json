@@ -9910,6 +9910,9 @@
         },
         "total_count": null,
         "most_frequent": "NW"
+      },
+      "flags": {
+        "wind_direction.total_count": "source_blank"
       }
     }
   ],

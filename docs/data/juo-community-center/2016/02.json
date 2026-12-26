@@ -9892,6 +9892,7 @@
         "most_frequent": null
       },
       "flags": {
+        "wind_direction.total_count": "source_blank",
         "wind_direction.most_frequent": "source_blank"
       }
     }
