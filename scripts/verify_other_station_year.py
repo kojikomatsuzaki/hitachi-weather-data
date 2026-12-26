@@ -19,7 +19,7 @@ from typing import Any
 import xlrd
 import yaml
 
-from other_station_safety import checked_path, validate_station_id, validate_year, validate_official_url, download_verified_source
+from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year, validate_official_url, download_verified_source
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -1010,8 +1010,7 @@ def main() -> int:
         / "build"
         / f"source-{arguments.station}-{arguments.year}"
     )
-    source_directory = checked_path(REPOSITORY_ROOT, source_directory)
-    source_directory.mkdir(parents=True, exist_ok=True)
+    source_directory = checked_write_path(REPOSITORY_ROOT, source_directory, "build")
     seen_urls: dict[str, str] = {}
     seen_elements = set()
     for entry in manifest["files"]:
@@ -1026,6 +1025,7 @@ def main() -> int:
                 f"同一URLを指しています: {entry['url']}"
             )
         seen_urls[entry["url"]] = entry["element"]
+    source_directory.mkdir(parents=True, exist_ok=True)
     source_paths: dict[str, Path] = {}
     for entry in manifest["files"]:
         path = checked_path(REPOSITORY_ROOT, source_directory / f"{entry['element']}.xls")

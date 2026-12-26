@@ -30,7 +30,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from other_station_safety import checked_path, validate_station_id, validate_year, validate_official_url, fetch_official_bytes
+from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year, validate_official_url, fetch_official_bytes
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -122,6 +122,7 @@ def load_station(station_id: str) -> dict:
 def parse_listing(
     html: bytes, landing_page: str, anchor: str
 ) -> tuple[dict[int, list[tuple[str, str]]], str | None]:
+    validate_official_url(landing_page)
     parser = SectionTableParser(anchor)
     parser.feed(html.decode("utf-8", errors="replace"))
     if not parser.rows:
@@ -147,9 +148,10 @@ def parse_listing(
                 raise SystemExit(
                     f"{cells[0]}年 {element} のセルにリンクがありません: {cell!r}"
                 )
-            url = urljoin(landing_page, link)
-            validate_official_url(url)
-            entries.append((element, url))
+            # Keep raw links until the requested year is selected. An old
+            # malformed or off-host link must not prevent another year
+            # from being imported.
+            entries.append((element, link))
         years[int(cells[0])] = entries
 
     page_text = " ".join(parser.page_text)
@@ -240,14 +242,14 @@ def record_source_change(
         ],
     }
     text = yaml.safe_dump(document, allow_unicode=True, sort_keys=False)
-    directory = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata" / "sources")
+    directory = checked_write_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata" / "sources", "metadata/sources")
     directory.mkdir(parents=True, exist_ok=True)
     stem = f"{station_id}-{year}.source-change-{detected_date}-{digest[:12]}"
     # ハッシュの衝突や手作業で置かれた同名ファイルがあっても、
     # 既存の履歴を上書きせず、決定的な連番で回避する。
     for sequence in range(1, 1000):
         suffix = "" if sequence == 1 else f"-{sequence}"
-        path = checked_path(REPOSITORY_ROOT, directory / f"{stem}{suffix}.yaml")
+        path = checked_write_path(REPOSITORY_ROOT, directory / f"{stem}{suffix}.yaml", "metadata/sources")
         if not path.exists():
             path.write_text(text, encoding="utf-8")
             return path
@@ -268,6 +270,9 @@ def write_manifest(
 ) -> Path:
     validate_station_id(station_id)
     validate_year(year)
+    landing_page = station["source"]["landing_page"]
+    validate_official_url(landing_page)
+    entries = [(element, urljoin(landing_page, link)) for element, link in entries]
     validate_entries(entries)
     for _, url in entries:
         validate_official_url(url)
@@ -287,7 +292,7 @@ def write_manifest(
         / "sources"
         / f"{station_id}-{year}.yaml"
     )
-    path = checked_path(REPOSITORY_ROOT, path)
+    path = checked_write_path(REPOSITORY_ROOT, path, "metadata/sources")
     previous = (
         yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
     )
@@ -314,7 +319,7 @@ def write_manifest(
             "station_id": station_id,
             "year": year,
             "publisher_ja": "日立市天気相談所",
-            "landing_page": station["source"]["landing_page"],
+            "landing_page": landing_page,
             "published_update_date": updated_date,
             "retrieved_date": retrieved_date,
             "format": "application/vnd.ms-excel",

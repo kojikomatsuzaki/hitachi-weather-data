@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 
 OFFICIAL_HOST = "tenki.city.hitachi.lg.jp"
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
+ALLOWED_WRITE_SUBTREES = frozenset({"build", "data", "docs/data", "metadata", "metadata/sources", "reports"})
 
 
 def validate_station_id(station_id: str) -> None:
@@ -45,6 +46,17 @@ def checked_path(root: Path, path: Path) -> Path:
         current /= part
         if current.is_symlink():
             raise ValueError(f"Symbolic link not allowed: {current}")
+    return path
+
+
+def checked_write_path(root: Path, path: Path, subtree: str) -> Path:
+    """Restrict writes to the caller's specific, explicitly allowed subtree."""
+    if subtree not in ALLOWED_WRITE_SUBTREES:
+        raise ValueError(f"Unknown write subtree: {subtree!r}")
+    path = checked_path(root, path)
+    allowed_root = root.resolve() / subtree
+    if not path.is_relative_to(allowed_root):
+        raise ValueError(f"Write outside allowed subtree {subtree}: {path}")
     return path
 
 
@@ -83,7 +95,8 @@ def fetch_official_bytes(url: str) -> bytes:
 
 def download_verified_source(root: Path, path: Path, url: str, expected_sha256: str) -> None:
     """Only create a new local source after matching its declared hash."""
-    path = checked_path(root, path)
+    path = checked_write_path(root, path, "build")
+    validate_official_url(url)
     if not re.fullmatch(r"[0-9a-f]{64}", expected_sha256):
         raise ValueError("Invalid source SHA-256")
     content = fetch_official_bytes(url)

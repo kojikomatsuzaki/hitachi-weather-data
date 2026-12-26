@@ -35,7 +35,7 @@ import xlrd
 import yaml
 
 from verify_cross_station import annotate_registered_findings
-from other_station_safety import checked_path, validate_station_id, validate_year, validate_official_url, download_verified_source
+from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year, validate_official_url, download_verified_source
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -232,7 +232,7 @@ def prepare_source_files(
 
     for source_entry in manifest["files"]:
         validate_official_url(source_entry["url"])
-    source_directory = checked_path(REPOSITORY_ROOT, source_directory)
+    source_directory = checked_write_path(REPOSITORY_ROOT, source_directory, "build")
     source_directory.mkdir(parents=True, exist_ok=True)
     source_paths: dict[str, Path] = {}
     verification_rows: list[dict[str, str]] = []
@@ -1907,7 +1907,7 @@ def assemble_month_document(
 
 
 def write_yaml(path: Path, document: dict[str, Any]) -> None:
-    path = checked_path(REPOSITORY_ROOT, path)
+    path = checked_write_path(REPOSITORY_ROOT, path, "data")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         yaml.dump(
@@ -2025,7 +2025,7 @@ def write_validation_report(
             "",
         ]
     )
-    report_path = checked_path(REPOSITORY_ROOT, report_path)
+    report_path = checked_write_path(REPOSITORY_ROOT, report_path, "reports")
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text("\n".join(lines), encoding="utf-8")
 
