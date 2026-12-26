@@ -48,7 +48,11 @@ scope:
         from_year: 2024
         through_year: 2014
         year_order: descending
-        status: authorized_pending_implementation
+        status: batch_accepted
+        independent_validation: passed
+        accepted_on: "2026-12-27"
+        reviewed_commit: 3e58abe4ad56851e2efede9862349b02f0628617
+        pull_request: 7
         authorized_on: "2026-12-27"
         authorization:
           # このバッチのみ、実装・検証・ブランチ・commit・push・PR作成を事前承認。
@@ -68,12 +72,19 @@ scope:
     equipment_changes:
       - effective_date: "2014-08-27"
         description_ja: 観測装置の更新。2014年資料は同日から新装置による観測結果。
+        first_valid_hourly_observation:
+          source_date: "2014-08-27"
+          source_hour: 17
+          element_ids: [temperature_c, relative_humidity_percent, wind_speed_m_s, wind_direction]
+        pre_observation_aggregate_quality_flag: suspected_placeholder_pre_observation
     # リストの順序が作業順。要素IDは elements.yaml に従う。
     stations:
       - id: juo-community-center
         name_ja: 十王交流センター観測所
-        status: pilot_accepted
-        collected_years: [2025]
+        status: batch_accepted
+        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_collected_years_pending_validation: []
+        batch_held_years: []
         listed_from_year: 2008
         listed_through_year: 2025
         listed_element_periods:

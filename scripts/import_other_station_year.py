@@ -121,6 +121,40 @@ WIND_DIRECTION_CODES = {
 }
 WIND_DIRECTION_ORDER = list(WIND_DIRECTION_CODES.values())
 
+# 日の重複欄の既知の誤記（AUD-07-02）。2014〜2019年の7月降水量
+# シートで、列29の16日行に15と記録されている。これ以外の重複欄の
+# 不一致は未知の構造不一致として停止し、見逃さない。
+KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
+    (year, 7, "precipitation", 29, 16, 15) for year in range(2014, 2020)
+}
+
+# 降水量階級別日数の行ラベルと正本キー（AUD-07-01）。最下階級は
+# 「0.0mm以上」か「0.5mm以上」のどちらか一方だけが存在し、残りの
+# 1.0mm・10mm・30mm以上は必須である。欠落・重複・未知の階級行は
+# 帳票構造の不一致として停止する。
+PRECIPITATION_CLASS_LABELS = {
+    "日降水量0.0mm以上": "at_least_0mm_days",
+    "日降水量0.5mm以上": "at_least_0_5mm_days",
+    "日降水量1.0mm以上": "at_least_1mm_days",
+    "日降水量10mm以上": "at_least_10mm_days",
+    "日降水量30mm以上": "at_least_30mm_days",
+}
+PRECIPITATION_LOWEST_CLASS_LABELS = (
+    "日降水量0.0mm以上",
+    "日降水量0.5mm以上",
+)
+# 年次集計シート（年降水量）の階級別日数行。月シートと異なり
+# 最下階級の行はなく、見出し行と1mm・10mm・30mm以上の3行である。
+ANNUAL_PRECIPITATION_CLASS_LABELS = (
+    "降水量階級別日数",
+    "1mm以上",
+    "10mm以上",
+    "30mm以上",
+)
+
+SUSPECTED_PLACEHOLDER_FLAG = "suspected_placeholder_pre_observation"
+PARTIAL_PERIOD_FLAG = "aggregate_includes_pre_observation_period"
+
 
 @dataclass(frozen=True)
 class SourceCell:
@@ -321,6 +355,23 @@ def put(
             raw[path] = cell.raw_value
 
 
+def put_hourly_aggregate(
+    target: dict[str, Any],
+    flags: dict[str, str],
+    raw: dict[str, Any],
+    path_prefix: str,
+    hour: int,
+    cell: SourceCell,
+) -> None:
+    """時刻別月集計を整数キーで置き、フラグはドットパスで記録する。"""
+
+    put(target, flags, raw, f"{path_prefix}.{hour}", cell)
+    node = target
+    for key in path_prefix.split("."):
+        node = node[key]
+    node[hour] = node.pop(str(hour))
+
+
 # ==========================================
 # Workbook structure validation
 # ==========================================
@@ -394,7 +445,104 @@ def footer_row(sheet: xlrd.sheet.Sheet, label: str) -> int:
     for row in range(sheet.nrows):
         if str(sheet.cell_value(row, 0)).strip() == label:
             return row
-    raise ValueError(f"{sheet.name!r}: 月別集計の行 {label!r} が見つかりません。")
+    raise ValueError(f"{sheet.name!r}: 行 {label!r} が見つかりません")
+
+
+def validate_precipitation_class_labels(
+    present_labels: list[str],
+) -> dict[str, str]:
+    """降水量階級別日数の行が欠落なく揃っているか検証する（AUD-07-01）。
+
+    階級行が1行でも欠けると採録項目が黙って消えるため、最下階級
+    （0.0mm以上／0.5mm以上のどちらか一方）と1.0mm・10mm・30mm以上が
+    各1行だけ存在することを必須とし、未知の階級行も停止する。
+    """
+
+    class_labels = [
+        label
+        for label in present_labels
+        if label.startswith("日降水量") and label.endswith("以上")
+    ]
+    unknown = [
+        label for label in class_labels if label not in PRECIPITATION_CLASS_LABELS
+    ]
+    if unknown:
+        raise ValueError(
+            f"未知の降水量階級別日数の行があります: {unknown}。"
+            "帳票構造を確認するまで取り込みを保留します。"
+        )
+    duplicated = sorted(
+        {label for label in class_labels if class_labels.count(label) > 1}
+    )
+    if duplicated:
+        raise ValueError(
+            f"降水量階級別日数の行が重複しています: {duplicated}。"
+            "帳票構造を確認するまで取り込みを保留します。"
+        )
+    lowest = [
+        label for label in PRECIPITATION_LOWEST_CLASS_LABELS if label in class_labels
+    ]
+    if len(lowest) != 1:
+        raise ValueError(
+            "降水量階級別日数の最下階級（日降水量0.0mm以上／"
+            f"日降水量0.5mm以上）が{len(lowest)}行あります（1行が必須）。"
+            "欠落または重複を疑い、取り込みを保留します。"
+        )
+    required = [
+        "日降水量1.0mm以上",
+        "日降水量10mm以上",
+        "日降水量30mm以上",
+    ]
+    missing = [label for label in required if label not in class_labels]
+    if missing:
+        raise ValueError(
+            f"降水量階級別日数の行が欠落しています: {missing}。"
+            "取り込みを保留します。"
+        )
+    return {
+        label: PRECIPITATION_CLASS_LABELS[label]
+        for label in [*lowest, *required]
+    }
+
+
+def check_duplicate_day(
+    extraction: MonthExtraction,
+    *,
+    year: int,
+    month: int,
+    source_element: str,
+    column: int,
+    day: int,
+    duplicate: int | None,
+) -> None:
+    """日の重複欄を検証する（AUD-07-02）。
+
+    既知の誤記（2014〜2019年7月降水量・列29・16日行の15）だけを
+    注記して行位置の日付で採録し、それ以外の不一致は未知の構造
+    不一致として停止する。
+    """
+
+    if duplicate == day:
+        return
+    if duplicate is None and source_element == "precipitation":
+        # 降水量の日の重複欄は、対応する極値がない日などに空欄になる
+        # 通常形であり、不一致とは扱わない。
+        return
+    if (year, month, source_element, column, day, duplicate) in (
+        KNOWN_DUPLICATE_DAY_EXCEPTIONS
+    ):
+        extraction.notes.append(
+            f"降水量の日の重複欄（列{column}）が{day}日行で"
+            f"{duplicate}と記録されている（{year}年を含む2014〜2019年の"
+            "7月に共通する既知の誤記）。原資料の表記どおり注記し、"
+            "行位置による日付で採録した。"
+        )
+        return
+    raise ValueError(
+        f"{year}年{month}月 {source_element} の日の重複欄（列{column}）が"
+        f"{day}日行で{duplicate}と記録されています。既知の例外ではない"
+        "ため、未知の構造不一致として取り込みを保留します。"
+    )
 
 
 # ==========================================
@@ -478,10 +626,11 @@ def extract_temperature(
     put(monthly, flags, raw, "temperature.mean_c", numeric_cell(sheet.cell_value(row, 25)))
     put(monthly, flags, raw, "temperature.mean_daily_maximum_c", numeric_cell(sheet.cell_value(row, 26)))
     put(monthly, flags, raw, "temperature.mean_daily_minimum_c", numeric_cell(sheet.cell_value(row, 28)))
-    hourly_mean = {
-        hour: numeric_cell(sheet.cell_value(row, hour)).value for hour in HOURS
-    }
-    monthly.setdefault("temperature", {})["hourly_mean_c"] = hourly_mean
+    for hour in HOURS:
+        put_hourly_aggregate(
+            monthly, flags, raw, "temperature.hourly_mean_c", hour,
+            numeric_cell(sheet.cell_value(row, hour)),
+        )
     class_labels = {
         "平均気温 0℃未満": "mean_below_0c_days",
         "平均気温25℃以上": "mean_at_least_25c_days",
@@ -510,14 +659,22 @@ def extract_temperature(
         extra_day = sheet.cell_value(extreme_row + 1, 7)
         extra_time = sheet.cell_value(extreme_row + 1, 8)
         if not is_blank(extra_day) or not is_blank(extra_time):
+            occurrence: dict[str, Any] = {
+                "day": source_cell(extra_day, integer=True).value,
+                "time": time_cell(extra_time).value,
+            }
+            occurrence_flags = {}
+            for key, cell in (
+                ("day", source_cell(extra_day, integer=True)),
+                ("time", time_cell(extra_time)),
+            ):
+                if cell.flag is not None:
+                    occurrence_flags[key] = cell.flag
+            if occurrence_flags:
+                occurrence["flags"] = occurrence_flags
             monthly["temperature"]["extremes"]["minimum"][
                 "additional_occurrences"
-            ] = [
-                {
-                    "day": source_cell(extra_day, integer=True).value,
-                    "time": time_cell(extra_time).value,
-                }
-            ]
+            ] = [occurrence]
             extraction.notes.append(
                 "気温の月最低極値の行の次行に追加の発生日・時刻の記録があるため、"
                 "additional_occurrencesとして保持した。"
@@ -544,8 +701,15 @@ def extract_humidity(
     for day in range(1, days + 1):
         row = start_row + day - 1
         # 列28は日の重複欄であり、集計値ではない。日と一致することだけ確認する。
-        if integer_cell(sheet, row, 28) != day:
-            raise ValueError(f"{sheet.name!r}: 湿度の日の重複欄が{day}日と一致しません。")
+        check_duplicate_day(
+            extraction,
+            year=year,
+            month=month,
+            source_element="humidity",
+            column=28,
+            day=day,
+            duplicate=integer_cell(sheet, row, 28),
+        )
         daily: dict[str, Any] = {}
         flags: dict[str, str] = {}
         raw: dict[str, Any] = {}
@@ -574,9 +738,11 @@ def extract_humidity(
     monthly, flags, raw = extraction.monthly, extraction.monthly_flags, extraction.monthly_raw
     put(monthly, flags, raw, "humidity.mean_percent", numeric_cell(sheet.cell_value(row, 25)))
     put(monthly, flags, raw, "humidity.mean_daily_minimum_percent", numeric_cell(sheet.cell_value(row, 26)))
-    monthly.setdefault("humidity", {})["hourly_mean_percent"] = {
-        hour: numeric_cell(sheet.cell_value(row, hour)).value for hour in HOURS
-    }
+    for hour in HOURS:
+        put_hourly_aggregate(
+            monthly, flags, raw, "humidity.hourly_mean_percent", hour,
+            numeric_cell(sheet.cell_value(row, hour)),
+        )
     class_row = footer_row(sheet, "最小湿度40％未満")
     put(
         monthly, flags, raw,
@@ -622,12 +788,15 @@ def extract_precipitation(
         row = start_row + day - 1
         # 列26・29は日の重複欄であり、集計値ではない。
         for column in (26, 29):
-            value = integer_cell(sheet, row, column)
-            if value is not None and value != day:
-                raise ValueError(
-                    f"{sheet.name!r}: 降水量の日の重複欄（列{column}）が"
-                    f"{day}日と一致しません: {value}"
-                )
+            check_duplicate_day(
+                extraction,
+                year=year,
+                month=month,
+                source_element="precipitation",
+                column=column,
+                day=day,
+                duplicate=integer_cell(sheet, row, column),
+            )
         daily: dict[str, Any] = {}
         flags: dict[str, str] = {}
         raw: dict[str, Any] = {}
@@ -683,13 +852,19 @@ def extract_precipitation(
             if cell.has_raw_value:
                 raw[f"precipitation.hourly_total_mm.{hour}"] = cell.raw_value
     monthly.setdefault("precipitation", {})["hourly_total_mm"] = hourly_total
-    class_labels = {
-        "日降水量0.5mm以上": "at_least_0_5mm_days",
-        "日降水量1.0mm以上": "at_least_1mm_days",
-        "日降水量10mm以上": "at_least_10mm_days",
-        "日降水量30mm以上": "at_least_30mm_days",
-    }
+    # 2014・2015年は最下階級が「日降水量0.0mm以上」で、2016年以降の
+    # 「0.5mm以上」と意味が異なるため、別キーで区別して保持する。
+    # 階級行の欠落・重複・未知行は停止する（AUD-07-01）。
+    present_labels = [
+        str(sheet.cell_value(row, 0)).strip() for row in range(sheet.nrows)
+    ]
+    class_labels = validate_precipitation_class_labels(present_labels)
     for label, key in class_labels.items():
+        if label == "日降水量0.0mm以上":
+            extraction.notes.append(
+                "降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」"
+                "であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。"
+            )
         class_row = footer_row(sheet, label)
         put(
             monthly, flags, raw,
@@ -771,9 +946,11 @@ def extract_wind_speed(
     put(monthly, flags, raw, "wind.mean_speed_m_s", numeric_cell(sheet.cell_value(row, 25)))
     put(monthly, flags, raw, "wind.mean_daily_maximum_10_minute_speed_m_s", numeric_cell(sheet.cell_value(row, 27)))
     put(monthly, flags, raw, "wind.mean_daily_maximum_instantaneous_speed_m_s", numeric_cell(sheet.cell_value(row, 30)))
-    monthly.setdefault("wind", {})["hourly_mean_speed_m_s"] = {
-        hour: numeric_cell(sheet.cell_value(row, hour)).value for hour in HOURS
-    }
+    for hour in HOURS:
+        put_hourly_aggregate(
+            monthly, flags, raw, "wind.hourly_mean_speed_m_s", hour,
+            numeric_cell(sheet.cell_value(row, hour)),
+        )
     # 階級別日数と極値は月平均行の3〜4行下に固定配置されている。
     for offset, key in (
         (2, "maximum_10_minute_at_least_10_m_s_days"),
@@ -836,20 +1013,24 @@ def extract_wind_direction(
         row = header_row + day
         if integer_cell(sheet, row, 0) != day:
             raise ValueError(f"{sheet.name!r}: 風向頻度表の{day}日の行がありません。")
-        counts = {
-            code: source_cell(sheet.cell_value(row, 1 + offset), integer=True).value
-            for offset, code in enumerate(WIND_DIRECTION_ORDER)
-        }
-        daily: dict[str, Any] = {
-            "wind_direction": {
-                "counts": counts,
-                "total_count": source_cell(
-                    sheet.cell_value(row, 30), integer=True
-                ).value,
-            }
-        }
+        daily: dict[str, Any] = {}
         flags: dict[str, str] = {}
         raw: dict[str, Any] = {}
+        counts: dict[str, Any] = {}
+        for offset, code in enumerate(WIND_DIRECTION_ORDER):
+            cell = source_cell(sheet.cell_value(row, 1 + offset), integer=True)
+            counts[code] = cell.value
+            put(
+                daily, flags, raw,
+                f"wind_direction.counts.{code}", cell,
+            )
+        # 合計欄の空欄（閏年2月29日など）もnullだけでなく
+        # source_blankフラグで保持する（AUD-07-03）。
+        put(
+            daily, flags, raw,
+            "wind_direction.total_count",
+            source_cell(sheet.cell_value(row, 30), integer=True),
+        )
         most_frequent_cell = direction_cell(sheet.cell_value(row, 18))
         put(
             daily, flags, raw,
@@ -888,22 +1069,29 @@ def extract_wind_direction(
     total_row = header_row + 32
     rate_row = header_row + 33
     monthly = extraction.monthly
-    monthly["wind_direction"] = {
-        "counts": {
-            code: source_cell(
-                sheet.cell_value(total_row, 1 + offset), integer=True
-            ).value
-            for offset, code in enumerate(WIND_DIRECTION_ORDER)
-        },
-        "occurrence_rate_percent": {
-            code: numeric_cell(sheet.cell_value(rate_row, 1 + offset)).value
-            for offset, code in enumerate(WIND_DIRECTION_ORDER)
-        },
-        "most_frequent": direction_cell(sheet.cell_value(total_row, 18)).value,
-        "total_count": source_cell(
-            sheet.cell_value(total_row, 30), integer=True
-        ).value,
-    }
+    monthly_flags = extraction.monthly_flags
+    monthly_raw = extraction.monthly_raw
+    for offset, code in enumerate(WIND_DIRECTION_ORDER):
+        put(
+            monthly, monthly_flags, monthly_raw,
+            f"wind_direction.counts.{code}",
+            source_cell(sheet.cell_value(total_row, 1 + offset), integer=True),
+        )
+        put(
+            monthly, monthly_flags, monthly_raw,
+            f"wind_direction.occurrence_rate_percent.{code}",
+            numeric_cell(sheet.cell_value(rate_row, 1 + offset)),
+        )
+    put(
+        monthly, monthly_flags, monthly_raw,
+        "wind_direction.most_frequent",
+        direction_cell(sheet.cell_value(total_row, 18)),
+    )
+    put(
+        monthly, monthly_flags, monthly_raw,
+        "wind_direction.total_count",
+        source_cell(sheet.cell_value(total_row, 30), integer=True),
+    )
     total_label = str(sheet.cell_value(total_row, 0)).strip()
     if total_label != "合計":
         extraction.notes.append(
@@ -965,6 +1153,9 @@ def extract_month(
                 extraction.notes.append(
                     f"{extraction.element_id}の時刻別欄は全{len(positions)}セルが"
                     f"{flag}である。0と断定せずnullとして記録した。"
+                    "この要素の日別・月別集計欄に数値（7や42など）が"
+                    "残っている場合も、原資料の表記どおり保持した。"
+                    "観測値として解釈する際は注意が必要である。"
                 )
             elif len(positions) <= 20:
                 extraction.notes.append(
@@ -1030,7 +1221,20 @@ def extract_annual_sheet(
     記録する。月シート集計とは区別し、上書き・統合はしない。
     """
 
-    if str(sheet.cell_value(0, 0)).strip() != station_title_fragment:
+    # 2025年は「十王」「平均気温(℃)」の2セル、2024年以前の一部は
+    # 「十王　平均気温(℃)」と全角空白で1セルに統合されている。
+    # 題字の意味は同一のため互換差として受理し、原表記は保持する。
+    title_cell = str(sheet.cell_value(0, 0)).strip()
+    if title_cell == station_title_fragment:
+        sheet_title_ja = str(sheet.cell_value(0, 1)).strip()
+    elif title_cell.startswith(station_title_fragment) and len(
+        title_cell
+    ) > len(station_title_fragment):
+        # 全角空白区切り（2024年）・区切りなし（2019年降水量等）の統合題字。
+        sheet_title_ja = title_cell[len(station_title_fragment) :].strip(
+            " \u3000"
+        )
+    else:
         raise ValueError(
             f"{sheet.name!r}: 年次集計シートの題字の観測所名が"
             f"{station_title_fragment!r}ではありません: {sheet.cell_value(0, 0)!r}"
@@ -1057,22 +1261,20 @@ def extract_annual_sheet(
         "source_element": source_element,
         "element_id": ELEMENT_SPECS[source_element]["element_id"],
         "sheet_name": sheet.name,
-        "sheet_title_ja": str(sheet.cell_value(0, 1)).strip(),
+        "sheet_title_ja": sheet_title_ja,
         "source_location": (
             "要素別帳票の年次集計シート"
             f"（{source_element}ファイル、シート「{sheet.name}」）"
         ),
     }
 
+    if title_cell != station_title_fragment:
+        # 観測所名と要素名が1セルに統合された題字の原表記を保持する。
+        record["sheet_title_raw_ja"] = title_cell
+
     if has_annual_column:
         # 風向頻度シート：行は風向、列は月と全年。出現頻度（％）を保持する。
         record["table_type"] = "direction_frequency_percent"
-        record["aggregation_method_ja"] = (
-            "月別は時刻別風向の出現回数をその月の総数で割った百分率、"
-            "全年は月別出現率12か月分の単純平均"
-            "（月ごとの日数・総数で加重しない。再計算で全区分の一致を確認。"
-            "原資料の値をそのまま保持）"
-        )
         rows = []
         for row in range(3, sheet.nrows):
             label = sheet.cell_value(row, 0)
@@ -1089,21 +1291,69 @@ def extract_annual_sheet(
                 continue
             if label.strip() == "風向":
                 continue
-            rows.append(
-                {
-                    "direction": label.strip(),
-                    "monthly_percent": {
-                        month: annual_cell_record(sheet.cell_value(row, month))[
-                            "value"
-                        ]
-                        for month in range(1, 13)
-                    },
-                    "annual_percent": annual_cell_record(
-                        sheet.cell_value(row, 13)
-                    )["value"],
-                }
-            )
+            monthly_records = {
+                month: annual_cell_record(sheet.cell_value(row, month))
+                for month in range(1, 13)
+            }
+            annual_record = annual_cell_record(sheet.cell_value(row, 13))
+            frequency_row: dict[str, Any] = {
+                "direction": label.strip(),
+                "monthly_percent": {
+                    month: record["value"]
+                    for month, record in monthly_records.items()
+                },
+                "annual_percent": annual_record["value"],
+            }
+            monthly_flags = {
+                month: record["flag"]
+                for month, record in monthly_records.items()
+                if "flag" in record
+            }
+            if monthly_flags:
+                frequency_row["monthly_flags"] = monthly_flags
+            monthly_raw = {
+                month: record["raw_value"]
+                for month, record in monthly_records.items()
+                if "raw_value" in record
+            }
+            if monthly_raw:
+                frequency_row["monthly_raw_values"] = monthly_raw
+            if "flag" in annual_record:
+                frequency_row["annual_flag"] = annual_record["flag"]
+            if "raw_value" in annual_record:
+                frequency_row["annual_raw_value"] = annual_record["raw_value"]
+            rows.append(frequency_row)
         record["frequency_rows"] = rows
+        # 全年値が月別出現率の単純平均か再計算で確認できた場合にだけ
+        # その集計方法を明示する。2014年のように観測開始前の月に
+        # プレースホルダ値（全区分7など）が残る年は確認できない。
+        simple_mean_confirmed = all(
+            isinstance(row["annual_percent"], (int, float))
+            and all(
+                isinstance(value, (int, float))
+                for value in row["monthly_percent"].values()
+            )
+            and abs(
+                row["annual_percent"]
+                - sum(row["monthly_percent"].values()) / 12
+            )
+            <= 1e-12
+            for row in rows
+        )
+        if simple_mean_confirmed:
+            record["aggregation_method_ja"] = (
+                "月別は時刻別風向の出現回数をその月の総数で割った百分率、"
+                "全年は月別出現率12か月分の単純平均"
+                "（月ごとの日数・総数で加重しない。再計算で全区分の一致を確認。"
+                "原資料の値をそのまま保持）"
+            )
+        else:
+            record["aggregation_method_ja"] = (
+                "全年値が月別出現率12か月分の単純平均とは一致しないため、"
+                "集計方法は確認できていない。観測開始前などの月に"
+                "プレースホルダとみられる値が残っている可能性がある。"
+                "原資料の値をそのまま保持した。"
+            )
         return record
 
     # 日別値の行列（行ラベルが日）＋集計行（行ラベルが文字列）。
@@ -1181,10 +1431,103 @@ def extract_annual_sheet(
         summary_rows.append(summary)
         if label_ja is not None:
             preceding_label_ja = label_ja
+    if source_element == "precipitation":
+        # 年次集計シートの階級別日数行の欠落も検出する（AUD-07-01）。
+        labels = [row["label_ja"] for row in summary_rows]
+        missing = [
+            label
+            for label in ANNUAL_PRECIPITATION_CLASS_LABELS
+            if labels.count(label) != 1
+        ]
+        if missing:
+            raise ValueError(
+                f"{sheet.name!r}: 降水量階級別日数の行が欠落または重複"
+                f"しています: {missing}。取り込みを保留します。"
+            )
     daily_values.sort(key=lambda entry: entry["date"])
     record["daily_values"] = daily_values
     record["summary_rows"] = summary_rows
     return record
+
+
+# 要素ID -> 月別・日別集計のルートキー。
+AGGREGATE_ROOTS = {
+    "temperature_c": "temperature",
+    "relative_humidity_percent": "humidity",
+    "precipitation_mm": "precipitation",
+    "wind_speed_m_s": "wind",
+    "wind_direction": "wind_direction",
+}
+
+
+def observation_start_event(
+    station: dict[str, Any] | None, year: int
+) -> dict[str, Any] | None:
+    """観測所メタデータの観測開始イベント（対象年のもの）を返す。"""
+
+    if not station:
+        return None
+    for event in station.get("observation_history", []):
+        first = event.get("first_valid_hourly_observation") or {}
+        if str(first.get("source_date", "")).startswith(f"{year}-"):
+            return event
+    return None
+
+
+def quality_provenance(event: dict[str, Any]) -> dict[str, Any]:
+    first = event["first_valid_hourly_observation"]
+    return {
+        "equipment_change_date": event["effective_date"],
+        "first_valid_hourly_observation": {
+            "source_date": first["source_date"],
+            "source_hour": first["source_hour"],
+            "element_ids": list(first["element_ids"]),
+            "basis_ja": first["basis_ja"],
+        },
+        "pre_observation_aggregate_quality_flag": SUSPECTED_PLACEHOLDER_FLAG,
+        "partial_period_aggregate_quality_flag": PARTIAL_PERIOD_FLAG,
+        "policy_ja": (
+            "観測開始前の日別・月別・年次集計欄に残る数値（7や42など）は"
+            "原数値を変更せず保持し、quality_flagsで"
+            "suspected_placeholder_pre_observationと明示する。"
+            "観測開始月・開始日の集計は"
+            "aggregate_includes_pre_observation_periodと明示する。"
+        ),
+    }
+
+
+def dig_value(node: Any, path: str) -> Any:
+    for key in path.split("."):
+        if not isinstance(node, dict) or key not in node:
+            return None
+        node = node[key]
+    return node
+
+
+def leaf_paths(node: Any, prefix: str) -> list[str]:
+    if isinstance(node, dict):
+        paths: list[str] = []
+        for key, value in node.items():
+            paths.extend(leaf_paths(value, f"{prefix}.{key}"))
+        return paths
+    return [prefix] if node is not None else []
+
+
+def annotate_aggregate_quality(
+    container: dict[str, Any],
+    event: dict[str, Any],
+    flag: str,
+) -> None:
+    """対象要素の集計値（非null）へ品質フラグを付与する。値は変えない。"""
+
+    quality: dict[str, str] = container.setdefault("quality_flags", {})
+    for element_id in event["first_valid_hourly_observation"]["element_ids"]:
+        root = AGGREGATE_ROOTS[element_id]
+        if root in container:
+            for path in leaf_paths(container[root], root):
+                quality.setdefault(path, flag)
+    if not quality:
+        container.pop("quality_flags", None)
 
 
 def assemble_annual_document(
@@ -1217,6 +1560,65 @@ def assemble_annual_document(
     provided = {
         ELEMENT_SPECS[element]["element_id"] for element in source_paths
     }
+    event = observation_start_event(station, year)
+    if event is not None:
+        first = event["first_valid_hourly_observation"]
+        first_date = first["source_date"]
+        first_month = int(first_date[5:7])
+        affected = set(first["element_ids"])
+        for sheet in sheets:
+            if sheet["element_id"] not in affected:
+                continue
+            for entry in sheet.get("daily_values", []):
+                if entry["value"] is None:
+                    continue
+                if entry["date"] < first_date:
+                    entry["quality_flag"] = SUSPECTED_PLACEHOLDER_FLAG
+                elif entry["date"] == first_date:
+                    entry["quality_flag"] = PARTIAL_PERIOD_FLAG
+            for row in sheet.get("summary_rows", []):
+                label = row["label_ja"]
+                if label is None or label.startswith("条件"):
+                    continue
+                quality_by_month: dict[int, str] = {}
+                for month, value in row["values_by_month"].items():
+                    if value is None:
+                        continue
+                    if month < first_month:
+                        quality_by_month[month] = SUSPECTED_PLACEHOLDER_FLAG
+                    elif month == first_month:
+                        quality_by_month[month] = PARTIAL_PERIOD_FLAG
+                if quality_by_month:
+                    row["quality_flags_by_month"] = quality_by_month
+            for row in sheet.get("frequency_rows", []):
+                monthly_quality = {
+                    month: (
+                        SUSPECTED_PLACEHOLDER_FLAG
+                        if month < first_month
+                        else PARTIAL_PERIOD_FLAG
+                    )
+                    for month, value in row["monthly_percent"].items()
+                    if value is not None and month <= first_month
+                }
+                if monthly_quality:
+                    row["monthly_quality_flags"] = monthly_quality
+                if row["annual_percent"] is not None:
+                    # 全年値は観測開始前の月のプレースホルダを含むため、
+                    # 原数値のまま品質情報を付与する。
+                    row["annual_quality_flag"] = SUSPECTED_PLACEHOLDER_FLAG
+    frequency_confirmed = any(
+        "単純平均" in str(sheet.get("aggregation_method_ja", ""))
+        and "一致しない" not in str(sheet.get("aggregation_method_ja", ""))
+        for sheet in sheets
+    )
+    frequency_note = (
+        "風向別出現頻度の全年値は、月別出現率12か月分の単純平均である"
+        "（再計算で全区分の一致を確認）。月ごとの日数・総数で加重した"
+        "年間出現率とは異なるため、統合・置換しない。"
+        if frequency_confirmed
+        else "風向別出現頻度の全年値は月別出現率の単純平均とは一致せず、"
+        "集計方法を確認できていない。原資料どおり保持し、統合・置換しない。"
+    )
     return {
         "schema_version": "0.2.0",
         "dataset": {
@@ -1234,6 +1636,11 @@ def assemble_annual_document(
                 for element_id in ALL_ELEMENT_IDS
                 if element_id not in provided
             },
+            **(
+                {"quality_provenance": quality_provenance(event)}
+                if event is not None
+                else {}
+            ),
         },
         "aggregation_provenance": {
             "source": "要素別帳票の年次集計シート（月シートとは別のシート）",
@@ -1252,11 +1659,20 @@ def assemble_annual_document(
             "行見出しが空欄で月列に条件式などの値がある行は、label_jaをnullとし、"
             "原資料上の行位置（source_row、1始まり）と直前の見出し"
             "（preceding_label_ja）を添えて記録した。",
-            "風向別出現頻度の全年値は、月別出現率12か月分の単純平均である"
-            "（再計算で全区分の一致を確認）。月ごとの日数・総数で加重した"
-            "年間出現率とは異なるため、統合・置換しない。",
+            frequency_note,
             "平年値の行は原資料で値が空欄であるため、そのまま記録した。",
             "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。",
+            *(
+                [
+                    "観測開始前の集計値には原数値を変更せず"
+                    "suspected_placeholder_pre_observationの品質情報を付与した。"
+                    f"最初の有効な時刻別観測値は"
+                    f"{event['first_valid_hourly_observation']['source_date']} "
+                    f"{event['first_valid_hourly_observation']['source_hour']}時欄である。"
+                ]
+                if event is not None
+                else []
+            ),
         ],
     }
 
@@ -1294,6 +1710,7 @@ def assemble_month_document(
     year: int,
     month: int,
     extractions: list[MonthExtraction],
+    station: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     days = calendar.monthrange(year, month)[1]
     observations: list[dict[str, Any]] = []
@@ -1348,6 +1765,36 @@ def assemble_month_document(
     if monthly_raw:
         monthly_summary["raw_values"] = monthly_raw
 
+    event = observation_start_event(station, year)
+    if event is not None:
+        first = event["first_valid_hourly_observation"]
+        first_date = first["source_date"]
+        first_month = int(first_date[5:7])
+        for summary in daily_summaries:
+            if summary["date"] < first_date:
+                annotate_aggregate_quality(
+                    summary, event, SUSPECTED_PLACEHOLDER_FLAG
+                )
+            elif summary["date"] == first_date:
+                annotate_aggregate_quality(
+                    summary, event, PARTIAL_PERIOD_FLAG
+                )
+        if month < first_month:
+            annotate_aggregate_quality(
+                monthly_summary, event, SUSPECTED_PLACEHOLDER_FLAG
+            )
+        elif month == first_month:
+            annotate_aggregate_quality(
+                monthly_summary, event, PARTIAL_PERIOD_FLAG
+            )
+            # 観測開始月でもプレースホルダのまま残る既知の集計欄は、
+            # 観測所メタデータで明示されたパスだけを格上げする。
+            for path in event.get("suspected_placeholder_monthly_paths", []):
+                if dig_value(monthly_summary, path) is not None:
+                    monthly_summary.setdefault("quality_flags", {})[path] = (
+                        SUSPECTED_PLACEHOLDER_FLAG
+                    )
+
     notes = [
         "原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。",
         "空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。",
@@ -1357,6 +1804,15 @@ def assemble_month_document(
     ]
     for extraction in extractions:
         notes.extend(extraction.notes)
+    if event is not None:
+        first = event["first_valid_hourly_observation"]
+        notes.append(
+            "観測開始前の日別・月別集計欄の数値（7や42など）は原数値を"
+            "変更せず保持し、quality_flagsで"
+            "suspected_placeholder_pre_observationと明示した。"
+            f"最初の有効な時刻別観測値は{first['source_date']} "
+            f"{first['source_hour']}時欄である。"
+        )
 
     return {
         "schema_version": "0.2.0",
@@ -1380,6 +1836,11 @@ def assemble_month_document(
                 if element_id
                 not in {extraction.element_id for extraction in extractions}
             },
+            **(
+                {"quality_provenance": quality_provenance(event)}
+                if event is not None
+                else {}
+            ),
         },
         "observations": observations,
         "daily_summaries": daily_summaries,
@@ -1569,7 +2030,7 @@ def main() -> int:
             source_paths, station, arguments.year, month
         )
         document = assemble_month_document(
-            arguments.station, arguments.year, month, extractions
+            arguments.station, arguments.year, month, extractions, station
         )
         yaml_path = (
             REPOSITORY_ROOT

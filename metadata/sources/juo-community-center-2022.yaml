@@ -1,0 +1,33 @@
+schema_version: 0.2.0
+source_collection:
+  id: juo-community-center-2022
+  station_id: juo-community-center
+  year: 2022
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-27'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20230221_00000066.xls
+  sha256: d1483770de366aa9842f1bfab1ed83bdc8b2154607fa1e5baae8dfc540b43baf
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20230221_00000067.xls
+  sha256: a4665e064238f75eb313a68466f75c4b8133f2378965c0113820bfc64f38fd22
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20230221_00000068.xls
+  sha256: 4c932aae43cb5f7df313cf7cf8cebffbb66d2d0b5125ee06dc5920466edf0630
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20230221_00000069.xls
+  sha256: 0a1649974325a2e2b08db9c5bb426ed4815215e3a9d88a1f36f1666cbdd73775
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20230221_00000070.xls
+  sha256: 06dc18fc86348bbeec3703cf53aac64baa129c688169ffd105923b2286deb286
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。

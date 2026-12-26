@@ -31,3 +31,25 @@ notes:
   - 2014年8月27日に観測装置が更新されたことは公式一覧に明記されている。
     2014年資料は同日から新装置による観測結果である。
   - 観測地点や機器の移転・変更履歴は、判明した時点で期間情報として分離する。
+
+# 観測開始の来歴（AUD-07-04）。2014年は1–7月が降水量のみの記録で、
+# 8月27日の観測装置更新後、気温・湿度・風速・風向の最初の有効な
+# 時刻別観測値は同日17時欄である。観測開始前の集計欄に残る数値
+# （7や42など）は原数値を変更せず、品質フラグで明示する。
+observation_history:
+  - effective_date: "2014-08-27"
+    description_ja: 観測装置の更新。2014年資料は同日から新装置による観測結果。
+    first_valid_hourly_observation:
+      source_date: "2014-08-27"
+      source_hour: 17
+      element_ids:
+        - temperature_c
+        - relative_humidity_percent
+        - wind_speed_m_s
+        - wind_direction
+      basis_ja: >-
+        2014年8月シートで気温・湿度・風速・風向の時刻別欄に
+        最初に値が記録されているのは8月27日17時欄であり、
+        それ以前は空欄またはハイフン表記であることを原Excelで確認した。
+    suspected_placeholder_monthly_paths:
+      - wind.mean_speed_m_s
