@@ -103,6 +103,112 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def validate_unit_result(result, config, profile=None):
+    """A skip or expected failure is not a passing verification."""
+    categories = ("failures", "errors", "skipped", "expected_failures", "unexpected_successes")
+    require(type(result["total"]) is int and result["total"] > 0
+            and all(type(result[key]) is int and result[key] == 0 for key in categories)
+            and type(result["passed"]) is int and result["passed"] == result["total"], "Non-passing tests")
+    if profile:
+        require(result["total"] == profile["expected_tests"], "Test count mismatch")
+    else:
+        require(result["total"] >= config["unit"]["minimum_tests"], "Too few smoke tests")
+
+
+def parse_comparison_counts(output):
+    """Require one unambiguous pair from the target verifier's stdout."""
+    counts = re.findall(r"^照合件数:[ \t]*(\d+)[ \t]*$", output, re.M)
+    mismatches = re.findall(r"^不一致:[ \t]*(\d+)[ \t]*$", output, re.M)
+    require(len(counts) == len(mismatches) == 1, "Missing/ambiguous verifier counts")
+    return [int(counts[0]), int(mismatches[0])]
+
+
+def checked_evidence_directory(root, out):
+    out = out.resolve()
+    require(not out.is_relative_to(root.resolve()), "Evidence must be outside tested checkout")
+    return out
+
+
+def record_worktree(report, status):
+    report["worktree_clean"] = not status.strip()
+    if status.strip():
+        report["status"] = "FAIL"
+        report["dirty_worktree"] = status.strip()
+
+
+def check_evidence(out, commit, mode, workflow, config, profile=None):
+    """The workflow may claim success only for a current, complete PASS report.
+
+    This checks the explicit evidence contract, not a second implementation
+    of the scientific data verifier.
+    """
+    out = out.resolve()
+    def artifact_file(name):
+        path = checked_target_path(out, name)
+        require(path.is_file() and path.stat().st_size > 0, f"Missing evidence: {name}")
+        return path
+
+    report = json.loads(artifact_file("report.json").read_text(encoding="utf-8"))
+    meta = report["metadata"]
+    require(report["status"] == "PASS" and report["mode"] == mode
+            and report["worktree_clean"] is True, "Verification did not pass")
+    require(meta["head"] == commit and meta["local_fixtures"] is False, "Incorrect evidence target")
+    require(meta["workflow_sha256"] == sha256(workflow)
+            and meta["profile_sha256"] == sha256(CONFIG)
+            and meta["controller_sha256"] == sha256(Path(__file__)), "Evidence definition mismatch")
+    for env, key in (("GITHUB_RUN_ID", "run_id"), ("GITHUB_RUN_ATTEMPT", "run_attempt")):
+        if os.getenv(env) is not None:
+            require(meta[key] == os.environ[env], f"Stale evidence: {key}")
+    for name in ("report.md", "unittest.log", "unittest.json", "pip-freeze.log",
+                 "git-status.log", "git-diff-stat.log"):
+        artifact_file(name)
+    validate_unit_result(report["unit"], config, profile)
+    require(json.loads(artifact_file("unittest.json").read_text()) == report["unit"],
+            "Unit evidence mismatch")
+    if profile:
+        require(meta["base"] == profile["base_commit"] and meta["merge_base"] == profile["base_commit"],
+                "Evidence base mismatch")
+        require(report["verification_scope"] == "fixed reviewed target replay; not an independent reimplementation",
+                "Incorrect verification scope")
+        require(report["unit_files"] == config["unit"]["required_files"] + config["unit"]["additional_files"],
+                "Incorrect test file inventory")
+        artifact_file("target-diff-stat.log")
+        expected = {item["year"]: [item["expected_comparisons"], item["expected_mismatches"]]
+                    for item in profile["years"]}
+        comparisons = report["comparisons"]
+        require(len(comparisons) == len(expected)
+                and {item["year"]: item["actual"] for item in comparisons} == expected
+                and all(item["match"] is True for item in comparisons), "Comparison evidence mismatch")
+        source_paths = {f"build/ci-sources/{profile['station']}/{item['year']}/{element}.xls"
+                        for item in profile["years"] for element in item["elements"]}
+        sources = report["sources"]
+        require(len(sources) == len(source_paths)
+                and {item["path"] for item in sources} == source_paths
+                and all(item["match"] is True and item["expected_sha256"] == item["actual_sha256"]
+                        and re.fullmatch(r"[a-f0-9]{64}", item["actual_sha256"])
+                        for item in sources), "Source hash evidence mismatch")
+        inventory = report["invariant_files"]
+        before = json.loads(artifact_file("sha256_before.json").read_text())
+        after = json.loads(artifact_file("sha256_after.json").read_text())
+        require(len(inventory) == profile["expected_invariant_count"]
+                and set(before) == set(profile["invariant_files"])
+                and set(after) == set(before) and before == after
+                and all(re.fullmatch(r"[a-f0-9]{64}", value) for value in before.values())
+                and {item["path"]: item["before"] for item in inventory} == before
+                and {item["path"]: item["after"] for item in inventory} == after
+                and all(item["match"] is True for item in inventory), "Incomplete invariant evidence")
+        require(report["cross_station_checked_at"] == profile["cross_station_checked_at"]
+                and report["regression"]["findings"] == profile["expected_findings"]
+                and report["regression"]["dates"] == profile["expected_dates"], "Regression evidence mismatch")
+        artifact_file("cross-station.log")
+        for year in expected:
+            artifact_file(f"verify-{year}.log")
+        for year in profile["regenerate_years"]:
+            artifact_file(f"import-{year}.log")
+            artifact_file(f"web-{year}.log")
+    return True
+
+
 def unit_tests(root, out, config, report, profile=None, base=None):
     files = list(config["unit"]["required_files"])
     for name in config["unit"]["additional_files"]:
@@ -124,11 +230,7 @@ def unit_tests(root, out, config, report, profile=None, base=None):
         root, out / "unittest.log", allowed=(0, 1))
     result = json.loads(result_path.read_text())
     report["unit"] = result
-    require(result["total"] == result["passed"], "Non-passing tests")
-    if profile:
-        require(result["total"] == profile["expected_tests"], "Test count mismatch")
-    else:
-        require(result["total"] >= config["unit"]["minimum_tests"], "Too few smoke tests")
+    validate_unit_result(result, config, profile)
 
 
 def get_sources(root, profile, report, fixture_root=None):
@@ -143,6 +245,7 @@ def get_sources(root, profile, report, fixture_root=None):
         identity = manifest["source_collection"]
         require(identity["station_id"] == station and identity["year"] == year,
                 "Manifest identity mismatch")
+        validate_url(identity["landing_page"])
         files = manifest["files"]
         require(sorted(f["element"] for f in files) == sorted(spec["elements"]), "Manifest elements mismatch")
         require(len({f["url"] for f in files}) == len(files), "Duplicate URLs")
@@ -182,10 +285,7 @@ def audit_data(root, out, profile, report, fixture_root=None):
         output = run([sys.executable, "scripts/verify_other_station_year.py", "--station", station,
                       "--year", str(year), "--source-directory", str(directories[year])],
                      root, out / f"verify-{year}.log")
-        counts = re.findall(r"^照合件数:\s*(\d+)\s*$", output, re.M)
-        mismatches = re.findall(r"^不一致:\s*(\d+)\s*$", output, re.M)
-        require(len(counts) == len(mismatches) == 1, "Missing/ambiguous verifier counts")
-        pair = [int(counts[0]), int(mismatches[0])]
+        pair = parse_comparison_counts(output)
         expected = [spec["expected_comparisons"], spec["expected_mismatches"]]
         report["comparisons"].append({"year": year, "actual": pair, "expected": expected, "match": pair == expected})
         require(pair == expected and pair[1] == 0, f"Comparison mismatch: {year}")
@@ -210,8 +310,8 @@ def audit_data(root, out, profile, report, fixture_root=None):
     report["invariant_files"] = [{"path": file, "before": before[file], "after": after[file],
                                   "match": before[file] == after[file]} for file in files]
     require(before == after, "Regenerated hashes changed")
-    findings = len(read_yaml(root / "metadata/anomaly-register.yaml")["findings"])
-    dates = len(read_yaml(root / "reports/cross-station-validation.yaml")["dates"])
+    findings = len(read_yaml(checked_target_path(root, "metadata/anomaly-register.yaml"))["findings"])
+    dates = len(read_yaml(checked_target_path(root, "reports/cross-station-validation.yaml"))["dates"])
     report["regression"] = {"findings": findings, "expected_findings": profile["expected_findings"],
                             "dates": dates, "expected_dates": profile["expected_dates"],
                             "known_observations": profile["known_observations"]}
@@ -221,7 +321,7 @@ def audit_data(root, out, profile, report, fixture_root=None):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["validate-profile", "unit", "full"])
+    parser.add_argument("mode", choices=["validate-profile", "unit", "full", "check-unit-evidence", "check-full-evidence"])
     parser.add_argument("--target", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--profile", default="pr9-juo-io")
@@ -232,14 +332,20 @@ def main():
     parser.add_argument("--local-fixtures", type=Path)
     args = parser.parse_args()
     config = read_yaml(CONFIG)
-    profile = profile_for(config, args.profile, args.commit) if args.mode != "unit" else None
+    profile = profile_for(config, args.profile, args.commit) if args.mode in {"validate-profile", "full", "check-full-evidence"} else None
     if args.mode == "validate-profile":
         print(profile["target_commit"])
         return 0
-    root, out = args.target.resolve(), args.out.resolve()
-    require(not out.is_relative_to(root), "Evidence must be outside tested checkout")
+    if args.mode in {"check-unit-evidence", "check-full-evidence"}:
+        mode = args.mode.removeprefix("check-").removesuffix("-evidence")
+        check_evidence(args.out, args.commit, mode, args.workflow, config, profile)
+        print("Evidence contract satisfied")
+        return 0
+    root = args.target.resolve()
+    out = checked_evidence_directory(root, args.out)
     out.mkdir(parents=True, exist_ok=True)
-    report = {"status": "FAIL", "mode": args.mode, "started_at": datetime.now(timezone.utc).isoformat()}
+    report = {"status": "FAIL", "mode": args.mode, "started_at": datetime.now(timezone.utc).isoformat(),
+              "verification_scope": "fixed reviewed target replay; not an independent reimplementation"}
     try:
         head = git(root, "rev-parse", "HEAD")
         base = profile["base_commit"] if profile else args.base
@@ -283,10 +389,7 @@ def main():
         try:
             status = run(["git", "status", "--short", "--untracked-files=all"], root, out / "git-status.log")
             run(["git", "diff", "--stat"], root, out / "git-diff-stat.log")
-            report["worktree_clean"] = not status.strip()
-            if status.strip():
-                report["status"] = "FAIL"
-                report["dirty_worktree"] = status.strip()
+            record_worktree(report, status)
         except Exception as error:
             report["status"] = "FAIL"
             report["worktree_error"] = str(error)

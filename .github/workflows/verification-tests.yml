@@ -12,6 +12,9 @@ jobs:
   tests:
     # Only standard free public-repository runners. No draft runs.
     if: github.event.repository.visibility == 'public' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    outputs:
+      report_checked: ${{ steps.check_evidence.outputs.verified }}
+      artifact_id: ${{ steps.upload_evidence.outputs['artifact-id'] }}
     permissions:
       contents: read
     runs-on: ubuntu-24.04
@@ -37,7 +40,13 @@ jobs:
       - name: Test without downloading original workbooks
         run: |
           python scripts/ci_verify.py unit --target "$GITHUB_WORKSPACE" --commit "$CI_COMMIT" --base "$CI_BASE" --out "$RUNNER_TEMP/verification-evidence" --workflow .github/workflows/verification-tests.yml
+      - name: Confirm complete current PASS evidence
+        id: check_evidence
+        run: |
+          python scripts/ci_verify.py check-unit-evidence --commit "$CI_COMMIT" --out "$RUNNER_TEMP/verification-evidence" --workflow "$GITHUB_WORKSPACE/.github/workflows/verification-tests.yml"
+          echo "verified=true" >> "$GITHUB_OUTPUT"
       - name: Upload verification evidence only
+        id: upload_evidence
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
@@ -45,3 +54,23 @@ jobs:
           path: ${{ runner.temp }}/verification-evidence/
           retention-days: 3
           if-no-files-found: error
+  evidence-gate:
+    name: Common tests evidence gate
+    needs: tests
+    if: always() && github.event.repository.visibility == 'public'
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      VERIFY_RESULT: ${{ needs.tests.result }}
+      REPORT_CHECKED: ${{ needs.tests.outputs.report_checked }}
+      ARTIFACT_ID: ${{ needs.tests.outputs.artifact_id }}
+    steps:
+      - name: Require successful execution and uploaded verified evidence
+        shell: bash
+        run: |
+          if [[ "$VERIFY_RESULT" != success || "$REPORT_CHECKED" != true || ! "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Verification was skipped, failed, or lacks verified uploaded evidence."
+            exit 1
+          fi
+          echo "Verification evidence uploaded: $ARTIFACT_ID"
