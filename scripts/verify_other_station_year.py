@@ -33,7 +33,7 @@ DIRECTION_ORDER = list(DIRECTIONS.values())
 # 日の重複欄の既知の誤記（AUD-07-02）。取込側と独立に同じ例外だけを
 # 許容し、それ以外の不一致は検証不一致として報告する。
 KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
-    (year, 7, "precipitation", 29, 16, 15) for year in range(2014, 2020)
+    (year, 7, "precipitation", 29, 16, 15) for year in range(2013, 2020)
 }
 PRECIPITATION_CLASS_LABELS = {
     "日降水量0.0mm以上": "at_least_0mm_days",

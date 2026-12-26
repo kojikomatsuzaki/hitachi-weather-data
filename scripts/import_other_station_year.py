@@ -121,11 +121,12 @@ WIND_DIRECTION_CODES = {
 }
 WIND_DIRECTION_ORDER = list(WIND_DIRECTION_CODES.values())
 
-# 日の重複欄の既知の誤記（AUD-07-02）。2014〜2019年の7月降水量
-# シートで、列29の16日行に15と記録されている。これ以外の重複欄の
-# 不一致は未知の構造不一致として停止し、見逃さない。
+# 日の重複欄の既知の誤記（AUD-07-02）。2013〜2019年の7月降水量
+# シートで、列29の16日行に15と記録されている（2013年分は2026-12-27の
+# 試行採録で原Excelを確認して追加）。これ以外の重複欄の不一致は
+# 未知の構造不一致として停止し、見逃さない。
 KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
-    (year, 7, "precipitation", 29, 16, 15) for year in range(2014, 2020)
+    (year, 7, "precipitation", 29, 16, 15) for year in range(2013, 2020)
 }
 
 # 降水量階級別日数の行ラベルと正本キー（AUD-07-01）。最下階級は
@@ -517,9 +518,10 @@ def check_duplicate_day(
 ) -> None:
     """日の重複欄を検証する（AUD-07-02）。
 
-    既知の誤記（2014〜2019年7月降水量・列29・16日行の15）だけを
+    既知の誤記（2013〜2019年7月降水量・列29・16日行の15）だけを
     注記して行位置の日付で採録し、それ以外の不一致は未知の構造
-    不一致として停止する。
+    不一致として停止する。受入済み2014〜2019年分の注記文は
+    再生成しても変わらないよう従来表記を維持する。
     """
 
     if duplicate == day:
@@ -531,9 +533,10 @@ def check_duplicate_day(
     if (year, month, source_element, column, day, duplicate) in (
         KNOWN_DUPLICATE_DAY_EXCEPTIONS
     ):
+        common_years = "2013〜2019年" if year == 2013 else "2014〜2019年"
         extraction.notes.append(
             f"降水量の日の重複欄（列{column}）が{day}日行で"
-            f"{duplicate}と記録されている（{year}年を含む2014〜2019年の"
+            f"{duplicate}と記録されている（{year}年を含む{common_years}の"
             "7月に共通する既知の誤記）。原資料の表記どおり注記し、"
             "行位置による日付で採録した。"
         )
@@ -852,7 +855,7 @@ def extract_precipitation(
             if cell.has_raw_value:
                 raw[f"precipitation.hourly_total_mm.{hour}"] = cell.raw_value
     monthly.setdefault("precipitation", {})["hourly_total_mm"] = hourly_total
-    # 2014・2015年は最下階級が「日降水量0.0mm以上」で、2016年以降の
+    # 2013〜2015年は最下階級が「日降水量0.0mm以上」で、2016年以降の
     # 「0.5mm以上」と意味が異なるため、別キーで区別して保持する。
     # 階級行の欠落・重複・未知行は停止する（AUD-07-01）。
     present_labels = [
@@ -1530,6 +1533,79 @@ def annotate_aggregate_quality(
         container.pop("quality_flags", None)
 
 
+def annual_document_notes(
+    sheets: list[dict[str, Any]],
+    event: dict[str, Any] | None = None,
+) -> list[str]:
+    """年次集計シートの実在項目に応じた注記を作る。
+
+    降水量のみ提供される年（2013年など）に、風向頻度・平年値・
+    条件行など存在しない項目への言及を付けない。5要素が揃う
+    受入済み年の注記文は再生成しても変わらないよう従来表記を保つ。
+    """
+
+    labels = [
+        row.get("label_ja")
+        for sheet in sheets
+        for row in sheet.get("summary_rows", [])
+    ]
+    has_frequency = any(sheet.get("frequency_rows") for sheet in sheets)
+    has_unlabeled = any(label is None for label in labels)
+    has_normal_value = any(label == "平年値" for label in labels)
+    if has_frequency and has_unlabeled and has_normal_value:
+        notes = [
+            "年次集計シートの全項目（日別値、月平均・旬平均・月合計・旬合計、"
+            "極値、階級別日数、平年値・条件行、風向別出現頻度の月別・全年）を"
+            "原資料どおり記録した。空欄はnullとsource_blankで保持した。"
+        ]
+    else:
+        sheet_names = "・".join(
+            str(sheet.get("sheet_name", "")) for sheet in sheets
+        )
+        notes = [
+            f"年次集計シート（{sheet_names}）の全項目を原資料どおり"
+            "記録した。空欄はnullとsource_blankで保持した。"
+            "提供対象外要素の年次集計シートはなく、"
+            "element_availabilityへnot_available_for_periodと記録した。"
+        ]
+    if has_unlabeled:
+        notes.append(
+            "行見出しが空欄で月列に条件式などの値がある行は、label_jaをnullとし、"
+            "原資料上の行位置（source_row、1始まり）と直前の見出し"
+            "（preceding_label_ja）を添えて記録した。"
+        )
+    if has_frequency:
+        frequency_confirmed = any(
+            "単純平均" in str(sheet.get("aggregation_method_ja", ""))
+            and "一致しない" not in str(sheet.get("aggregation_method_ja", ""))
+            for sheet in sheets
+        )
+        notes.append(
+            "風向別出現頻度の全年値は、月別出現率12か月分の単純平均である"
+            "（再計算で全区分の一致を確認）。月ごとの日数・総数で加重した"
+            "年間出現率とは異なるため、統合・置換しない。"
+            if frequency_confirmed
+            else "風向別出現頻度の全年値は月別出現率の単純平均とは一致せず、"
+            "集計方法を確認できていない。原資料どおり保持し、統合・置換しない。"
+        )
+    if has_normal_value:
+        notes.append(
+            "平年値の行は原資料で値が空欄であるため、そのまま記録した。"
+        )
+    notes.append(
+        "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。"
+    )
+    if event is not None:
+        first = event["first_valid_hourly_observation"]
+        notes.append(
+            "観測開始前の集計値には原数値を変更せず"
+            "suspected_placeholder_pre_observationの品質情報を付与した。"
+            f"最初の有効な時刻別観測値は{first['source_date']} "
+            f"{first['source_hour']}時欄である。"
+        )
+    return notes
+
+
 def assemble_annual_document(
     station_id: str,
     year: int,
@@ -1606,19 +1682,20 @@ def assemble_annual_document(
                     # 全年値は観測開始前の月のプレースホルダを含むため、
                     # 原数値のまま品質情報を付与する。
                     row["annual_quality_flag"] = SUSPECTED_PLACEHOLDER_FLAG
-    frequency_confirmed = any(
-        "単純平均" in str(sheet.get("aggregation_method_ja", ""))
-        and "一致しない" not in str(sheet.get("aggregation_method_ja", ""))
-        for sheet in sheets
-    )
-    frequency_note = (
-        "風向別出現頻度の全年値は、月別出現率12か月分の単純平均である"
-        "（再計算で全区分の一致を確認）。月ごとの日数・総数で加重した"
-        "年間出現率とは異なるため、統合・置換しない。"
-        if frequency_confirmed
-        else "風向別出現頻度の全年値は月別出現率の単純平均とは一致せず、"
-        "集計方法を確認できていない。原資料どおり保持し、統合・置換しない。"
-    )
+    if "temperature_c" in provided:
+        separation_policy = (
+            "月シートの月別集計（monthly_summary）と年次集計シートの値は"
+            "集計方法が異なる場合があるため、上書き・統合せず分けて保持する。"
+            "例えば平均気温の月平均は、月シートでは時刻別気温の平均、"
+            "年次集計シートでは日平均気温の平均である（再計算で確認）。"
+        )
+    else:
+        sheet_names = "・".join(sheet["sheet_name"] for sheet in sheets)
+        separation_policy = (
+            "月シートの月別集計（monthly_summary）と年次集計シートの値は、"
+            "出典シートと集計方法を区別するため、上書き・統合せず分けて"
+            f"保持する。この年の年次集計シートは「{sheet_names}」のみである。"
+        )
     return {
         "schema_version": "0.2.0",
         "dataset": {
@@ -1644,36 +1721,10 @@ def assemble_annual_document(
         },
         "aggregation_provenance": {
             "source": "要素別帳票の年次集計シート（月シートとは別のシート）",
-            "separation_policy_ja": (
-                "月シートの月別集計（monthly_summary）と年次集計シートの値は"
-                "集計方法が異なる場合があるため、上書き・統合せず分けて保持する。"
-                "例えば平均気温の月平均は、月シートでは時刻別気温の平均、"
-                "年次集計シートでは日平均気温の平均である（再計算で確認）。"
-            ),
+            "separation_policy_ja": separation_policy,
         },
         "annual_sheets": sheets,
-        "notes": [
-            "年次集計シートの全項目（日別値、月平均・旬平均・月合計・旬合計、"
-            "極値、階級別日数、平年値・条件行、風向別出現頻度の月別・全年）を"
-            "原資料どおり記録した。空欄はnullとsource_blankで保持した。",
-            "行見出しが空欄で月列に条件式などの値がある行は、label_jaをnullとし、"
-            "原資料上の行位置（source_row、1始まり）と直前の見出し"
-            "（preceding_label_ja）を添えて記録した。",
-            frequency_note,
-            "平年値の行は原資料で値が空欄であるため、そのまま記録した。",
-            "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。",
-            *(
-                [
-                    "観測開始前の集計値には原数値を変更せず"
-                    "suspected_placeholder_pre_observationの品質情報を付与した。"
-                    f"最初の有効な時刻別観測値は"
-                    f"{event['first_valid_hourly_observation']['source_date']} "
-                    f"{event['first_valid_hourly_observation']['source_hour']}時欄である。"
-                ]
-                if event is not None
-                else []
-            ),
-        ],
+        "notes": annual_document_notes(sheets, event),
     }
 
 
