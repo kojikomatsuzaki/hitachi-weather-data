@@ -1758,6 +1758,35 @@ annual_sheets:
           10: '10'
           11: '11'
           12: '12'
+      - label_ja: null
+        source_row: 46
+        preceding_label_ja: 条件１
+        values_by_month:
+          1: <0
+          2: <0
+          3: <0
+          4: <0
+          5: <0
+          6: <0
+          7: <0
+          8: <0
+          9: <0
+          10: <0
+          11: <0
+          12: <0
+        raw_values_by_month:
+          1: <0
+          2: <0
+          3: <0
+          4: <0
+          5: <0
+          6: <0
+          7: <0
+          8: <0
+          9: <0
+          10: <0
+          11: <0
+          12: <0
       - label_ja: 条件２
         values_by_month:
           1: '1'
@@ -1785,6 +1814,35 @@ annual_sheets:
           10: '10'
           11: '11'
           12: '12'
+      - label_ja: null
+        source_row: 49
+        preceding_label_ja: 条件２
+        values_by_month:
+          1: '>=25'
+          2: '>=25'
+          3: '>=25'
+          4: '>=25'
+          5: '>=25'
+          6: '>=25'
+          7: '>=25'
+          8: '>=25'
+          9: '>=25'
+          10: '>=25'
+          11: '>=25'
+          12: '>=25'
+        raw_values_by_month:
+          1: '>=25'
+          2: '>=25'
+          3: '>=25'
+          4: '>=25'
+          5: '>=25'
+          6: '>=25'
+          7: '>=25'
+          8: '>=25'
+          9: '>=25'
+          10: '>=25'
+          11: '>=25'
+          12: '>=25'
       - label_ja: 条件３
         values_by_month:
           1: '1'
@@ -1812,6 +1870,35 @@ annual_sheets:
           10: '10'
           11: '11'
           12: '12'
+      - label_ja: null
+        source_row: 52
+        preceding_label_ja: 条件３
+        values_by_month:
+          1: '>=30'
+          2: '>=30'
+          3: '>=30'
+          4: '>=30'
+          5: '>=30'
+          6: '>=30'
+          7: '>=30'
+          8: '>=30'
+          9: '>=30'
+          10: '>=30'
+          11: '>=30'
+          12: '>=30'
+        raw_values_by_month:
+          1: '>=30'
+          2: '>=30'
+          3: '>=30'
+          4: '>=30'
+          5: '>=30'
+          6: '>=30'
+          7: '>=30'
+          8: '>=30'
+          9: '>=30'
+          10: '>=30'
+          11: '>=30'
+          12: '>=30'
   - source_element: temperature
     element_id: temperature_c
     sheet_name: 最低気温
@@ -2707,6 +2794,35 @@ annual_sheets:
           10: '10'
           11: '11'
           12: '12'
+      - label_ja: null
+        source_row: 45
+        preceding_label_ja: 条件１
+        values_by_month:
+          1: <0
+          2: <0
+          3: <0
+          4: <0
+          5: <0
+          6: <0
+          7: <0
+          8: <0
+          9: <0
+          10: <0
+          11: <0
+          12: <0
+        raw_values_by_month:
+          1: <0
+          2: <0
+          3: <0
+          4: <0
+          5: <0
+          6: <0
+          7: <0
+          8: <0
+          9: <0
+          10: <0
+          11: <0
+          12: <0
       - label_ja: 条件２
         values_by_month:
           1: '1'
@@ -2734,6 +2850,35 @@ annual_sheets:
           10: '10'
           11: '11'
           12: '12'
+      - label_ja: null
+        source_row: 48
+        preceding_label_ja: 条件２
+        values_by_month:
+          1: '>=25'
+          2: '>=25'
+          3: '>=25'
+          4: '>=25'
+          5: '>=25'
+          6: '>=25'
+          7: '>=25'
+          8: '>=25'
+          9: '>=25'
+          10: '>=25'
+          11: '>=25'
+          12: '>=25'
+        raw_values_by_month:
+          1: '>=25'
+          2: '>=25'
+          3: '>=25'
+          4: '>=25'
+          5: '>=25'
+          6: '>=25'
+          7: '>=25'
+          8: '>=25'
+          9: '>=25'
+          10: '>=25'
+          11: '>=25'
+          12: '>=25'
   - source_element: humidity
     element_id: relative_humidity_percent
     sheet_name: 平均湿度
@@ -7733,7 +7878,7 @@ annual_sheets:
     sheet_title_ja: 風向別出現頻度（％）
     source_location: 要素別帳票の年次集計シート（wind_directionファイル、シート「風向頻度」）
     table_type: direction_frequency_percent
-    aggregation_method_ja: 時刻別風向の出現回数を総数で割った百分率（月別・全年。原資料の値をそのまま保持）
+    aggregation_method_ja: 月別は時刻別風向の出現回数をその月の総数で割った百分率、全年は月別出現率12か月分の単純平均（月ごとの日数・総数で加重しない。再計算で全区分の一致を確認。原資料の値をそのまま保持）
     frequency_rows:
       - direction: N
         monthly_percent:
@@ -7992,5 +8137,7 @@ annual_sheets:
         annual_percent: 9.122825216746074
 notes:
   - 年次集計シートの全項目（日別値、月平均・旬平均・月合計・旬合計、極値、階級別日数、平年値・条件行、風向別出現頻度の月別・全年）を原資料どおり記録した。空欄はnullとsource_blankで保持した。
+  - 行見出しが空欄で月列に条件式などの値がある行は、label_jaをnullとし、原資料上の行位置（source_row、1始まり）と直前の見出し（preceding_label_ja）を添えて記録した。
+  - 風向別出現頻度の全年値は、月別出現率12か月分の単純平均である（再計算で全区分の一致を確認）。月ごとの日数・総数で加重した年間出現率とは異なるため、統合・置換しない。
   - 平年値の行は原資料で値が空欄であるため、そのまま記録した。
   - 集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。
