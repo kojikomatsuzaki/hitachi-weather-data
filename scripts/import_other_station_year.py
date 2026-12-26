@@ -1,0 +1,1294 @@
+#!/usr/bin/env python3
+"""その他の観測所の年別Excelを、観測所IDと年を指定して月別YAMLへ変換する。
+
+対象は公式「その他の観測所」一覧で公開される気温・湿度・降水量・風速・
+風向の年別帳票である。観測所固有の情報は
+metadata/stations/<station_id>.yaml、原ファイルのURLとSHA-256は
+metadata/sources/<station_id>-<year>.yaml から読む。
+
+原資料の値を解釈しすぎないことを重視する。空欄・ハイフン・欠測・
+三連アスタリスクは0とみなさず、nullと来歴フラグに分けて保存する。
+時刻別観測値（observations）、日別集計（daily_summaries）、
+月別集計（monthly_summary）は分けて保存する。帳票の題字・見出し・
+シート構成が想定と異なる場合は、取り違えを疑って処理を停止する。
+"""
+
+from __future__ import annotations
+
+import argparse
+import calendar
+import hashlib
+import math
+import statistics
+import sys
+import urllib.request
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+import xlrd
+import yaml
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+GENERATOR_PATH = "scripts/import_other_station_year.py"
+SOURCE_PERIOD_ID = "other_stations_current_workbooks"
+HOURS = list(range(1, 25))
+
+# 出典マニフェストの要素キー -> 正本YAMLの要素ID・帳票題字・日別集計の見出し。
+ELEMENT_SPECS: dict[str, dict[str, Any]] = {
+    "temperature": {
+        "element_id": "temperature_c",
+        "title_fragment": "気温",
+        "daily_headers": {25: "日平均", 26: "最高", 27: "時刻1", 28: "最低", 29: "時刻2"},
+    },
+    "humidity": {
+        "element_id": "relative_humidity_percent",
+        "title_fragment": "湿度",
+        "daily_headers": {25: "日平均", 26: "最小", 27: "時刻1", 28: "日"},
+    },
+    "precipitation": {
+        "element_id": "precipitation_mm",
+        "title_fragment": "降水量",
+        "daily_headers": {
+            25: "日合計",
+            26: "日",
+            27: "一時間",
+            28: "時刻1",
+            29: "日",
+            30: "十分間",
+            31: "時刻2",
+        },
+    },
+    "wind_speed": {
+        "element_id": "wind_speed_m_s",
+        "title_fragment": "風速",
+        "daily_headers": {
+            25: "日平均",
+            26: "最大十分間風速",
+            29: "最大瞬間風速",
+        },
+    },
+    "wind_direction": {
+        "element_id": "wind_direction",
+        "title_fragment": "風向",
+        "daily_headers": {},
+    },
+}
+
+# この形式の帳票で提供されない要素。欠測とは区別して記録する。
+NOT_PROVIDED_ELEMENTS = [
+    "station_pressure_hpa",
+    "sea_level_pressure_hpa",
+    "global_solar_radiation_mj_m2",
+    "sunshine_duration_h",
+    "dew_point_temperature_c",
+    "weather_code",
+]
+
+WIND_DIRECTION_CODES = {
+    "北": "N",
+    "北北東": "NNE",
+    "北東": "NE",
+    "東北東": "ENE",
+    "東": "E",
+    "東南東": "ESE",
+    "南東": "SE",
+    "南南東": "SSE",
+    "南": "S",
+    "南南西": "SSW",
+    "南西": "SW",
+    "西南西": "WSW",
+    "西": "W",
+    "西北西": "WNW",
+    "北西": "NW",
+    "北北西": "NNW",
+    "静穏": "CALM",
+}
+WIND_DIRECTION_ORDER = list(WIND_DIRECTION_CODES.values())
+
+
+@dataclass(frozen=True)
+class SourceCell:
+    """原Excelの1セルから得た値と、特殊表現を示すフラグ。"""
+
+    value: Any
+    flag: str | None = None
+    raw_value: Any = None
+    has_raw_value: bool = False
+
+
+@dataclass
+class MonthExtraction:
+    """1要素・1か月分の抽出結果。"""
+
+    source_element: str
+    element_id: str
+    hourly: dict[tuple[int, int], SourceCell] = field(default_factory=dict)
+    daily: list[dict[str, Any]] = field(default_factory=list)
+    daily_flags: list[dict[str, str]] = field(default_factory=list)
+    daily_raw: list[dict[str, Any]] = field(default_factory=list)
+    monthly: dict[str, Any] = field(default_factory=dict)
+    monthly_flags: dict[str, str] = field(default_factory=dict)
+    monthly_raw: dict[str, Any] = field(default_factory=dict)
+    notes: list[str] = field(default_factory=list)
+    recompute_checks: list[tuple[str, int, int]] = field(default_factory=list)
+
+
+# ==========================================
+# Source acquisition and integrity
+# ==========================================
+
+
+def sha256_digest(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source_file:
+        for block in iter(lambda: source_file.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def load_yaml(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        raise FileNotFoundError(f"必要なファイルがありません: {path}")
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def prepare_source_files(
+    manifest: dict[str, Any],
+    source_directory: Path,
+    download_missing: bool,
+) -> tuple[dict[str, Path], list[dict[str, str]]]:
+    """必要なExcelを揃え、マニフェストのSHA-256と照合する。"""
+
+    source_directory.mkdir(parents=True, exist_ok=True)
+    source_paths: dict[str, Path] = {}
+    verification_rows: list[dict[str, str]] = []
+
+    for source_entry in manifest["files"]:
+        source_element = source_entry["element"]
+        if source_element not in ELEMENT_SPECS:
+            raise ValueError(
+                f"未知の要素 {source_element!r} です。帳票構造を確認するまで"
+                "取り込みを保留します。"
+            )
+        source_path = source_directory / f"{source_element}.xls"
+        if not source_path.exists():
+            if not download_missing:
+                raise FileNotFoundError(
+                    f"Source file is missing: {source_path}. "
+                    "Use --download-missing to retrieve it from the manifest URL."
+                )
+            urllib.request.urlretrieve(source_entry["url"], source_path)
+
+        actual_digest = sha256_digest(source_path)
+        if actual_digest != source_entry["sha256"]:
+            raise ValueError(
+                f"SHA-256 mismatch for {source_path.name}: "
+                f"expected {source_entry['sha256']}, got {actual_digest}"
+            )
+        source_paths[source_element] = source_path
+        verification_rows.append(
+            {
+                "element": source_element,
+                "file": source_path.name,
+                "sha256": actual_digest,
+                "status": "verified",
+            }
+        )
+    return source_paths, verification_rows
+
+
+# ==========================================
+# Cell conversion helpers
+# ==========================================
+
+
+def is_blank(value: Any) -> bool:
+    return value is None or value == "" or (
+        isinstance(value, float) and math.isnan(value)
+    )
+
+
+def source_cell(value: Any, *, integer: bool = False) -> SourceCell:
+    """特殊表現を0へ変換せず、値とフラグへ分離する。"""
+
+    if is_blank(value):
+        return SourceCell(None, "source_blank")
+    if isinstance(value, str):
+        normalized = value.strip()
+        if normalized == "":
+            return SourceCell(None, "source_whitespace", value, True)
+        if normalized == "-":
+            return SourceCell(None, "source_dash", value, True)
+        if normalized == "***":
+            return SourceCell(None, "source_triple_asterisk", value, True)
+        if normalized == "欠測":
+            return SourceCell(None, "source_missing", value, True)
+        return SourceCell(normalized, raw_value=value, has_raw_value=True)
+    if isinstance(value, (int, float)):
+        return SourceCell(int(value) if integer else float(value))
+    raise TypeError(f"Unsupported Excel cell value: {value!r}")
+
+
+def numeric_cell(value: Any) -> SourceCell:
+    cell = source_cell(value)
+    if cell.value is None or isinstance(cell.value, (int, float)):
+        return cell
+    raw_value = cell.raw_value if cell.has_raw_value else cell.value
+    return SourceCell(None, "unrecognized_source_value", raw_value, True)
+
+
+def direction_cell(value: Any) -> SourceCell:
+    cell = source_cell(value)
+    if cell.value is None:
+        return cell
+    if cell.value not in WIND_DIRECTION_CODES:
+        raw_value = cell.raw_value if cell.has_raw_value else cell.value
+        return SourceCell(None, "unrecognized_source_value", raw_value, True)
+    return SourceCell(WIND_DIRECTION_CODES[cell.value])
+
+
+def time_cell(value: Any) -> SourceCell:
+    """極値の発生時刻。文字列は原表記のまま、数値は数値のまま保持する。"""
+
+    cell = source_cell(value)
+    if cell.value is None:
+        return cell
+    if isinstance(cell.value, str):
+        return SourceCell(cell.value)
+    # 時刻欄に数値が入っている場合は解釈せず、そのまま記録する。
+    return SourceCell(cell.value)
+
+
+def integer_cell(sheet: xlrd.sheet.Sheet, row: int, column: int) -> int | None:
+    value = sheet.cell_value(row, column)
+    if isinstance(value, (int, float)) and float(value).is_integer():
+        return int(value)
+    if isinstance(value, str) and value.strip().isdigit():
+        return int(value.strip())
+    return None
+
+
+def put(
+    target: dict[str, Any],
+    flags: dict[str, str],
+    raw: dict[str, Any],
+    path: str,
+    cell: SourceCell,
+) -> None:
+    """ドット区切りパスへ値を置き、フラグと原表記を同じパスで記録する。"""
+
+    keys = path.split(".")
+    node = target
+    for key in keys[:-1]:
+        node = node.setdefault(key, {})
+    node[keys[-1]] = cell.value
+    if cell.flag is not None:
+        flags[path] = cell.flag
+        if cell.has_raw_value:
+            raw[path] = cell.raw_value
+
+
+# ==========================================
+# Workbook structure validation
+# ==========================================
+
+
+def open_month_sheet(
+    path: Path,
+    month: int,
+    year: int,
+    source_element: str,
+    station_title_fragment: str,
+) -> tuple[xlrd.sheet.Sheet, int]:
+    """月シートを開き、題字・年月・時刻見出しを検証して日行の開始行を返す。"""
+
+    workbook = xlrd.open_workbook(path)
+    if workbook.nsheets < 12:
+        raise ValueError(
+            f"{path.name}: 月シートが12枚未満です（{workbook.nsheets}枚）。"
+            "取り込みを保留します。"
+        )
+    sheet = workbook.sheet_by_index(month - 1)
+    spec = ELEMENT_SPECS[source_element]
+
+    if str(sheet.cell_value(0, 0)).strip() != station_title_fragment:
+        raise ValueError(
+            f"{path.name} {sheet.name!r}: 題字の観測所名が"
+            f"{station_title_fragment!r}ではありません: {sheet.cell_value(0, 0)!r}"
+        )
+    if spec["title_fragment"] not in str(sheet.cell_value(0, 1)):
+        raise ValueError(
+            f"{path.name} {sheet.name!r}: 題字に要素名"
+            f"{spec['title_fragment']!r}がありません: {sheet.cell_value(0, 1)!r}"
+        )
+    title_values = [sheet.cell_value(0, column) for column in range(sheet.ncols)]
+    if float(year) not in title_values or float(month) not in title_values:
+        raise ValueError(
+            f"{path.name} {sheet.name!r}: 題字の年月が{year}年{month}月と"
+            f"一致しません: {title_values!r}"
+        )
+
+    header_row = None
+    for row in range(min(4, sheet.nrows)):
+        if [integer_cell(sheet, row, column) for column in range(1, 25)] == HOURS:
+            header_row = row
+            break
+    if header_row is None:
+        raise ValueError(
+            f"{path.name} {sheet.name!r}: 1時から24時の見出し行が見つかりません。"
+        )
+
+    for column, expected in spec["daily_headers"].items():
+        actual = str(sheet.cell_value(header_row, column)).strip()
+        if actual != expected:
+            raise ValueError(
+                f"{path.name} {sheet.name!r}: 日別集計の見出し（列{column}）が"
+                f"{expected!r}ではありません: {actual!r}"
+            )
+
+    # 風速帳票だけ見出しが2行あり、日行はその次の行から始まる。
+    start_row = header_row + 2 if source_element == "wind_speed" else header_row + 1
+    days_in_month = calendar.monthrange(year, month)[1]
+    for day in range(1, days_in_month + 1):
+        if integer_cell(sheet, start_row + day - 1, 0) != day:
+            raise ValueError(
+                f"{path.name} {sheet.name!r}: {day}日の行が想定位置にありません。"
+            )
+    return sheet, start_row
+
+
+def footer_row(sheet: xlrd.sheet.Sheet, label: str) -> int:
+    for row in range(sheet.nrows):
+        if str(sheet.cell_value(row, 0)).strip() == label:
+            return row
+    raise ValueError(f"{sheet.name!r}: 月別集計の行 {label!r} が見つかりません。")
+
+
+# ==========================================
+# Element extraction (hourly + daily + monthly)
+# ==========================================
+
+
+def extract_hourly(
+    sheet: xlrd.sheet.Sheet,
+    start_row: int,
+    year: int,
+    month: int,
+    source_element: str,
+) -> dict[tuple[int, int], SourceCell]:
+    convert = direction_cell if source_element == "wind_direction" else numeric_cell
+    cells: dict[tuple[int, int], SourceCell] = {}
+    for day in range(1, calendar.monthrange(year, month)[1] + 1):
+        row = start_row + day - 1
+        for hour in HOURS:
+            cells[(day, hour)] = convert(sheet.cell_value(row, hour))
+    return cells
+
+
+def hourly_values(
+    extraction: MonthExtraction, day: int
+) -> list[float]:
+    return [
+        extraction.hourly[(day, hour)].value
+        for hour in HOURS
+        if isinstance(extraction.hourly[(day, hour)].value, (int, float))
+    ]
+
+
+def recompute(
+    extraction: MonthExtraction,
+    label: str,
+    pairs: list[tuple[float | None, float | None]],
+) -> None:
+    """再計算値と原資料の集計値の照合結果（件数と不一致数）を記録する。"""
+
+    checked = [(calc, source) for calc, source in pairs if calc is not None and source is not None]
+    mismatches = sum(abs(calc - source) > 1e-9 for calc, source in checked)
+    extraction.recompute_checks.append((label, len(checked), mismatches))
+
+
+def extract_temperature(
+    sheet: xlrd.sheet.Sheet, start_row: int, year: int, month: int,
+    extraction: MonthExtraction,
+) -> None:
+    days = calendar.monthrange(year, month)[1]
+    for day in range(1, days + 1):
+        row = start_row + day - 1
+        daily: dict[str, Any] = {}
+        flags: dict[str, str] = {}
+        raw: dict[str, Any] = {}
+        put(daily, flags, raw, "temperature.mean_c", numeric_cell(sheet.cell_value(row, 25)))
+        put(daily, flags, raw, "temperature.maximum.value_c", numeric_cell(sheet.cell_value(row, 26)))
+        put(daily, flags, raw, "temperature.maximum.time", time_cell(sheet.cell_value(row, 27)))
+        put(daily, flags, raw, "temperature.minimum.value_c", numeric_cell(sheet.cell_value(row, 28)))
+        put(daily, flags, raw, "temperature.minimum.time", time_cell(sheet.cell_value(row, 29)))
+        extraction.daily.append(daily)
+        extraction.daily_flags.append(flags)
+        extraction.daily_raw.append(raw)
+
+    recompute(
+        extraction,
+        "気温の日平均（時刻値の平均）",
+        [
+            (
+                statistics.fmean(hourly_values(extraction, day))
+                if hourly_values(extraction, day)
+                else None,
+                extraction.daily[day - 1]["temperature"]["mean_c"],
+            )
+            for day in range(1, days + 1)
+        ],
+    )
+
+    row = footer_row(sheet, "月平均")
+    monthly, flags, raw = extraction.monthly, extraction.monthly_flags, extraction.monthly_raw
+    put(monthly, flags, raw, "temperature.mean_c", numeric_cell(sheet.cell_value(row, 25)))
+    put(monthly, flags, raw, "temperature.mean_daily_maximum_c", numeric_cell(sheet.cell_value(row, 26)))
+    put(monthly, flags, raw, "temperature.mean_daily_minimum_c", numeric_cell(sheet.cell_value(row, 28)))
+    hourly_mean = {
+        hour: numeric_cell(sheet.cell_value(row, hour)).value for hour in HOURS
+    }
+    monthly.setdefault("temperature", {})["hourly_mean_c"] = hourly_mean
+    class_labels = {
+        "平均気温 0℃未満": "mean_below_0c_days",
+        "平均気温25℃以上": "mean_at_least_25c_days",
+        "最低気温 0℃未満": "minimum_below_0c_days",
+        "最低気温25℃以上": "minimum_at_least_25c_days",
+        "最高気温 0℃未満": "maximum_below_0c_days",
+        "最高気温25℃以上": "maximum_at_least_25c_days",
+        "最高気温30℃以上": "maximum_at_least_30c_days",
+    }
+    for label, key in class_labels.items():
+        class_row = footer_row(sheet, label)
+        put(
+            monthly, flags, raw,
+            f"temperature.class_day_counts.{key}",
+            source_cell(sheet.cell_value(class_row, 3), integer=True),
+        )
+    extreme_row = footer_row(sheet, "極値") + 2
+    put(monthly, flags, raw, "temperature.extremes.maximum.value_c", numeric_cell(sheet.cell_value(extreme_row, 1)))
+    put(monthly, flags, raw, "temperature.extremes.maximum.day", source_cell(sheet.cell_value(extreme_row, 2), integer=True))
+    put(monthly, flags, raw, "temperature.extremes.maximum.time", time_cell(sheet.cell_value(extreme_row, 3)))
+    put(monthly, flags, raw, "temperature.extremes.minimum.value_c", numeric_cell(sheet.cell_value(extreme_row, 6)))
+    put(monthly, flags, raw, "temperature.extremes.minimum.day", source_cell(sheet.cell_value(extreme_row, 7), integer=True))
+    put(monthly, flags, raw, "temperature.extremes.minimum.time", time_cell(sheet.cell_value(extreme_row, 8)))
+    # 極値の次行に追加の発生日・時刻がある場合は、同値の再出現として保持する。
+    if extreme_row + 1 < sheet.nrows:
+        extra_day = sheet.cell_value(extreme_row + 1, 7)
+        extra_time = sheet.cell_value(extreme_row + 1, 8)
+        if not is_blank(extra_day) or not is_blank(extra_time):
+            monthly["temperature"]["extremes"]["minimum"][
+                "additional_occurrences"
+            ] = [
+                {
+                    "day": source_cell(extra_day, integer=True).value,
+                    "time": time_cell(extra_time).value,
+                }
+            ]
+            extraction.notes.append(
+                "気温の月最低極値の行の次行に追加の発生日・時刻の記録があるため、"
+                "additional_occurrencesとして保持した。"
+            )
+
+    pooled = [
+        cell.value
+        for cell in extraction.hourly.values()
+        if isinstance(cell.value, (int, float))
+    ]
+    recompute(
+        extraction,
+        "気温の月平均（時刻値の平均）",
+        [(statistics.fmean(pooled) if pooled else None,
+          monthly["temperature"]["mean_c"])],
+    )
+
+
+def extract_humidity(
+    sheet: xlrd.sheet.Sheet, start_row: int, year: int, month: int,
+    extraction: MonthExtraction,
+) -> None:
+    days = calendar.monthrange(year, month)[1]
+    for day in range(1, days + 1):
+        row = start_row + day - 1
+        # 列28は日の重複欄であり、集計値ではない。日と一致することだけ確認する。
+        if integer_cell(sheet, row, 28) != day:
+            raise ValueError(f"{sheet.name!r}: 湿度の日の重複欄が{day}日と一致しません。")
+        daily: dict[str, Any] = {}
+        flags: dict[str, str] = {}
+        raw: dict[str, Any] = {}
+        put(daily, flags, raw, "humidity.mean_percent", numeric_cell(sheet.cell_value(row, 25)))
+        put(daily, flags, raw, "humidity.minimum.value_percent", numeric_cell(sheet.cell_value(row, 26)))
+        put(daily, flags, raw, "humidity.minimum.time", time_cell(sheet.cell_value(row, 27)))
+        extraction.daily.append(daily)
+        extraction.daily_flags.append(flags)
+        extraction.daily_raw.append(raw)
+
+    recompute(
+        extraction,
+        "湿度の日平均（時刻値の平均）",
+        [
+            (
+                statistics.fmean(hourly_values(extraction, day))
+                if hourly_values(extraction, day)
+                else None,
+                extraction.daily[day - 1]["humidity"]["mean_percent"],
+            )
+            for day in range(1, days + 1)
+        ],
+    )
+
+    row = footer_row(sheet, "月平均")
+    monthly, flags, raw = extraction.monthly, extraction.monthly_flags, extraction.monthly_raw
+    put(monthly, flags, raw, "humidity.mean_percent", numeric_cell(sheet.cell_value(row, 25)))
+    put(monthly, flags, raw, "humidity.mean_daily_minimum_percent", numeric_cell(sheet.cell_value(row, 26)))
+    monthly.setdefault("humidity", {})["hourly_mean_percent"] = {
+        hour: numeric_cell(sheet.cell_value(row, hour)).value for hour in HOURS
+    }
+    class_row = footer_row(sheet, "最小湿度40％未満")
+    put(
+        monthly, flags, raw,
+        "humidity.class_day_counts.minimum_below_40_percent_days",
+        source_cell(sheet.cell_value(class_row, 3), integer=True),
+    )
+    extreme_row = footer_row(sheet, "極値") + 2
+    put(monthly, flags, raw, "humidity.extremes.minimum.value_percent", numeric_cell(sheet.cell_value(extreme_row, 1)))
+    put(monthly, flags, raw, "humidity.extremes.minimum.day", source_cell(sheet.cell_value(extreme_row, 2), integer=True))
+    put(monthly, flags, raw, "humidity.extremes.minimum.time", time_cell(sheet.cell_value(extreme_row, 3)))
+
+    zero_positions = [
+        f"{day}日{hour}時"
+        for (day, hour), cell in sorted(extraction.hourly.items())
+        if cell.value == 0.0
+    ]
+    if zero_positions:
+        extraction.notes.append(
+            "湿度の時刻値に0.0%の記録がある"
+            f"（{', '.join(zero_positions)}）。"
+            "欠測かどうか確定できないため、原資料どおり記録した。"
+        )
+
+    pooled = [
+        cell.value
+        for cell in extraction.hourly.values()
+        if isinstance(cell.value, (int, float))
+    ]
+    recompute(
+        extraction,
+        "湿度の月平均（時刻値の平均）",
+        [(statistics.fmean(pooled) if pooled else None,
+          monthly["humidity"]["mean_percent"])],
+    )
+
+
+def extract_precipitation(
+    sheet: xlrd.sheet.Sheet, start_row: int, year: int, month: int,
+    extraction: MonthExtraction,
+) -> None:
+    days = calendar.monthrange(year, month)[1]
+    for day in range(1, days + 1):
+        row = start_row + day - 1
+        # 列26・29は日の重複欄であり、集計値ではない。
+        for column in (26, 29):
+            value = integer_cell(sheet, row, column)
+            if value is not None and value != day:
+                raise ValueError(
+                    f"{sheet.name!r}: 降水量の日の重複欄（列{column}）が"
+                    f"{day}日と一致しません: {value}"
+                )
+        daily: dict[str, Any] = {}
+        flags: dict[str, str] = {}
+        raw: dict[str, Any] = {}
+        put(daily, flags, raw, "precipitation.total_mm", numeric_cell(sheet.cell_value(row, 25)))
+        put(daily, flags, raw, "precipitation.maximum_one_hour.value_mm", numeric_cell(sheet.cell_value(row, 27)))
+        put(daily, flags, raw, "precipitation.maximum_one_hour.time", time_cell(sheet.cell_value(row, 28)))
+        put(daily, flags, raw, "precipitation.maximum_ten_minutes.value_mm", numeric_cell(sheet.cell_value(row, 30)))
+        put(daily, flags, raw, "precipitation.maximum_ten_minutes.time", time_cell(sheet.cell_value(row, 31)))
+        extraction.daily.append(daily)
+        extraction.daily_flags.append(flags)
+        extraction.daily_raw.append(raw)
+
+    recompute(
+        extraction,
+        "降水量の日合計（時刻値の合計）",
+        [
+            (
+                sum(hourly_values(extraction, day))
+                if hourly_values(extraction, day)
+                else None,
+                extraction.daily[day - 1]["precipitation"]["total_mm"],
+            )
+            for day in range(1, days + 1)
+        ],
+    )
+    over_total = [
+        day
+        for day in range(1, days + 1)
+        if isinstance(extraction.daily[day - 1]["precipitation"]["total_mm"], (int, float))
+        and isinstance(
+            extraction.daily[day - 1]["precipitation"]["maximum_one_hour"]["value_mm"],
+            (int, float),
+        )
+        and extraction.daily[day - 1]["precipitation"]["maximum_one_hour"]["value_mm"]
+        > extraction.daily[day - 1]["precipitation"]["total_mm"] + 1e-9
+    ]
+    if over_total:
+        extraction.notes.append(
+            "降水量の最大1時間値が日合計を上回る日がある"
+            f"（{', '.join(str(day) + '日' for day in over_total)}）。"
+            "集計区間の違いかどうか確定できないため、原資料どおり記録した。"
+        )
+
+    row = footer_row(sheet, "月合計")
+    monthly, flags, raw = extraction.monthly, extraction.monthly_flags, extraction.monthly_raw
+    put(monthly, flags, raw, "precipitation.total_mm", numeric_cell(sheet.cell_value(row, 25)))
+    hourly_total: dict[int, Any] = {}
+    for hour in HOURS:
+        cell = numeric_cell(sheet.cell_value(row, hour))
+        hourly_total[hour] = cell.value
+        if cell.flag is not None:
+            flags[f"precipitation.hourly_total_mm.{hour}"] = cell.flag
+            if cell.has_raw_value:
+                raw[f"precipitation.hourly_total_mm.{hour}"] = cell.raw_value
+    monthly.setdefault("precipitation", {})["hourly_total_mm"] = hourly_total
+    class_labels = {
+        "日降水量0.5mm以上": "at_least_0_5mm_days",
+        "日降水量1.0mm以上": "at_least_1mm_days",
+        "日降水量10mm以上": "at_least_10mm_days",
+        "日降水量30mm以上": "at_least_30mm_days",
+    }
+    for label, key in class_labels.items():
+        class_row = footer_row(sheet, label)
+        put(
+            monthly, flags, raw,
+            f"precipitation.class_day_counts.{key}",
+            source_cell(sheet.cell_value(class_row, 3), integer=True),
+        )
+    extreme_row = footer_row(sheet, "日降水量1.0mm以上")
+    put(monthly, flags, raw, "precipitation.extremes.maximum_one_hour.value_mm", numeric_cell(sheet.cell_value(extreme_row, 7)))
+    put(monthly, flags, raw, "precipitation.extremes.maximum_one_hour.day", source_cell(sheet.cell_value(extreme_row, 8), integer=True))
+    put(monthly, flags, raw, "precipitation.extremes.maximum_one_hour.time", time_cell(sheet.cell_value(extreme_row, 9)))
+    put(monthly, flags, raw, "precipitation.extremes.maximum_ten_minutes.value_mm", numeric_cell(sheet.cell_value(extreme_row, 13)))
+    put(monthly, flags, raw, "precipitation.extremes.maximum_ten_minutes.day", source_cell(sheet.cell_value(extreme_row, 14), integer=True))
+    put(monthly, flags, raw, "precipitation.extremes.maximum_ten_minutes.time", time_cell(sheet.cell_value(extreme_row, 15)))
+    put(monthly, flags, raw, "precipitation.extremes.maximum_daily_total.value_mm", numeric_cell(sheet.cell_value(extreme_row, 19)))
+    put(monthly, flags, raw, "precipitation.extremes.maximum_daily_total.day", source_cell(sheet.cell_value(extreme_row, 20), integer=True))
+
+    if all(
+        d["precipitation"]["total_mm"] is None for d in extraction.daily
+    ) and monthly["precipitation"]["total_mm"] is not None:
+        extraction.notes.append(
+            "降水量の日合計は全日ハイフン表記で時刻別欄も全て空欄である一方、"
+            f"月合計欄には{monthly['precipitation']['total_mm']}と記録されている。"
+            "どちらも原資料どおり記録し、月合計を日別・時刻別へ展開していない。"
+            "月別極値の日・時刻欄の値も原資料どおり保持した。"
+        )
+
+    daily_totals = [d["precipitation"]["total_mm"] for d in extraction.daily]
+    recompute(
+        extraction,
+        "降水量の月合計（日合計の合計）",
+        [
+            (
+                sum(v for v in daily_totals if v is not None)
+                if any(v is not None for v in daily_totals)
+                else None,
+                monthly["precipitation"]["total_mm"],
+            )
+        ],
+    )
+
+
+def extract_wind_speed(
+    sheet: xlrd.sheet.Sheet, start_row: int, year: int, month: int,
+    extraction: MonthExtraction,
+) -> None:
+    days = calendar.monthrange(year, month)[1]
+    for day in range(1, days + 1):
+        row = start_row + day - 1
+        daily: dict[str, Any] = {}
+        flags: dict[str, str] = {}
+        raw: dict[str, Any] = {}
+        put(daily, flags, raw, "wind.mean_speed_m_s", numeric_cell(sheet.cell_value(row, 25)))
+        put(daily, flags, raw, "wind.maximum_10_minute.direction", direction_cell(sheet.cell_value(row, 26)))
+        put(daily, flags, raw, "wind.maximum_10_minute.speed_m_s", numeric_cell(sheet.cell_value(row, 27)))
+        put(daily, flags, raw, "wind.maximum_10_minute.time", time_cell(sheet.cell_value(row, 28)))
+        put(daily, flags, raw, "wind.maximum_instantaneous.direction", direction_cell(sheet.cell_value(row, 29)))
+        put(daily, flags, raw, "wind.maximum_instantaneous.speed_m_s", numeric_cell(sheet.cell_value(row, 30)))
+        put(daily, flags, raw, "wind.maximum_instantaneous.time", time_cell(sheet.cell_value(row, 31)))
+        extraction.daily.append(daily)
+        extraction.daily_flags.append(flags)
+        extraction.daily_raw.append(raw)
+
+    recompute(
+        extraction,
+        "風速の日平均（時刻値の平均）",
+        [
+            (
+                statistics.fmean(hourly_values(extraction, day))
+                if hourly_values(extraction, day)
+                else None,
+                extraction.daily[day - 1]["wind"]["mean_speed_m_s"],
+            )
+            for day in range(1, days + 1)
+        ],
+    )
+
+    row = footer_row(sheet, "月平均")
+    monthly, flags, raw = extraction.monthly, extraction.monthly_flags, extraction.monthly_raw
+    put(monthly, flags, raw, "wind.mean_speed_m_s", numeric_cell(sheet.cell_value(row, 25)))
+    put(monthly, flags, raw, "wind.mean_daily_maximum_10_minute_speed_m_s", numeric_cell(sheet.cell_value(row, 27)))
+    put(monthly, flags, raw, "wind.mean_daily_maximum_instantaneous_speed_m_s", numeric_cell(sheet.cell_value(row, 30)))
+    monthly.setdefault("wind", {})["hourly_mean_speed_m_s"] = {
+        hour: numeric_cell(sheet.cell_value(row, hour)).value for hour in HOURS
+    }
+    # 階級別日数と極値は月平均行の3〜4行下に固定配置されている。
+    for offset, key in (
+        (2, "maximum_10_minute_at_least_10_m_s_days"),
+        (3, "maximum_10_minute_at_least_15_m_s_days"),
+        (4, "maximum_10_minute_at_least_30_m_s_days"),
+    ):
+        put(
+            monthly, flags, raw,
+            f"wind.class_day_counts.{key}",
+            source_cell(sheet.cell_value(row + offset, 10), integer=True),
+        )
+    extreme_row = row + 3
+    put(monthly, flags, raw, "wind.extremes.maximum_10_minute.speed_m_s", numeric_cell(sheet.cell_value(extreme_row, 13)))
+    put(monthly, flags, raw, "wind.extremes.maximum_10_minute.direction", direction_cell(sheet.cell_value(extreme_row, 14)))
+    put(monthly, flags, raw, "wind.extremes.maximum_10_minute.day", source_cell(sheet.cell_value(extreme_row, 15), integer=True))
+    put(monthly, flags, raw, "wind.extremes.maximum_10_minute.time", time_cell(sheet.cell_value(extreme_row, 16)))
+    put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.speed_m_s", numeric_cell(sheet.cell_value(extreme_row, 19)))
+    put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.direction", direction_cell(sheet.cell_value(extreme_row, 20)))
+    put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.day", source_cell(sheet.cell_value(extreme_row, 21), integer=True))
+    put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.time", time_cell(sheet.cell_value(extreme_row, 22)))
+
+    pooled = [
+        cell.value
+        for cell in extraction.hourly.values()
+        if isinstance(cell.value, (int, float))
+    ]
+    recompute(
+        extraction,
+        "風速の月平均（時刻値の平均）",
+        [(statistics.fmean(pooled) if pooled else None,
+          monthly["wind"]["mean_speed_m_s"])],
+    )
+
+
+def extract_wind_direction(
+    sheet: xlrd.sheet.Sheet, start_row: int, year: int, month: int,
+    extraction: MonthExtraction,
+) -> None:
+    days = calendar.monthrange(year, month)[1]
+    # 月シート下部の風向別出現頻度表。見出し行を探して位置を確定する。
+    header_row = None
+    for row in range(sheet.nrows):
+        if str(sheet.cell_value(row, 18)).strip() == "最多風向" and str(
+            sheet.cell_value(row, 1)
+        ).strip() == "北":
+            header_row = row
+            break
+    if header_row is None:
+        raise ValueError(f"{sheet.name!r}: 風向別出現頻度表が見つかりません。")
+    for offset, japanese in enumerate(WIND_DIRECTION_CODES):
+        actual = str(sheet.cell_value(header_row, 1 + offset)).strip()
+        if actual != japanese:
+            raise ValueError(
+                f"{sheet.name!r}: 風向別出現頻度表の見出しが想定と異なります: {actual!r}"
+            )
+
+    mismatched_days = 0
+    differing_days: list[int] = []
+    for day in range(1, days + 1):
+        row = header_row + day
+        if integer_cell(sheet, row, 0) != day:
+            raise ValueError(f"{sheet.name!r}: 風向頻度表の{day}日の行がありません。")
+        counts = {
+            code: source_cell(sheet.cell_value(row, 1 + offset), integer=True).value
+            for offset, code in enumerate(WIND_DIRECTION_ORDER)
+        }
+        daily: dict[str, Any] = {
+            "wind_direction": {
+                "counts": counts,
+                "total_count": source_cell(
+                    sheet.cell_value(row, 30), integer=True
+                ).value,
+            }
+        }
+        flags: dict[str, str] = {}
+        raw: dict[str, Any] = {}
+        most_frequent_cell = direction_cell(sheet.cell_value(row, 18))
+        put(
+            daily, flags, raw,
+            "wind_direction.most_frequent", most_frequent_cell,
+        )
+        # 出現回数の最大（静穏を含む、同数は表の順で先のもの）と
+        # 最多風向欄が異なる日を記録する。どちらも変更しない。
+        top_count = max(counts.values())
+        first_argmax = next(
+            code for code in WIND_DIRECTION_ORDER if counts[code] == top_count
+        )
+        if most_frequent_cell.value != first_argmax:
+            differing_days.append(day)
+        extraction.daily.append(daily)
+        extraction.daily_flags.append(flags)
+        extraction.daily_raw.append(raw)
+
+        expected: dict[str, int] = {}
+        for hour in HOURS:
+            value = extraction.hourly[(day, hour)].value
+            if value is not None:
+                expected[value] = expected.get(value, 0) + 1
+        if counts != {code: expected.get(code, 0) for code in WIND_DIRECTION_ORDER}:
+            mismatched_days += 1
+    extraction.recompute_checks.append(
+        ("風向の日別出現回数（時刻値からの集計）", days, mismatched_days)
+    )
+    if differing_days:
+        extraction.notes.append(
+            "風向別出現頻度表の最多風向欄が、出現回数の最大"
+            "（静穏を含む、同数は表の順で先のもの）と異なる日がある"
+            f"（{', '.join(str(day) + '日' for day in differing_days)}）。"
+            "最多風向は原資料の欄どおり記録した。"
+        )
+
+    total_row = header_row + 32
+    rate_row = header_row + 33
+    monthly = extraction.monthly
+    monthly["wind_direction"] = {
+        "counts": {
+            code: source_cell(
+                sheet.cell_value(total_row, 1 + offset), integer=True
+            ).value
+            for offset, code in enumerate(WIND_DIRECTION_ORDER)
+        },
+        "occurrence_rate_percent": {
+            code: numeric_cell(sheet.cell_value(rate_row, 1 + offset)).value
+            for offset, code in enumerate(WIND_DIRECTION_ORDER)
+        },
+        "most_frequent": direction_cell(sheet.cell_value(total_row, 18)).value,
+        "total_count": source_cell(
+            sheet.cell_value(total_row, 30), integer=True
+        ).value,
+    }
+    total_label = str(sheet.cell_value(total_row, 0)).strip()
+    if total_label != "合計":
+        extraction.notes.append(
+            f"風向別出現頻度表の合計行の見出しは原資料で{total_label!r}と"
+            "記録されている。数値はそのまま記録した。"
+        )
+    # 最多風向の同数がある場合は注記する（原資料の最多風向はそのまま記録）。
+    counts = monthly["wind_direction"]["counts"]
+    top = max(counts.values())
+    tied = [code for code, count in counts.items() if count == top]
+    if len(tied) > 1:
+        extraction.notes.append(
+            "風向の月間出現回数の最多が同数である"
+            f"（{', '.join(tied)}が各{top}回）。"
+            "最多風向は原資料の表記どおり記録した。"
+        )
+
+
+EXTRACTORS = {
+    "temperature": extract_temperature,
+    "humidity": extract_humidity,
+    "precipitation": extract_precipitation,
+    "wind_speed": extract_wind_speed,
+    "wind_direction": extract_wind_direction,
+}
+
+
+def extract_month(
+    source_paths: dict[str, Path],
+    station: dict[str, Any],
+    year: int,
+    month: int,
+) -> list[MonthExtraction]:
+    extractions: list[MonthExtraction] = []
+    for source_element in ELEMENT_SPECS:
+        if source_element not in source_paths:
+            continue
+        sheet, start_row = open_month_sheet(
+            source_paths[source_element],
+            month,
+            year,
+            source_element,
+            station["source"]["workbook_title_fragment_ja"],
+        )
+        extraction = MonthExtraction(
+            source_element=source_element,
+            element_id=ELEMENT_SPECS[source_element]["element_id"],
+        )
+        extraction.hourly = extract_hourly(
+            sheet, start_row, year, month, source_element
+        )
+        EXTRACTORS[source_element](sheet, start_row, year, month, extraction)
+        flag_positions: dict[str, list[str]] = {}
+        for (day, hour), cell in sorted(extraction.hourly.items()):
+            if cell.flag is not None:
+                flag_positions.setdefault(cell.flag, []).append(f"{day}日{hour}時")
+        for flag, positions in sorted(flag_positions.items()):
+            if len(positions) == len(extraction.hourly):
+                extraction.notes.append(
+                    f"{extraction.element_id}の時刻別欄は全{len(positions)}セルが"
+                    f"{flag}である。0と断定せずnullとして記録した。"
+                )
+            elif len(positions) <= 20:
+                extraction.notes.append(
+                    f"{extraction.element_id}の時刻別欄に{flag}が"
+                    f"{len(positions)}セルある（{', '.join(positions)}）。"
+                    "nullとして記録した。"
+                )
+            else:
+                extraction.notes.append(
+                    f"{extraction.element_id}の時刻別欄に{flag}が"
+                    f"{len(positions)}セルある。nullとして記録した。"
+                )
+        extractions.append(extraction)
+    return extractions
+
+
+# ==========================================
+# Canonical YAML assembly
+# ==========================================
+
+
+class FlowSequence(list):
+    """短い定義用配列をYAMLの1行表記にする。"""
+
+
+class QuotedDateStringDumper(yaml.SafeDumper):
+    def increase_indent(self, flow: bool = False, indentless: bool = False) -> None:
+        return super().increase_indent(flow, False)
+
+
+def represent_string(dumper: yaml.SafeDumper, value: str) -> yaml.Node:
+    style = '"' if len(value) == 10 and value[4] == "-" and value[7] == "-" else None
+    return dumper.represent_scalar("tag:yaml.org,2002:str", value, style=style)
+
+
+QuotedDateStringDumper.add_representer(str, represent_string)
+QuotedDateStringDumper.add_representer(
+    FlowSequence,
+    lambda dumper, value: dumper.represent_sequence(
+        "tag:yaml.org,2002:seq", value, flow_style=True
+    ),
+)
+
+
+def assemble_month_document(
+    station_id: str,
+    year: int,
+    month: int,
+    extractions: list[MonthExtraction],
+) -> dict[str, Any]:
+    days = calendar.monthrange(year, month)[1]
+    observations: list[dict[str, Any]] = []
+    for day in range(1, days + 1):
+        source_date = date(year, month, day).isoformat()
+        for hour in HOURS:
+            values: dict[str, Any] = {}
+            flags: dict[str, str] = {}
+            raw_values: dict[str, Any] = {}
+            for extraction in extractions:
+                cell = extraction.hourly[(day, hour)]
+                values[extraction.element_id] = cell.value
+                if cell.flag is not None:
+                    flags[extraction.element_id] = cell.flag
+                    if cell.has_raw_value:
+                        raw_values[extraction.element_id] = cell.raw_value
+            observation: dict[str, Any] = {
+                "source_date": source_date,
+                "source_hour": hour,
+                "values": values,
+            }
+            if flags:
+                observation["flags"] = flags
+            if raw_values:
+                observation["raw_values"] = raw_values
+            observations.append(observation)
+
+    daily_summaries: list[dict[str, Any]] = []
+    for day in range(1, days + 1):
+        summary: dict[str, Any] = {"date": date(year, month, day).isoformat()}
+        flags: dict[str, str] = {}
+        raw_values: dict[str, Any] = {}
+        for extraction in extractions:
+            summary.update(extraction.daily[day - 1])
+            flags.update(extraction.daily_flags[day - 1])
+            raw_values.update(extraction.daily_raw[day - 1])
+        if flags:
+            summary["flags"] = flags
+        if raw_values:
+            summary["raw_values"] = raw_values
+        daily_summaries.append(summary)
+
+    monthly_summary: dict[str, Any] = {}
+    monthly_flags: dict[str, str] = {}
+    monthly_raw: dict[str, Any] = {}
+    for extraction in extractions:
+        monthly_summary.update(extraction.monthly)
+        monthly_flags.update(extraction.monthly_flags)
+        monthly_raw.update(extraction.monthly_raw)
+    if monthly_flags:
+        monthly_summary["flags"] = monthly_flags
+    if monthly_raw:
+        monthly_summary["raw_values"] = monthly_raw
+
+    notes = [
+        "原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。",
+        "空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。",
+        "時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。",
+        "この観測所・年の公式公開ファイルにない要素は、欠測と区別して"
+        "element_availabilityへnot_available_for_periodと記録する。",
+    ]
+    for extraction in extractions:
+        notes.extend(extraction.notes)
+
+    return {
+        "schema_version": "0.2.0",
+        "dataset": {
+            "station_id": station_id,
+            "year": year,
+            "month": month,
+            "timezone": "Asia/Tokyo",
+            "source_period_id": SOURCE_PERIOD_ID,
+            "source_manifest": (
+                f"../../../metadata/sources/{station_id}-{year}.yaml"
+            ),
+            "generator": GENERATOR_PATH,
+            "observation_schedules": {
+                extraction.element_id: FlowSequence(HOURS)
+                for extraction in extractions
+            },
+            "element_availability": {
+                element_id: {"status": "not_available_for_period"}
+                for element_id in NOT_PROVIDED_ELEMENTS
+            },
+        },
+        "observations": observations,
+        "daily_summaries": daily_summaries,
+        "monthly_summary": monthly_summary,
+        "notes": notes,
+    }
+
+
+def write_yaml(path: Path, document: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        yaml.dump(
+            document,
+            Dumper=QuotedDateStringDumper,
+            allow_unicode=True,
+            sort_keys=False,
+            width=100,
+        ),
+        encoding="utf-8",
+    )
+
+
+def validate_round_trip(path: Path, expected: dict[str, Any]) -> None:
+    parsed = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if parsed != expected:
+        raise ValueError("Generated YAML did not survive a YAML round trip unchanged")
+
+
+# ==========================================
+# Validation report
+# ==========================================
+
+
+def write_validation_report(
+    report_path: Path,
+    station: dict[str, Any],
+    year: int,
+    month: int,
+    yaml_path: Path,
+    extractions: list[MonthExtraction],
+    source_verification_rows: list[dict[str, str]],
+) -> None:
+    days = calendar.monthrange(year, month)[1]
+    lines = [
+        f"# {station['station']['name_ja']} {year}年{month}月データ検証報告",
+        "",
+        "## 検証結果",
+        "",
+        "- 判定：合格（未知の原表記・特異値は推測せず保持）",
+        f"- 生成ファイル：`{yaml_path.relative_to(REPOSITORY_ROOT)}`",
+        f"- 日数：{days}",
+        f"- 時間観測レコード数：{days * 24}",
+        f"- 日別集計数：{days}",
+        "- YAML再読込：成功（生成直前のデータ構造と一致）",
+        f"- 原ExcelのSHA-256：{len(source_verification_rows)}ファイルすべて一致",
+        "",
+        "## 観測要素別の時刻別セル件数",
+        "",
+        "| 観測要素 | 原資料上のセル数 | 値あり | null | フラグ |",
+        "|---|---:|---:|---:|---|",
+    ]
+    for extraction in extractions:
+        non_null = sum(
+            cell.value is not None for cell in extraction.hourly.values()
+        )
+        flag_counts: dict[str, int] = {}
+        for cell in extraction.hourly.values():
+            if cell.flag is not None:
+                flag_counts[cell.flag] = flag_counts.get(cell.flag, 0) + 1
+        flags_text = ", ".join(
+            f"`{flag}`: {count}" for flag, count in sorted(flag_counts.items())
+        ) or "—"
+        lines.append(
+            f"| `{extraction.element_id}` | {len(extraction.hourly)} | "
+            f"{non_null} | {len(extraction.hourly) - non_null} | {flags_text} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## 日別・月別集計の再計算照合",
+            "",
+            "原資料の集計値を時刻値・日別集計から再計算し、許容誤差1e-9で照合した。"
+            "不一致がある場合は原資料の値を変更せず、ここに記録する。",
+            "",
+            "| 照合項目 | 照合件数 | 不一致 |",
+            "|---|---:|---:|",
+        ]
+    )
+    for extraction in extractions:
+        for label, checked, mismatches in extraction.recompute_checks:
+            lines.append(f"| {label} | {checked} | {mismatches} |")
+
+    lines.extend(
+        [
+            "",
+            "## 原Excelの整合性確認",
+            "",
+            "| 要素 | ファイル | SHA-256 | 判定 |",
+            "|---|---|---|---|",
+        ]
+    )
+    for row in source_verification_rows:
+        lines.append(
+            f"| `{row['element']}` | `{row['file']}` | "
+            f"`{row['sha256']}` | {row['status']} |"
+        )
+
+    notes = [note for extraction in extractions for note in extraction.notes]
+    if notes:
+        lines.extend(["", "## 特記事項", ""])
+        lines.extend(f"- {note}" for note in notes)
+
+    lines.extend(
+        [
+            "",
+            "## 現段階での保留事項",
+            "",
+            "- 1時から24時の各値が示す観測・集計区間は、原資料の表記を維持した。",
+            "- 空欄は0と断定せず、`null`と`source_blank`で保存した。",
+            "- 要素別帳票の集計シート（年間の日別集計表など）は、月シートの"
+            "日別・月別集計と重複するため正本へは採録していない。",
+            "",
+        ]
+    )
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text("\n".join(lines), encoding="utf-8")
+
+
+# ==========================================
+# Command-line interface
+# ==========================================
+
+
+def parse_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="その他の観測所の年別Excelを月別YAMLへ変換する。"
+    )
+    parser.add_argument("--station", required=True, help="観測所ID")
+    parser.add_argument("--year", type=int, required=True)
+    parser.add_argument(
+        "--month", type=int, choices=range(1, 13),
+        help="省略時は1月から12月まで生成する。",
+    )
+    parser.add_argument("--source-directory", type=Path)
+    parser.add_argument(
+        "--download-missing",
+        action="store_true",
+        help="不足するExcelをsource manifestのURLから取得する。",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    arguments = parse_arguments()
+    station = load_yaml(
+        REPOSITORY_ROOT / "metadata" / "stations" / f"{arguments.station}.yaml"
+    )
+    if station["station"]["id"] != arguments.station:
+        raise ValueError("観測所メタデータのIDが一致しません。")
+    manifest = load_yaml(
+        REPOSITORY_ROOT
+        / "metadata"
+        / "sources"
+        / f"{arguments.station}-{arguments.year}.yaml"
+    )
+    collection = manifest["source_collection"]
+    if (
+        collection["station_id"] != arguments.station
+        or collection["year"] != arguments.year
+    ):
+        raise ValueError("出典マニフェストの観測所・年が一致しません。")
+
+    source_directory = arguments.source_directory or (
+        REPOSITORY_ROOT
+        / "build"
+        / f"source-{arguments.station}-{arguments.year}"
+    )
+    source_paths, verification_rows = prepare_source_files(
+        manifest, source_directory, arguments.download_missing
+    )
+
+    months = [arguments.month] if arguments.month else list(range(1, 13))
+    for month in months:
+        extractions = extract_month(
+            source_paths, station, arguments.year, month
+        )
+        document = assemble_month_document(
+            arguments.station, arguments.year, month, extractions
+        )
+        yaml_path = (
+            REPOSITORY_ROOT
+            / "data"
+            / arguments.station
+            / str(arguments.year)
+            / f"{month:02d}.yaml"
+        )
+        report_path = (
+            REPOSITORY_ROOT
+            / "reports"
+            / f"validation-{arguments.station}-{arguments.year}-{month:02d}.md"
+        )
+        write_yaml(yaml_path, document)
+        validate_round_trip(yaml_path, document)
+        write_validation_report(
+            report_path,
+            station,
+            arguments.year,
+            month,
+            yaml_path,
+            extractions,
+            verification_rows,
+        )
+        print(f"Generated: {yaml_path.relative_to(REPOSITORY_ROOT)}")
+        print(f"Validated: {report_path.relative_to(REPOSITORY_ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except (FileNotFoundError, TypeError, ValueError, xlrd.XLRDError) as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        raise SystemExit(1)

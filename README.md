@@ -12,6 +12,10 @@
 
 日立市役所観測所について、1953年から公式サイトの最新公開年までを順次整備します。
 
+十王交流センター観測所（観測所ID：`juo-community-center`）については、
+試行対象として2025年1月–12月を採録しました（気温、湿度、降水量、風速、風向）。
+独立検収が終わるまでは試行採録として扱い、他年・他観測所への展開は行いません。
+
 ## 他の観測所への展開
 
 日立市役所観測所の2018年分は原資料の確認待ちとして継続管理し、それと並行して、
@@ -20,7 +24,7 @@
 [収録範囲・計画の正本YAML](metadata/collection-status.yaml)で管理します。
 
 まず十王交流センター観測所の2025年分を試行対象とし、取込・正本YAML・検証・派生データ生成の
-一連の処理を確認します。確認後、同観測所の2024年分から年単位で遡り、
+一連の処理を実施しました。独立検収と受入の確認後、同観測所の2024年分から年単位で遡り、
 対象資料の採録と検収を終えたら一覧の次の観測所へ進みます。
 観測所ごとに異なる公開要素・帳票・観測時刻・集計値を実物で確認し、
 市役所観測所の仕様を無条件に適用しません。
@@ -138,6 +142,23 @@ python scripts/import_hitachi_city_hall_year.py --year 2025 --month 1 --download
 
 - `data/hitachi-city-hall/2025/01.yaml`
 - `reports/validation-2025-01.md`
+
+十王交流センター観測所2025年分は、観測所IDと年を指定できる共通処理で生成します。
+時刻別観測値に加え、原資料の日別集計と月別集計も区別して採録します。
+2025年2月の降水量は時刻別欄が全て空欄で日合計がハイフン表記である一方、
+月合計欄には0.0と記録されています。いずれも原資料どおり記録し、
+月合計を日別・時刻別へ展開していません。
+
+```console
+python scripts/discover_other_station_sources.py --station juo-community-center --year 2025
+python scripts/import_other_station_year.py --station juo-community-center --year 2025 --download-missing
+python scripts/verify_other_station_year.py --station juo-community-center --year 2025 --download-missing
+python scripts/generate_web_data.py --station juo-community-center --year 2025
+```
+
+- `data/juo-community-center/2025/01.yaml`–`12.yaml`
+- `reports/validation-juo-community-center-2025-01.md`–`validation-juo-community-center-2025-12.md`
+- `docs/data/juo-community-center/2025/`（表示用JSON。市役所用の既存URLとindexは不変）
 
 1953年は、観測要素ごとのZIPに含まれる年別Excelから月ごとに生成します。
 風速・風向は5月以降1時から24時までの毎時記録です。2月は風速の9時欄が空欄で
