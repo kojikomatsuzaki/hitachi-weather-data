@@ -97,3 +97,18 @@
   - `metadata/stations/hokubu.yaml` および `metadata/collection-status.yaml` では `continuity_status: unverified_pending_2026_annual_publication` として管理し、移転前後を推測で連結しない方針とした。
 - **2024年以前の遡及採録**: 今回の試行受入完了後に改めて承認・着手する。
 - **2007年以前の一括アーカイブ（`sonota1.htm`）**: 未検証。
+
+## 8. 独立検収指摘（AUD-HOKUBU-01〜04）への対応記録
+
+2026-12-27 の独立検収報告（さやか）で指摘された4件について、採録済みデータ本体（`data/hokubu/2025/*`・`docs/data/hokubu/*`・`metadata/*`・月別検証報告）のSHA-256を一切変更せず、以下の通り修正・証跡補完を実施した。
+
+- **AUD-HOKUBU-01（HTTPレスポンス完全性保証の厳格化）**
+  - `scripts/other_station_safety.py` にて、最終応答を HTTP `200 OK` に限定（`206 Partial Content` 等の非200応答を拒否）、`Content-Range` ヘッダを拒否、`Transfer-Encoding` と `Content-Length` の併存や複合/未対応 `Transfer-Encoding`（例: `gzip, chunked`）を拒否し、単一 `chunked` 宣言時も `http.client.HTTPResponse.chunked is True` の整合を検証するよう修正（コミット `39adf78`）。
+  - `tests/test_other_station_safety.py` に、メモリ上の生HTTPレスポンスを標準 `http.client.HTTPResponse` で解析する実フレーミング回帰テストを追加。
+- **AUD-HOKUBU-02（証跡パッケージと対象コミットの一致保証）**
+  - `scripts/package_audit_evidence.py` を修正し、`changed-files.zip`・`SHA256SUMS.txt`・`repo-evidence/*`・集約Markdown内のリポジトリ由来文書をすべて作業ツリーではなく対象確定コミット（`head_sha`）のGitオブジェクト（`git cat-file`）から直接生成するよう変更。作業ツリーがdirtyな状態の実行をデフォルトで拒否し、コミット由来証跡と明示指定されたローカル実行補助ログを明確に分離した（コミット `7ee4108`）。
+- **AUD-HOKUBU-03（全コミット差分・Gitモード・禁止ファイル・ログ機密点検）**
+  - `base..head` の最終差分だけでなく、範囲内の全コミット差分を `git diff-tree -z`（NUL区切り）で全件走査し、追加・削除・改名の両側パスおよびGitモード（通常ファイル `100644`/`100755` および削除 `000000` のみ許可。シンボリックリンク `120000` 等は拒否）を検査するよう修正。ローカルログは `--log` による明示指定のみとし、機密情報パターンの自動点検を追加した（コミット `7ee4108`）。
+- **AUD-HOKUBU-04（原Excelサイズ報告不一致の原因確認とヘッダ生ログ補完）**
+  - 事前調査メモに記載した湿度 `370,176 B`・降水量 `246,784 B` は、実ファイル（湿度 `370,688 B`／Apache `ETag: "5a800-..."`、降水量 `246,272 B`／Apache `ETag: "3c200-..."`）に対してちょうど512Bずれた**事前報告時の転記誤り**であったことを確認した。
+  - `curl`（`--proto =https --proto-redir =https --max-filesize 67108864`）による再照合を実施し、全5件について公式HTTPSの最終URL一致（リダイレクト0回）・HTTP 200・`Content-Range` 不在・`Content-Length`＝実バイト数＝`ETag` 16進サイズ・64 MiB上限内・マニフェスト記載SHA-256との完全一致・生HTTPレスポンスヘッダを `10_aud_hokubu_04_http_headers_and_sha256.log` に記録し、監査証跡パッケージへ同梱した。
