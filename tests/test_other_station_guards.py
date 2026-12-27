@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import importlib.util
+import hashlib
 import sys
 import tempfile
 import unittest
@@ -30,6 +31,7 @@ def load_module(name: str):
 
 discover = load_module("discover_other_station_sources")
 importer = load_module("import_other_station_year")
+verifier = load_module("verify_other_station_year")
 
 STATION = {
     "station": {"id": "test-station", "name_ja": "試験観測所"},
@@ -426,6 +428,27 @@ class DuplicateDayExceptionTest(unittest.TestCase):
         )
         self.assertEqual(extraction.notes, [])
 
+    def test_versioned_duplicate_day_keeps_both_cells(self) -> None:
+        # 原セルが一致する場合に限り、承認済みの出典版の疑義を保持する。
+        from unittest.mock import Mock
+        sheet = Mock()
+        sheet.name = "７月"
+        sheet.cell_value.side_effect = lambda row, col: {0: 16.0, 29: 15.0}[col]
+        finding = {"source_date": "2012-07-16", "source_sheet": "７月",
+                   "source_cell": "AD19", "primary_day_cell": "A19",
+                   "primary_day_raw": 16.0, "duplicate_day_raw": 15.0}
+        extraction = self.extraction()
+        extraction.approved_structure_findings = [finding]
+        arguments = dict(year=2012, month=7, source_element="precipitation",
+                         column=29, day=16, duplicate=15, source_sheet=sheet)
+        importer.check_duplicate_day(extraction, **arguments, source_row=18)
+        self.assertEqual(extraction.source_structure_findings, [finding])
+        with self.assertRaises(ValueError):
+            importer.check_duplicate_day(extraction, **arguments, source_row=19)
+        sheet.name = "7月"
+        with self.assertRaises(ValueError):
+            importer.check_duplicate_day(extraction, **arguments, source_row=18)
+
     def test_unknown_mismatch_rejected(self) -> None:
         cases = [
             # 既知例外の範囲外の年・月・列・値。
@@ -444,6 +467,75 @@ class DuplicateDayExceptionTest(unittest.TestCase):
                     source_element=element, column=column, day=day,
                     duplicate=duplicate,
                 )
+
+
+class SourceStructureVerificationTest(unittest.TestCase):
+    """AUD-11-03: 原セル・出典版・記録に異常があれば例外を認めない。"""
+
+    def setUp(self):
+        from unittest.mock import Mock
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.source = Path(self.directory.name) / "precipitation.xls"
+        self.source.write_bytes(b"fixture")
+        digest = hashlib.sha256(self.source.read_bytes()).hexdigest()
+        self.sheet = Mock()
+        self.sheet.name = "７月"
+        self.sheet.cell_value.side_effect = lambda row, col: {0: 16.0, 29: 15.0}[col]
+        self.finding = {
+            "id": f"juo-community-center-2008-07-duplicate-day-{digest[:12]}",
+            "source_element": "precipitation", "source_date": "2008-07-16",
+            "source_sheet": "７月", "source_cell": "AD19", "primary_day_cell": "A19",
+            "primary_day_raw": 16.0, "duplicate_day_raw": 15.0,
+            "source_sha256": digest, "quality_flag": "source_duplicate_day_inconsistent",
+            "status": "suspected_source_inconsistency",
+            "reason_ja": "原資料の両日付欄が不一致",
+            "detected_at": "2026-12-27T11:32:46+09:00",
+        }
+
+    def check(self, approved, recorded):
+        checker = verifier.Checker()
+        accepted = verifier.verify_source_structure_findings(
+            checker, "juo-community-center", 2008, 7, self.sheet, 3,
+            approved, recorded, self.source,
+        )
+        return checker, accepted
+
+    def assert_rejected(self, approved, recorded):
+        checker, accepted = self.check(approved, recorded)
+        self.assertFalse(accepted)
+        self.assertTrue(checker.mismatches)
+
+    def test_valid_finding(self):
+        checker, accepted = self.check([self.finding], [self.finding])
+        self.assertTrue(accepted)
+        self.assertEqual(checker.mismatches, [])
+
+    def test_sha_mismatch_rejected(self):
+        self.finding["source_sha256"] = "0" * 64
+        self.assert_rejected([self.finding], [self.finding])
+
+    def test_missing_finding_rejected(self):
+        self.assert_rejected([], [])
+
+    def test_duplicate_finding_rejected(self):
+        self.assert_rejected([self.finding, self.finding], [self.finding, self.finding])
+
+    def test_missing_canonical_finding_rejected(self):
+        self.assert_rejected([self.finding], [])
+
+    def test_malformed_metadata_rejected(self):
+        for key, value in (("reason_ja", " "), ("reason_ja", 123), ("detected_at", "2026-12-27")):
+            with self.subTest(key=key, value=value):
+                modified = dict(self.finding, **{key: value})
+                self.assert_rejected([modified], [modified])
+
+    def test_different_canonical_reason_rejected(self):
+        self.assert_rejected([self.finding], [dict(self.finding, reason_ja="変更")])
+
+    def test_raw_cell_mismatch_rejected(self):
+        self.sheet.cell_value.side_effect = lambda row, col: {0: 16.0, 29: 14.0}[col]
+        self.assert_rejected([self.finding], [self.finding])
 
 
 class WindDirectionBlankTotalTest(unittest.TestCase):

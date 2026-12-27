@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-checked_at: '2026-12-27T07:07:39+09:00'
+checked_at: '2026-12-27T11:33:26+09:00'
 method: numeric_hourly_and_source_daily_aggregates_evidence_only
 policy_ja: 観測所間の差は傍証。空欄は0に置換せず、数値のみの小計と観測カバレッジを明示する。正誤の自動判定は行わない。
 skipped_findings: []

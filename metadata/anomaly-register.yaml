@@ -679,3 +679,123 @@ scans:
   - juo-community-center-2013-12-maximum_daily_total-1aa3701211af
   - juo-community-center-2013-12-maximum_one_hour-1aa3701211af
   scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: juo-community-center-2012-d00df1df5ccc
+  station_id: juo-community-center
+  year: 2012
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000076.xls
+    sha256: d00df1df5ccce5d4c20c496594335e7c10f9342152247fc60a78661ab0841436
+    retrieved_date: '2026-12-27'
+  detected_at: '2026-12-27T11:33:26+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: juo-community-center-2011-a3dafee9b61f
+  station_id: juo-community-center
+  year: 2011
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2011.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000075.xls
+    sha256: a3dafee9b61fd5bc28e0a58330f0dffb39d4790aea1d6aa9bb34929e76cfb571
+    retrieved_date: '2026-12-27'
+  detected_at: '2026-12-27T11:33:26+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: juo-community-center-2010-f2ebab50127c
+  station_id: juo-community-center
+  year: 2010
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2010.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000074.xls
+    sha256: f2ebab50127c7e2ce438cbd3cfcc9b46914aec92cc3217351e07d5f863ca88f8
+    retrieved_date: '2026-12-27'
+  detected_at: '2026-12-27T11:33:26+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: juo-community-center-2009-c48d7c6028bd
+  station_id: juo-community-center
+  year: 2009
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2009.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000073.xls
+    sha256: c48d7c6028bd6fa70151ab7d226bbd936f6c6345e059e5a4c5744f3a741458a1
+    retrieved_date: '2026-12-27'
+  detected_at: '2026-12-27T11:33:26+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: juo-community-center-2008-f9eab68f0ecb
+  station_id: juo-community-center
+  year: 2008
+  source_revision:
+    manifest: metadata/sources/juo-community-center-2008.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000072.xls
+    sha256: f9eab68f0ecbb79e480dbf6a3cb4cfa3d5f175e495395553e750508bf9e478cd
+    retrieved_date: '2026-12-27'
+  detected_at: '2026-12-27T11:33:26+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。

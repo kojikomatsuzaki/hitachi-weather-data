@@ -37,6 +37,42 @@ notes:
 # 時刻別観測値は同日17時欄である。観測開始前の集計欄に残る数値
 # （7や42など）は原数値を変更せず、品質フラグで明示する。
 observation_history:
+  # 2008年の履歴は降水量原Excel内の原文字列に基づく。
+  # 原文の時刻と文字列が記載された時刻欄を混同しない。
+  - effective_date: "2008-03-21"
+    event_type: observation_start_reported
+    description_ja: 降水量の観測開始に関する原資料の記載。観測所全体の開設日や開始時刻は未確認。
+    source_evidence:
+      manifest: metadata/sources/juo-community-center-2008.yaml
+      sha256: f9eab68f0ecbb79e480dbf6a3cb4cfa3d5f175e495395553e750508bf9e478cd
+      sheet: ３月
+      cell: C24
+      source_date: "2008-03-21"
+      source_hour: 2
+      raw_text_ja: 3月21日から観測開始
+  - effective_date: "2008-07-29"
+    event_type: observation_suspension_reported
+    description_ja: 通信系統の不調による降水量観測停止の記載。日付は記載行に基づき、停止時刻は未確認。
+    source_evidence:
+      manifest: metadata/sources/juo-community-center-2008.yaml
+      sha256: f9eab68f0ecbb79e480dbf6a3cb4cfa3d5f175e495395553e750508bf9e478cd
+      sheet: ７月
+      cell: C32
+      source_date: "2008-07-29"
+      source_hour: 2
+      raw_text_ja: 通信系統の不調により、観測停止
+  - effective_date: "2008-09-09"
+    event_type: observation_recovery_reported
+    description_ja: 降水量観測の復旧時刻は原文で15時。原文字列が記載された欄は16時。
+    reported_time_local: "15:00"
+    source_evidence:
+      manifest: metadata/sources/juo-community-center-2008.yaml
+      sha256: f9eab68f0ecbb79e480dbf6a3cb4cfa3d5f175e495395553e750508bf9e478cd
+      sheet: ９月
+      cell: Q12
+      source_date: "2008-09-09"
+      source_hour: 16
+      raw_text_ja: 9月9日15時に復旧
   - effective_date: "2014-08-27"
     description_ja: 観測装置の更新。2014年資料は同日から新装置による観測結果。
     first_valid_hourly_observation:
