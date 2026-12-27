@@ -14,6 +14,7 @@ import calendar
 import re
 import hashlib
 import sys
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -36,8 +37,14 @@ DIRECTION_ORDER = list(DIRECTIONS.values())
 # 日の重複欄の既知の誤記（AUD-07-02）。取込側と独立に同じ例外だけを
 # 許容し、それ以外の不一致は検証不一致として報告する。
 KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
-    ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
-    for year in range(2013, 2020)
+    *(
+        ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
+        for year in range(2013, 2020)
+    ),
+    *(
+        ("hokubu", year, 7, "precipitation", 29, 16, 15)
+        for year in (2014, 2015, 2016)
+    ),
 }
 PRECIPITATION_CLASS_LABELS = {
     "日降水量0.0mm以上": "at_least_0mm_days",
@@ -184,9 +191,36 @@ def check_daily_or_monthly(
     )
 
 
+def resolve_month_sheet(workbook: xlrd.Book, month: int, path: Path) -> xlrd.sheet.Sheet:
+    """正規化シート名（{month}月）で一意に月シートを解決する。"""
+
+    target = f"{month}月"
+    matches = [
+        sheet
+        for sheet in workbook.sheets()
+        if unicodedata.normalize("NFKC", sheet.name).strip() == target
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        raise ValueError(
+            f"{path.name}: {target}に対応する月シートが重複しています: "
+            f"{[s.name for s in matches]}"
+        )
+    raise ValueError(
+        f"{path.name}: {target}に対応する月シートが見つかりません: "
+        f"{workbook.sheet_names()}"
+    )
+
+
 def sheet_and_start(path: Path, month: int, source_element: str):
     workbook = xlrd.open_workbook(path)
-    sheet = workbook.sheet_by_index(month - 1)
+    sheet = resolve_month_sheet(workbook, month, path)
+    title_values = [sheet.cell_value(0, column) for column in range(sheet.ncols)]
+    if float(month) not in title_values:
+        raise ValueError(
+            f"{path.name} {sheet.name!r}: 題字の月が{month}月と一致しません: {title_values!r}"
+        )
     header_row = None
     for row in range(4):
         if [sheet.cell_value(row, column) for column in range(1, 25)] == [

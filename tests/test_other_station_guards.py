@@ -11,6 +11,7 @@ import importlib.util
 import hashlib
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from pathlib import Path
 
@@ -420,17 +421,17 @@ class DuplicateDayExceptionTest(unittest.TestCase):
         self.assertIn("2013〜2019年", extraction.notes[0])
 
     def test_known_exception_is_scoped_to_station_id(self) -> None:
-        # 他観測所（hokubu等）やstation_id未指定には十王の既知例外を誤適用しない。
-        for other_station in ("hokubu", "motoyama", None):
-            with self.subTest(station_id=other_station), self.assertRaises(ValueError):
+        # 未登録観測所・station_id未指定・北部2017年（範囲外）には既知例外を誤適用しない。
+        for other_station, test_year in (("hokubu", 2017), ("motoyama", 2015), (None, 2015)):
+            with self.subTest(station_id=other_station, year=test_year), self.assertRaises(ValueError):
                 importer.check_duplicate_day(
-                    self.extraction(), year=2015, month=7,
+                    self.extraction(), year=test_year, month=7,
                     source_element="precipitation", column=29, day=16,
                     duplicate=15, station_id=other_station,
                 )
             checker = verifier.Checker()
             verifier.check_duplicate_day(
-                checker, year=2015, month=7,
+                checker, year=test_year, month=7,
                 source_element="precipitation", column=29, day=16,
                 duplicate=15, station_id=other_station,
             )
@@ -802,6 +803,63 @@ class MetadataDrivenEquipmentUpdateTest(unittest.TestCase):
         self.assertIsNotNone(event)
         self.assertEqual(event["first_valid_hourly_observation"]["source_hour"], 18)
         self.assertIsNone(verifier.observation_start_event(station, 2015))
+
+
+
+
+class MonthSheetResolutionAndHokubuDuplicateTests(unittest.TestCase):
+    """月シートのシート名解決（2019年湿度11/12月入替対応）と北部2014–2016年重複日例外の回帰テスト。"""
+
+    def _fake_workbook(self, names: list[str]) -> SimpleNamespace:
+        sheets = [SimpleNamespace(name=n) for n in names]
+        return SimpleNamespace(
+            sheets=lambda: sheets,
+            sheet_names=lambda: list(names),
+        )
+
+    def test_resolve_swapped_nov_dec_sheets(self) -> None:
+        wb = self._fake_workbook(
+            ["1月", "2月", "3月", "4月", "5月", "6月", "7月", "8月", "9月", "10月", "12月", "11月"]
+        )
+        for mod in (importer, verifier):
+            s11 = mod.resolve_month_sheet(wb, 11, Path("humidity.xls"))
+            s12 = mod.resolve_month_sheet(wb, 12, Path("humidity.xls"))
+            self.assertEqual(s11.name, "11月")
+            self.assertEqual(s12.name, "12月")
+
+    def test_resolve_fullwidth_month_sheet_name(self) -> None:
+        wb = self._fake_workbook(["１１月", "１２月"])
+        for mod in (importer, verifier):
+            self.assertEqual(mod.resolve_month_sheet(wb, 11, Path("temp.xls")).name, "１１月")
+
+    def test_reject_duplicate_or_missing_month_sheet(self) -> None:
+        wb_dup = self._fake_workbook(["11月", "１１月"])
+        wb_miss = self._fake_workbook(["1月", "2月"])
+        for mod in (importer, verifier):
+            with self.assertRaises(ValueError):
+                mod.resolve_month_sheet(wb_dup, 11, Path("dup.xls"))
+            with self.assertRaises(ValueError):
+                mod.resolve_month_sheet(wb_miss, 11, Path("miss.xls"))
+
+    def test_hokubu_duplicate_day_exception_limited_to_2014_2016(self) -> None:
+        for year in (2014, 2015, 2016):
+            self.assertIn(
+                ("hokubu", year, 7, "precipitation", 29, 16, 15),
+                importer.KNOWN_DUPLICATE_DAY_EXCEPTIONS,
+            )
+            self.assertIn(
+                ("hokubu", year, 7, "precipitation", 29, 16, 15),
+                verifier.KNOWN_DUPLICATE_DAY_EXCEPTIONS,
+            )
+        for year in (2013, 2017, 2018, 2019, 2020):
+            self.assertNotIn(
+                ("hokubu", year, 7, "precipitation", 29, 16, 15),
+                importer.KNOWN_DUPLICATE_DAY_EXCEPTIONS,
+            )
+            self.assertNotIn(
+                ("hokubu", year, 7, "precipitation", 29, 16, 15),
+                verifier.KNOWN_DUPLICATE_DAY_EXCEPTIONS,
+            )
 
 
 if __name__ == "__main__":

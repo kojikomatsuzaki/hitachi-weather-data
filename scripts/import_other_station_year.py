@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import calendar
 import re
+import unicodedata
 import hashlib
 import math
 import statistics
@@ -129,8 +130,16 @@ WIND_DIRECTION_ORDER = list(WIND_DIRECTION_CODES.values())
 # 試行採録で原Excelを確認して追加）。これ以外の重複欄の不一致は
 # 未知の構造不一致として停止し、見逃さない。
 KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
-    ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
-    for year in range(2013, 2020)
+    *(
+        ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
+        for year in range(2013, 2020)
+    ),
+    # 北部消防署観測所の2014〜2016年7月降水量シートでも同一の重複欄誤記
+    # （A19=16, AD19=15）を原Excelで確認（2017〜2019年には誤記なし）。
+    *(
+        ("hokubu", year, 7, "precipitation", 29, 16, 15)
+        for year in (2014, 2015, 2016)
+    ),
 }
 
 # 降水量階級別日数の行ラベルと正本キー（AUD-07-01）。最下階級は
@@ -389,6 +398,36 @@ def put_hourly_aggregate(
 # ==========================================
 
 
+def resolve_month_sheet(
+    workbook: xlrd.Book,
+    month: int,
+    path: Path,
+) -> xlrd.sheet.Sheet:
+    """正規化シート名（{month}月）で一意に月シートを解決する。
+
+    例：北部消防署2019年湿度ファイルのように11月と12月のタブ順序が
+    入れ替わっている場合でも、シート名の一意一致で安全に取得する。
+    """
+
+    target = f"{month}月"
+    matches = [
+        sheet
+        for sheet in workbook.sheets()
+        if unicodedata.normalize("NFKC", sheet.name).strip() == target
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        raise ValueError(
+            f"{path.name}: {target}に対応する月シートが重複しています: "
+            f"{[s.name for s in matches]}"
+        )
+    raise ValueError(
+        f"{path.name}: {target}に対応する月シートが見つかりません: "
+        f"{workbook.sheet_names()}"
+    )
+
+
 def open_month_sheet(
     path: Path,
     month: int,
@@ -404,7 +443,7 @@ def open_month_sheet(
             f"{path.name}: 月シートが12枚未満です（{workbook.nsheets}枚）。"
             "取り込みを保留します。"
         )
-    sheet = workbook.sheet_by_index(month - 1)
+    sheet = resolve_month_sheet(workbook, month, path)
     spec = ELEMENT_SPECS[source_element]
 
     if str(sheet.cell_value(0, 0)).strip() != station_title_fragment:
