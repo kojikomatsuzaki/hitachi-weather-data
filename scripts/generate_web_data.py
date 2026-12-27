@@ -16,19 +16,23 @@ from pathlib import Path
 
 import yaml
 
+from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year
+
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_STATION_ID = "hitachi-city-hall"
 
 
 def canonical_data_root(station_id: str) -> Path:
-    return REPOSITORY_ROOT / "data" / station_id
+    validate_station_id(station_id)
+    return checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "data" / station_id)
 
 
 def web_data_root(station_id: str) -> Path:
+    validate_station_id(station_id)
     if station_id == DEFAULT_STATION_ID:
-        return REPOSITORY_ROOT / "docs" / "data"
-    return REPOSITORY_ROOT / "docs" / "data" / station_id
+        return checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "docs" / "data")
+    return checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "docs" / "data" / station_id)
 
 
 def generate_month_json(station_id: str, source_path: Path) -> Path:
@@ -36,7 +40,8 @@ def generate_month_json(station_id: str, source_path: Path) -> Path:
 
     relative_path = source_path.relative_to(canonical_data_root(station_id))
     output_path = web_data_root(station_id) / relative_path.with_suffix(".json")
-    document = yaml.safe_load(source_path.read_text(encoding="utf-8"))
+    output_path = checked_write_path(REPOSITORY_ROOT, output_path, "docs/data")
+    document = yaml.safe_load(checked_path(REPOSITORY_ROOT, source_path).read_text(encoding="utf-8"))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
@@ -48,9 +53,9 @@ def generate_month_json(station_id: str, source_path: Path) -> Path:
 
 def generate_station_index() -> Path:
     """観測所メタデータと公開済み月別indexから観測所一覧を生成する。"""
-    data_root = REPOSITORY_ROOT / "docs" / "data"
-    metadata_root = REPOSITORY_ROOT / "metadata"
-    collection = yaml.safe_load((metadata_root / "collection-status.yaml").read_text(encoding="utf-8"))
+    data_root = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "docs" / "data")
+    metadata_root = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata")
+    collection = yaml.safe_load(checked_path(REPOSITORY_ROOT, metadata_root / "collection-status.yaml").read_text(encoding="utf-8"))
     station_order = [collection["scope"]["primary_station_id"]]
     station_order.extend(
         station["id"] for station in collection["scope"]["other_stations"]["stations"]
@@ -58,8 +63,9 @@ def generate_station_index() -> Path:
     )
     stations = []
     for station_id in station_order:
-        metadata_path = metadata_root / "stations" / f"{station_id}.yaml"
-        index_path = web_data_root(station_id) / "index.json"
+        validate_station_id(station_id)
+        metadata_path = checked_path(REPOSITORY_ROOT, metadata_root / "stations" / f"{station_id}.yaml")
+        index_path = checked_path(REPOSITORY_ROOT, web_data_root(station_id) / "index.json")
         if not metadata_path.exists() or not index_path.exists():
             continue
         datasets = json.loads(index_path.read_text(encoding="utf-8"))
@@ -79,7 +85,7 @@ def generate_station_index() -> Path:
             "index_path": prefix + "index.json",
             "data_path_prefix": prefix,
         })
-    output_path = data_root / "stations.json"
+    output_path = checked_write_path(REPOSITORY_ROOT, data_root / "stations.json", "docs/data")
     output_path.write_text(json.dumps(stations, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return output_path
 
@@ -102,6 +108,8 @@ def parse_arguments() -> argparse.Namespace:
 def main() -> None:
     arguments = parse_arguments()
     station_id = arguments.station
+    if arguments.year is not None:
+        validate_year(arguments.year)
     source_root = canonical_data_root(station_id)
     output_root = web_data_root(station_id)
     source_paths = sorted(source_root.glob("*/*.yaml"))
@@ -119,7 +127,9 @@ def main() -> None:
 
     available_datasets = []
     for source_path in source_paths:
+        checked_path(REPOSITORY_ROOT, source_path)
         year = int(source_path.parent.name)
+        validate_year(year)
         output_path = output_root / source_path.relative_to(source_root).with_suffix(".json")
         if not source_path.stem.isdigit():
             # 年次集計シートの正本など、月単位でない文書。
@@ -162,7 +172,7 @@ def main() -> None:
             }
         available_datasets.append(entry)
 
-    index_path = output_root / "index.json"
+    index_path = checked_write_path(REPOSITORY_ROOT, output_root / "index.json", "docs/data")
     index_path.parent.mkdir(parents=True, exist_ok=True)
     index_path.write_text(
         json.dumps(available_datasets, ensure_ascii=False, indent=2) + "\n",

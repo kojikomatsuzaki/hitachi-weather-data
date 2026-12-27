@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import verify_cross_station as cross
@@ -26,12 +27,18 @@ def sample():
                 "maximum_daily_total": {"value_mm": 10.0, "day": 3}}}}}
 
 
+def write_fixture(path, document):
+    """Fixture creation is independent of the restricted production writer."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(document, allow_unicode=True), encoding="utf-8")
+
+
 class CrossStationTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.manifest = self.root / "metadata/sources/test-2013.yaml"
-        cross.write_yaml(self.manifest, {"source_collection": {"retrieved_date": "2026-12-27"},
+        write_fixture(self.manifest, {"source_collection": {"retrieved_date": "2026-12-27"},
                                          "files": [{"element": "precipitation", "url": "https://example.org/test.xls", "sha256": "a" * 64}]})
         self.source = cross.precipitation_source(self.root, "test", 2013)
 
@@ -93,9 +100,9 @@ class CrossStationTests(unittest.TestCase):
         doc["monthly_summary"].pop("quality_finding_refs")
         doc["monthly_summary"].pop("quality_flags")
         self.assertEqual(doc, before)
-        manifest = cross.load_yaml(self.manifest)
+        manifest = cross.load_yaml(self.root, self.manifest)
         manifest["files"][0]["sha256"] = "b" * 64
-        cross.write_yaml(self.manifest, manifest)
+        write_fixture(self.manifest, manifest)
         cross.annotate_registered_findings(doc, self.root)
         self.assertEqual(doc, before)
         self.assertEqual(register_before, (self.root / cross.REGISTER).read_bytes())
@@ -103,13 +110,13 @@ class CrossStationTests(unittest.TestCase):
     def test_cross_station_does_not_judge_differences(self):
         doc = sample()
         cross.register_findings(self.root, cross.inspect_month(doc, self.source, STAMP))
-        cross.write_yaml(self.root / "data/test/2013/02.yaml", doc)
+        write_fixture(self.root / "data/test/2013/02.yaml", doc)
         other = sample()
         other["dataset"]["station_id"] = "other"
         for row in other["observations"]:
             row["values"]["precipitation_mm"] = 0.0
         other.pop("daily_summaries")
-        cross.write_yaml(self.root / "data/other/2013/02.yaml", other)
+        write_fixture(self.root / "data/other/2013/02.yaml", other)
         register = cross.load_register(self.root)
         report = cross.compare_register(self.root, register, STAMP)
         self.assertEqual(len(report["dates"]), 2)

@@ -34,7 +34,7 @@ importer = load_module("import_other_station_year")
 STATION = {
     "station": {"id": "test-station", "name_ja": "試験観測所"},
     "source": {
-        "landing_page": "https://example.invalid/obs",
+        "landing_page": "https://tenki.city.hitachi.lg.jp/obs",
         "section_anchor": "test",
         "workbook_title_fragment_ja": "試験",
     },
@@ -57,8 +57,8 @@ class DuplicateUrlTest(unittest.TestCase):
                         STATION,
                         2018,
                         [
-                            ("wind_speed", "https://example.invalid/same.xls"),
-                            ("wind_direction", "https://example.invalid/same.xls"),
+                            ("wind_speed", "https://tenki.city.hitachi.lg.jp/same.xls"),
+                            ("wind_direction", "https://tenki.city.hitachi.lg.jp/same.xls"),
                         ],
                         None,
                     )
@@ -72,12 +72,12 @@ class DuplicateUrlTest(unittest.TestCase):
             "files": [
                 {
                     "element": "wind_speed",
-                    "url": "https://example.invalid/same.xls",
+                    "url": "https://tenki.city.hitachi.lg.jp/same.xls",
                     "sha256": "0" * 64,
                 },
                 {
                     "element": "wind_direction",
-                    "url": "https://example.invalid/same.xls",
+                    "url": "https://tenki.city.hitachi.lg.jp/same.xls",
                     "sha256": "0" * 64,
                 },
             ]
@@ -93,7 +93,7 @@ class SourceChangeDetectionTest(unittest.TestCase):
     """AUD-02: 同一URLの内容差し替えでマニフェストを上書きしない。"""
 
     def test_changed_content_stops_and_records_provenance(self) -> None:
-        contents = {"https://example.invalid/a.xls": b"original"}
+        contents = {"https://tenki.city.hitachi.lg.jp/a.xls": b"original"}
         original_fetch = discover.fetch
         discover.fetch = lambda url: contents[url]
         try:
@@ -103,18 +103,18 @@ class SourceChangeDetectionTest(unittest.TestCase):
                     "test-station",
                     STATION,
                     2025,
-                    [("temperature", "https://example.invalid/a.xls")],
+                    [("temperature", "https://tenki.city.hitachi.lg.jp/a.xls")],
                     None,
                 )
                 original_text = manifest_path.read_text(encoding="utf-8")
 
-                contents["https://example.invalid/a.xls"] = b"replaced"
+                contents["https://tenki.city.hitachi.lg.jp/a.xls"] = b"replaced"
                 with self.assertRaises(SystemExit):
                     discover.write_manifest(
                         "test-station",
                         STATION,
                         2025,
-                        [("temperature", "https://example.invalid/a.xls")],
+                        [("temperature", "https://tenki.city.hitachi.lg.jp/a.xls")],
                         None,
                     )
 
@@ -142,20 +142,20 @@ class SourceChangeDetectionTest(unittest.TestCase):
     def test_multiple_changes_on_same_day_keep_all_records(self) -> None:
         """AUD-02a: 同日複数回の変更でも履歴が上書き・衝突しない。"""
 
-        contents = {"https://example.invalid/a.xls": b"original"}
+        contents = {"https://tenki.city.hitachi.lg.jp/a.xls": b"original"}
         original_fetch = discover.fetch
         discover.fetch = lambda url: contents[url]
         try:
             with tempfile.TemporaryDirectory() as directory:
                 discover.REPOSITORY_ROOT = Path(directory)
-                entries = [("temperature", "https://example.invalid/a.xls")]
+                entries = [("temperature", "https://tenki.city.hitachi.lg.jp/a.xls")]
                 manifest_path = discover.write_manifest(
                     "test-station", STATION, 2025, entries, None
                 )
                 original_text = manifest_path.read_text(encoding="utf-8")
 
                 for replaced in (b"replaced-1", b"replaced-2"):
-                    contents["https://example.invalid/a.xls"] = replaced
+                    contents["https://tenki.city.hitachi.lg.jp/a.xls"] = replaced
                     with self.assertRaises(SystemExit):
                         discover.write_manifest(
                             "test-station", STATION, 2025, entries, None
@@ -210,7 +210,7 @@ class SourceChangeDetectionTest(unittest.TestCase):
         try:
             with tempfile.TemporaryDirectory() as directory:
                 discover.REPOSITORY_ROOT = Path(directory)
-                entries = [("temperature", "https://example.invalid/a.xls")]
+                entries = [("temperature", "https://tenki.city.hitachi.lg.jp/a.xls")]
                 first = discover.write_manifest(
                     "test-station", STATION, 2025, entries, None
                 ).read_text(encoding="utf-8")

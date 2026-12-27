@@ -13,12 +13,13 @@ import argparse
 import calendar
 import hashlib
 import sys
-import urllib.request
 from pathlib import Path
 from typing import Any
 
 import xlrd
 import yaml
+
+from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year, validate_official_url, download_verified_source
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -244,7 +245,7 @@ def verify_precipitation_occurrence_findings(
     source_path: Path,
 ) -> None:
     """台帳の疑義と月正本の参照を原セルから独立に照合する。"""
-    register_path = REPOSITORY_ROOT / "metadata/anomaly-register.yaml"
+    register_path = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata/anomaly-register.yaml")
     if not register_path.is_file():
         return
     register = yaml.safe_load(register_path.read_text(encoding="utf-8"))
@@ -309,7 +310,7 @@ def verify_month(
     yaml_path = (
         REPOSITORY_ROOT / "data" / station_id / str(year) / f"{month:02d}.yaml"
     )
-    document = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+    document = yaml.safe_load(checked_path(REPOSITORY_ROOT, yaml_path).read_text(encoding="utf-8"))
     days = calendar.monthrange(year, month)[1]
     checker.expect(f"{month}月 dataset.station_id", document["dataset"]["station_id"], station_id)
     checker.expect(f"{month}月 dataset.year", document["dataset"]["year"], year)
@@ -753,7 +754,7 @@ def verify_annual_workbook_summaries(
         / str(year)
         / "annual-workbook-summaries.yaml"
     )
-    document = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+    document = yaml.safe_load(checked_path(REPOSITORY_ROOT, yaml_path).read_text(encoding="utf-8"))
     sheets = {
         (sheet["source_element"], sheet["sheet_name"]): sheet
         for sheet in document["annual_sheets"]
@@ -992,34 +993,46 @@ def parse_arguments() -> argparse.Namespace:
 
 def main() -> int:
     arguments = parse_arguments()
+    validate_station_id(arguments.station)
+    validate_year(arguments.year)
     manifest_path = (
         REPOSITORY_ROOT
         / "metadata"
         / "sources"
         / f"{arguments.station}-{arguments.year}.yaml"
     )
-    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    manifest = yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+    collection = manifest["source_collection"]
+    if collection["station_id"] != arguments.station or collection["year"] != arguments.year:
+        raise ValueError("Manifest station/year mismatch")
     source_directory = arguments.source_directory or (
         REPOSITORY_ROOT
         / "build"
         / f"source-{arguments.station}-{arguments.year}"
     )
-    source_directory.mkdir(parents=True, exist_ok=True)
+    source_directory = checked_write_path(REPOSITORY_ROOT, source_directory, "build")
     seen_urls: dict[str, str] = {}
+    seen_elements = set()
     for entry in manifest["files"]:
+        element = entry["element"]
+        if element not in {"temperature", "humidity", "precipitation", "wind_speed", "wind_direction"} or element in seen_elements:
+            raise ValueError(f"Unknown or duplicate source element: {element!r}")
+        seen_elements.add(element)
+        validate_official_url(entry["url"])
         if entry["url"] in seen_urls:
             raise ValueError(
                 f"要素 {seen_urls[entry['url']]} と {entry['element']} が"
                 f"同一URLを指しています: {entry['url']}"
             )
         seen_urls[entry["url"]] = entry["element"]
+    source_directory.mkdir(parents=True, exist_ok=True)
     source_paths: dict[str, Path] = {}
     for entry in manifest["files"]:
-        path = source_directory / f"{entry['element']}.xls"
+        path = checked_path(REPOSITORY_ROOT, source_directory / f"{entry['element']}.xls")
         if not path.exists():
             if not arguments.download_missing:
                 raise FileNotFoundError(f"Source file is missing: {path}")
-            urllib.request.urlretrieve(entry["url"], path)
+            download_verified_source(REPOSITORY_ROOT, path, entry["url"], entry["sha256"])
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != entry["sha256"]:
             raise ValueError(f"SHA-256 mismatch for {path.name}")
