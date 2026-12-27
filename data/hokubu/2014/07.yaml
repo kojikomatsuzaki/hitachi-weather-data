@@ -13121,6 +13121,20 @@ monthly_summary:
     wind_direction.occurrence_rate_percent.CALM: suspected_placeholder_pre_observation
     wind_direction.most_frequent: suspected_placeholder_pre_observation
     wind_direction.total_count: suspected_placeholder_pre_observation
+source_structure_findings:
+  - id: hokubu-2014-07-duplicate-day-572d2436a1da
+    source_element: precipitation
+    source_date: "2014-07-16"
+    source_sheet: ７月
+    source_cell: AD19
+    primary_day_cell: A19
+    primary_day_raw: 16.0
+    duplicate_day_raw: 15.0
+    quality_flag: source_duplicate_day_inconsistent
+    status: suspected_source_inconsistency
+    reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+    detected_at: '2026-12-27T22:45:00+09:00'
+    source_sha256: 572d2436a1da76075777fd8184d05fe756f663bebb0ea027bf184b7afde11e03
 notes:
   - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
   - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
@@ -13128,7 +13142,7 @@ notes:
   - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
   - temperature_cの時刻別欄は全744セルがsource_blankである。0と断定せずnullとして記録した。この要素の日別・月別集計欄に数値（7や42など）が残っている場合も、原資料の表記どおり保持した。観測値として解釈する際は注意が必要である。
   - relative_humidity_percentの時刻別欄は全744セルがsource_blankである。0と断定せずnullとして記録した。この要素の日別・月別集計欄に数値（7や42など）が残っている場合も、原資料の表記どおり保持した。観測値として解釈する際は注意が必要である。
-  - 降水量の日の重複欄（列29）が16日行で15と記録されている（2014年を含む2014〜2019年の7月に共通する既知の誤記）。原資料の表記どおり注記し、行位置による日付で採録した。
+  - 日の重複欄の疑義は source_structure_findings に原セル・原表記・理由とともに保持した。
   - 降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。
   - precipitation_mmの時刻別欄にsource_dashが60セルある。nullとして記録した。
   - wind_speed_m_sの時刻別欄は全744セルがsource_blankである。0と断定せずnullとして記録した。この要素の日別・月別集計欄に数値（7や42など）が残っている場合も、原資料の表記どおり保持した。観測値として解釈する際は注意が必要である。

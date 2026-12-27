@@ -7930,11 +7930,25 @@ monthly_summary:
     precipitation.class_day_counts.at_least_0mm_days: source_dash
   raw_values:
     precipitation.class_day_counts.at_least_0mm_days: '-'
+source_structure_findings:
+  - id: hokubu-2015-07-duplicate-day-03b419793b6f
+    source_element: precipitation
+    source_date: "2015-07-16"
+    source_sheet: ７月
+    source_cell: AD19
+    primary_day_cell: A19
+    primary_day_raw: 16.0
+    duplicate_day_raw: 15.0
+    quality_flag: source_duplicate_day_inconsistent
+    status: suspected_source_inconsistency
+    reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+    detected_at: '2026-12-27T22:45:00+09:00'
+    source_sha256: 03b419793b6f9ed3085b9fadc9c2452fbf9a526b3915d9ce6f939d295b602b47
 notes:
   - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
   - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
   - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
   - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
   - 気温の月最低極値の行の次行に追加の発生日・時刻の記録があるため、additional_occurrencesとして保持した。
-  - 降水量の日の重複欄（列29）が16日行で15と記録されている（2015年を含む2014〜2019年の7月に共通する既知の誤記）。原資料の表記どおり注記し、行位置による日付で採録した。
+  - 日の重複欄の疑義は source_structure_findings に原セル・原表記・理由とともに保持した。
   - 降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。

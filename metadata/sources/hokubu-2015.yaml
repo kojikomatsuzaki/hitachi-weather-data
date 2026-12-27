@@ -31,3 +31,17 @@ notes:
 - 複数要素が同一URLを指す場合は取得前に停止する。
 - 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
 - 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: hokubu-2015-07-duplicate-day-03b419793b6f
+  source_element: precipitation
+  source_date: '2015-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-27T22:45:00+09:00'
+  source_sha256: 03b419793b6f9ed3085b9fadc9c2452fbf9a526b3915d9ce6f939d295b602b47
