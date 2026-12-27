@@ -248,5 +248,39 @@ class PackageAuditEvidenceTests(unittest.TestCase):
                 )
 
 
+    def test_merge_commit_in_range_is_rejected(self) -> None:
+        """PR #12 follow-up: Merge commits in base..head must be safely rejected."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            base_sha = self._init_temp_repo(repo)
+
+            subprocess.run(["git", "checkout", "-b", "side"], cwd=repo, check=True, capture_output=True)
+            (repo / "side.txt").write_text("side\n", encoding="utf-8")
+            subprocess.run(["git", "add", "side.txt"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Side commit"], cwd=repo, check=True, capture_output=True)
+
+            subprocess.run(["git", "checkout", "main"], cwd=repo, check=True, capture_output=True)
+            (repo / "main.txt").write_text("main\n", encoding="utf-8")
+            subprocess.run(["git", "add", "main.txt"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Main commit"], cwd=repo, check=True, capture_output=True)
+
+            subprocess.run(
+                ["git", "merge", "--no-ff", "side", "-m", "Merge side into main"],
+                cwd=repo, check=True, capture_output=True,
+            )
+
+            with self.assertRaisesRegex(ValueError, "Merge commit"):
+                packager.create_packages(
+                    repo_root=repo,
+                    base_ref=base_sha,
+                    head_ref="HEAD",
+                    station_id="hokubu",
+                    year=2025,
+                    output_dir=tmp_path / "out",
+                    prefix="hokubu-2025",
+                )
+
 if __name__ == "__main__":
     unittest.main()

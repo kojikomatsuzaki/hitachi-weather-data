@@ -228,6 +228,22 @@ def collect_commit_range(
     if not commits:
         raise ValueError(f"No commits found in range {base_ref}..{head_ref}")
 
+    # PR #12 独立再検収申し送り対応: マージコミットを含む履歴では git format-patch が
+    # マージ差分を欠落させるため、線形履歴のみ許容しマージコミットを安全に拒否する。
+    merge_commits = [
+        line.strip()
+        for line in run_git_text(
+            repo_root, "rev-list", "--merges", f"{base_sha}..{head_sha}"
+        ).splitlines()
+        if line.strip()
+    ]
+    if merge_commits:
+        short_merges = ", ".join(sha[:7] for sha in merge_commits)
+        raise ValueError(
+            f"Merge commit(s) detected in range {base_sha[:7]}..{head_sha[:7]} "
+            f"({short_merges}); linear history is required for format-patch packaging"
+        )
+
     # AUD-HOKUBU-03: 範囲内の全コミットを個別に検査（中間追加→削除・改名・シンボリックリンク等を検出）
     for commit in commits:
         per_commit_raw = run_git_bytes(

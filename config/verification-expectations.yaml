@@ -6,6 +6,7 @@ unit:
     - test_cross_station.py
   additional_files:
     - test_other_station_safety.py
+    - test_package_audit_evidence.py
   minimum_tests: 26
 profiles:
   pr9-juo-io:
