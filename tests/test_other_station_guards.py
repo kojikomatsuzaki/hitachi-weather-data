@@ -403,7 +403,7 @@ class DuplicateDayExceptionTest(unittest.TestCase):
             importer.check_duplicate_day(
                 extraction, year=year, month=7,
                 source_element="precipitation", column=29, day=16,
-                duplicate=15,
+                duplicate=15, station_id="juo-community-center",
             )
             self.assertEqual(len(extraction.notes), 1)
             self.assertIn("2014〜2019年", extraction.notes[0])
@@ -414,10 +414,34 @@ class DuplicateDayExceptionTest(unittest.TestCase):
         importer.check_duplicate_day(
             extraction, year=2013, month=7,
             source_element="precipitation", column=29, day=16,
-            duplicate=15,
+            duplicate=15, station_id="juo-community-center",
         )
         self.assertEqual(len(extraction.notes), 1)
         self.assertIn("2013〜2019年", extraction.notes[0])
+
+    def test_known_exception_is_scoped_to_station_id(self) -> None:
+        # 他観測所（hokubu等）やstation_id未指定には十王の既知例外を誤適用しない。
+        for other_station in ("hokubu", "motoyama", None):
+            with self.subTest(station_id=other_station), self.assertRaises(ValueError):
+                importer.check_duplicate_day(
+                    self.extraction(), year=2015, month=7,
+                    source_element="precipitation", column=29, day=16,
+                    duplicate=15, station_id=other_station,
+                )
+            checker = verifier.Checker()
+            verifier.check_duplicate_day(
+                checker, year=2015, month=7,
+                source_element="precipitation", column=29, day=16,
+                duplicate=15, station_id=other_station,
+            )
+            self.assertEqual(len(checker.mismatches), 1)
+        checker_juo = verifier.Checker()
+        verifier.check_duplicate_day(
+            checker_juo, year=2015, month=7,
+            source_element="precipitation", column=29, day=16,
+            duplicate=15, station_id="juo-community-center",
+        )
+        self.assertEqual(len(checker_juo.mismatches), 0)
 
     def test_blank_precipitation_duplicate_is_normal(self) -> None:
         extraction = self.extraction()
@@ -696,6 +720,88 @@ class AnnualDocumentNotesTest(unittest.TestCase):
         self.assertIn("風向別出現頻度の月別・全年", notes[0])
         self.assertIn("単純平均である", notes[2])
         self.assertIn("平年値の行は原資料で値が空欄", notes[3])
+
+
+
+
+class LocationPeriodResolutionTest(unittest.TestCase):
+    def test_resolves_top_level_and_nested_location_periods(self) -> None:
+        station_top = {
+            "station": {"id": "hokubu"},
+            "location_periods": [
+                {"id": "hokubu-fire-station", "from": "1983-05", "to": "2026-02-16"},
+            ],
+        }
+        self.assertEqual(importer.resolve_location_period_id(station_top, 2024, 12), "hokubu-fire-station")
+        self.assertEqual(verifier.resolve_location_period_id(station_top, 2014, 1), "hokubu-fire-station")
+
+        station_nested = {
+            "station": {
+                "id": "motoyama",
+                "location_periods": [
+                    {"id": "akasawa-sanso", "from": "2000-01", "to": "2011-12"},
+                    {"id": "campground", "from": "2012-01", "to": "2014-07"},
+                    {"id": "junior-high", "from": "2014-08", "to": None},
+                ],
+            }
+        }
+        self.assertEqual(importer.resolve_location_period_id(station_nested, 2011, 12), "akasawa-sanso")
+        self.assertEqual(importer.resolve_location_period_id(station_nested, 2014, 7), "campground")
+        self.assertEqual(importer.resolve_location_period_id(station_nested, 2014, 8), "junior-high")
+        self.assertIsNone(importer.resolve_location_period_id({"station": {"id": "juo"}}, 2024, 1))
+
+    def test_rejects_partial_month_overlap_or_out_of_range_location_periods(self) -> None:
+        # 2026-02-16 終了のため 2026年2月全体を包含しない（月内移転）→ 拒否
+        station_relocated = {
+            "location_periods": [
+                {"id": "hokubu-fire-station", "from": "1983-05", "to": "2026-02-16"},
+            ]
+        }
+        with self.assertRaises(ValueError):
+            importer.resolve_location_period_id(station_relocated, 2026, 2)
+        with self.assertRaises(ValueError):
+            importer.resolve_location_period_id(station_relocated, 2026, 3)
+
+        # 期間重複 → 拒否
+        station_overlap = {
+            "location_periods": [
+                {"id": "p1", "from": "2010-01", "to": "2015-12"},
+                {"id": "p2", "from": "2015-01", "to": "2020-12"},
+            ]
+        }
+        with self.assertRaises(ValueError):
+            importer.resolve_location_period_id(station_overlap, 2015, 6)
+
+        # 逆転した期間 → 拒否
+        station_reversed = {
+            "location_periods": [
+                {"id": "bad", "from": "2020-01", "to": "2019-12"},
+            ]
+        }
+        with self.assertRaises(ValueError):
+            importer.resolve_location_period_id(station_reversed, 2019, 12)
+
+
+class MetadataDrivenEquipmentUpdateTest(unittest.TestCase):
+    def test_verifier_resolves_observation_start_event_for_any_station(self) -> None:
+        station = {
+            "station": {"id": "hokubu"},
+            "observation_history": [
+                {
+                    "effective_date": "2014-08-27",
+                    "first_valid_hourly_observation": {
+                        "source_date": "2014-08-27",
+                        "source_hour": 18,
+                        "element_ids": ["temperature_c"],
+                        "basis_ja": "test",
+                    },
+                }
+            ],
+        }
+        event = verifier.observation_start_event(station, 2014)
+        self.assertIsNotNone(event)
+        self.assertEqual(event["first_valid_hourly_observation"]["source_hour"], 18)
+        self.assertIsNone(verifier.observation_start_event(station, 2015))
 
 
 if __name__ == "__main__":
