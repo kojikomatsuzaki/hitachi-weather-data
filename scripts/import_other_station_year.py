@@ -912,9 +912,22 @@ def extract_precipitation(
     if all(
         d["precipitation"]["total_mm"] is None for d in extraction.daily
     ) and monthly["precipitation"]["total_mm"] is not None:
+        # AUD-11-01: null の原因は空欄だけではない。実際の原表記を確認する。
+        if all(
+            flags.get("precipitation.total_mm") == "source_dash"
+            for flags in extraction.daily_flags
+        ) and all(cell.flag == "source_blank" for cell in extraction.hourly.values()):
+            description = "降水量の日合計は全日ハイフン表記で時刻別欄も全て空欄である一方、"
+        elif all(
+            raw.get("precipitation.total_mm") == "X"
+            for raw in extraction.daily_raw
+        ) and all(cell.raw_value == "X" for cell in extraction.hourly.values()):
+            description = "降水量の日合計・時刻別欄は全てX表記である一方、"
+        else:
+            description = "降水量の日合計は全日数値なしである一方、"
         extraction.notes.append(
-            "降水量の日合計は全日ハイフン表記で時刻別欄も全て空欄である一方、"
-            f"月合計欄には{monthly['precipitation']['total_mm']}と記録されている。"
+            description
+            + f"月合計欄には{monthly['precipitation']['total_mm']}と記録されている。"
             "どちらも原資料どおり記録し、月合計を日別・時刻別へ展開していない。"
             "月別極値の日・時刻欄の値も原資料どおり保持した。"
         )

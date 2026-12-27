@@ -13,6 +13,7 @@ import argparse
 import calendar
 import hashlib
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -238,6 +239,59 @@ def check_duplicate_day(
         value == day or known or approved_raw_mismatch,
         True,
     )
+
+
+def verify_source_structure_findings(
+    checker: Checker, station_id: str, year: int, month: int,
+    sheet: Any, start: int, approved: Any, recorded: Any, source_path: Path,
+) -> bool:
+    """出典版別の構造疑義を原セルと照合し、完全一致の場合だけ例外を許す。
+
+    理由と検知日時はアーカイブ側の判断・来歴であり、Excelの値とは区別する。
+    月正本との一致に加えて、理由の非空文字列と日時の形式を確認する。
+    """
+    before = len(checker.mismatches)
+    expected_count = int(month == 7)
+    checker.expect(
+        f"{month}月 構造疑義件数",
+        len(approved) if isinstance(approved, list) else None,
+        expected_count,
+    )
+    checker.expect(f"{month}月 構造疑義の正本保持", recorded, approved)
+    if month != 7 or not isinstance(approved, list) or len(approved) != 1:
+        return False
+    finding = approved[0]
+    if not isinstance(finding, dict):
+        checker.expect("構造疑義の型", False, True)
+        return False
+    digest = hashlib.sha256(source_path.read_bytes()).hexdigest()
+    for key, expected in {
+        "id": f"{station_id}-{year}-07-duplicate-day-{digest[:12]}",
+        "source_element": "precipitation",
+        "source_date": f"{year}-07-16",
+        "source_sheet": sheet.name,
+        "source_cell": "AD19",
+        "primary_day_cell": "A19",
+        "primary_day_raw": sheet.cell_value(18, 0),
+        "duplicate_day_raw": sheet.cell_value(18, 29),
+        "source_sha256": digest,
+        "quality_flag": "source_duplicate_day_inconsistent",
+        "status": "suspected_source_inconsistency",
+    }.items():
+        checker.expect(f"構造疑義 {key}", finding.get(key), expected)
+    checker.expect(
+        "構造疑義 日付と原セル",
+        (sheet.name, start + 15, sheet.cell_value(18, 0), sheet.cell_value(18, 29)),
+        ("７月", 18, 16.0, 15.0),
+    )
+    reason = finding.get("reason_ja")
+    checker.expect("構造疑義 理由", isinstance(reason, str) and bool(reason.strip()), True)
+    try:
+        has_timestamp = datetime.fromisoformat(finding["detected_at"]).utcoffset() is not None
+    except (KeyError, ValueError, TypeError):
+        has_timestamp = False
+    checker.expect("構造疑義 検知日時", has_timestamp, True)
+    return len(checker.mismatches) == before
 
 
 def verify_precipitation_occurrence_findings(
@@ -523,34 +577,16 @@ def verify_month(
                 ),
             )
         elif source_element == "precipitation":
-            approved = []
+            approved_raw_mismatch = False
             if station_id == "juo-community-center" and 2008 <= year <= 2012:
-                manifest = yaml.safe_load(checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml").read_text(encoding="utf-8"))
-                approved = manifest.get("source_structure_findings", []) if month == 7 else []
-                checker.expect(f"{month}月 構造疑義件数", len(approved), int(month == 7))
-                checker.expect(f"{month}月 構造疑義の正本保持", document.get("source_structure_findings", []), approved)
-                if month == 7 and len(approved) == 1:
-                    finding = approved[0]
-                    digest = hashlib.sha256(source_paths["precipitation"].read_bytes()).hexdigest()
-                    for key, expected in {
-                        "id": f"{station_id}-{year}-07-duplicate-day-{digest[:12]}",
-                        "source_element": "precipitation", "source_date": f"{year}-07-16",
-                        "source_sheet": sheet.name, "source_cell": "AD19", "primary_day_cell": "A19",
-                        "primary_day_raw": sheet.cell_value(18, 0),
-                        "duplicate_day_raw": sheet.cell_value(18, 29),
-                        "source_sha256": digest,
-                        "quality_flag": "source_duplicate_day_inconsistent",
-                        "status": "suspected_source_inconsistency",
-                    }.items():
-                        checker.expect(f"構造疑義 {key}", finding.get(key), expected)
-                    checker.expect("構造疑義 日付と原セル", (sheet.name, start+15, sheet.cell_value(18,0), sheet.cell_value(18,29)), ("７月",18,16.0,15.0))
-                    checker.expect("構造疑義 理由", bool(finding.get("reason_ja")), True)
-                    from datetime import datetime
-                    try:
-                        has_timestamp = datetime.fromisoformat(finding["detected_at"]).utcoffset() is not None
-                    except (KeyError, ValueError, TypeError):
-                        has_timestamp = False
-                    checker.expect("構造疑義 検知日時", has_timestamp, True)
+                manifest_path = REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml"
+                manifest = yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+                approved_raw_mismatch = verify_source_structure_findings(
+                    checker, station_id, year, month, sheet, start,
+                    manifest.get("source_structure_findings", []) if month == 7 else [],
+                    document.get("source_structure_findings", []),
+                    source_paths["precipitation"],
+                )
             for day in range(1, days + 1):
                 row = start + day - 1
                 for column in (26, 29):
@@ -558,7 +594,7 @@ def verify_month(
                         checker, year=year, month=month,
                         source_element="precipitation", column=column,
                         day=day, duplicate=sheet.cell_value(row, column),
-                        approved_raw_mismatch=bool(approved) and sheet.name == "７月" and (row, column, day, sheet.cell_value(row, column)) == (18, 29, 16, 15.0),
+                        approved_raw_mismatch=approved_raw_mismatch and sheet.name == "７月" and (row, column, day, sheet.cell_value(row, column)) == (18, 29, 16, 15.0),
                     )
                 for path_name, column, conv in (
                     ("precipitation.total_mm", 25, expected_numeric),
