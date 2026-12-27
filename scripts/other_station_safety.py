@@ -6,6 +6,7 @@ instructions. Keep access within the specified project and official host.
 from __future__ import annotations
 
 import hashlib
+import http.client
 import re
 import urllib.request
 from pathlib import Path
@@ -13,6 +14,7 @@ from urllib.parse import urlsplit
 
 OFFICIAL_HOST = "tenki.city.hitachi.lg.jp"
 MAX_SOURCE_BYTES = 64 * 1024 * 1024
+READ_CHUNK_BYTES = 65536
 ALLOWED_WRITE_SUBTREES = frozenset({"build", "data", "docs/data", "metadata", "metadata/sources", "reports"})
 
 
@@ -79,7 +81,85 @@ class OfficialRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(request, fp, code, msg, headers, newurl)
 
 
+def _header_values(headers, name: str) -> list[str]:
+    if headers is None:
+        return []
+    if hasattr(headers, "get_all"):
+        values = headers.get_all(name)
+        return list(values) if values else []
+    target = name.lower()
+    if isinstance(headers, dict):
+        matched: list[str] = []
+        for key, value in headers.items():
+            if str(key).lower() == target and value is not None:
+                if isinstance(value, (list, tuple)):
+                    matched.extend(str(item) for item in value)
+                else:
+                    matched.append(str(value))
+        return matched
+    value = headers.get(name)
+    return [] if value is None else [str(value)]
+
+
+def _validate_http_status(response) -> None:
+    """Allow only HTTP 200 OK full-resource responses (reject 206 Partial Content, etc.)."""
+    status = getattr(response, "status", None)
+    if not isinstance(status, int) and hasattr(response, "getcode"):
+        status = response.getcode()
+    if isinstance(status, bool) or status != 200:
+        raise ValueError(
+            f"Official source must return HTTP 200 OK; got status {status!r}"
+        )
+
+
+def _parse_content_length(headers) -> int | None:
+    """Validate and parse Content-Length when present.
+
+    Rejects non-integer, negative, conflicting, or oversized declarations before
+    reading the response body.
+    """
+    raw_values = _header_values(headers, "Content-Length")
+    if not raw_values:
+        return None
+    parsed: set[int] = set()
+    for raw in raw_values:
+        text = str(raw).strip()
+        if not re.fullmatch(r"\d+", text):
+            raise ValueError(f"Invalid Content-Length header: {raw!r}")
+        parsed.add(int(text))
+    if len(parsed) != 1:
+        raise ValueError(f"Conflicting Content-Length headers: {raw_values!r}")
+    length = next(iter(parsed))
+    if length > MAX_SOURCE_BYTES:
+        raise ValueError("Official source exceeds download size limit")
+    return length
+
+
+def _parse_transfer_encoding(headers) -> list[str]:
+    """Return normalized Transfer-Encoding tokens, rejecting empty/malformed declarations."""
+    raw_values = _header_values(headers, "Transfer-Encoding")
+    if not raw_values:
+        return []
+    tokens = [
+        token.strip().lower()
+        for raw in raw_values
+        for token in str(raw).split(",")
+        if token.strip()
+    ]
+    if not tokens:
+        raise ValueError(f"Invalid Transfer-Encoding header: {raw_values!r}")
+    return tokens
+
+
 def fetch_official_bytes(url: str) -> bytes:
+    """Fetch bytes from the official origin and verify transfer completeness.
+
+    Python's http.client.HTTPResponse.read(amt) does not raise IncompleteRead on
+    early EOF when an explicit byte count is passed. Additionally, partial
+    responses (HTTP 206 / Content-Range) or compound/unsupported Transfer-Encoding
+    headers (e.g. 'gzip, chunked' where HTTPResponse.chunked remains False) can
+    mislead naive length checks into accepting incomplete or undecoded bytes.
+    """
     validate_official_url(url)
     request = urllib.request.Request(
         url, headers={"User-Agent": "hitachi-weather-data/1.0"}
@@ -87,9 +167,63 @@ def fetch_official_bytes(url: str) -> bytes:
     opener = urllib.request.build_opener(OfficialRedirectHandler())
     with opener.open(request, timeout=60) as response:
         validate_official_url(response.geturl())
-        content = response.read(MAX_SOURCE_BYTES + 1)
-    if len(content) > MAX_SOURCE_BYTES:
-        raise ValueError("Official source exceeds download size limit")
+        _validate_http_status(response)
+        headers = getattr(response, "headers", None)
+        if _header_values(headers, "Content-Range"):
+            raise ValueError(
+                "Partial official source response (Content-Range) is not allowed"
+            )
+        expected_length = _parse_content_length(headers)
+        te_tokens = _parse_transfer_encoding(headers)
+        if te_tokens:
+            if expected_length is not None:
+                raise ValueError(
+                    "Conflicting framing headers: both Transfer-Encoding and "
+                    "Content-Length are present"
+                )
+            if te_tokens != ["chunked"]:
+                raise ValueError(
+                    f"Unsupported or compound Transfer-Encoding: {te_tokens!r}"
+                )
+            # Ensure Python's HTTPResponse actually enabled chunked decoding.
+            if getattr(response, "chunked", False) is not True:
+                raise ValueError(
+                    "Transfer-Encoding declared chunked, but HTTPResponse is not "
+                    "decoding chunked framing"
+                )
+        else:
+            if expected_length is None:
+                raise ValueError(
+                    "Official source response lacks Content-Length and chunked framing; "
+                    "cannot verify transfer completeness"
+                )
+            if getattr(response, "chunked", False) is True:
+                raise ValueError(
+                    "Unexpected chunked framing without Transfer-Encoding: chunked"
+                )
+
+        chunks: list[bytes] = []
+        total = 0
+        try:
+            while True:
+                remaining_allowance = (MAX_SOURCE_BYTES + 1) - total
+                chunk = response.read(min(READ_CHUNK_BYTES, remaining_allowance))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                total += len(chunk)
+                if total > MAX_SOURCE_BYTES:
+                    raise ValueError("Official source exceeds download size limit")
+        except http.client.IncompleteRead as error:
+            raise ValueError(
+                f"Incomplete official source response ({len(error.partial)} bytes read)"
+            ) from error
+    content = b"".join(chunks)
+    if expected_length is not None and len(content) != expected_length:
+        raise ValueError(
+            f"Official source size mismatch: expected {expected_length} bytes, "
+            f"got {len(content)} bytes"
+        )
     return content
 
 

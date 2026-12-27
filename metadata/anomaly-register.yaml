@@ -799,3 +799,27 @@ scans:
   - 12
   finding_ids: []
   scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2025-05fb902a05c1
+  station_id: hokubu
+  year: 2025
+  source_revision:
+    manifest: metadata/sources/hokubu-2025.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20260123_00000033.xls
+    sha256: 05fb902a05c16765ddc9a733a8bc3f6d2236be72622d3a5251d5a4bf7e5ca7f5
+    retrieved_date: '2026-12-27'
+  detected_at: '2026-12-27T14:00:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
