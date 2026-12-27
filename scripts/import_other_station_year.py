@@ -1577,30 +1577,39 @@ def resolve_location_period_id(
     """
     if not station:
         return None
-    nested = (station.get("station") or {}).get("location_periods")
-    top = station.get("location_periods")
-    if nested is not None and top is not None and nested != top:
-        raise ValueError("Conflicting station.location_periods and top-level location_periods")
-    periods = nested if nested is not None else top
-    if not periods:
+    station_obj = station.get("station")
+    has_nested = isinstance(station_obj, dict) and "location_periods" in station_obj
+    has_top = "location_periods" in station
+    if not has_nested and not has_top:
         return None
-    if not isinstance(periods, list):
-        raise ValueError("location_periods must be a list")
+    if has_nested and has_top:
+        if station_obj["location_periods"] != station["location_periods"]:
+            raise ValueError("Conflicting station.location_periods and top-level location_periods")
+        periods = station_obj["location_periods"]
+    else:
+        periods = station_obj["location_periods"] if has_nested else station["location_periods"]
+    if not isinstance(periods, list) or len(periods) == 0:
+        raise ValueError(f"location_periods must be a non-empty list, got: {periods!r}")
 
     month_start = (year, month, 1)
     month_end = (year, month, calendar.monthrange(year, month)[1])
+    seen_ids: set[str] = set()
     overlapping: list[tuple[str, tuple[int, int, int], tuple[int, int, int] | None]] = []
     for entry in periods:
         if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not entry["id"].strip():
             raise ValueError(f"Invalid location_period entry: {entry!r}")
+        pid = entry["id"].strip()
+        if pid in seen_ids:
+            raise ValueError(f"Duplicate location_period id: {pid!r}")
+        seen_ids.add(pid)
         if entry.get("from") is None:
-            raise ValueError(f"location_period {entry['id']!r} lacks 'from'")
+            raise ValueError(f"location_period {pid!r} lacks 'from'")
         p_start = _parse_period_bound(entry["from"], is_end=False)
         p_end = _parse_period_bound(entry["to"], is_end=True) if entry.get("to") is not None else None
         if p_end is not None and p_start > p_end:
-            raise ValueError(f"location_period {entry['id']!r} has reversed bounds: {entry['from']}..{entry['to']}")
+            raise ValueError(f"location_period {pid!r} has reversed bounds: {entry['from']}..{entry['to']}")
         if p_start <= month_end and (p_end is None or p_end >= month_start):
-            overlapping.append((entry["id"].strip(), p_start, p_end))
+            overlapping.append((pid, p_start, p_end))
 
     if len(overlapping) == 0:
         raise ValueError(

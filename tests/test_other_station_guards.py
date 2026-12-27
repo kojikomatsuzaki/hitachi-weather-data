@@ -783,6 +783,33 @@ class LocationPeriodResolutionTest(unittest.TestCase):
             importer.resolve_location_period_id(station_reversed, 2019, 12)
 
 
+
+    def test_rejects_empty_null_false_invalid_and_duplicate_id_location_periods(self) -> None:
+        # AUD-HOKUBU-BACKFILL-02 追加修正: 未定義(キー不在)と定義済み異常値([]/{}/None/False)・ID重複を厳密に区別する。
+        for bad_val in ([], {}, None, False, True, "hokubu-fire-station", 123):
+            for meta in (
+                {"station": {"id": "hokubu"}, "location_periods": bad_val},
+                {"station": {"id": "hokubu", "location_periods": bad_val}},
+            ):
+                for mod in (importer, verifier):
+                    with self.subTest(bad_val=bad_val, mod=mod.__name__), self.assertRaises(ValueError):
+                        mod.resolve_location_period_id(meta, 2024, 1)
+
+        # 期間が重複しない場合でも、同一の location_period id の重複は拒否する。
+        dup_id_meta = {
+            "station": {"id": "hokubu"},
+            "location_periods": [
+                {"id": "same-site", "from": "2000-01", "to": "2010-12"},
+                {"id": "same-site", "from": "2015-01", "to": "2025-12"},
+            ],
+        }
+        for mod in (importer, verifier):
+            with self.subTest(case="duplicate_id_non_overlapping", mod=mod.__name__), self.assertRaisesRegex(
+                ValueError, "Duplicate location_period id"
+            ):
+                mod.resolve_location_period_id(dup_id_meta, 2024, 1)
+
+
 class MetadataDrivenEquipmentUpdateTest(unittest.TestCase):
     def test_verifier_resolves_observation_start_event_for_any_station(self) -> None:
         station = {
