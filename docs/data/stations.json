@@ -14,5 +14,13 @@
     "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#jyuuou",
     "index_path": "juo-community-center/index.json",
     "data_path_prefix": "juo-community-center/"
+  },
+  {
+    "id": "hokubu",
+    "name_ja": "北部消防署観測所",
+    "source_title_ja": "1時間値観測データ：その他の観測所（2000年以降）",
+    "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#hokubu",
+    "index_path": "hokubu/index.json",
+    "data_path_prefix": "hokubu/"
   }
 ]

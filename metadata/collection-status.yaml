@@ -108,6 +108,27 @@ scope:
           acceptance: project_owner
         out_of_scope: [years_before_2008, other_stations, changes_to_accepted_data]
         merge: requires_independent_validation_and_owner_acceptance
+      hokubu_pilot:
+        station_id: hokubu
+        station_id_status: provisional
+        station_name_ja: 北部消防署観測所
+        year: 2025
+        elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+        status: trial_pending_validation
+        automatic_validation: passed
+        independent_validation: pending
+        evidence_audit: pending
+        owner_acceptance: pending
+        base_commit: 27cea6a
+        validation_note_ja: ローカル実行環境（Python 3.11.2）で原セル全件照合・自動テスト・横断照合を実施。GitHub読み戻し検証およびGitHub Actions検証は独立検収担当（さやか）が補完予定。
+        responsibilities:
+          implementation: 中島ふたば
+          pre_investigation: 結城つむぎ
+          independent_validation: さやか
+          evidence_audit: ごまちゃん
+          acceptance: project_owner
+        out_of_scope: [years_before_2025, other_stations, changes_to_accepted_data]
+        merge: requires_independent_validation_and_owner_acceptance
       require_independent_validation_before_expansion: true
       preserve_existing_city_hall_data: true
     responsibilities:
@@ -142,8 +163,13 @@ scope:
           - from_year: 2014
             through_year: 2025
             elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
-      - name_ja: 北部消防署観測所
-        status: planned
+      - id: hokubu
+        id_status: provisional
+        name_ja: 北部消防署観測所
+        status: trial_pending_validation
+        collected_years: []
+        trial_collected_years_pending_validation: [2025]
+        relocation_note_ja: 2026年2月17日に北部消防署から南静公園へ移転し「日高観測所」へ改称。2026年以降の年別観測資料が公開されるまで観測系列の継続性は未確認（unverified_pending_2026_annual_publication）として管理。
         listed_from_year: 2000
         listed_through_year: 2025
         listed_element_periods:
