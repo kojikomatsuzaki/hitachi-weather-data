@@ -56,6 +56,21 @@ observation_history:
     source_evidence:
       url: https://tenki.city.hitachi.lg.jp/obs/contents/921
       raw_text_ja: "※2014年8月27日から観測装置を更新しました。2014年のデータは8月27日から新しい装置の観測結果に変わっています。"
+    first_valid_hourly_observation:
+      source_date: "2014-08-27"
+      source_hour: 17
+      element_ids:
+        - temperature_c
+        - relative_humidity_percent
+        - wind_speed_m_s
+        - wind_direction
+      basis_ja: >-
+        2014年原Excel全5ファイルを直接確認した結果、降水量は2014年1月1日1時欄から
+        通年観測されている一方、気温・相対湿度・風速・風向は1〜7月が全時刻空欄または
+        ハイフン表記であり、最初の有効な時刻別観測値は8月27日17時欄（気温21.4℃、
+        相対湿度77.6%、風速1.2m/s、風向北北東）であることを確認した。
+    suspected_placeholder_monthly_paths:
+      - wind.mean_speed_m_s
   - effective_date: "2026-02-17"
     event_type: station_relocated_and_renamed_reported
     description_ja: >-
