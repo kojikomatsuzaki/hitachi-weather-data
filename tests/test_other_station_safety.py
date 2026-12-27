@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import http.client
+import io
 import sys
 import tempfile
 import unittest
@@ -25,10 +26,32 @@ import generate_web_data as web
 URL = "https://tenki.city.hitachi.lg.jp/storage/uploads/files/a.xls"
 
 
-def _mock_response(chunks, headers, url=URL):
+class _FakeSocket:
+    def __init__(self, raw_bytes: bytes):
+        self._raw = raw_bytes
+
+    def makefile(self, mode: str):
+        return io.BytesIO(self._raw)
+
+
+def _real_http_response(raw_bytes: bytes, url: str = URL) -> http.client.HTTPResponse:
+    """Parse raw HTTP response bytes with stdlib http.client.HTTPResponse."""
+    response = http.client.HTTPResponse(_FakeSocket(raw_bytes))
+    response.begin()
+    response.geturl = lambda: url  # type: ignore[attr-defined]
+    return response
+
+
+def _mock_response(chunks, headers, url=URL, status=200, chunked=None):
     response = MagicMock()
     response.geturl.return_value = url
+    response.status = status
+    response.getcode.return_value = status
     response.headers = headers
+    if chunked is None:
+        te = str(headers.get("Transfer-Encoding", "")).strip().lower()
+        chunked = te == "chunked"
+    response.chunked = chunked
     response.read.side_effect = list(chunks)
     return response
 
@@ -218,6 +241,100 @@ class OtherStationSafetyTest(unittest.TestCase):
         with patch("other_station_safety.urllib.request.build_opener") as make_opener:
             make_opener.return_value.open.return_value.__enter__.return_value = response_chunked
             self.assertEqual(fetch_official_bytes(URL), b"1234")
+
+    def test_real_http_response_rejects_partial_206_and_content_range(self):
+        # AUD-HOKUBU-01: HTTP 206 Partial Content must be rejected even if Content-Length matches body.
+        raw_206 = (
+            b"HTTP/1.1 206 Partial Content\r\n"
+            b"Content-Length: 2\r\n"
+            b"Content-Range: bytes 0-1/4\r\n"
+            b"\r\n"
+            b"ab"
+        )
+        with patch("other_station_safety.urllib.request.build_opener") as make_opener:
+            make_opener.return_value.open.return_value = _real_http_response(raw_206)
+            with self.assertRaisesRegex(ValueError, "HTTP 200"):
+                fetch_official_bytes(URL)
+
+        # Even with HTTP 200, a Content-Range header must be rejected.
+        raw_200_range = (
+            b"HTTP/1.1 200 OK\r\n"
+            b"Content-Length: 2\r\n"
+            b"Content-Range: bytes 0-1/4\r\n"
+            b"\r\n"
+            b"ab"
+        )
+        with patch("other_station_safety.urllib.request.build_opener") as make_opener:
+            make_opener.return_value.open.return_value = _real_http_response(raw_200_range)
+            with self.assertRaisesRegex(ValueError, "Content-Range"):
+                fetch_official_bytes(URL)
+
+    def test_real_http_response_rejects_truncated_and_compound_chunked_framing(self):
+        # AUD-HOKUBU-01: HTTP 200 Content-Length 4 with 2 bytes EOF.
+        raw_truncated = (
+            b"HTTP/1.1 200 OK\r\n"
+            b"Content-Length: 4\r\n"
+            b"\r\n"
+            b"ab"
+        )
+        with patch("other_station_safety.urllib.request.build_opener") as make_opener:
+            make_opener.return_value.open.return_value = _real_http_response(raw_truncated)
+            with self.assertRaisesRegex(ValueError, "size mismatch"):
+                fetch_official_bytes(URL)
+
+        # AUD-HOKUBU-01: Compound Transfer-Encoding (gzip, chunked) where HTTPResponse.chunked is False.
+        raw_compound_te = (
+            b"HTTP/1.1 200 OK\r\n"
+            b"Transfer-Encoding: gzip, chunked\r\n"
+            b"\r\n"
+            b"4\r\nabcd"
+        )
+        with patch("other_station_safety.urllib.request.build_opener") as make_opener:
+            make_opener.return_value.open.return_value = _real_http_response(raw_compound_te)
+            with self.assertRaisesRegex(ValueError, "Unsupported or compound Transfer-Encoding"):
+                fetch_official_bytes(URL)
+
+        # Conflicting Transfer-Encoding and Content-Length together must be rejected.
+        raw_conflicting = (
+            b"HTTP/1.1 200 OK\r\n"
+            b"Transfer-Encoding: chunked\r\n"
+            b"Content-Length: 4\r\n"
+            b"\r\n"
+            b"4\r\nabcd\r\n0\r\n\r\n"
+        )
+        with patch("other_station_safety.urllib.request.build_opener") as make_opener:
+            make_opener.return_value.open.return_value = _real_http_response(raw_conflicting)
+            with self.assertRaisesRegex(ValueError, "Conflicting framing"):
+                fetch_official_bytes(URL)
+
+    def test_real_http_response_handles_valid_and_truncated_chunked_framing(self):
+        raw_valid_chunked = (
+            b"HTTP/1.1 200 OK\r\n"
+            b"Transfer-Encoding: chunked\r\n"
+            b"\r\n"
+            b"2\r\nab\r\n2\r\ncd\r\n0\r\n\r\n"
+        )
+        with patch("other_station_safety.urllib.request.build_opener") as make_opener:
+            make_opener.return_value.open.return_value = _real_http_response(raw_valid_chunked)
+            self.assertEqual(fetch_official_bytes(URL), b"abcd")
+
+        raw_truncated_chunked = (
+            b"HTTP/1.1 200 OK\r\n"
+            b"Transfer-Encoding: chunked\r\n"
+            b"\r\n"
+            b"4\r\nab"
+        )
+        with patch("other_station_safety.urllib.request.build_opener") as make_opener:
+            make_opener.return_value.open.return_value = _real_http_response(raw_truncated_chunked)
+            with self.assertRaisesRegex(ValueError, "Incomplete official source response"):
+                fetch_official_bytes(URL)
+
+    def test_chunked_header_with_non_chunked_response_object_rejected(self):
+        response = _mock_response([b"4\r\nab"], {"Transfer-Encoding": "chunked"}, chunked=False)
+        with patch("other_station_safety.urllib.request.build_opener") as make_opener:
+            make_opener.return_value.open.return_value.__enter__.return_value = response
+            with self.assertRaisesRegex(ValueError, "not decoding chunked framing"):
+                fetch_official_bytes(URL)
 
     def test_discover_does_not_write_manifest_on_incomplete_download(self):
         landing = "https://tenki.city.hitachi.lg.jp/obs/contents/921"

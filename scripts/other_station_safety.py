@@ -87,8 +87,29 @@ def _header_values(headers, name: str) -> list[str]:
     if hasattr(headers, "get_all"):
         values = headers.get_all(name)
         return list(values) if values else []
+    target = name.lower()
+    if isinstance(headers, dict):
+        matched: list[str] = []
+        for key, value in headers.items():
+            if str(key).lower() == target and value is not None:
+                if isinstance(value, (list, tuple)):
+                    matched.extend(str(item) for item in value)
+                else:
+                    matched.append(str(value))
+        return matched
     value = headers.get(name)
-    return [] if value is None else [value]
+    return [] if value is None else [str(value)]
+
+
+def _validate_http_status(response) -> None:
+    """Allow only HTTP 200 OK full-resource responses (reject 206 Partial Content, etc.)."""
+    status = getattr(response, "status", None)
+    if not isinstance(status, int) and hasattr(response, "getcode"):
+        status = response.getcode()
+    if isinstance(status, bool) or status != 200:
+        raise ValueError(
+            f"Official source must return HTTP 200 OK; got status {status!r}"
+        )
 
 
 def _parse_content_length(headers) -> int | None:
@@ -114,25 +135,30 @@ def _parse_content_length(headers) -> int | None:
     return length
 
 
-def _is_chunked_transfer(headers) -> bool:
-    """Return True when Transfer-Encoding declares chunked framing."""
+def _parse_transfer_encoding(headers) -> list[str]:
+    """Return normalized Transfer-Encoding tokens, rejecting empty/malformed declarations."""
     raw_values = _header_values(headers, "Transfer-Encoding")
+    if not raw_values:
+        return []
     tokens = [
         token.strip().lower()
         for raw in raw_values
         for token in str(raw).split(",")
         if token.strip()
     ]
-    return "chunked" in tokens
+    if not tokens:
+        raise ValueError(f"Invalid Transfer-Encoding header: {raw_values!r}")
+    return tokens
 
 
 def fetch_official_bytes(url: str) -> bytes:
     """Fetch bytes from the official origin and verify transfer completeness.
 
     Python's http.client.HTTPResponse.read(amt) does not raise IncompleteRead on
-    early EOF when an explicit byte count is passed. Without explicit length or
-    chunked-framing checks, a mid-stream disconnect silently returns truncated
-    bytes and can record a corrupt SHA-256 in source manifests.
+    early EOF when an explicit byte count is passed. Additionally, partial
+    responses (HTTP 206 / Content-Range) or compound/unsupported Transfer-Encoding
+    headers (e.g. 'gzip, chunked' where HTTPResponse.chunked remains False) can
+    mislead naive length checks into accepting incomplete or undecoded bytes.
     """
     validate_official_url(url)
     request = urllib.request.Request(
@@ -141,14 +167,41 @@ def fetch_official_bytes(url: str) -> bytes:
     opener = urllib.request.build_opener(OfficialRedirectHandler())
     with opener.open(request, timeout=60) as response:
         validate_official_url(response.geturl())
+        _validate_http_status(response)
         headers = getattr(response, "headers", None)
-        expected_length = _parse_content_length(headers)
-        chunked = _is_chunked_transfer(headers)
-        if expected_length is None and not chunked:
+        if _header_values(headers, "Content-Range"):
             raise ValueError(
-                "Official source response lacks Content-Length and chunked framing; "
-                "cannot verify transfer completeness"
+                "Partial official source response (Content-Range) is not allowed"
             )
+        expected_length = _parse_content_length(headers)
+        te_tokens = _parse_transfer_encoding(headers)
+        if te_tokens:
+            if expected_length is not None:
+                raise ValueError(
+                    "Conflicting framing headers: both Transfer-Encoding and "
+                    "Content-Length are present"
+                )
+            if te_tokens != ["chunked"]:
+                raise ValueError(
+                    f"Unsupported or compound Transfer-Encoding: {te_tokens!r}"
+                )
+            # Ensure Python's HTTPResponse actually enabled chunked decoding.
+            if getattr(response, "chunked", False) is not True:
+                raise ValueError(
+                    "Transfer-Encoding declared chunked, but HTTPResponse is not "
+                    "decoding chunked framing"
+                )
+        else:
+            if expected_length is None:
+                raise ValueError(
+                    "Official source response lacks Content-Length and chunked framing; "
+                    "cannot verify transfer completeness"
+                )
+            if getattr(response, "chunked", False) is True:
+                raise ValueError(
+                    "Unexpected chunked framing without Transfer-Encoding: chunked"
+                )
+
         chunks: list[bytes] = []
         total = 0
         try:
