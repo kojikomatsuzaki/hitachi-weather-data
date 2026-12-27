@@ -11,19 +11,24 @@ GitHubへの直接Pushができない環境でも、独立検収担当（GitHub�
   - 変更ファイル一覧（`CHANGED_FILES.txt`）および各ファイルのSHA-256（`SHA256SUMS.txt`）
   - パッチ適用手順（`README_APPLY.md`）
 - B. 検収・証跡監査用パッケージ（`<prefix>-audit-evidence.zip` および `<prefix>-audit-evidence.md`）
-  - 検証報告書、原資料出典マニフェスト、観測所メタデータ、各種生ログをZIPと単一Markdownの両形式で集約
+  - コミット由来証跡（検証報告書・出典マニフェスト・観測所メタデータ等）と
+    明示指定されたローカル実行ログ（機密点検済み）を区別して集約
 
 設計上の理由:
-- 原Excel（`.xls` / `.xlsx`）、`build/` 配下、認証情報・一時ファイルの混入をコードレベルで
-  禁止し、再配布禁止・機密保護の原則を自動担保する。
-- `git diff --name-status <base>..HEAD` を基準にすることで、作業ツリー上の未追跡一時ファイル
-  ではなく、コミット済みかつ再現可能な状態のみをパッケージ化する。
+- AUD-HOKUBU-02対策: パッチ・`changed-files.zip`・`SHA256SUMS.txt`・リポジトリ内証跡は
+  すべて作業ツリーではなく同一の確定コミット（`head_sha`）のGitオブジェクトから直接読み取る。
+  また作業ツリーがdirtyな状態での誤実行をデフォルトで拒否する。
+- AUD-HOKUBU-03対策: 最終差分だけでなく `base..head` の全コミットの差分（追加・削除・
+  改名の両側を含む）をNUL区切り（`-z`）で検査し、通常ファイル（`100644`/`100755`）以外の
+  Gitモード（シンボリックリンク `120000`、gitlink `160000` 等）および禁止ファイルを拒否する。
+- ログは明示指定されたファイルのみを収録し、認証情報・秘密鍵パターンを自動点検する。
 """
 
 from __future__ import annotations
 
 import argparse
 import hashlib
+import re
 import subprocess
 import tempfile
 import zipfile
@@ -34,9 +39,19 @@ from zoneinfo import ZoneInfo
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
 # 再配布禁止の原資料、ビルド一時領域、認証情報等の混入を防ぐ拒否ルール。
-FORBIDDEN_SUFFIXES = (".xls", ".xlsx", ".xlsm", ".pem", ".key", ".p12")
+FORBIDDEN_SUFFIXES = (".xls", ".xlsx", ".xlsm", ".pem", ".key", ".p12", ".pfx", ".jks", ".kdbx")
 FORBIDDEN_PATH_PARTS = ("build", ".git", "__pycache__", ".venv", "venv")
-FORBIDDEN_BASENAMES = (".env", ".netrc", "id_rsa", "id_ed25519")
+FORBIDDEN_BASENAMES = (".env", ".netrc", "id_rsa", "id_ed25519", "id_ecdsa", "credentials.json")
+ALLOWED_GIT_MODES = frozenset({"000000", "100644", "100755"})
+
+# 明示指定されたローカルログへ機密情報が混入していないか点検するためのパターン。
+SECRET_PATTERNS = (
+    re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"),
+    re.compile(r"\bgh[pousr]_[A-Za-z0-9_]{20,}\b"),
+    re.compile(r"\bgithub_pat_[A-Za-z0-9_]{20,}\b"),
+    re.compile(r"(?i)\bAuthorization\s*:\s*Bearer\s+\S+"),
+    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+)
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -60,7 +75,14 @@ def is_forbidden_repo_path(rel_path: str) -> bool:
     return False
 
 
-def run_git(repo_root: Path, *args: str) -> str:
+def scan_text_for_secrets(text: str, label: str) -> None:
+    """ローカルログ等に機密パターンが含まれる場合は即座に停止する。"""
+    for pattern in SECRET_PATTERNS:
+        if pattern.search(text):
+            raise ValueError(f"Potential secret detected in log '{label}'; refusing to package")
+
+
+def run_git_text(repo_root: Path, *args: str) -> str:
     result = subprocess.run(
         ["git", *args],
         cwd=repo_root,
@@ -71,15 +93,129 @@ def run_git(repo_root: Path, *args: str) -> str:
     return result.stdout
 
 
-def collect_commit_range(repo_root: Path, base_ref: str, head_ref: str = "HEAD") -> dict:
-    """基準コミットからHEADまでのコミット一覧と変更ファイル一覧を取得する。"""
-    base_sha = run_git(repo_root, "rev-parse", base_ref).strip()
-    head_sha = run_git(repo_root, "rev-parse", head_ref).strip()
-    branch_name = run_git(repo_root, "rev-parse", "--abbrev-ref", head_ref).strip()
+def run_git_bytes(repo_root: Path, *args: str) -> bytes:
+    result = subprocess.run(
+        ["git", *args],
+        cwd=repo_root,
+        capture_output=True,
+        check=True,
+    )
+    return result.stdout
+
+
+def ensure_clean_worktree(repo_root: Path) -> None:
+    """作業ツリーに未コミット変更（tracked変更・ステージ済み変更）があれば拒否する。"""
+    status = run_git_text(repo_root, "status", "--porcelain", "--untracked-files=no")
+    if status.strip():
+        raise ValueError(
+            "Working tree has uncommitted changes; commit or clean changes before packaging:\n"
+            + status.strip()
+        )
+
+
+def git_read_blob(repo_root: Path, commit_sha: str, rel_path: str) -> bytes | None:
+    """確定コミットのGitオブジェクトからファイル内容を直接読み取る（作業ツリーは参照しない）。"""
+    result = subprocess.run(
+        ["git", "cat-file", "-p", f"{commit_sha}:{rel_path}"],
+        cwd=repo_root,
+        capture_output=True,
+    )
+    if result.returncode != 0:
+        return None
+    return result.stdout
+
+
+def _parse_raw_diff_z(raw_bytes: bytes) -> list[dict]:
+    """`git diff --raw -M -C -z` / `git diff-tree --raw -M -C -z` の出力を厳格に解析する。"""
+    if not raw_bytes:
+        return []
+    tokens = raw_bytes.split(b"\x00")
+    entries: list[dict] = []
+    idx = 0
+    while idx < len(tokens):
+        header = tokens[idx].decode("utf-8", errors="surrogateescape")
+        idx += 1
+        if not header:
+            continue
+        if not header.startswith(":"):
+            raise ValueError(f"Unexpected git raw diff header: {header!r}")
+        parts = header[1:].split()
+        if len(parts) != 5:
+            raise ValueError(f"Malformed git raw diff metadata: {header!r}")
+        old_mode, new_mode, old_blob, new_blob, status = parts
+        status_code = status[0]
+        if status_code in ("R", "C"):
+            if idx + 1 >= len(tokens):
+                raise ValueError("Truncated rename/copy entry in git diff -z output")
+            old_path = tokens[idx].decode("utf-8", errors="surrogateescape")
+            new_path = tokens[idx + 1].decode("utf-8", errors="surrogateescape")
+            idx += 2
+            entries.append(
+                {
+                    "old_mode": old_mode,
+                    "new_mode": new_mode,
+                    "old_blob": old_blob,
+                    "new_blob": new_blob,
+                    "status": status,
+                    "old_path": old_path,
+                    "new_path": new_path,
+                }
+            )
+        else:
+            if idx >= len(tokens):
+                raise ValueError("Truncated path entry in git diff -z output")
+            path = tokens[idx].decode("utf-8", errors="surrogateescape")
+            idx += 1
+            entries.append(
+                {
+                    "old_mode": old_mode,
+                    "new_mode": new_mode,
+                    "old_blob": old_blob,
+                    "new_blob": new_blob,
+                    "status": status,
+                    "old_path": path,
+                    "new_path": path,
+                }
+            )
+    return entries
+
+
+def _validate_diff_entries(entries: list[dict], context_label: str) -> None:
+    """すべての差分エントリに対し、許可モード（通常ファイル）と禁止パスを検査する。"""
+    for entry in entries:
+        for mode_label in ("old_mode", "new_mode"):
+            mode = entry[mode_label]
+            if mode not in ALLOWED_GIT_MODES:
+                raise ValueError(
+                    f"Disallowed git file mode {mode!r} in {context_label} "
+                    f"for {entry['new_path']!r} (only regular files are allowed)"
+                )
+        for path_label in ("old_path", "new_path"):
+            path = entry[path_label]
+            if is_forbidden_repo_path(path):
+                raise ValueError(
+                    f"Forbidden file detected in {context_label}: {path!r}"
+                )
+
+
+def collect_commit_range(
+    repo_root: Path,
+    base_ref: str,
+    head_ref: str = "HEAD",
+    *,
+    require_clean_worktree: bool = True,
+) -> dict:
+    """基準コミットから対象コミットまでの全コミット差分を検査し、最終変更一覧を返す。"""
+    if require_clean_worktree:
+        ensure_clean_worktree(repo_root)
+
+    base_sha = run_git_text(repo_root, "rev-parse", "--verify", f"{base_ref}^{{commit}}").strip()
+    head_sha = run_git_text(repo_root, "rev-parse", "--verify", f"{head_ref}^{{commit}}").strip()
+    branch_name = run_git_text(repo_root, "rev-parse", "--abbrev-ref", head_ref).strip()
 
     log_lines = [
         line
-        for line in run_git(
+        for line in run_git_text(
             repo_root, "log", "--reverse", "--format=%H\t%h\t%s", f"{base_sha}..{head_sha}"
         ).splitlines()
         if line.strip()
@@ -89,21 +225,36 @@ def collect_commit_range(repo_root: Path, base_ref: str, head_ref: str = "HEAD")
         full_sha, short_sha, subject = line.split("\t", 2)
         commits.append({"sha": full_sha, "short_sha": short_sha, "subject": subject})
 
-    diff_lines = [
-        line
-        for line in run_git(
-            repo_root, "diff", "--name-status", f"{base_sha}..{head_sha}"
-        ).splitlines()
-        if line.strip()
+    if not commits:
+        raise ValueError(f"No commits found in range {base_ref}..{head_ref}")
+
+    # AUD-HOKUBU-03: 範囲内の全コミットを個別に検査（中間追加→削除・改名・シンボリックリンク等を検出）
+    for commit in commits:
+        per_commit_raw = run_git_bytes(
+            repo_root,
+            "diff-tree",
+            "--no-commit-id",
+            "-r",
+            "--raw",
+            "-M",
+            "-C",
+            "-z",
+            "--root",
+            commit["sha"],
+        )
+        per_commit_entries = _parse_raw_diff_z(per_commit_raw)
+        _validate_diff_entries(per_commit_entries, f"commit {commit['short_sha']}")
+
+    # 最終差分（base_sha..head_sha）も同様にNUL区切りで厳格解析・検査
+    final_raw = run_git_bytes(
+        repo_root, "diff", "--raw", "-M", "-C", "-z", f"{base_sha}..{head_sha}"
+    )
+    final_entries = _parse_raw_diff_z(final_raw)
+    _validate_diff_entries(final_entries, f"range {base_sha[:7]}..{head_sha[:7]}")
+
+    changed_files: list[tuple[str, str]] = [
+        (entry["status"], entry["new_path"]) for entry in final_entries
     ]
-    changed_files: list[tuple[str, str]] = []
-    for line in diff_lines:
-        parts = line.split("\t")
-        status = parts[0]
-        rel_path = parts[-1]
-        if is_forbidden_repo_path(rel_path):
-            raise ValueError(f"Forbidden file detected in commit range: {rel_path}")
-        changed_files.append((status, rel_path))
 
     return {
         "base_sha": base_sha,
@@ -111,7 +262,7 @@ def collect_commit_range(repo_root: Path, base_ref: str, head_ref: str = "HEAD")
         "branch": branch_name,
         "commits": commits,
         "changed_files": changed_files,
-        "commit_stat": run_git(repo_root, "log", "--reverse", "--stat", f"{base_sha}..{head_sha}"),
+        "commit_stat": run_git_text(repo_root, "log", "--reverse", "--stat", f"{base_sha}..{head_sha}"),
     }
 
 
@@ -124,7 +275,7 @@ def build_readme_apply(info: dict, patch_names: list[str]) -> str:
 
 - 基準 `main` コミットSHA: `{info['base_sha']}`
 - ローカルブランチ名: `{info['branch']}`
-- 最新ローカルコミットSHA: `{info['head_sha']}`
+- 対象確定コミットSHA: `{info['head_sha']}`
 
 ## 含まれるローカルコミット（適用順）
 
@@ -149,7 +300,7 @@ git am patches/*.patch
 3. `python3 -m unittest discover -s tests -v` が全件合格すること。
 4. GitHubへPush・PR作成後、GitHub Actions（`verification-tests.yml` / `verification-originals.yml`）の通過を確認すること。
 
-※本パッケージには原Excelファイル（`.xls`）、`build/` 配下、認証情報・一時ファイルは一切含まれていません。
+※本パッケージの `changed-files.zip`・`SHA256SUMS.txt`・パッチはすべて同一の確定コミット（`{info['head_sha']}`）のGitオブジェクトから生成しており、作業ツリーの未コミット変更・原Excel（`.xls`）・`build/`・シンボリックリンク・認証情報は含まれていません。
 """
 
 
@@ -159,7 +310,7 @@ def build_consolidated_markdown(
     station_id: str,
     year: int,
     sha_lines: list[str],
-    log_dir: Path | None,
+    verified_logs: list[tuple[str, str]],
 ) -> str:
     generated_at = datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
     sections: list[str] = []
@@ -168,8 +319,10 @@ def build_consolidated_markdown(
 
 - 生成日時（JST）: `{generated_at}`
 - 基準 `main` コミットSHA: `{info['base_sha']}`
-- 最新ローカルコミットSHA: `{info['head_sha']}`
+- 対象確定コミットSHA: `{info['head_sha']}`
 - ローカルブランチ: `{info['branch']}`
+
+> **証跡区分について**: 本ドキュメントでは、確定コミット `{info['head_sha']}` のGitオブジェクトから直接抽出した「コミット由来証跡」と、ローカル実行環境で採取し明示指定・機密点検のうえ添付した「ローカル実行補助ログ（未コミット）」を明確に区別しています。
 
 ## 1. コミット構成
 
@@ -179,43 +332,59 @@ def build_consolidated_markdown(
         )
     )
 
-    # リポジトリ内の主要テキスト証跡を順に取り込む
+    # コミット由来証跡（確定コミットのGit blobから直接取得）
     repo_docs = [
-        (f"検証報告書 (`reports/validation-{station_id}-{year}.md`)", repo_root / "reports" / f"validation-{station_id}-{year}.md", "markdown"),
-        (f"出典マニフェスト (`metadata/sources/{station_id}-{year}.yaml`)", repo_root / "metadata" / "sources" / f"{station_id}-{year}.yaml", "yaml"),
-        (f"観測所メタデータ (`metadata/stations/{station_id}.yaml`)", repo_root / "metadata" / "stations" / f"{station_id}.yaml", "yaml"),
-        ("観測所間横断照合報告 (`reports/cross-station-validation.md`)", repo_root / "reports" / "cross-station-validation.md", "markdown"),
+        (f"検証報告書 (`reports/validation-{station_id}-{year}.md`)", f"reports/validation-{station_id}-{year}.md", "markdown"),
+        (f"出典マニフェスト (`metadata/sources/{station_id}-{year}.yaml`)", f"metadata/sources/{station_id}-{year}.yaml", "yaml"),
+        (f"観測所メタデータ (`metadata/stations/{station_id}.yaml`)", f"metadata/stations/{station_id}.yaml", "yaml"),
+        ("観測所間横断照合報告 (`reports/cross-station-validation.md`)", "reports/cross-station-validation.md", "markdown"),
     ]
     section_num = 2
-    for title, path, lang in repo_docs:
-        if path.exists():
-            content = path.read_text(encoding="utf-8").strip()
+    for title, rel_path, lang in repo_docs:
+        blob = git_read_blob(repo_root, info["head_sha"], rel_path)
+        if blob is not None:
+            content = blob.decode("utf-8").strip()
             if lang == "markdown":
-                sections.append(f"## {section_num}. {title}\n\n{content}")
+                sections.append(f"## {section_num}. [コミット由来] {title}\n\n{content}")
             else:
-                sections.append(f"## {section_num}. {title}\n\n```{lang}\n{content}\n```")
+                sections.append(f"## {section_num}. [コミット由来] {title}\n\n```{lang}\n{content}\n```")
             section_num += 1
 
-    # 実行ログ群（log_dir配下の .log / .txt ファイル）
-    if log_dir and log_dir.exists():
-        log_files = sorted(
-            p for p in log_dir.iterdir()
-            if p.is_file() and p.suffix.lower() in (".log", ".txt") and not p.name.startswith("hdr_")
-        )
-        if log_files:
-            log_blocks = [f"## {section_num}. 実行生ログ一覧"]
-            for lf in log_files:
-                text = lf.read_text(encoding="utf-8", errors="replace").strip()
-                log_blocks.append(f"### `{lf.name}`\n\n```text\n{text}\n```")
-            sections.append("\n\n".join(log_blocks))
-            section_num += 1
+    # ローカル実行補助ログ（明示指定・機密点検済み）
+    if verified_logs:
+        log_blocks = [f"## {section_num}. [ローカル実行補助ログ（未コミット・明示指定）]"]
+        for log_name, text in verified_logs:
+            log_blocks.append(f"### `{log_name}`\n\n```text\n{text.strip()}\n```")
+        sections.append("\n\n".join(log_blocks))
+        section_num += 1
 
     sections.append(
-        f"## {section_num}. 変更ファイル一覧・SHA-256\n\n```text\n"
+        f"## {section_num}. [コミット由来] 変更ファイル一覧・SHA-256（コミット `{info['head_sha'][:7]}` 時点）\n\n```text\n"
         + "\n".join(sha_lines)
         + "\n```"
     )
     return "\n\n".join(sections) + "\n"
+
+
+def _load_explicit_logs(log_files: list[Path] | None) -> list[tuple[str, str]]:
+    """明示指定されたローカルログのみを読み込み、機密パターン点検を行う。"""
+    if not log_files:
+        return []
+    seen_names: set[str] = set()
+    loaded: list[tuple[str, str]] = []
+    for log_path in log_files:
+        resolved = log_path.resolve()
+        if not resolved.is_file():
+            raise FileNotFoundError(f"Explicit log file not found: {log_path}")
+        if is_forbidden_repo_path(resolved.name):
+            raise ValueError(f"Forbidden log file name: {resolved.name}")
+        if resolved.name in seen_names:
+            raise ValueError(f"Duplicate log filename specified: {resolved.name}")
+        seen_names.add(resolved.name)
+        text = resolved.read_text(encoding="utf-8", errors="replace")
+        scan_text_for_secrets(text, resolved.name)
+        loaded.append((resolved.name, text))
+    return loaded
 
 
 def create_packages(
@@ -226,25 +395,28 @@ def create_packages(
     year: int,
     output_dir: Path,
     prefix: str,
-    log_dir: Path | None = None,
+    log_files: list[Path] | None = None,
+    *,
+    require_clean_worktree: bool = True,
 ) -> dict[str, Path]:
     """Package A（GitHub反映用ZIP）とPackage B（監査証跡ZIP＋集約Markdown）を生成する。"""
     output_dir.mkdir(parents=True, exist_ok=True)
-    info = collect_commit_range(repo_root, base_ref, head_ref)
-    if not info["commits"]:
-        raise ValueError(f"No commits found in range {base_ref}..{head_ref}")
+    info = collect_commit_range(
+        repo_root, base_ref, head_ref, require_clean_worktree=require_clean_worktree
+    )
+    verified_logs = _load_explicit_logs(log_files)
 
     changed_list_lines = [f"{status}\t{rel}" for status, rel in info["changed_files"]]
     sha_lines: list[str] = []
-    existing_changed_relpaths: list[str] = []
+    blob_entries: list[tuple[str, bytes]] = []
     for status, rel in info["changed_files"]:
         if status.startswith("D"):
             continue
-        file_path = repo_root / rel
-        if not file_path.is_file():
-            raise FileNotFoundError(f"Changed file missing in working tree: {rel}")
-        sha_lines.append(f"{sha256_file(file_path)}  {rel}")
-        existing_changed_relpaths.append(rel)
+        blob = git_read_blob(repo_root, info["head_sha"], rel)
+        if blob is None:
+            raise FileNotFoundError(f"Changed file missing in commit {info['head_sha']}: {rel}")
+        sha_lines.append(f"{sha256_bytes(blob)}  {rel}")
+        blob_entries.append((rel, blob))
 
     github_zip_path = output_dir / f"{prefix}-github-delivery.zip"
     audit_zip_path = output_dir / f"{prefix}-audit-evidence.zip"
@@ -264,11 +436,11 @@ def create_packages(
         patch_files = sorted(patches_dir.glob("*.patch"))
         patch_names = [p.name for p in patch_files]
 
-        # 新規・変更ファイル一式のZIP
+        # 新規・変更ファイル一式のZIP（確定コミットのGit blobから直接生成）
         changed_files_zip = tmp_dir / "changed-files.zip"
         with zipfile.ZipFile(changed_files_zip, "w", compression=zipfile.ZIP_DEFLATED) as czf:
-            for rel in existing_changed_relpaths:
-                czf.write(repo_root / rel, arcname=rel)
+            for rel, blob in blob_entries:
+                czf.writestr(rel, blob)
 
         readme_apply = build_readme_apply(info, patch_names)
 
@@ -289,7 +461,7 @@ def create_packages(
         station_id=station_id,
         year=year,
         sha_lines=sha_lines,
-        log_dir=log_dir,
+        verified_logs=verified_logs,
     )
     audit_md_path.write_text(consolidated_md, encoding="utf-8")
 
@@ -309,14 +481,12 @@ def create_packages(
             "reports/cross-station-validation.yaml",
         ]
         for rel in evidence_repo_paths:
-            p = repo_root / rel
-            if p.is_file():
-                azf.write(p, arcname=f"repo-evidence/{rel}")
+            blob = git_read_blob(repo_root, info["head_sha"], rel)
+            if blob is not None:
+                azf.writestr(f"repo-evidence/{rel}", blob)
 
-        if log_dir and log_dir.exists():
-            for lf in sorted(log_dir.iterdir()):
-                if lf.is_file() and lf.suffix.lower() in (".log", ".txt") and not lf.name.startswith("hdr_"):
-                    azf.write(lf, arcname=f"logs/{lf.name}")
+        for log_name, text in verified_logs:
+            azf.writestr(f"local-logs/{log_name}", text.encode("utf-8"))
 
     return {
         "github_delivery_zip": github_zip_path,
@@ -335,7 +505,14 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--year", type=int, required=True, help="対象年（例: 2025）")
     parser.add_argument("--output-dir", type=Path, required=True, help="成果物出力先ディレクトリ")
     parser.add_argument("--prefix", help="出力ファイル名の接頭辞（既定: <station>-<year>）")
-    parser.add_argument("--log-dir", type=Path, help="実行生ログを格納したディレクトリ")
+    parser.add_argument(
+        "--log",
+        action="append",
+        dest="logs",
+        type=Path,
+        default=[],
+        help="監査証跡へ明示的に添付するローカル実行ログファイル（複数指定可）",
+    )
     return parser.parse_args()
 
 
@@ -350,7 +527,7 @@ def main() -> int:
         year=args.year,
         output_dir=args.output_dir,
         prefix=prefix,
-        log_dir=args.log_dir,
+        log_files=args.logs,
     )
     for label, path in outputs.items():
         print(f"{label}: {path} ({path.stat().st_size} bytes, sha256={sha256_file(path)})")

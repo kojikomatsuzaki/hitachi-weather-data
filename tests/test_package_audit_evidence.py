@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import io
 import subprocess
 import sys
 import tempfile
@@ -32,7 +33,7 @@ class PackageAuditEvidenceTests(unittest.TestCase):
         (root / "README.md").write_text("# Demo\n", encoding="utf-8")
         subprocess.run(["git", "add", "README.md"], cwd=root, check=True)
         subprocess.run(["git", "commit", "-m", "Initial commit"], cwd=root, check=True, capture_output=True)
-        return packager.run_git(root, "rev-parse", "HEAD").strip()
+        return packager.run_git_text(root, "rev-parse", "HEAD").strip()
 
     def test_create_packages_produces_github_and_audit_bundles(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -48,9 +49,8 @@ class PackageAuditEvidenceTests(unittest.TestCase):
             subprocess.run(["git", "add", "."], cwd=repo, check=True)
             subprocess.run(["git", "commit", "-m", "Add hokubu 2025"], cwd=repo, check=True, capture_output=True)
 
-            log_dir = tmp_path / "logs"
-            log_dir.mkdir()
-            (log_dir / "01_test.log").write_text("Ran 10 tests\nOK\n", encoding="utf-8")
+            log_file = tmp_path / "01_test.log"
+            log_file.write_text("Ran 10 tests\nOK\n", encoding="utf-8")
 
             out_dir = tmp_path / "out"
             result = packager.create_packages(
@@ -61,7 +61,7 @@ class PackageAuditEvidenceTests(unittest.TestCase):
                 year=2025,
                 output_dir=out_dir,
                 prefix="hokubu-2025",
-                log_dir=log_dir,
+                log_files=[log_file],
             )
 
             self.assertTrue(result["github_delivery_zip"].is_file())
@@ -78,20 +78,24 @@ class PackageAuditEvidenceTests(unittest.TestCase):
 
             md_text = result["audit_evidence_md"].read_text(encoding="utf-8")
             self.assertIn("Ran 10 tests", md_text)
-            self.assertIn("reports/validation-hokubu-2025.md", md_text)
+            self.assertIn("[コミット由来]", md_text)
+            self.assertIn("[ローカル実行補助ログ（未コミット・明示指定）]", md_text)
 
-    def test_create_packages_rejects_xls_in_commit_range(self) -> None:
+    def test_dirty_worktree_is_rejected(self) -> None:
+        """AUD-HOKUBU-02: Uncommitted edits in tracked files must stop packaging."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             repo = tmp_path / "repo"
             repo.mkdir()
             base_sha = self._init_temp_repo(repo)
 
-            (repo / "leak.xls").write_bytes(b"fake xls")
-            subprocess.run(["git", "add", "leak.xls"], cwd=repo, check=True)
-            subprocess.run(["git", "commit", "-m", "Accidental xls"], cwd=repo, check=True, capture_output=True)
+            (repo / "notes.txt").write_text("committed\n", encoding="utf-8")
+            subprocess.run(["git", "add", "notes.txt"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Add notes"], cwd=repo, check=True, capture_output=True)
 
-            with self.assertRaises(ValueError):
+            # Mutate tracked file without committing
+            (repo / "notes.txt").write_text("uncommitted\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "uncommitted changes"):
                 packager.create_packages(
                     repo_root=repo,
                     base_ref=base_sha,
@@ -100,6 +104,147 @@ class PackageAuditEvidenceTests(unittest.TestCase):
                     year=2025,
                     output_dir=tmp_path / "out",
                     prefix="hokubu-2025",
+                )
+
+    def test_historical_head_reads_exact_commit_blobs_not_worktree(self) -> None:
+        """AUD-HOKUBU-02: Specifying an earlier --head must read blobs from that commit, not HEAD/worktree."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            base_sha = self._init_temp_repo(repo)
+
+            (repo / "reports").mkdir()
+            (repo / "reports" / "validation-hokubu-2025.md").write_text("v1 committed\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Commit v1"], cwd=repo, check=True, capture_output=True)
+            v1_sha = packager.run_git_text(repo, "rev-parse", "HEAD").strip()
+
+            # Second commit overwrites report
+            (repo / "reports" / "validation-hokubu-2025.md").write_text("v2 later commit\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Commit v2"], cwd=repo, check=True, capture_output=True)
+
+            result = packager.create_packages(
+                repo_root=repo,
+                base_ref=base_sha,
+                head_ref=v1_sha,
+                station_id="hokubu",
+                year=2025,
+                output_dir=tmp_path / "out",
+                prefix="hokubu-2025",
+            )
+
+            with zipfile.ZipFile(result["github_delivery_zip"], "r") as gzf:
+                with zipfile.ZipFile(io.BytesIO(gzf.read("changed-files.zip")), "r") as czf:
+                    content = czf.read("reports/validation-hokubu-2025.md").decode("utf-8")
+                    self.assertEqual(content, "v1 committed\n")
+            md_text = result["audit_evidence_md"].read_text(encoding="utf-8")
+            self.assertIn("v1 committed", md_text)
+            self.assertNotIn("v2 later commit", md_text)
+
+    def test_intermediate_commit_add_then_delete_forbidden_file_rejected(self) -> None:
+        """AUD-HOKUBU-03: Forbidden file added in intermediate commit and deleted in HEAD must be rejected."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            base_sha = self._init_temp_repo(repo)
+
+            (repo / "dummy.xls").write_bytes(b"DUMMY NOT REAL SOURCE")
+            subprocess.run(["git", "add", "dummy.xls"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Add dummy xls"], cwd=repo, check=True, capture_output=True)
+
+            (repo / "dummy.xls").unlink()
+            (repo / "ok.txt").write_text("clean\n", encoding="utf-8")
+            subprocess.run(["git", "add", "-A"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Remove dummy xls"], cwd=repo, check=True, capture_output=True)
+
+            with self.assertRaisesRegex(ValueError, "Forbidden file detected"):
+                packager.create_packages(
+                    repo_root=repo,
+                    base_ref=base_sha,
+                    head_ref="HEAD",
+                    station_id="hokubu",
+                    year=2025,
+                    output_dir=tmp_path / "out",
+                    prefix="hokubu-2025",
+                )
+
+    def test_rename_involving_forbidden_file_rejected(self) -> None:
+        """AUD-HOKUBU-03: Renaming a file to or from a forbidden path must be rejected."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            base_sha = self._init_temp_repo(repo)
+
+            (repo / "notes.txt").write_text("payload\n", encoding="utf-8")
+            subprocess.run(["git", "add", "notes.txt"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Add notes"], cwd=repo, check=True, capture_output=True)
+
+            subprocess.run(["git", "mv", "notes.txt", "leak.xls"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Rename to xls"], cwd=repo, check=True, capture_output=True)
+
+            with self.assertRaisesRegex(ValueError, "Forbidden file detected"):
+                packager.create_packages(
+                    repo_root=repo,
+                    base_ref=base_sha,
+                    head_ref="HEAD",
+                    station_id="hokubu",
+                    year=2025,
+                    output_dir=tmp_path / "out",
+                    prefix="hokubu-2025",
+                )
+
+    def test_symlink_git_mode_rejected(self) -> None:
+        """AUD-HOKUBU-03: Symlinks (git mode 120000) in any commit must be rejected."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            base_sha = self._init_temp_repo(repo)
+
+            (repo / "link.txt").symlink_to("README.md")
+            subprocess.run(["git", "add", "link.txt"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Add symlink"], cwd=repo, check=True, capture_output=True)
+
+            with self.assertRaisesRegex(ValueError, "Disallowed git file mode '120000'"):
+                packager.create_packages(
+                    repo_root=repo,
+                    base_ref=base_sha,
+                    head_ref="HEAD",
+                    station_id="hokubu",
+                    year=2025,
+                    output_dir=tmp_path / "out",
+                    prefix="hokubu-2025",
+                )
+
+    def test_log_with_secret_pattern_rejected(self) -> None:
+        """AUD-HOKUBU-03: Explicit logs containing secret patterns must be rejected."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            base_sha = self._init_temp_repo(repo)
+
+            (repo / "ok.txt").write_text("ok\n", encoding="utf-8")
+            subprocess.run(["git", "add", "ok.txt"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Add ok"], cwd=repo, check=True, capture_output=True)
+
+            bad_log = tmp_path / "leak.log"
+            bad_log.write_text("token=ghp_1234567890abcdefghij1234567890\n", encoding="utf-8")
+
+            with self.assertRaisesRegex(ValueError, "Potential secret detected"):
+                packager.create_packages(
+                    repo_root=repo,
+                    base_ref=base_sha,
+                    head_ref="HEAD",
+                    station_id="hokubu",
+                    year=2025,
+                    output_dir=tmp_path / "out",
+                    prefix="hokubu-2025",
+                    log_files=[bad_log],
                 )
 
 
