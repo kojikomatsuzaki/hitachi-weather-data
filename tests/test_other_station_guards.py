@@ -841,17 +841,9 @@ class MonthSheetResolutionAndHokubuDuplicateTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 mod.resolve_month_sheet(wb_miss, 11, Path("miss.xls"))
 
-    def test_hokubu_duplicate_day_exception_limited_to_2014_2016(self) -> None:
-        for year in (2014, 2015, 2016):
-            self.assertIn(
-                ("hokubu", year, 7, "precipitation", 29, 16, 15),
-                importer.KNOWN_DUPLICATE_DAY_EXCEPTIONS,
-            )
-            self.assertIn(
-                ("hokubu", year, 7, "precipitation", 29, 16, 15),
-                verifier.KNOWN_DUPLICATE_DAY_EXCEPTIONS,
-            )
-        for year in (2013, 2017, 2018, 2019, 2020):
+    def test_hokubu_has_no_hardcoded_duplicate_day_bypass(self) -> None:
+        # AUD-HOKUBU-BACKFILL-01: 北部消防署の新規疑義はハードコード例外にせず、出典版別で検証する。
+        for year in range(2013, 2021):
             self.assertNotIn(
                 ("hokubu", year, 7, "precipitation", 29, 16, 15),
                 importer.KNOWN_DUPLICATE_DAY_EXCEPTIONS,
@@ -860,6 +852,177 @@ class MonthSheetResolutionAndHokubuDuplicateTests(unittest.TestCase):
                 ("hokubu", year, 7, "precipitation", 29, 16, 15),
                 verifier.KNOWN_DUPLICATE_DAY_EXCEPTIONS,
             )
+
+    def test_edition_bound_structure_findings_for_hokubu_and_rejections(self) -> None:
+        # AUD-HOKUBU-BACKFILL-01: SHA一致・原セル一致・正本一致のみ許容し、異常系はすべて拒否する。
+        sha = "a" * 64
+        manifest = {"files": [{"element": "precipitation", "sha256": sha}]}
+        valid_finding = {
+            "id": f"hokubu-2016-07-duplicate-day-{sha[:12]}",
+            "source_element": "precipitation",
+            "source_date": "2016-07-16",
+            "source_sheet": "７月",
+            "source_cell": "AD19",
+            "primary_day_cell": "A19",
+            "primary_day_raw": 16.0,
+            "duplicate_day_raw": 15.0,
+            "quality_flag": "source_duplicate_day_inconsistent",
+            "status": "suspected_source_inconsistency",
+            "reason_ja": "原資料の主日付欄と重複日付欄が不一致。",
+            "detected_at": "2026-12-27T22:45:00+09:00",
+            "source_sha256": sha,
+        }
+        # 正常受理
+        res = importer.validate_approved_structure_findings("hokubu", 2016, manifest, [valid_finding])
+        self.assertEqual(res, [valid_finding])
+
+        # SHA不一致・重複・他観測所ID・原セル不一致・理由空・タイムゾーン欠落は拒否
+        bad_cases = [
+            ("sha_mismatch", [{**valid_finding, "source_sha256": "b" * 64}]),
+            ("duplicate", [valid_finding, valid_finding]),
+            ("other_station_id", [{**valid_finding, "id": f"juo-community-center-2016-07-duplicate-day-{sha[:12]}"}]),
+            ("raw_cell_mismatch", [{**valid_finding, "duplicate_day_raw": 14.0}]),
+            ("empty_reason", [{**valid_finding, "reason_ja": "  "}]),
+            ("naive_timestamp", [{**valid_finding, "detected_at": "2026-12-27T22:45:00"}]),
+        ]
+        for label, bad in bad_cases:
+            with self.subTest(case=label), self.assertRaises(ValueError):
+                importer.validate_approved_structure_findings("hokubu", 2016, manifest, bad)
+
+        # check_duplicate_day でも他観測所IDの finding を流用できない
+        sheet = SimpleNamespace(
+            name="７月",
+            cell_value=lambda r, c: 16.0 if (r, c) == (18, 0) else 15.0,
+        )
+        juo_finding = {**valid_finding, "id": f"juo-community-center-2016-07-duplicate-day-{sha[:12]}"}
+        ext_wrong_station = importer.MonthExtraction(
+            source_element="precipitation",
+            element_id="precipitation_mm",
+            hourly={},
+            daily={},
+            monthly={},
+            station_id="hokubu",
+            approved_structure_findings=[juo_finding],
+        )
+        with self.assertRaises(ValueError):
+            importer.check_duplicate_day(
+                ext_wrong_station,
+                year=2016,
+                month=7,
+                source_element="precipitation",
+                column=29,
+                day=16,
+                duplicate=15,
+                station_id="hokubu",
+                source_sheet=sheet,
+                source_row=18,
+            )
+
+    def test_verify_month_requires_location_period_id_except_legacy_2025(self) -> None:
+        # AUD-HOKUBU-BACKFILL-02: 新規採録(2024–2014)の所在地ID欠落・空値・不一致を必ず検出し、既受入2025年のみ互換許容。
+        from unittest import mock
+
+        base_doc = {
+            "dataset": {"station_id": "hokubu", "year": 2024, "month": 1, "location_period_id": "hokubu-fire-station"},
+            "observations": [
+                {"source_date": f"2024-01-{d:02d}", "source_hour": h, "values": {}}
+                for d in range(1, 32)
+                for h in range(1, 25)
+            ],
+            "daily_summaries": [{} for _ in range(31)],
+            "monthly_summary": {},
+        }
+        station_meta = {
+            "station": {"id": "hokubu"},
+            "source": {"workbook_title_fragment_ja": "北部"},
+            "location_periods": [{"id": "hokubu-fire-station", "from": "1983-05", "to": "2026-02-16"}],
+        }
+
+        def run_with(doc: dict, year: int, meta: dict = station_meta) -> verifier.Checker:
+            checker = verifier.Checker()
+            yaml_text = yaml.safe_dump(doc, allow_unicode=True)
+            fake_path = mock.MagicMock()
+            fake_path.read_text.return_value = yaml_text
+            with mock.patch.object(verifier, "checked_path", return_value=fake_path), mock.patch.object(
+                verifier, "load_station_metadata", return_value=meta
+            ):
+                verifier.verify_month(checker, "hokubu", year, 1, {})
+            return checker
+
+        # 正常: 2024年・正しいIDあり
+        self.assertEqual(len(run_with(base_doc, 2024).mismatches), 0)
+
+        # 欠落・空値・別ID: 2024年はいずれも不一致
+        for label, ds_override in (
+            ("missing", {"station_id": "hokubu", "year": 2024, "month": 1}),
+            ("empty", {"station_id": "hokubu", "year": 2024, "month": 1, "location_period_id": ""}),
+            ("wrong", {"station_id": "hokubu", "year": 2024, "month": 1, "location_period_id": "wrong-id"}),
+        ):
+            with self.subTest(case=label):
+                doc = {**base_doc, "dataset": ds_override}
+                self.assertEqual(len(run_with(doc, 2024).mismatches), 1)
+
+        # 既受入2025年の互換規則: 未付与のみ許容、不正値は拒否
+        doc_2025_omitted = {
+            **base_doc,
+            "dataset": {"station_id": "hokubu", "year": 2025, "month": 1},
+            "observations": [
+                {"source_date": f"2025-01-{d:02d}", "source_hour": h, "values": {}}
+                for d in range(1, 32)
+                for h in range(1, 25)
+            ],
+        }
+        self.assertEqual(len(run_with(doc_2025_omitted, 2025).mismatches), 0)
+        doc_2025_wrong = {
+            **doc_2025_omitted,
+            "dataset": {"station_id": "hokubu", "year": 2025, "month": 1, "location_period_id": "wrong-id"},
+        }
+        self.assertEqual(len(run_with(doc_2025_wrong, 2025).mismatches), 1)
+
+        # 定義済みだが異常なメタデータ（範囲外）は停止する
+        bad_meta = {
+            **station_meta,
+            "location_periods": [{"id": "old-only", "from": "1983-05", "to": "2010-12-31"}],
+        }
+        with self.assertRaises(ValueError):
+            run_with(base_doc, 2024, meta=bad_meta)
+
+    def test_verifier_month_sheet_title_validation(self) -> None:
+        # AUD-HOKUBU-BACKFILL-04: 検証側の月シート題字照合（年・月・観測所断片・要素名）。
+        def make_sheet(name: str, row0: list) -> SimpleNamespace:
+            return SimpleNamespace(
+                name=name,
+                ncols=len(row0),
+                cell_value=lambda r, c: row0[c] if r == 0 else "",
+            )
+
+        valid = make_sheet("11月", ["北部", "湿度（％）", 2019.0, "年", 11.0, "月"])
+        verifier.validate_month_sheet_title(
+            valid,
+            path=Path("humidity.xls"),
+            month=11,
+            source_element="humidity",
+            year=2019,
+            station_title_fragment="北部",
+        )
+
+        # 年不一致（11月シートに2020年）、月不一致、観測所断片不一致、要素不一致はすべて拒否
+        bad_sheets = [
+            ("wrong_year", make_sheet("11月", ["北部", "湿度（％）", 2020.0, "年", 11.0, "月"])),
+            ("wrong_month", make_sheet("11月", ["北部", "湿度（％）", 2019.0, "年", 12.0, "月"])),
+            ("wrong_station", make_sheet("11月", ["十王", "湿度（％）", 2019.0, "年", 11.0, "月"])),
+            ("wrong_element", make_sheet("11月", ["北部", "気温（℃）", 2019.0, "年", 11.0, "月"])),
+        ]
+        for label, sh in bad_sheets:
+            with self.subTest(case=label), self.assertRaises(ValueError):
+                verifier.validate_month_sheet_title(
+                    sh,
+                    path=Path("humidity.xls"),
+                    month=11,
+                    source_element="humidity",
+                    year=2019,
+                    station_title_fragment="北部",
+                )
 
 
 if __name__ == "__main__":

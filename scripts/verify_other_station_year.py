@@ -37,14 +37,17 @@ DIRECTION_ORDER = list(DIRECTIONS.values())
 # 日の重複欄の既知の誤記（AUD-07-02）。取込側と独立に同じ例外だけを
 # 許容し、それ以外の不一致は検証不一致として報告する。
 KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
-    *(
-        ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
-        for year in range(2013, 2020)
-    ),
-    *(
-        ("hokubu", year, 7, "precipitation", 29, 16, 15)
-        for year in (2014, 2015, 2016)
-    ),
+    ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
+    for year in range(2013, 2020)
+}
+# 既受入の北部消防署2025年正本のみ dataset.location_period_id 未付与を互換許容する（既存データ不変）。
+LEGACY_LOCATION_PERIOD_ID_OPTIONAL = frozenset({("hokubu", 2025)})
+ELEMENT_TITLE_FRAGMENTS = {
+    "temperature": "気温",
+    "humidity": "湿度",
+    "precipitation": "降水量",
+    "wind_speed": "風速",
+    "wind_direction": "風向",
 }
 PRECIPITATION_CLASS_LABELS = {
     "日降水量0.0mm以上": "at_least_0mm_days",
@@ -213,14 +216,61 @@ def resolve_month_sheet(workbook: xlrd.Book, month: int, path: Path) -> xlrd.she
     )
 
 
-def sheet_and_start(path: Path, month: int, source_element: str):
-    workbook = xlrd.open_workbook(path)
-    sheet = resolve_month_sheet(workbook, month, path)
+def validate_month_sheet_title(
+    sheet: Any,
+    *,
+    path: Path,
+    month: int,
+    source_element: str,
+    year: int | None = None,
+    station_title_fragment: str | None = None,
+) -> None:
+    """月シートの行0題字（観測所断片・要素名・年・月）を検証する（AUD-HOKUBU-BACKFILL-04）。"""
+
+    if station_title_fragment is not None:
+        actual_station = str(sheet.cell_value(0, 0)).strip()
+        if actual_station != station_title_fragment:
+            raise ValueError(
+                f"{path.name} {sheet.name!r}: 題字の観測所名が"
+                f"{station_title_fragment!r}ではありません: {actual_station!r}"
+            )
+    expected_element = ELEMENT_TITLE_FRAGMENTS.get(source_element)
+    if expected_element is not None:
+        actual_element = str(sheet.cell_value(0, 1))
+        if expected_element not in actual_element:
+            raise ValueError(
+                f"{path.name} {sheet.name!r}: 題字に要素名"
+                f"{expected_element!r}がありません: {actual_element!r}"
+            )
     title_values = [sheet.cell_value(0, column) for column in range(sheet.ncols)]
     if float(month) not in title_values:
         raise ValueError(
             f"{path.name} {sheet.name!r}: 題字の月が{month}月と一致しません: {title_values!r}"
         )
+    if year is not None and float(year) not in title_values:
+        raise ValueError(
+            f"{path.name} {sheet.name!r}: 題字の年が{year}年と一致しません: {title_values!r}"
+        )
+
+
+def sheet_and_start(
+    path: Path,
+    month: int,
+    source_element: str,
+    *,
+    year: int | None = None,
+    station_title_fragment: str | None = None,
+):
+    workbook = xlrd.open_workbook(path)
+    sheet = resolve_month_sheet(workbook, month, path)
+    validate_month_sheet_title(
+        sheet,
+        path=path,
+        month=month,
+        source_element=source_element,
+        year=year,
+        station_title_fragment=station_title_fragment,
+    )
     header_row = None
     for row in range(4):
         if [sheet.cell_value(row, column) for column in range(1, 25)] == [
@@ -486,11 +536,22 @@ def verify_month(
     checker.expect(f"{month}月 observations件数", len(document["observations"]), days * 24)
     checker.expect(f"{month}月 daily_summaries件数", len(document["daily_summaries"]), days)
     station_meta = load_station_metadata(station_id)
-    if "location_period_id" in document["dataset"]:
+    expected_location_period_id = resolve_location_period_id(station_meta, year, month)
+    if expected_location_period_id is not None:
+        if not (
+            "location_period_id" not in document["dataset"]
+            and (station_id, year) in LEGACY_LOCATION_PERIOD_ID_OPTIONAL
+        ):
+            checker.expect(
+                f"{month}月 dataset.location_period_id",
+                document["dataset"].get("location_period_id"),
+                expected_location_period_id,
+            )
+    elif "location_period_id" in document["dataset"]:
         checker.expect(
             f"{month}月 dataset.location_period_id",
             document["dataset"].get("location_period_id"),
-            resolve_location_period_id(station_meta, year, month),
+            None,
         )
     start_event = observation_start_event(station_meta, year)
     if start_event is not None:
@@ -543,7 +604,14 @@ def verify_month(
 
     for source_element, path in source_paths.items():
         element_id = ELEMENT_IDS[source_element]
-        sheet, start = sheet_and_start(path, month, source_element)
+        station_title_fragment = station_meta.get("source", {}).get("workbook_title_fragment_ja")
+        sheet, start = sheet_and_start(
+            path,
+            month,
+            source_element,
+            year=year,
+            station_title_fragment=station_title_fragment,
+        )
         convert = (
             expected_direction
             if source_element == "wind_direction"
@@ -708,13 +776,23 @@ def verify_month(
             )
         elif source_element == "precipitation":
             approved_raw_mismatch = False
-            if station_id == "juo-community-center" and 2008 <= year <= 2012:
-                manifest_path = REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml"
-                manifest = yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+            manifest_path = REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml"
+            manifest = (
+                yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+                if manifest_path.is_file()
+                else {}
+            )
+            manifest_findings = manifest.get("source_structure_findings", [])
+            doc_findings = document.get("source_structure_findings", [])
+            if (
+                manifest_findings
+                or doc_findings
+                or (station_id == "juo-community-center" and 2008 <= year <= 2012)
+            ):
                 approved_raw_mismatch = verify_source_structure_findings(
                     checker, station_id, year, month, sheet, start,
-                    manifest.get("source_structure_findings", []) if month == 7 else [],
-                    document.get("source_structure_findings", []),
+                    manifest_findings if month == 7 else [],
+                    doc_findings,
                     source_paths["precipitation"],
                 )
             for day in range(1, days + 1):

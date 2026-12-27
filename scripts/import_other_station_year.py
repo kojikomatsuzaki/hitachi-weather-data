@@ -29,7 +29,7 @@ import math
 import statistics
 import sys
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -130,16 +130,8 @@ WIND_DIRECTION_ORDER = list(WIND_DIRECTION_CODES.values())
 # 試行採録で原Excelを確認して追加）。これ以外の重複欄の不一致は
 # 未知の構造不一致として停止し、見逃さない。
 KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
-    *(
-        ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
-        for year in range(2013, 2020)
-    ),
-    # 北部消防署観測所の2014〜2016年7月降水量シートでも同一の重複欄誤記
-    # （A19=16, AD19=15）を原Excelで確認（2017〜2019年には誤記なし）。
-    *(
-        ("hokubu", year, 7, "precipitation", 29, 16, 15)
-        for year in (2014, 2015, 2016)
-    ),
+    ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
+    for year in range(2013, 2020)
 }
 
 # 降水量階級別日数の行ラベルと正本キー（AUD-07-01）。最下階級は
@@ -583,21 +575,28 @@ def check_duplicate_day(
         # 降水量の日の重複欄は、対応する極値がない日などに空欄になる
         # 通常形であり、不一致とは扱わない。
         return
-    # 2008–2012年の例外は、出典版ごとに原セルと紐付けて承認済みのものだけ。
+    # 出典版別の承認済み構造疑義は、観測所・年・出典版SHA・原セルが完全一致する場合のみ許容する。
+    effective_station_id = station_id if station_id is not None else extraction.station_id
     if (month, source_element, column, day, duplicate, source_row) == (7, "precipitation", 29, 16, 15, 18) and source_sheet is not None:
         for finding in extraction.approved_structure_findings:
+            finding_id = str(finding.get("id", ""))
+            station_matches = (
+                effective_station_id is None
+                or finding_id.startswith(f"{effective_station_id}-{year}-07-duplicate-day-")
+            )
             if (
-                finding["source_date"] == f"{year}-07-16"
-                and finding["source_sheet"] == source_sheet.name == "７月"
-                and finding["source_cell"] == "AD19"
-                and finding["primary_day_cell"] == "A19"
-                and finding["primary_day_raw"] == source_sheet.cell_value(source_row, 0)
-                and finding["duplicate_day_raw"] == source_sheet.cell_value(source_row, column)
+                station_matches
+                and finding.get("source_element", "precipitation") == "precipitation"
+                and finding.get("source_date") == f"{year}-07-16"
+                and finding.get("source_sheet") == source_sheet.name == "７月"
+                and finding.get("source_cell") == "AD19"
+                and finding.get("primary_day_cell") == "A19"
+                and finding.get("primary_day_raw") == source_sheet.cell_value(source_row, 0)
+                and finding.get("duplicate_day_raw") == source_sheet.cell_value(source_row, column)
             ):
                 extraction.source_structure_findings.append(finding)
                 extraction.notes.append("日の重複欄の疑義は source_structure_findings に原セル・原表記・理由とともに保持した。")
                 return
-    effective_station_id = station_id if station_id is not None else extraction.station_id
     if (effective_station_id, year, month, source_element, column, day, duplicate) in (
         KNOWN_DUPLICATE_DAY_EXCEPTIONS
     ):
@@ -2211,6 +2210,53 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def validate_approved_structure_findings(
+    station_id: str,
+    year: int,
+    manifest: dict[str, Any],
+    approved: Any,
+) -> list[dict[str, Any]]:
+    """マニフェスト記載の出典版別構造疑義を観測所・年・SHA-256・形式まで検証する。"""
+
+    if not approved:
+        return []
+    if not isinstance(approved, list) or len(approved) != 1 or not isinstance(approved[0], dict):
+        raise ValueError("出典版別の構造疑義の件数または形式が不正です")
+    precipitation_sha = next(
+        (entry["sha256"] for entry in manifest.get("files", []) if entry.get("element") == "precipitation"),
+        None,
+    )
+    if not precipitation_sha:
+        raise ValueError("降水量出典ファイルのSHA-256がマニフェストに存在しません")
+    finding = approved[0]
+    expected_fields = {
+        "id": f"{station_id}-{year}-07-duplicate-day-{precipitation_sha[:12]}",
+        "source_element": "precipitation",
+        "source_date": f"{year}-07-16",
+        "source_sheet": "７月",
+        "source_cell": "AD19",
+        "primary_day_cell": "A19",
+        "primary_day_raw": 16.0,
+        "duplicate_day_raw": 15.0,
+        "quality_flag": "source_duplicate_day_inconsistent",
+        "status": "suspected_source_inconsistency",
+        "source_sha256": precipitation_sha,
+    }
+    for key, expected in expected_fields.items():
+        if finding.get(key) != expected:
+            raise ValueError(f"出典版別の構造疑義 {key} が一致しません: {finding.get(key)!r} != {expected!r}")
+    reason = finding.get("reason_ja")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("出典版別の構造疑義 reason_ja が空です")
+    try:
+        parsed_dt = datetime.fromisoformat(str(finding.get("detected_at", "")))
+        if parsed_dt.utcoffset() is None:
+            raise ValueError("missing tz")
+    except ValueError as exc:
+        raise ValueError("出典版別の構造疑義 detected_at がタイムゾーン付きISO 8601ではありません") from exc
+    return approved
+
+
 def main() -> int:
     arguments = parse_arguments()
     validate_station_id(arguments.station)
@@ -2242,11 +2288,12 @@ def main() -> int:
         manifest, source_directory, arguments.download_missing
     )
 
-    approved = manifest.get("source_structure_findings", [])
-    if approved:
-        precipitation_sha = next((entry["sha256"] for entry in manifest["files"] if entry["element"] == "precipitation"), None)
-        if arguments.station != "juo-community-center" or not 2008 <= arguments.year <= 2012 or len(approved) != 1 or approved[0]["source_sha256"] != precipitation_sha:
-            raise ValueError("出典版別の構造疑義が対象範囲またはSHA-256と一致しない")
+    approved = validate_approved_structure_findings(
+        arguments.station,
+        arguments.year,
+        manifest,
+        manifest.get("source_structure_findings", []),
+    )
     months = [arguments.month] if arguments.month else list(range(1, 13))
     for month in months:
         extractions = extract_month(
