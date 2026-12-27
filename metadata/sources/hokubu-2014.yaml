@@ -1,0 +1,47 @@
+schema_version: 0.2.0
+source_collection:
+  id: hokubu-2014
+  station_id: hokubu
+  year: 2014
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000039.xls
+  sha256: 29a67c363cbfa65b3e245110741de2d516a667b585a46523775ea97bbb954e3f
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000003.xls
+  sha256: 9f7cab5a9a2eceea885671b7aadf3fca6710b799b0b45433ee6dc427f6c38a7b
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000025.xls
+  sha256: 572d2436a1da76075777fd8184d05fe756f663bebb0ea027bf184b7afde11e03
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000055.xls
+  sha256: 6a45f89e0a6bc76fd412b204943c65795afece993f667ba74c3b8dd3ba79dc1a
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000047.xls
+  sha256: 5b84a6ce42a7c869a0dbb6075aea3c7a595288bc2618aa473deef3b9e4c3fad3
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: hokubu-2014-07-duplicate-day-572d2436a1da
+  source_element: precipitation
+  source_date: '2014-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-27T22:45:00+09:00'
+  source_sha256: 572d2436a1da76075777fd8184d05fe756f663bebb0ea027bf184b7afde11e03

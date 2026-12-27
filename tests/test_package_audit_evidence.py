@@ -248,5 +248,123 @@ class PackageAuditEvidenceTests(unittest.TestCase):
                 )
 
 
+    def test_merge_commit_in_range_is_rejected(self) -> None:
+        """PR #12 follow-up: Merge commits in base..head must be safely rejected."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            repo = tmp_path / "repo"
+            repo.mkdir()
+            base_sha = self._init_temp_repo(repo)
+
+            subprocess.run(["git", "checkout", "-b", "side"], cwd=repo, check=True, capture_output=True)
+            (repo / "side.txt").write_text("side\n", encoding="utf-8")
+            subprocess.run(["git", "add", "side.txt"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Side commit"], cwd=repo, check=True, capture_output=True)
+
+            subprocess.run(["git", "checkout", "main"], cwd=repo, check=True, capture_output=True)
+            (repo / "main.txt").write_text("main\n", encoding="utf-8")
+            subprocess.run(["git", "add", "main.txt"], cwd=repo, check=True)
+            subprocess.run(["git", "commit", "-m", "Main commit"], cwd=repo, check=True, capture_output=True)
+
+            subprocess.run(
+                ["git", "merge", "--no-ff", "side", "-m", "Merge side into main"],
+                cwd=repo, check=True, capture_output=True,
+            )
+
+            with self.assertRaisesRegex(ValueError, "Merge commit"):
+                packager.create_packages(
+                    repo_root=repo,
+                    base_ref=base_sha,
+                    head_ref="HEAD",
+                    station_id="hokubu",
+                    year=2025,
+                    output_dir=tmp_path / "out",
+                    prefix="hokubu-2025",
+                )
+
+
+    def test_non_ancestor_base_is_rejected(self) -> None:
+        """AUD-HOKUBU-BACKFILL-03: base が head の祖先でない分岐履歴は拒否される。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            self._init_temp_repo(repo)
+            # 共通親から main に base-only.txt を追加して base 確定
+            (repo / "base-only.txt").write_text("only on base\n", encoding="utf-8")
+            packager.run_git_text(repo, "add", "base-only.txt")
+            packager.run_git_text(repo, "commit", "-m", "Add base-only on main")
+            base_sha = packager.run_git_text(repo, "rev-parse", "HEAD").strip()
+
+            # 共通親（base_sha~1）から side に分岐して head-only.txt を追加
+            packager.run_git_text(repo, "checkout", "-b", "side", f"{base_sha}~1")
+            (repo / "head-only.txt").write_text("only on side\n", encoding="utf-8")
+            packager.run_git_text(repo, "add", "head-only.txt")
+            packager.run_git_text(repo, "commit", "-m", "Add head-only on side")
+
+            out_dir = Path(tmp) / "out"
+            with self.assertRaisesRegex(ValueError, "not an ancestor"):
+                packager.create_packages(
+                    repo_root=repo,
+                    base_ref=base_sha,
+                    head_ref="HEAD",
+                    station_id="hokubu",
+                    year=2024,
+                    output_dir=out_dir,
+                    prefix="hokubu-diverged",
+                )
+
+    def test_multi_year_and_extra_evidence_included_and_forbidden_rejected(self) -> None:
+        """複数年一括採録の年次マニフェスト・一括報告・追加証跡が監査ZIPとMarkdownに収録される。"""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            repo.mkdir()
+            base_sha = self._init_temp_repo(repo)
+
+            (repo / "reports").mkdir(parents=True, exist_ok=True)
+            (repo / "metadata" / "sources").mkdir(parents=True, exist_ok=True)
+            (repo / "reports" / "validation-hokubu-2024-2022.md").write_text("# Batch 2024-2022\n", encoding="utf-8")
+            (repo / "reports" / "plan-legacy.md").write_text("# Legacy Plan\n", encoding="utf-8")
+            for y in (2024, 2023, 2022):
+                (repo / "metadata" / "sources" / f"hokubu-{y}.yaml").write_text(f"year: {y}\n", encoding="utf-8")
+            packager.run_git_text(repo, "add", ".")
+            packager.run_git_text(repo, "commit", "-m", "Add multi-year evidence")
+
+            out_dir = Path(tmp) / "out"
+            outputs = packager.create_packages(
+                repo_root=repo,
+                base_ref=base_sha,
+                head_ref="HEAD",
+                station_id="hokubu",
+                year=2024,
+                output_dir=out_dir,
+                prefix="hokubu-batch",
+                years=packager.parse_years_spec("2024..2022"),
+                extra_evidence_paths=["reports/plan-legacy.md"],
+            )
+            with zipfile.ZipFile(outputs["audit_evidence_zip"]) as azf:
+                names = set(azf.namelist())
+                self.assertIn("repo-evidence/reports/validation-hokubu-2024-2022.md", names)
+                self.assertIn("repo-evidence/reports/plan-legacy.md", names)
+                for y in (2024, 2023, 2022):
+                    self.assertIn(f"repo-evidence/metadata/sources/hokubu-{y}.yaml", names)
+            md_text = outputs["audit_evidence_md"].read_text(encoding="utf-8")
+            self.assertIn("2024〜2022年", md_text)
+            self.assertIn("# Batch 2024-2022", md_text)
+            self.assertIn("# Legacy Plan", md_text)
+            self.assertIn("year: 2022", md_text)
+
+            with self.assertRaisesRegex(ValueError, "Forbidden"):
+                packager.create_packages(
+                    repo_root=repo,
+                    base_ref=base_sha,
+                    head_ref="HEAD",
+                    station_id="hokubu",
+                    year=2024,
+                    output_dir=out_dir,
+                    prefix="hokubu-bad-extra",
+                    extra_evidence_paths=["build/secret.xls"],
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

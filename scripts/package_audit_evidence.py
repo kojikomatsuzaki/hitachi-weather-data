@@ -213,6 +213,19 @@ def collect_commit_range(
     head_sha = run_git_text(repo_root, "rev-parse", "--verify", f"{head_ref}^{{commit}}").strip()
     branch_name = run_git_text(repo_root, "rev-parse", "--abbrev-ref", head_ref).strip()
 
+    # AUD-HOKUBU-BACKFILL-03: base が head の祖先でない分岐履歴では git diff と
+    # git format-patch の内容が一致しないため、祖先関係を厳格に検証して拒否する。
+    ancestor_check = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", base_sha, head_sha],
+        cwd=repo_root,
+        capture_output=True,
+    )
+    if ancestor_check.returncode != 0:
+        raise ValueError(
+            f"Base commit {base_sha[:7]} is not an ancestor of {head_sha[:7]}; "
+            "diverged history cannot be packaged consistently with format-patch"
+        )
+
     log_lines = [
         line
         for line in run_git_text(
@@ -227,6 +240,22 @@ def collect_commit_range(
 
     if not commits:
         raise ValueError(f"No commits found in range {base_ref}..{head_ref}")
+
+    # PR #12 独立再検収申し送り対応: マージコミットを含む履歴では git format-patch が
+    # マージ差分を欠落させるため、線形履歴のみ許容しマージコミットを安全に拒否する。
+    merge_commits = [
+        line.strip()
+        for line in run_git_text(
+            repo_root, "rev-list", "--merges", f"{base_sha}..{head_sha}"
+        ).splitlines()
+        if line.strip()
+    ]
+    if merge_commits:
+        short_merges = ", ".join(sha[:7] for sha in merge_commits)
+        raise ValueError(
+            f"Merge commit(s) detected in range {base_sha[:7]}..{head_sha[:7]} "
+            f"({short_merges}); linear history is required for format-patch packaging"
+        )
 
     # AUD-HOKUBU-03: 範囲内の全コミットを個別に検査（中間追加→削除・改名・シンボリックリンク等を検出）
     for commit in commits:
@@ -304,6 +333,74 @@ git am patches/*.patch
 """
 
 
+def parse_years_spec(spec: str) -> list[int]:
+    """年指定（例: '2024..2014' または '2024,2023,2022'）を年リストへ展開する。"""
+    spec = spec.strip()
+    if ".." in spec:
+        parts = spec.split("..", 1)
+        start_y, end_y = int(parts[0].strip()), int(parts[1].strip())
+        step = -1 if start_y >= end_y else 1
+        return list(range(start_y, end_y + step, step))
+    return [int(tok.strip()) for tok in spec.split(",") if tok.strip()]
+
+
+def _resolve_repo_evidence_specs(
+    station_id: str,
+    year: int,
+    years: list[int] | None = None,
+    extra_evidence_paths: list[str] | None = None,
+) -> list[tuple[str, str, str]]:
+    """監査ZIPおよび集約Markdownに収録するコミット由来証跡の定義リストを返す。"""
+    target_years = list(dict.fromkeys(years)) if years else [year]
+    specs: list[tuple[str, str, str]] = []
+    seen_paths: set[str] = set()
+
+    def add(title: str, rel_path: str, lang: str) -> None:
+        if rel_path in seen_paths:
+            return
+        if is_forbidden_repo_path(rel_path):
+            raise ValueError(f"Forbidden extra evidence path: {rel_path!r}")
+        seen_paths.add(rel_path)
+        specs.append((title, rel_path, lang))
+
+    if len(target_years) > 1:
+        hi, lo = max(target_years), min(target_years)
+        add(
+            f"一括採録検証報告書 (`reports/validation-{station_id}-{hi}-{lo}.md`)",
+            f"reports/validation-{station_id}-{hi}-{lo}.md",
+            "markdown",
+        )
+    add(
+        f"検証報告書 (`reports/validation-{station_id}-{year}.md`)",
+        f"reports/validation-{station_id}-{year}.md",
+        "markdown",
+    )
+    for y in target_years:
+        add(
+            f"出典マニフェスト (`metadata/sources/{station_id}-{y}.yaml`)",
+            f"metadata/sources/{station_id}-{y}.yaml",
+            "yaml",
+        )
+    add(
+        f"観測所メタデータ (`metadata/stations/{station_id}.yaml`)",
+        f"metadata/stations/{station_id}.yaml",
+        "yaml",
+    )
+    add(
+        "観測所間横断照合報告 (`reports/cross-station-validation.md`)",
+        "reports/cross-station-validation.md",
+        "markdown",
+    )
+    for rel in extra_evidence_paths or []:
+        rel_norm = rel.strip().lstrip("/")
+        if not rel_norm:
+            continue
+        suffix = Path(rel_norm).suffix.lower()
+        lang = "markdown" if suffix == ".md" else ("yaml" if suffix in (".yaml", ".yml") else "text")
+        add(f"追加証跡 (`{rel_norm}`)", rel_norm, lang)
+    return specs
+
+
 def build_consolidated_markdown(
     repo_root: Path,
     info: dict,
@@ -311,11 +408,16 @@ def build_consolidated_markdown(
     year: int,
     sha_lines: list[str],
     verified_logs: list[tuple[str, str]],
+    *,
+    years: list[int] | None = None,
+    extra_evidence_paths: list[str] | None = None,
 ) -> str:
     generated_at = datetime.now(ZoneInfo("Asia/Tokyo")).isoformat(timespec="seconds")
+    target_years = list(dict.fromkeys(years)) if years else [year]
+    period_label = f"{max(target_years)}〜{min(target_years)}年" if len(target_years) > 1 else f"{year}年"
     sections: list[str] = []
     sections.append(
-        f"""# 検収・証跡監査用 集約ドキュメント（{station_id} / {year}年）
+        f"""# 検収・証跡監査用 集約ドキュメント（{station_id} / {period_label}）
 
 - 生成日時（JST）: `{generated_at}`
 - 基準 `main` コミットSHA: `{info['base_sha']}`
@@ -333,12 +435,12 @@ def build_consolidated_markdown(
     )
 
     # コミット由来証跡（確定コミットのGit blobから直接取得）
-    repo_docs = [
-        (f"検証報告書 (`reports/validation-{station_id}-{year}.md`)", f"reports/validation-{station_id}-{year}.md", "markdown"),
-        (f"出典マニフェスト (`metadata/sources/{station_id}-{year}.yaml`)", f"metadata/sources/{station_id}-{year}.yaml", "yaml"),
-        (f"観測所メタデータ (`metadata/stations/{station_id}.yaml`)", f"metadata/stations/{station_id}.yaml", "yaml"),
-        ("観測所間横断照合報告 (`reports/cross-station-validation.md`)", "reports/cross-station-validation.md", "markdown"),
-    ]
+    repo_docs = _resolve_repo_evidence_specs(
+        station_id,
+        year,
+        years=years,
+        extra_evidence_paths=extra_evidence_paths,
+    )
     section_num = 2
     for title, rel_path, lang in repo_docs:
         blob = git_read_blob(repo_root, info["head_sha"], rel_path)
@@ -397,6 +499,8 @@ def create_packages(
     prefix: str,
     log_files: list[Path] | None = None,
     *,
+    years: list[int] | None = None,
+    extra_evidence_paths: list[str] | None = None,
     require_clean_worktree: bool = True,
 ) -> dict[str, Path]:
     """Package A（GitHub反映用ZIP）とPackage B（監査証跡ZIP＋集約Markdown）を生成する。"""
@@ -455,6 +559,14 @@ def create_packages(
             gzf.write(changed_files_zip, arcname="changed-files.zip")
 
     # 集約Markdown（単体出力＋監査ZIP内へも同梱）
+    # 明示指定の追加証跡パスは事前に禁止パス・存在チェックを行う
+    for rel in extra_evidence_paths or []:
+        rel_norm = rel.strip().lstrip("/")
+        if is_forbidden_repo_path(rel_norm):
+            raise ValueError(f"Forbidden extra evidence path: {rel_norm!r}")
+        if git_read_blob(repo_root, info["head_sha"], rel_norm) is None:
+            raise FileNotFoundError(f"Extra evidence path missing in commit {info['head_sha']}: {rel_norm}")
+
     consolidated_md = build_consolidated_markdown(
         repo_root=repo_root,
         info=info,
@@ -462,6 +574,8 @@ def create_packages(
         year=year,
         sha_lines=sha_lines,
         verified_logs=verified_logs,
+        years=years,
+        extra_evidence_paths=extra_evidence_paths,
     )
     audit_md_path.write_text(consolidated_md, encoding="utf-8")
 
@@ -472,14 +586,23 @@ def create_packages(
         azf.writestr("CHANGED_FILES.txt", "\n".join(changed_list_lines) + "\n")
         azf.writestr("SHA256SUMS.txt", "\n".join(sha_lines) + "\n")
 
-        evidence_repo_paths = [
-            f"reports/validation-{station_id}-{year}.md",
-            f"metadata/sources/{station_id}-{year}.yaml",
-            f"metadata/stations/{station_id}.yaml",
-            "metadata/collection-status.yaml",
-            "reports/cross-station-validation.md",
-            "reports/cross-station-validation.yaml",
-        ]
+        evidence_repo_paths = list(
+            dict.fromkeys(
+                [
+                    *[
+                        rel
+                        for _, rel, _ in _resolve_repo_evidence_specs(
+                            station_id,
+                            year,
+                            years=years,
+                            extra_evidence_paths=extra_evidence_paths,
+                        )
+                    ],
+                    "metadata/collection-status.yaml",
+                    "reports/cross-station-validation.yaml",
+                ]
+            )
+        )
         for rel in evidence_repo_paths:
             blob = git_read_blob(repo_root, info["head_sha"], rel)
             if blob is not None:
@@ -506,6 +629,17 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--output-dir", type=Path, required=True, help="成果物出力先ディレクトリ")
     parser.add_argument("--prefix", help="出力ファイル名の接頭辞（既定: <station>-<year>）")
     parser.add_argument(
+        "--years",
+        help="複数年一括採録の対象年範囲（例: 2024..2014 または 2024,2023）。指定時は全対象年のマニフェストと一括検証報告書を主要証跡に含める",
+    )
+    parser.add_argument(
+        "--extra-evidence",
+        action="append",
+        dest="extra_evidence",
+        default=[],
+        help="確定コミットから監査ZIPおよび集約Markdownへ追加収録するリポジトリ相対パス（複数指定可）",
+    )
+    parser.add_argument(
         "--log",
         action="append",
         dest="logs",
@@ -519,6 +653,7 @@ def parse_arguments() -> argparse.Namespace:
 def main() -> int:
     args = parse_arguments()
     prefix = args.prefix or f"{args.station}-{args.year}"
+    years_list = parse_years_spec(args.years) if args.years else None
     outputs = create_packages(
         repo_root=REPOSITORY_ROOT,
         base_ref=args.base,
@@ -528,6 +663,8 @@ def main() -> int:
         output_dir=args.output_dir,
         prefix=prefix,
         log_files=args.logs,
+        years=years_list,
+        extra_evidence_paths=args.extra_evidence,
     )
     for label, path in outputs.items():
         print(f"{label}: {path} ({path.stat().st_size} bytes, sha256={sha256_file(path)})")

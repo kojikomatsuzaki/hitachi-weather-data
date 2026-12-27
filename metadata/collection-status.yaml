@@ -134,6 +134,30 @@ scope:
           acceptance: project_owner
         out_of_scope: [years_before_2025, other_stations, changes_to_accepted_data]
         merge: requires_independent_validation_and_owner_acceptance
+      hokubu_batch:
+        station_id: hokubu
+        station_id_status: provisional
+        station_name_ja: 北部消防署観測所
+        reference_year: 2025
+        from_year: 2024
+        through_year: 2014
+        year_order: descending
+        elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+        status: pending_independent_validation
+        automatic_validation: passed
+        independent_validation: pending
+        evidence_audit: pending
+        owner_acceptance: pending
+        base_commit: e8a9f30162184d071836de434a3a86c5c5d70e17
+        evidence_report: reports/validation-hokubu-2024-2014.md
+        validation_note_ja: 2024〜2014年の全11年・55ファイルについてHTTP完全性検証および全セル照合（不一致0件）、YAML/JSON意味的一致（143組不一致0件）、観測所横断照合（新規疑義0件・既存24件保全）を実施。2014年は原Excelから独立に重点検証を実施。GitHub反映・CI検証・独立検収・独立証跡監査・オーナー受入は未実施。
+        responsibilities:
+          implementation: 中島ふたば
+          independent_validation: さやか
+          evidence_audit: ごまちゃん
+          acceptance: project_owner
+        out_of_scope: [years_before_2014, post_2026_02_17_relocation_series, other_stations, changes_to_accepted_data]
+        merge: requires_independent_validation_and_owner_acceptance
       require_independent_validation_before_expansion: true
       preserve_existing_city_hall_data: true
     responsibilities:
@@ -171,8 +195,10 @@ scope:
       - id: hokubu
         id_status: provisional
         name_ja: 北部消防署観測所
-        status: trial_accepted
+        status: batch_pending_validation
         collected_years: [2025]
+        batch_collected_years_pending_validation: [2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_held_years: []
         trial_collected_years_pending_validation: []
         relocation_note_ja: 2026年2月17日に北部消防署から南静公園へ移転し「日高観測所」へ改称。2026年以降の年別観測資料が公開されるまで観測系列の継続性は未確認（unverified_pending_2026_annual_publication）として管理。
         listed_from_year: 2000

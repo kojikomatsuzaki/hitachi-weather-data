@@ -1,0 +1,33 @@
+schema_version: 0.2.0
+source_collection:
+  id: hokubu-2018
+  station_id: hokubu
+  year: 2018
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000043.xls
+  sha256: 6212cd085a93c4354bf4c4760048cb08b23e795c82a938d3dcd01d1170ab300e
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000007.xls
+  sha256: 9357abdd8180a2b899c405b0726a231a917ca4578cfd9b886cb032e828312c62
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000029.xls
+  sha256: 8adc3c834185d445ae065b2bfa383581e5b70e6f557a2d4fad05674ab15135ad
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000059.xls
+  sha256: d2574bce9cd2c9d6e1567e18492974be489b13f528a7f4c2e3d6a5a32b04c372
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000051.xls
+  sha256: af4fdb22b0e4acae948158cb4f0187df3c56062caa0efa5cc341d8079ce039cb
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。

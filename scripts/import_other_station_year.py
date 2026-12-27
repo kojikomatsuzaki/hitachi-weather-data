@@ -22,12 +22,14 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import re
+import unicodedata
 import hashlib
 import math
 import statistics
 import sys
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -128,7 +130,8 @@ WIND_DIRECTION_ORDER = list(WIND_DIRECTION_CODES.values())
 # 試行採録で原Excelを確認して追加）。これ以外の重複欄の不一致は
 # 未知の構造不一致として停止し、見逃さない。
 KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
-    (year, 7, "precipitation", 29, 16, 15) for year in range(2013, 2020)
+    ("juo-community-center", year, 7, "precipitation", 29, 16, 15)
+    for year in range(2013, 2020)
 }
 
 # 降水量階級別日数の行ラベルと正本キー（AUD-07-01）。最下階級は
@@ -175,6 +178,7 @@ class MonthExtraction:
 
     source_element: str
     element_id: str
+    station_id: str | None = None
     hourly: dict[tuple[int, int], SourceCell] = field(default_factory=dict)
     daily: list[dict[str, Any]] = field(default_factory=list)
     daily_flags: list[dict[str, str]] = field(default_factory=list)
@@ -386,6 +390,36 @@ def put_hourly_aggregate(
 # ==========================================
 
 
+def resolve_month_sheet(
+    workbook: xlrd.Book,
+    month: int,
+    path: Path,
+) -> xlrd.sheet.Sheet:
+    """正規化シート名（{month}月）で一意に月シートを解決する。
+
+    例：北部消防署2019年湿度ファイルのように11月と12月のタブ順序が
+    入れ替わっている場合でも、シート名の一意一致で安全に取得する。
+    """
+
+    target = f"{month}月"
+    matches = [
+        sheet
+        for sheet in workbook.sheets()
+        if unicodedata.normalize("NFKC", sheet.name).strip() == target
+    ]
+    if len(matches) == 1:
+        return matches[0]
+    if len(matches) > 1:
+        raise ValueError(
+            f"{path.name}: {target}に対応する月シートが重複しています: "
+            f"{[s.name for s in matches]}"
+        )
+    raise ValueError(
+        f"{path.name}: {target}に対応する月シートが見つかりません: "
+        f"{workbook.sheet_names()}"
+    )
+
+
 def open_month_sheet(
     path: Path,
     month: int,
@@ -401,7 +435,7 @@ def open_month_sheet(
             f"{path.name}: 月シートが12枚未満です（{workbook.nsheets}枚）。"
             "取り込みを保留します。"
         )
-    sheet = workbook.sheet_by_index(month - 1)
+    sheet = resolve_month_sheet(workbook, month, path)
     spec = ELEMENT_SPECS[source_element]
 
     if str(sheet.cell_value(0, 0)).strip() != station_title_fragment:
@@ -523,6 +557,7 @@ def check_duplicate_day(
     column: int,
     day: int,
     duplicate: int | None,
+    station_id: str | None = None,
     source_sheet: Any = None,
     source_row: int | None = None,
 ) -> None:
@@ -540,21 +575,29 @@ def check_duplicate_day(
         # 降水量の日の重複欄は、対応する極値がない日などに空欄になる
         # 通常形であり、不一致とは扱わない。
         return
-    # 2008–2012年の例外は、出典版ごとに原セルと紐付けて承認済みのものだけ。
+    # 出典版別の承認済み構造疑義は、観測所・年・出典版SHA・原セルが完全一致する場合のみ許容する。
+    effective_station_id = station_id if station_id is not None else extraction.station_id
     if (month, source_element, column, day, duplicate, source_row) == (7, "precipitation", 29, 16, 15, 18) and source_sheet is not None:
         for finding in extraction.approved_structure_findings:
+            finding_id = str(finding.get("id", ""))
+            station_matches = (
+                effective_station_id is None
+                or finding_id.startswith(f"{effective_station_id}-{year}-07-duplicate-day-")
+            )
             if (
-                finding["source_date"] == f"{year}-07-16"
-                and finding["source_sheet"] == source_sheet.name == "７月"
-                and finding["source_cell"] == "AD19"
-                and finding["primary_day_cell"] == "A19"
-                and finding["primary_day_raw"] == source_sheet.cell_value(source_row, 0)
-                and finding["duplicate_day_raw"] == source_sheet.cell_value(source_row, column)
+                station_matches
+                and finding.get("source_element", "precipitation") == "precipitation"
+                and finding.get("source_date") == f"{year}-07-16"
+                and finding.get("source_sheet") == source_sheet.name == "７月"
+                and finding.get("source_cell") == "AD19"
+                and finding.get("primary_day_cell") == "A19"
+                and finding.get("primary_day_raw") == source_sheet.cell_value(source_row, 0)
+                and finding.get("duplicate_day_raw") == source_sheet.cell_value(source_row, column)
             ):
                 extraction.source_structure_findings.append(finding)
                 extraction.notes.append("日の重複欄の疑義は source_structure_findings に原セル・原表記・理由とともに保持した。")
                 return
-    if (year, month, source_element, column, day, duplicate) in (
+    if (effective_station_id, year, month, source_element, column, day, duplicate) in (
         KNOWN_DUPLICATE_DAY_EXCEPTIONS
     ):
         common_years = "2013〜2019年" if year == 2013 else "2014〜2019年"
@@ -1181,6 +1224,7 @@ def extract_month(
         extraction = MonthExtraction(
             source_element=source_element,
             element_id=ELEMENT_SPECS[source_element]["element_id"],
+            station_id=station["station"]["id"],
             approved_structure_findings=approved_structure_findings or [],
         )
         extraction.hourly = extract_hourly(
@@ -1501,6 +1545,87 @@ AGGREGATE_ROOTS = {
     "wind_speed_m_s": "wind",
     "wind_direction": "wind_direction",
 }
+
+
+def _parse_period_bound(value: Any, *, is_end: bool) -> tuple[int, int, int]:
+    """location_periodsのfrom/to（YYYY-MM または YYYY-MM-DD）を(year, month, day)へ変換する。"""
+    text = str(value).strip()
+    if re.fullmatch(r"\d{4}-\d{2}", text):
+        y, m = int(text[:4]), int(text[5:7])
+        if not 1 <= m <= 12:
+            raise ValueError(f"Invalid location_period month: {value!r}")
+        d = calendar.monthrange(y, m)[1] if is_end else 1
+        return (y, m, d)
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        y, m, d = int(text[:4]), int(text[5:7]), int(text[8:10])
+        if not 1 <= m <= 12 or not 1 <= d <= calendar.monthrange(y, m)[1]:
+            raise ValueError(f"Invalid location_period date: {value!r}")
+        return (y, m, d)
+    raise ValueError(f"Invalid location_period bound format: {value!r}")
+
+
+def resolve_location_period_id(
+    station: dict[str, Any] | None,
+    year: int,
+    month: int,
+) -> str | None:
+    """観測所メタデータのlocation_periodsから対象年月に一意一致するlocation_period_idを返す。
+
+    docs/data-model.md §7.2 に従い、station.location_periods またはトップレベル
+    location_periods を参照する。月内での移転や複数期間の重複、期間外参照は推測で
+    割り当てず ValueError で停止する。location_periods 未定義の観測所では None を返す。
+    """
+    if not station:
+        return None
+    station_obj = station.get("station")
+    has_nested = isinstance(station_obj, dict) and "location_periods" in station_obj
+    has_top = "location_periods" in station
+    if not has_nested and not has_top:
+        return None
+    if has_nested and has_top:
+        if station_obj["location_periods"] != station["location_periods"]:
+            raise ValueError("Conflicting station.location_periods and top-level location_periods")
+        periods = station_obj["location_periods"]
+    else:
+        periods = station_obj["location_periods"] if has_nested else station["location_periods"]
+    if not isinstance(periods, list) or len(periods) == 0:
+        raise ValueError(f"location_periods must be a non-empty list, got: {periods!r}")
+
+    month_start = (year, month, 1)
+    month_end = (year, month, calendar.monthrange(year, month)[1])
+    seen_ids: set[str] = set()
+    overlapping: list[tuple[str, tuple[int, int, int], tuple[int, int, int] | None]] = []
+    for entry in periods:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not entry["id"].strip():
+            raise ValueError(f"Invalid location_period entry: {entry!r}")
+        pid = entry["id"].strip()
+        if pid in seen_ids:
+            raise ValueError(f"Duplicate location_period id: {pid!r}")
+        seen_ids.add(pid)
+        if entry.get("from") is None:
+            raise ValueError(f"location_period {pid!r} lacks 'from'")
+        p_start = _parse_period_bound(entry["from"], is_end=False)
+        p_end = _parse_period_bound(entry["to"], is_end=True) if entry.get("to") is not None else None
+        if p_end is not None and p_start > p_end:
+            raise ValueError(f"location_period {pid!r} has reversed bounds: {entry['from']}..{entry['to']}")
+        if p_start <= month_end and (p_end is None or p_end >= month_start):
+            overlapping.append((pid, p_start, p_end))
+
+    if len(overlapping) == 0:
+        raise ValueError(
+            f"No location_period covers {year}-{month:02d} in station metadata"
+        )
+    if len(overlapping) > 1:
+        ids = [item[0] for item in overlapping]
+        raise ValueError(
+            f"Multiple location_periods overlap {year}-{month:02d}: {ids}"
+        )
+    period_id, p_start, p_end = overlapping[0]
+    if p_start > month_start or (p_end is not None and p_end < month_end):
+        raise ValueError(
+            f"location_period {period_id!r} only partially covers {year}-{month:02d}"
+        )
+    return period_id
 
 
 def observation_start_event(
@@ -1909,6 +2034,11 @@ def assemble_month_document(
         "schema_version": "0.2.0",
         "dataset": {
             "station_id": station_id,
+            **(
+                {"location_period_id": location_period_id}
+                if (location_period_id := resolve_location_period_id(station, year, month)) is not None
+                else {}
+            ),
             "year": year,
             "month": month,
             "timezone": "Asia/Tokyo",
@@ -2089,6 +2219,53 @@ def parse_arguments() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def validate_approved_structure_findings(
+    station_id: str,
+    year: int,
+    manifest: dict[str, Any],
+    approved: Any,
+) -> list[dict[str, Any]]:
+    """マニフェスト記載の出典版別構造疑義を観測所・年・SHA-256・形式まで検証する。"""
+
+    if not approved:
+        return []
+    if not isinstance(approved, list) or len(approved) != 1 or not isinstance(approved[0], dict):
+        raise ValueError("出典版別の構造疑義の件数または形式が不正です")
+    precipitation_sha = next(
+        (entry["sha256"] for entry in manifest.get("files", []) if entry.get("element") == "precipitation"),
+        None,
+    )
+    if not precipitation_sha:
+        raise ValueError("降水量出典ファイルのSHA-256がマニフェストに存在しません")
+    finding = approved[0]
+    expected_fields = {
+        "id": f"{station_id}-{year}-07-duplicate-day-{precipitation_sha[:12]}",
+        "source_element": "precipitation",
+        "source_date": f"{year}-07-16",
+        "source_sheet": "７月",
+        "source_cell": "AD19",
+        "primary_day_cell": "A19",
+        "primary_day_raw": 16.0,
+        "duplicate_day_raw": 15.0,
+        "quality_flag": "source_duplicate_day_inconsistent",
+        "status": "suspected_source_inconsistency",
+        "source_sha256": precipitation_sha,
+    }
+    for key, expected in expected_fields.items():
+        if finding.get(key) != expected:
+            raise ValueError(f"出典版別の構造疑義 {key} が一致しません: {finding.get(key)!r} != {expected!r}")
+    reason = finding.get("reason_ja")
+    if not isinstance(reason, str) or not reason.strip():
+        raise ValueError("出典版別の構造疑義 reason_ja が空です")
+    try:
+        parsed_dt = datetime.fromisoformat(str(finding.get("detected_at", "")))
+        if parsed_dt.utcoffset() is None:
+            raise ValueError("missing tz")
+    except ValueError as exc:
+        raise ValueError("出典版別の構造疑義 detected_at がタイムゾーン付きISO 8601ではありません") from exc
+    return approved
+
+
 def main() -> int:
     arguments = parse_arguments()
     validate_station_id(arguments.station)
@@ -2120,11 +2297,12 @@ def main() -> int:
         manifest, source_directory, arguments.download_missing
     )
 
-    approved = manifest.get("source_structure_findings", [])
-    if approved:
-        precipitation_sha = next((entry["sha256"] for entry in manifest["files"] if entry["element"] == "precipitation"), None)
-        if arguments.station != "juo-community-center" or not 2008 <= arguments.year <= 2012 or len(approved) != 1 or approved[0]["source_sha256"] != precipitation_sha:
-            raise ValueError("出典版別の構造疑義が対象範囲またはSHA-256と一致しない")
+    approved = validate_approved_structure_findings(
+        arguments.station,
+        arguments.year,
+        manifest,
+        manifest.get("source_structure_findings", []),
+    )
     months = [arguments.month] if arguments.month else list(range(1, 13))
     for month in months:
         extractions = extract_month(

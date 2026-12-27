@@ -1,0 +1,47 @@
+schema_version: 0.2.0
+source_collection:
+  id: hokubu-2015
+  station_id: hokubu
+  year: 2015
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000040.xls
+  sha256: 19fb56bab18be4f5cc9ba8012815461185fa79e1b6761b7da1d7c86d9ac70879
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000004.xls
+  sha256: 54721e69914da97bc1f95dccd489622d39f39f4ae04a4856c199842d6e4cdded
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000026.xls
+  sha256: 03b419793b6f9ed3085b9fadc9c2452fbf9a526b3915d9ce6f939d295b602b47
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000056.xls
+  sha256: 3db192c34cfcd40600269366a8dd8cd831e06659cdc9caf81908128a94203b02
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000048.xls
+  sha256: 34a1b365ec547244ce5fbabd849faee896bce0ca510adb1d7288eca3c501c541
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: hokubu-2015-07-duplicate-day-03b419793b6f
+  source_element: precipitation
+  source_date: '2015-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-27T22:45:00+09:00'
+  source_sha256: 03b419793b6f9ed3085b9fadc9c2452fbf9a526b3915d9ce6f939d295b602b47

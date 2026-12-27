@@ -823,3 +823,267 @@ scans:
   - 12
   finding_ids: []
   scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2024-ab9f41ae373d
+  station_id: hokubu
+  year: 2024
+  source_revision:
+    manifest: metadata/sources/hokubu-2024.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20250117_00000008.xls
+    sha256: ab9f41ae373d1e64432f24606b3b44f35945c4805f5e7d55c27d8f9574fc5d30
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2023-299739e78040
+  station_id: hokubu
+  year: 2023
+  source_revision:
+    manifest: metadata/sources/hokubu-2023.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20240216_00000023.xls
+    sha256: 299739e78040f02836cdbe0f98c932a13c02f55a7881e23962e6b7d9cd9ef0f1
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2022-ea5827a94d15
+  station_id: hokubu
+  year: 2022
+  source_revision:
+    manifest: metadata/sources/hokubu-2022.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20230221_00000063.xls
+    sha256: ea5827a94d152a3ef119b6cb641a3694e3e2fbf2d29f8cb4243a603926c1d278
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2021-80ee527c0983
+  station_id: hokubu
+  year: 2021
+  source_revision:
+    manifest: metadata/sources/hokubu-2021.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000032.xls
+    sha256: 80ee527c0983dcaeb600db4d1be65ea0e6ddabacc2ccc2c17aeca51eac492570
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2020-ff860cd078c6
+  station_id: hokubu
+  year: 2020
+  source_revision:
+    manifest: metadata/sources/hokubu-2020.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000031.xls
+    sha256: ff860cd078c6cd541e40710cea7ba3c10802070313698495bfb24da5a4c2189d
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2019-cd2bf88624b1
+  station_id: hokubu
+  year: 2019
+  source_revision:
+    manifest: metadata/sources/hokubu-2019.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000030.xls
+    sha256: cd2bf88624b1d933c8584028109531ef96a76a0c826cc2e6985b5db017340135
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2018-8adc3c834185
+  station_id: hokubu
+  year: 2018
+  source_revision:
+    manifest: metadata/sources/hokubu-2018.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000029.xls
+    sha256: 8adc3c834185d445ae065b2bfa383581e5b70e6f557a2d4fad05674ab15135ad
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2017-74821d5984f7
+  station_id: hokubu
+  year: 2017
+  source_revision:
+    manifest: metadata/sources/hokubu-2017.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000028.xls
+    sha256: 74821d5984f74ab9ab49f9e2bcb4fccfa9464dd57766fbe4e6cbfcb8e9e6c347
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2016-8852c0c799e9
+  station_id: hokubu
+  year: 2016
+  source_revision:
+    manifest: metadata/sources/hokubu-2016.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000027.xls
+    sha256: 8852c0c799e90fded96c185ad35a104dec7fe19dd383f843cb71afdd5d335b4a
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2015-03b419793b6f
+  station_id: hokubu
+  year: 2015
+  source_revision:
+    manifest: metadata/sources/hokubu-2015.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000026.xls
+    sha256: 03b419793b6f9ed3085b9fadc9c2452fbf9a526b3915d9ce6f939d295b602b47
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2014-572d2436a1da
+  station_id: hokubu
+  year: 2014
+  source_revision:
+    manifest: metadata/sources/hokubu-2014.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000025.xls
+    sha256: 572d2436a1da76075777fd8184d05fe756f663bebb0ea027bf184b7afde11e03
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-27T23:30:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
