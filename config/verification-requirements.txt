@@ -1,0 +1,5 @@
+# CI control and PR #9 use these exact versions; no additional test framework.
+PyYAML==6.0.3
+xlrd==2.0.1
+openpyxl==3.1.5
+et-xmlfile==2.0.0

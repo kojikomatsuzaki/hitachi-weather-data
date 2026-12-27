@@ -1,0 +1,67 @@
+schema_version: 1
+python_version: "3.12.16"
+unit:
+  required_files:
+    - test_other_station_guards.py
+    - test_cross_station.py
+  additional_files:
+    - test_other_station_safety.py
+  minimum_tests: 26
+profiles:
+  pr9-juo-io:
+    target_commit: 70585f4af23c9a65f0b41953a6a4d7df33c082d8
+    base_commit: 0b4045bfe6e3a551b8ebb55108283b77e0b561ca
+    expected_tests: 45
+    station: juo-community-center
+    years:
+      - year: 2013
+        elements: [precipitation]
+        expected_comparisons: 24063
+        expected_mismatches: 0
+      - year: 2014
+        elements: [temperature, humidity, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 134405
+        expected_mismatches: 0
+      - year: 2025
+        elements: [temperature, humidity, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 130278
+        expected_mismatches: 0
+    expected_total_comparisons: 288746
+    regenerate_years: [2013]
+    invariant_files:
+      - data/juo-community-center/2013/01.yaml
+      - data/juo-community-center/2013/02.yaml
+      - data/juo-community-center/2013/03.yaml
+      - data/juo-community-center/2013/04.yaml
+      - data/juo-community-center/2013/05.yaml
+      - data/juo-community-center/2013/06.yaml
+      - data/juo-community-center/2013/07.yaml
+      - data/juo-community-center/2013/08.yaml
+      - data/juo-community-center/2013/09.yaml
+      - data/juo-community-center/2013/10.yaml
+      - data/juo-community-center/2013/11.yaml
+      - data/juo-community-center/2013/12.yaml
+      - data/juo-community-center/2013/annual-workbook-summaries.yaml
+      - docs/data/juo-community-center/2013/01.json
+      - docs/data/juo-community-center/2013/02.json
+      - docs/data/juo-community-center/2013/03.json
+      - docs/data/juo-community-center/2013/04.json
+      - docs/data/juo-community-center/2013/05.json
+      - docs/data/juo-community-center/2013/06.json
+      - docs/data/juo-community-center/2013/07.json
+      - docs/data/juo-community-center/2013/08.json
+      - docs/data/juo-community-center/2013/09.json
+      - docs/data/juo-community-center/2013/10.json
+      - docs/data/juo-community-center/2013/11.json
+      - docs/data/juo-community-center/2013/12.json
+      - docs/data/juo-community-center/2013/annual-workbook-summaries.json
+      - metadata/anomaly-register.yaml
+      - reports/cross-station-validation.yaml
+      - reports/cross-station-validation.md
+    expected_invariant_count: 29
+    cross_station_checked_at: "2026-12-27T07:07:39+09:00"
+    expected_findings: 24
+    expected_dates: 28
+    known_observations:
+      - metadata の許可範囲は静的検収の軽微な改善候補。横断照合の実行後に全作業ツリーの不変性を確認する。
+      - 未知要素拒否前の build/ 作成は静的検収の軽微な改善候補。通常の提供要素に対する全件照合で回帰を確認する。
