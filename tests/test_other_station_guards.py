@@ -426,6 +426,27 @@ class DuplicateDayExceptionTest(unittest.TestCase):
         )
         self.assertEqual(extraction.notes, [])
 
+    def test_versioned_duplicate_day_keeps_both_cells(self) -> None:
+        # 原セルが一致する場合に限り、承認済みの出典版の疑義を保持する。
+        from unittest.mock import Mock
+        sheet = Mock()
+        sheet.name = "７月"
+        sheet.cell_value.side_effect = lambda row, col: {0: 16.0, 29: 15.0}[col]
+        finding = {"source_date": "2012-07-16", "source_sheet": "７月",
+                   "source_cell": "AD19", "primary_day_cell": "A19",
+                   "primary_day_raw": 16.0, "duplicate_day_raw": 15.0}
+        extraction = self.extraction()
+        extraction.approved_structure_findings = [finding]
+        arguments = dict(year=2012, month=7, source_element="precipitation",
+                         column=29, day=16, duplicate=15, source_sheet=sheet)
+        importer.check_duplicate_day(extraction, **arguments, source_row=18)
+        self.assertEqual(extraction.source_structure_findings, [finding])
+        with self.assertRaises(ValueError):
+            importer.check_duplicate_day(extraction, **arguments, source_row=19)
+        sheet.name = "7月"
+        with self.assertRaises(ValueError):
+            importer.check_duplicate_day(extraction, **arguments, source_row=18)
+
     def test_unknown_mismatch_rejected(self) -> None:
         cases = [
             # 既知例外の範囲外の年・月・列・値。

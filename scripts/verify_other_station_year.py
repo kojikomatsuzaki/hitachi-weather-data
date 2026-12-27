@@ -221,6 +221,7 @@ def check_duplicate_day(
     column: int,
     day: int,
     duplicate: Any,
+    approved_raw_mismatch: bool = False,
 ) -> None:
     """日の重複欄が日と一致するか、既知の例外かを確認する（AUD-07-02）。"""
 
@@ -234,7 +235,7 @@ def check_duplicate_day(
     ) or (value is None and source_element == "precipitation")
     checker.expect(
         f"{month}月{day}日 {source_element} 日の重複欄（列{column}）",
-        value == day or known,
+        value == day or known or approved_raw_mismatch,
         True,
     )
 
@@ -522,6 +523,34 @@ def verify_month(
                 ),
             )
         elif source_element == "precipitation":
+            approved = []
+            if station_id == "juo-community-center" and 2008 <= year <= 2012:
+                manifest = yaml.safe_load(checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml").read_text(encoding="utf-8"))
+                approved = manifest.get("source_structure_findings", []) if month == 7 else []
+                checker.expect(f"{month}月 構造疑義件数", len(approved), int(month == 7))
+                checker.expect(f"{month}月 構造疑義の正本保持", document.get("source_structure_findings", []), approved)
+                if month == 7 and len(approved) == 1:
+                    finding = approved[0]
+                    digest = hashlib.sha256(source_paths["precipitation"].read_bytes()).hexdigest()
+                    for key, expected in {
+                        "id": f"{station_id}-{year}-07-duplicate-day-{digest[:12]}",
+                        "source_element": "precipitation", "source_date": f"{year}-07-16",
+                        "source_sheet": sheet.name, "source_cell": "AD19", "primary_day_cell": "A19",
+                        "primary_day_raw": sheet.cell_value(18, 0),
+                        "duplicate_day_raw": sheet.cell_value(18, 29),
+                        "source_sha256": digest,
+                        "quality_flag": "source_duplicate_day_inconsistent",
+                        "status": "suspected_source_inconsistency",
+                    }.items():
+                        checker.expect(f"構造疑義 {key}", finding.get(key), expected)
+                    checker.expect("構造疑義 日付と原セル", (sheet.name, start+15, sheet.cell_value(18,0), sheet.cell_value(18,29)), ("７月",18,16.0,15.0))
+                    checker.expect("構造疑義 理由", bool(finding.get("reason_ja")), True)
+                    from datetime import datetime
+                    try:
+                        has_timestamp = datetime.fromisoformat(finding["detected_at"]).utcoffset() is not None
+                    except (KeyError, ValueError, TypeError):
+                        has_timestamp = False
+                    checker.expect("構造疑義 検知日時", has_timestamp, True)
             for day in range(1, days + 1):
                 row = start + day - 1
                 for column in (26, 29):
@@ -529,6 +558,7 @@ def verify_month(
                         checker, year=year, month=month,
                         source_element="precipitation", column=column,
                         day=day, duplicate=sheet.cell_value(row, column),
+                        approved_raw_mismatch=bool(approved) and sheet.name == "７月" and (row, column, day, sheet.cell_value(row, column)) == (18, 29, 16, 15.0),
                     )
                 for path_name, column, conv in (
                     ("precipitation.total_mm", 25, expected_numeric),

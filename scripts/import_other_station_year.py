@@ -184,6 +184,8 @@ class MonthExtraction:
     monthly_raw: dict[str, Any] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
     recompute_checks: list[tuple[str, int, int]] = field(default_factory=list)
+    approved_structure_findings: list[dict[str, Any]] = field(default_factory=list)
+    source_structure_findings: list[dict[str, Any]] = field(default_factory=list)
 
 
 # ==========================================
@@ -521,6 +523,8 @@ def check_duplicate_day(
     column: int,
     day: int,
     duplicate: int | None,
+    source_sheet: Any = None,
+    source_row: int | None = None,
 ) -> None:
     """日の重複欄を検証する（AUD-07-02）。
 
@@ -536,6 +540,20 @@ def check_duplicate_day(
         # 降水量の日の重複欄は、対応する極値がない日などに空欄になる
         # 通常形であり、不一致とは扱わない。
         return
+    # 2008–2012年の例外は、出典版ごとに原セルと紐付けて承認済みのものだけ。
+    if (month, source_element, column, day, duplicate, source_row) == (7, "precipitation", 29, 16, 15, 18) and source_sheet is not None:
+        for finding in extraction.approved_structure_findings:
+            if (
+                finding["source_date"] == f"{year}-07-16"
+                and finding["source_sheet"] == source_sheet.name == "７月"
+                and finding["source_cell"] == "AD19"
+                and finding["primary_day_cell"] == "A19"
+                and finding["primary_day_raw"] == source_sheet.cell_value(source_row, 0)
+                and finding["duplicate_day_raw"] == source_sheet.cell_value(source_row, column)
+            ):
+                extraction.source_structure_findings.append(finding)
+                extraction.notes.append("日の重複欄の疑義は source_structure_findings に原セル・原表記・理由とともに保持した。")
+                return
     if (year, month, source_element, column, day, duplicate) in (
         KNOWN_DUPLICATE_DAY_EXCEPTIONS
     ):
@@ -805,6 +823,7 @@ def extract_precipitation(
                 column=column,
                 day=day,
                 duplicate=integer_cell(sheet, row, column),
+                source_sheet=sheet, source_row=row,
             )
         daily: dict[str, Any] = {}
         flags: dict[str, str] = {}
@@ -1133,6 +1152,7 @@ def extract_month(
     station: dict[str, Any],
     year: int,
     month: int,
+    approved_structure_findings: list[dict[str, Any]] | None = None,
 ) -> list[MonthExtraction]:
     extractions: list[MonthExtraction] = []
     for source_element in ELEMENT_SPECS:
@@ -1148,6 +1168,7 @@ def extract_month(
         extraction = MonthExtraction(
             source_element=source_element,
             element_id=ELEMENT_SPECS[source_element]["element_id"],
+            approved_structure_findings=approved_structure_findings or [],
         )
         extraction.hourly = extract_hourly(
             sheet, start_row, year, month, source_element
@@ -1902,6 +1923,7 @@ def assemble_month_document(
         "observations": observations,
         "daily_summaries": daily_summaries,
         "monthly_summary": monthly_summary,
+        **({"source_structure_findings": findings} if (findings := [f for e in extractions for f in e.source_structure_findings]) else {}),
         "notes": notes,
     }
 
@@ -2085,14 +2107,21 @@ def main() -> int:
         manifest, source_directory, arguments.download_missing
     )
 
+    approved = manifest.get("source_structure_findings", [])
+    if approved:
+        precipitation_sha = next((entry["sha256"] for entry in manifest["files"] if entry["element"] == "precipitation"), None)
+        if arguments.station != "juo-community-center" or not 2008 <= arguments.year <= 2012 or len(approved) != 1 or approved[0]["source_sha256"] != precipitation_sha:
+            raise ValueError("出典版別の構造疑義が対象範囲またはSHA-256と一致しない")
     months = [arguments.month] if arguments.month else list(range(1, 13))
     for month in months:
         extractions = extract_month(
-            source_paths, station, arguments.year, month
+            source_paths, station, arguments.year, month, approved
         )
         document = assemble_month_document(
             arguments.station, arguments.year, month, extractions, station
         )
+        if document.get("source_structure_findings", []) != [f for f in approved if f["source_date"][:7] == f"{arguments.year}-{month:02d}"]:
+            raise ValueError("承認済み構造疑義の原セルが一致しない")
         # 原資料版と結び付いた疑義の参照だけを付与する。採録セルは変更しない。
         annotate_registered_findings(document, REPOSITORY_ROOT)
         yaml_path = (
