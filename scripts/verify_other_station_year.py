@@ -42,6 +42,10 @@ KNOWN_DUPLICATE_DAY_EXCEPTIONS = {
 }
 # 既受入の北部消防署2025年正本のみ dataset.location_period_id 未付与を互換許容する（既存データ不変）。
 LEGACY_LOCATION_PERIOD_ID_OPTIONAL = frozenset({("hokubu", 2025)})
+# 既受入の北部消防署2014〜2025年年次集計正本のみ dataset.location_period_id 未付与を互換許容する（既存データ不変）。
+LEGACY_ANNUAL_LOCATION_PERIOD_ID_OPTIONAL = frozenset(
+    {("hokubu", year) for year in range(2014, 2026)}
+)
 ELEMENT_TITLE_FRAGMENTS = {
     "temperature": "気温",
     "humidity": "湿度",
@@ -467,11 +471,7 @@ def _parse_period_bound(value: Any, *, is_end: bool) -> tuple[int, int, int]:
     raise ValueError(f"Invalid location_period bound format: {value!r}")
 
 
-def resolve_location_period_id(
-    station: dict[str, Any] | None,
-    year: int,
-    month: int,
-) -> str | None:
+def _extract_location_periods(station: dict[str, Any] | None) -> list[dict[str, Any]] | None:
     if not station:
         return None
     station_obj = station.get("station")
@@ -487,10 +487,7 @@ def resolve_location_period_id(
         periods = station_obj["location_periods"] if has_nested else station["location_periods"]
     if not isinstance(periods, list) or len(periods) == 0:
         raise ValueError(f"location_periods must be a non-empty list, got: {periods!r}")
-    month_start = (year, month, 1)
-    month_end = (year, month, calendar.monthrange(year, month)[1])
     seen_ids: set[str] = set()
-    overlapping: list[tuple[str, tuple[int, int, int], tuple[int, int, int] | None]] = []
     for entry in periods:
         if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not entry["id"].strip():
             raise ValueError(f"Invalid location_period entry: {entry!r}")
@@ -504,6 +501,24 @@ def resolve_location_period_id(
         p_end = _parse_period_bound(entry["to"], is_end=True) if entry.get("to") is not None else None
         if p_end is not None and p_start > p_end:
             raise ValueError(f"location_period {pid!r} has reversed bounds")
+    return periods
+
+
+def resolve_location_period_id(
+    station: dict[str, Any] | None,
+    year: int,
+    month: int,
+) -> str | None:
+    periods = _extract_location_periods(station)
+    if periods is None:
+        return None
+    month_start = (year, month, 1)
+    month_end = (year, month, calendar.monthrange(year, month)[1])
+    overlapping: list[tuple[str, tuple[int, int, int], tuple[int, int, int] | None]] = []
+    for entry in periods:
+        pid = entry["id"].strip()
+        p_start = _parse_period_bound(entry["from"], is_end=False)
+        p_end = _parse_period_bound(entry["to"], is_end=True) if entry.get("to") is not None else None
         if p_start <= month_end and (p_end is None or p_end >= month_start):
             overlapping.append((pid, p_start, p_end))
     if len(overlapping) != 1:
@@ -512,6 +527,30 @@ def resolve_location_period_id(
     if p_start > month_start or (p_end is not None and p_end < month_end):
         raise ValueError(f"location_period {period_id!r} only partially covers {year}-{month:02d}")
     return period_id
+
+
+def resolve_year_location_periods(
+    station: dict[str, Any] | None,
+    year: int,
+) -> list[dict[str, Any]] | None:
+    periods = _extract_location_periods(station)
+    if periods is None:
+        return None
+    name_by_id = {entry["id"].strip(): entry.get("name_ja") for entry in periods}
+    ordered: list[dict[str, Any]] = []
+    by_id: dict[str, dict[str, Any]] = {}
+    for month in range(1, 13):
+        pid = resolve_location_period_id(station, year, month)
+        assert pid is not None
+        if pid not in by_id:
+            item: dict[str, Any] = {"id": pid}
+            if name_by_id.get(pid) is not None:
+                item["name_ja"] = name_by_id[pid]
+            item["months"] = []
+            by_id[pid] = item
+            ordered.append(item)
+        by_id[pid]["months"].append(month)
+    return ordered
 
 
 def observation_start_event(
@@ -1043,8 +1082,47 @@ def verify_annual_workbook_summaries(
         (sheet["source_element"], sheet["sheet_name"]): sheet
         for sheet in document["annual_sheets"]
     }
-    # 観測開始来歴と品質情報（メタデータ駆動。AUD-07-04一般化）。
+    # 観測地点履歴（年次集計の単一地点・複数地点明示を検証）。
     station_meta = load_station_metadata(station_id)
+    expected_year_periods = resolve_year_location_periods(station_meta, year)
+    dataset = document["dataset"]
+    if expected_year_periods is not None:
+        if len(expected_year_periods) == 1:
+            if not (
+                "location_period_id" not in dataset
+                and (station_id, year) in LEGACY_ANNUAL_LOCATION_PERIOD_ID_OPTIONAL
+            ):
+                checker.expect(
+                    "年次 dataset.location_period_id",
+                    dataset.get("location_period_id"),
+                    expected_year_periods[0]["id"],
+                )
+            checker.expect(
+                "年次 dataset.spans_multiple_location_periods",
+                dataset.get("spans_multiple_location_periods"),
+                None,
+            )
+        else:
+            checker.expect(
+                "年次 dataset.spans_multiple_location_periods",
+                dataset.get("spans_multiple_location_periods"),
+                True,
+            )
+            checker.expect(
+                "年次 dataset.location_periods",
+                dataset.get("location_periods"),
+                expected_year_periods,
+            )
+            checker.expect(
+                "年次 dataset.location_period_id（複数地点年では未設定）",
+                dataset.get("location_period_id"),
+                None,
+            )
+    else:
+        for unexpected_key in ("location_period_id", "spans_multiple_location_periods", "location_periods"):
+            if unexpected_key in dataset:
+                checker.expect(f"年次 dataset.{unexpected_key}", dataset.get(unexpected_key), None)
+    # 観測開始来歴と品質情報（メタデータ駆動。AUD-07-04一般化）。
     start_event = observation_start_event(station_meta, year)
     if start_event is not None:
         expected_first = start_event["first_valid_hourly_observation"]

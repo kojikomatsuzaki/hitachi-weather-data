@@ -125,18 +125,31 @@ def main() -> None:
         output_path = generate_month_json(station_id, source_path)
         print(f"Generated: {output_path.relative_to(REPOSITORY_ROOT)}")
 
+    def _location_index_fields(path: Path) -> dict:
+        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        dataset = doc.get("dataset") if isinstance(doc, dict) else None
+        if not isinstance(dataset, dict):
+            return {}
+        fields = {}
+        for key in ("location_period_id", "spans_multiple_location_periods", "location_periods"):
+            if key in dataset:
+                fields[key] = dataset[key]
+        return fields
+
     available_datasets = []
     for source_path in source_paths:
         checked_path(REPOSITORY_ROOT, source_path)
         year = int(source_path.parent.name)
         validate_year(year)
         output_path = output_root / source_path.relative_to(source_root).with_suffix(".json")
+        loc_fields = _location_index_fields(source_path) if station_id != DEFAULT_STATION_ID else {}
         if not source_path.stem.isdigit():
             # 年次集計シートの正本など、月単位でない文書。
             # JSONは生成するが、月別indexには混在させず種別を明示する。
             available_datasets.append(
                 {
                     "station_id": station_id,
+                    **loc_fields,
                     "year": year,
                     "month": None,
                     "document_type": source_path.stem,
@@ -161,6 +174,7 @@ def main() -> None:
         else:
             entry = {
                 "station_id": station_id,
+                **loc_fields,
                 "year": year,
                 "month": month,
                 "label": f"{year}年{month}月",

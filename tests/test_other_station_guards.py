@@ -1052,5 +1052,145 @@ class MonthSheetResolutionAndHokubuDuplicateTests(unittest.TestCase):
                 )
 
 
+
+
+class MultiLocationAnnualAndPerElementStartTest(unittest.TestCase):
+    """複数地点にまたがる年の年次集計明示・要素別開始日時・index.json反映の回帰テスト。"""
+
+    MULTI_SITE_STATION = {
+        "station": {"id": "test-station", "name_ja": "試験観測所"},
+        "source": {
+            "landing_page": "https://tenki.city.hitachi.lg.jp/obs",
+            "section_anchor": "test",
+            "workbook_title_fragment_ja": "試験",
+        },
+        "location_periods": [
+            {"id": "site-a", "name_ja": "旧地点A", "from": "2012-01", "to": "2014-07"},
+            {"id": "site-b", "name_ja": "新地点B", "from": "2014-08", "to": None},
+        ],
+    }
+
+    def test_resolve_year_location_periods_single_and_multi(self) -> None:
+        for mod in (importer, verifier):
+            single = mod.resolve_year_location_periods(self.MULTI_SITE_STATION, 2015)
+            self.assertEqual(
+                single,
+                [{"id": "site-b", "name_ja": "新地点B", "months": list(range(1, 13))}],
+            )
+            multi = mod.resolve_year_location_periods(self.MULTI_SITE_STATION, 2014)
+            self.assertEqual(
+                multi,
+                [
+                    {"id": "site-a", "name_ja": "旧地点A", "months": [1, 2, 3, 4, 5, 6, 7]},
+                    {"id": "site-b", "name_ja": "新地点B", "months": [8, 9, 10, 11, 12]},
+                ],
+            )
+            self.assertIsNone(mod.resolve_year_location_periods({"station": {"id": "plain"}}, 2014))
+
+    def test_annual_notes_and_verifier_for_multi_location_year(self) -> None:
+        from unittest import mock
+
+        year_periods = importer.resolve_year_location_periods(self.MULTI_SITE_STATION, 2014)
+        notes = importer.annual_document_notes([{"sheet_name": "年降水量", "summary_rows": []}], None, year_periods)
+        joined = "\n".join(notes)
+        self.assertIn("1〜7月：旧地点A", joined)
+        self.assertIn("8〜12月：新地点B", joined)
+        self.assertIn("恣意的に分割・再計算せず", joined)
+
+        # 検証側: 正常な複数地点年次正本は合格
+        valid_doc = {
+            "dataset": {
+                "station_id": "test-station",
+                "spans_multiple_location_periods": True,
+                "location_periods": year_periods,
+                "year": 2014,
+            },
+            "annual_sheets": [],
+        }
+
+        def run_annual(doc: dict, station_id: str, year: int, meta: dict) -> verifier.Checker:
+            checker = verifier.Checker()
+            fake_path = mock.MagicMock()
+            fake_path.read_text.return_value = yaml.safe_dump(doc, allow_unicode=True)
+            with mock.patch.object(verifier, "checked_path", return_value=fake_path), mock.patch.object(
+                verifier, "load_station_metadata", return_value=meta
+            ):
+                verifier.verify_annual_workbook_summaries(checker, station_id, year, {})
+            return checker
+
+        self.assertEqual(len(run_annual(valid_doc, "test-station", 2014, self.MULTI_SITE_STATION).mismatches), 0)
+
+        # 複数地点年に spans_multiple_location_periods や location_periods が欠落すると不一致
+        bad_doc = {"dataset": {"station_id": "test-station", "year": 2014}, "annual_sheets": []}
+        self.assertGreaterEqual(
+            len(run_annual(bad_doc, "test-station", 2014, self.MULTI_SITE_STATION).mismatches), 2
+        )
+
+        # 単一地点年: location_period_id ありは合格、欠落は不一致
+        single_ok = {
+            "dataset": {"station_id": "test-station", "year": 2015, "location_period_id": "site-b"},
+            "annual_sheets": [],
+        }
+        self.assertEqual(len(run_annual(single_ok, "test-station", 2015, self.MULTI_SITE_STATION).mismatches), 0)
+        single_missing = {"dataset": {"station_id": "test-station", "year": 2015}, "annual_sheets": []}
+        self.assertEqual(len(run_annual(single_missing, "test-station", 2015, self.MULTI_SITE_STATION).mismatches), 1)
+
+        # 既受入の hokubu 2014〜2025 年次正本は未付与のみ互換許容、誤ったIDは拒否
+        hokubu_meta = {
+            "station": {"id": "hokubu"},
+            "location_periods": [{"id": "hokubu-fire-station", "from": "1983-05", "to": "2026-02-16"}],
+        }
+        hokubu_legacy = {"dataset": {"station_id": "hokubu", "year": 2024}, "annual_sheets": []}
+        self.assertEqual(len(run_annual(hokubu_legacy, "hokubu", 2024, hokubu_meta).mismatches), 0)
+        hokubu_wrong = {
+            "dataset": {"station_id": "hokubu", "year": 2024, "location_period_id": "wrong"},
+            "annual_sheets": [],
+        }
+        self.assertEqual(len(run_annual(hokubu_wrong, "hokubu", 2024, hokubu_meta).mismatches), 1)
+
+    def test_per_element_first_valid_observation_flags(self) -> None:
+        station = {
+            **STATION,
+            "observation_history": [
+                {
+                    "effective_date": "2014-08-27",
+                    "first_valid_hourly_observation": {
+                        "source_date": "2014-09-05",
+                        "source_hour": 18,
+                        "element_ids": ["temperature_c", "relative_humidity_percent"],
+                        "by_element": {
+                            "temperature_c": {"source_date": "2014-09-05", "source_hour": 18},
+                            "relative_humidity_percent": {"source_date": "2014-09-06", "source_hour": 1},
+                        },
+                        "basis_ja": "要素別開始テスト",
+                    },
+                }
+            ],
+        }
+        temp_ext = importer.MonthExtraction(source_element="temperature", element_id="temperature_c")
+        hum_ext = importer.MonthExtraction(source_element="humidity", element_id="relative_humidity_percent")
+        for day in range(1, 31):
+            for hour in importer.HOURS:
+                temp_ext.hourly[(day, hour)] = importer.SourceCell(None, "source_blank")
+                hum_ext.hourly[(day, hour)] = importer.SourceCell(None, "source_blank")
+            temp_ext.daily.append({"temperature": {"mean_c": 20.0}})
+            temp_ext.daily_flags.append({})
+            temp_ext.daily_raw.append({})
+            hum_ext.daily.append({"humidity": {"mean_percent": 7.0 if day <= 5 else 80.0}})
+            hum_ext.daily_flags.append({})
+            hum_ext.daily_raw.append({})
+        temp_ext.monthly = {"temperature": {"mean_c": 20.0}}
+        hum_ext.monthly = {"humidity": {"mean_percent": 80.0}}
+
+        doc = importer.assemble_month_document("test-station", 2014, 9, [temp_ext, hum_ext], station)
+        # 9月5日: temperature は部分期間、humidity は観測開始前プレースホルダ疑い
+        d5_flags = doc["daily_summaries"][4].get("quality_flags", {})
+        self.assertEqual(d5_flags.get("temperature.mean_c"), "aggregate_includes_pre_observation_period")
+        self.assertEqual(d5_flags.get("humidity.mean_percent"), "suspected_placeholder_pre_observation")
+        # 9月6日: humidity は1時欄開始（全24時間対象）のため開始前フラグなし
+        d6_flags = doc["daily_summaries"][5].get("quality_flags", {})
+        self.assertNotIn("humidity.mean_percent", d6_flags)
+
+
 if __name__ == "__main__":
     unittest.main()
