@@ -46,5 +46,13 @@
     "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#suwa",
     "index_path": "suwa/index.json",
     "data_path_prefix": "suwa/"
+  },
+  {
+    "id": "nanbu",
+    "name_ja": "南部支所観測所",
+    "source_title_ja": "1時間値観測データ：その他の観測所（2000年以降）",
+    "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#nannbu",
+    "index_path": "nanbu/index.json",
+    "data_path_prefix": "nanbu/"
   }
 ]
