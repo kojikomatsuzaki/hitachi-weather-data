@@ -415,18 +415,36 @@ input[type="range"] {
 
 .chart-frame {
   position: relative;
+  display: flex;
+  align-items: flex-start;
   min-height: 300px;
-  overflow-x: auto;
+  overflow: hidden;
   background: #fbfcf8;
   border: 1px solid var(--color-line);
   border-radius: var(--radius-medium);
 }
 
+/* The value axis is outside the scrolling viewport so its labels
+   remain readable at every hour, including on touch devices. */
+#daily-chart-value-axis {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.chart-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chart-scroll:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: -2px;
+}
+
 #daily-chart {
   display: block;
-  min-width: 650px;
-  width: 100%;
-  height: auto;
 }
 
 .chart-grid-line {
