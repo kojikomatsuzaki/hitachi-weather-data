@@ -170,20 +170,28 @@ scope:
         through_year: 2014
         year_order: descending
         elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
-        status: batch_pending_validation
+        status: batch_accepted
         automatic_validation: passed
-        independent_validation: pending
-        evidence_audit: pending
-        owner_acceptance: pending
+        independent_validation: passed
+        evidence_audit: conditional_pass
+        owner_acceptance: accepted
+        accepted_on: "2026-12-28"
         base_commit: fb91039b7cf5d76bcccaa98913405de0ee43d3fe
-        collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        reviewed_commit: 5e91656f8f49fd21a9e63f56c45619d6c80da8a1
+        submitted_commit: 37604ba4f9889673f20e663c1a7b824ce397a865
+        pull_request: 14
+        evidence_report: reports/acceptance-motoyama-2025-2014-pr14.md
+        validation_note_ja: 構築担当の原セル照合1,480,750件・不一致0、全146テストは固定証跡。独立対象87テスト、444パス・7コミットtree一致、Actions共通94件・CI制御13件合格、証跡ゲート成功。検証範囲明記とartifact原本保存の条件を満たしオーナー受入。原Excel独立再取得・原セル全件照合の別環境再実行・全146テストの独立再実行・verification-originals正式検証は未実施。
+        collected_years_pending_validation: []
         held_years: [2022]
         held_reason_ja: >-
           公式一覧ページ（/obs/contents/921）上の2022年気温ファイルリンクが
           20230221_00000052..xls（ドット重複）となっており、HTTP 302 で /not-found へ
           リダイレクトされ取得不能（source_unavailable）。docs/collection-policy.md §2・§3.4
           および batch_protocol.on_source_unavailable: hold_year_and_continue に従い、
-          URL推測や部分年採録を行わず2022年全体を保留とした。
+          部分年採録を行わず2022年全体を保留とした。受入前にオーナー承認で単一ドット候補を
+          確認したが同じ /not-found へ転送された。隣接51番と57番は別観測所の資料で代用せず、
+          推測探索を終了し公式修正または正式提供を待つ。
         responsibilities:
           implementation: 中島ふたば
           independent_validation: さやか
@@ -245,11 +253,12 @@ scope:
             elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
       - id: motoyama
         name_ja: 本山観測所
-        status: batch_pending_validation
-        collected_years: []
-        batch_collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        status: batch_accepted
+        collected_years: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_collected_years_pending_validation: []
         batch_held_years: [2022]
-        batch_held_reason_ja: 公式一覧ページの2022年気温ファイルリンク（20230221_00000052..xls）が /not-found へリダイレクトされ取得不能（source_unavailable）のため、規定に従い2022年全体を保留。
+        batch_held_reason_ja: 公式一覧の2022年気温リンク（20230221_00000052..xls）と単一ドット候補（20230221_00000052.xls）がともに /not-found へ転送されるため、2022年全体を取得不能（source_unavailable）として保留。隣接ファイルは別観測所の資料であり代用しない。公式修正または正式提供待ち。
+        site_history_note_ja: 公式一覧の期間区分を採用。旧概要資料の2011年9月10日・2014年9月5日の移転記載とは相違があり、受入記録に保全し別途確認する。
         trial_collected_years_pending_validation: []
         listed_from_year: 2000
         listed_through_year: 2025
