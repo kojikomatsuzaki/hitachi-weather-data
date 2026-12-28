@@ -1,0 +1,47 @@
+schema_version: 0.2.0
+source_collection:
+  id: suwa-2019
+  station_id: suwa
+  year: 2019
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000429.xls
+  sha256: 364c1138c760de3ea5422db45e064ae3ba13285f2d5209967cb84046d85e96e8
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000399.xls
+  sha256: ce65fc8ac9c6e6f1f9fdbd5de75c8597bcf04671eaf283150eb97346bf5d86e5
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000408.xls
+  sha256: 0f0ed0b17ecf77ba788195435f3a96bd0ddae1169ea9c56c1c0f8cf4485f4d6e
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000445.xls
+  sha256: c71407207d99f58fe8738f8d87578ab9d2dc91932619eccbaf1eae93c9657fef
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000437.xls
+  sha256: bbf5bc3c8b07db24a8b714d31b23f93d63b62b41a2bfdf9e4c2ee226e7887d04
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: suwa-2019-07-duplicate-day-0f0ed0b17ecf
+  source_element: precipitation
+  source_date: '2019-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-28T11:35:20+09:00'
+  source_sha256: 0f0ed0b17ecf77ba788195435f3a96bd0ddae1169ea9c56c1c0f8cf4485f4d6e

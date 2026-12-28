@@ -1,0 +1,47 @@
+schema_version: 0.2.0
+source_collection:
+  id: suwa-2016
+  station_id: suwa
+  year: 2016
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000426.xls
+  sha256: 50263a94aaf78a7dad9268341856a5d20292ecf81b0b4af4bbd776a438376e15
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000396.xls
+  sha256: 77e89de5ab3ac575c28267511d9a6a2f3bf0c54c28c41e4f818cd3a5b77189f3
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000405.xls
+  sha256: 53162a7998bb559dbcfb112e2ad1b3455d1615a424a91d06f0a62ad11aacdcc7
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000442.xls
+  sha256: 747edd270e50ba2c088433c40febf328450592dad608a9f02f4eaf2700c41f6e
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000434.xls
+  sha256: 67b4b23241acebc252f0215ef64872e2d59e039f41e77249f26c6970cc070206
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: suwa-2016-07-duplicate-day-53162a7998bb
+  source_element: precipitation
+  source_date: '2016-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-28T11:35:20+09:00'
+  source_sha256: 53162a7998bb559dbcfb112e2ad1b3455d1615a424a91d06f0a62ad11aacdcc7

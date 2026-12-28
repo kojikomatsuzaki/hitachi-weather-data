@@ -1,0 +1,33 @@
+schema_version: 0.2.0
+source_collection:
+  id: suwa-2025
+  station_id: suwa
+  year: 2025
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20260123_00000046.xls
+  sha256: 56b711f698456a3af252033195268d129fe6ac7f62c394436f059fc8fd950491
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20260123_00000047.xls
+  sha256: 7f7d2ee6486f5834f9c90f4201bea0427000955c5801fbed4f139c9d4501aa24
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20260123_00000048.xls
+  sha256: 4b27213b78d6fae978394c3c87c0c10903322577123a5f7d7181896625937d01
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20260123_00000049.xls
+  sha256: 0ac44475f2930a0f020bc8291e17bd4d9c71a1891032a3a80179e00d2d980621
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20260123_00000050.xls
+  sha256: 71a9be753eca3f67bbac49d7a1ab1005adc976ada275a2b28a7f081e4a23f95e
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
