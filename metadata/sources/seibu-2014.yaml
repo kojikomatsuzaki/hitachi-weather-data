@@ -1,0 +1,47 @@
+schema_version: 0.2.0
+source_collection:
+  id: seibu-2014
+  station_id: seibu
+  year: 2014
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000318.xls
+  sha256: 623ec42276da48a8d92c7cf93ca80827e8df6a0557b567ba470817307bae41cd
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000286.xls
+  sha256: df776640aa3135df6e3d67fe71ca9f5a6c59df773da3b2218a8c3adcf137d5a4
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000309.xls
+  sha256: 8c103a25e32600194d562265083080419b3d07da32d9f00eadf94eb1174bc066
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000334.xls
+  sha256: 037826ef1dc62fe5ff52468ca29b68a6f4fbc2c53b4411bc4ebaf03cdeabe192
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000326.xls
+  sha256: 781a370568a44046bbe4ea556baddfb49838ffb854f99eded36a75737e9cab8b
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: seibu-2014-07-duplicate-day-8c103a25e326
+  source_element: precipitation
+  source_date: '2014-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-28T09:38:58+09:00'
+  source_sha256: 8c103a25e32600194d562265083080419b3d07da32d9f00eadf94eb1174bc066

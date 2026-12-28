@@ -1,0 +1,47 @@
+schema_version: 0.2.0
+source_collection:
+  id: seibu-2019
+  station_id: seibu
+  year: 2019
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000323.xls
+  sha256: d487fe6ecde37a4dcf42fd2a6467c6df10ac0435021a55c7e7a0ab3263ba0af5
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000291.xls
+  sha256: c08462b513ab3b35eb7e6e595f329bb444f8dcb36d87ae00e31cde19351dab45
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000314.xls
+  sha256: 73bcceb524e0c435caf8ae1f82fd3e4c997afa168a9149422831968c23532f53
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000339.xls
+  sha256: 46e0f0a21f579d1f29793f8c9c3ce85750e2a2f2585ae87fd4d7fe7660570418
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000331.xls
+  sha256: dca36cec624a778b5838a08f468b3964ceb6971d61ac7702e5fabdbef28b0606
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: seibu-2019-07-duplicate-day-73bcceb524e0
+  source_element: precipitation
+  source_date: '2019-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-28T09:38:58+09:00'
+  source_sha256: 73bcceb524e0c435caf8ae1f82fd3e4c997afa168a9149422831968c23532f53

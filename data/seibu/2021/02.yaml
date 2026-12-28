@@ -1,0 +1,7289 @@
+schema_version: 0.2.0
+dataset:
+  station_id: seibu
+  location_period_id: seibu-branch
+  year: 2021
+  month: 2
+  timezone: Asia/Tokyo
+  source_period_id: other_stations_current_workbooks
+  source_manifest: ../../../metadata/sources/seibu-2021.yaml
+  generator: scripts/import_other_station_year.py
+  observation_schedules:
+    temperature_c: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    relative_humidity_percent: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+      21, 22, 23, 24]
+    precipitation_mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24]
+    wind_speed_m_s: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    wind_direction: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+  element_availability:
+    station_pressure_hpa:
+      status: not_available_for_period
+    sea_level_pressure_hpa:
+      status: not_available_for_period
+    global_solar_radiation_mj_m2:
+      status: not_available_for_period
+    sunshine_duration_h:
+      status: not_available_for_period
+    dew_point_temperature_c:
+      status: not_available_for_period
+    weather_code:
+      status: not_available_for_period
+observations:
+  - source_date: "2021-02-01"
+    source_hour: 1
+    values:
+      temperature_c: -3.8
+      relative_humidity_percent: 92.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 2
+    values:
+      temperature_c: -3.8
+      relative_humidity_percent: 88.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 3
+    values:
+      temperature_c: -4.5
+      relative_humidity_percent: 95.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-01"
+    source_hour: 4
+    values:
+      temperature_c: -4.5
+      relative_humidity_percent: 95.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 5
+    values:
+      temperature_c: -2.5
+      relative_humidity_percent: 84.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-01"
+    source_hour: 6
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 78.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 7
+    values:
+      temperature_c: -1.1
+      relative_humidity_percent: 78.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 8
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 78.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 9
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 76.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-01"
+    source_hour: 10
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 76.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 11
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 80.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-01"
+    source_hour: 12
+    values:
+      temperature_c: 6.6
+      relative_humidity_percent: 75.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 13
+    values:
+      temperature_c: 7.7
+      relative_humidity_percent: 74.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 14
+    values:
+      temperature_c: 8.1
+      relative_humidity_percent: 77.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 15
+    values:
+      temperature_c: 8.4
+      relative_humidity_percent: 78.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 16
+    values:
+      temperature_c: 8.3
+      relative_humidity_percent: 78.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 17
+    values:
+      temperature_c: 7.1
+      relative_humidity_percent: 86.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 18
+    values:
+      temperature_c: 5.4
+      relative_humidity_percent: 90.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 19
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 20
+    values:
+      temperature_c: 1.8
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 21
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 22
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-01"
+    source_hour: 23
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-01"
+    source_hour: 24
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 1
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 2
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 3
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-02"
+    source_hour: 4
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-02"
+    source_hour: 5
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-02"
+    source_hour: 6
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 98.3
+      precipitation_mm: 1.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-02"
+    source_hour: 7
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 98.6
+      precipitation_mm: 1.5
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-02"
+    source_hour: 8
+    values:
+      temperature_c: 5.6
+      relative_humidity_percent: 98.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-02"
+    source_hour: 9
+    values:
+      temperature_c: 6.4
+      relative_humidity_percent: 98.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-02"
+    source_hour: 10
+    values:
+      temperature_c: 7.3
+      relative_humidity_percent: 98.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-02"
+    source_hour: 11
+    values:
+      temperature_c: 10.1
+      relative_humidity_percent: 89.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-02"
+    source_hour: 12
+    values:
+      temperature_c: 12.4
+      relative_humidity_percent: 83.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-02"
+    source_hour: 13
+    values:
+      temperature_c: 14.9
+      relative_humidity_percent: 63.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 14
+    values:
+      temperature_c: 11.9
+      relative_humidity_percent: 68.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-02"
+    source_hour: 15
+    values:
+      temperature_c: 10.5
+      relative_humidity_percent: 62.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 16
+    values:
+      temperature_c: 6.8
+      relative_humidity_percent: 63.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2021-02-02"
+    source_hour: 17
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 64.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: WNW
+  - source_date: "2021-02-02"
+    source_hour: 18
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 66.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 19
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 70.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 20
+    values:
+      temperature_c: 1.8
+      relative_humidity_percent: 71.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 21
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 71.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 22
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 71.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-02"
+    source_hour: 23
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 71.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: WSW
+  - source_date: "2021-02-02"
+    source_hour: 24
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 71.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-03"
+    source_hour: 1
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 85.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-03"
+    source_hour: 2
+    values:
+      temperature_c: -2.6
+      relative_humidity_percent: 95.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-03"
+    source_hour: 3
+    values:
+      temperature_c: -3.4
+      relative_humidity_percent: 96.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-03"
+    source_hour: 4
+    values:
+      temperature_c: -4.0
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 5
+    values:
+      temperature_c: -4.5
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-03"
+    source_hour: 6
+    values:
+      temperature_c: -4.8
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WSW
+  - source_date: "2021-02-03"
+    source_hour: 7
+    values:
+      temperature_c: -4.4
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 8
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 96.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 9
+    values:
+      temperature_c: 1.8
+      relative_humidity_percent: 84.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: SW
+  - source_date: "2021-02-03"
+    source_hour: 10
+    values:
+      temperature_c: 6.1
+      relative_humidity_percent: 61.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: SSE
+  - source_date: "2021-02-03"
+    source_hour: 11
+    values:
+      temperature_c: 8.3
+      relative_humidity_percent: 44.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2021-02-03"
+    source_hour: 12
+    values:
+      temperature_c: 7.0
+      relative_humidity_percent: 51.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2021-02-03"
+    source_hour: 13
+    values:
+      temperature_c: 5.4
+      relative_humidity_percent: 60.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 14
+    values:
+      temperature_c: 6.9
+      relative_humidity_percent: 50.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 15
+    values:
+      temperature_c: 6.6
+      relative_humidity_percent: 45.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: WNW
+  - source_date: "2021-02-03"
+    source_hour: 16
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 51.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 17
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 65.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-03"
+    source_hour: 18
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 75.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: NW
+  - source_date: "2021-02-03"
+    source_hour: 19
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 87.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 20
+    values:
+      temperature_c: -2.1
+      relative_humidity_percent: 91.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 21
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 95.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 22
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 96.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-03"
+    source_hour: 23
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 89.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WSW
+  - source_date: "2021-02-03"
+    source_hour: 24
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 87.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 1
+    values:
+      temperature_c: -2.0
+      relative_humidity_percent: 87.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 2
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 91.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 3
+    values:
+      temperature_c: -3.7
+      relative_humidity_percent: 94.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 4
+    values:
+      temperature_c: -4.0
+      relative_humidity_percent: 94.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 5
+    values:
+      temperature_c: -4.6
+      relative_humidity_percent: 96.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 6
+    values:
+      temperature_c: -5.1
+      relative_humidity_percent: 97.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 7
+    values:
+      temperature_c: -5.1
+      relative_humidity_percent: 97.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 8
+    values:
+      temperature_c: -2.3
+      relative_humidity_percent: 90.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 9
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 75.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-04"
+    source_hour: 10
+    values:
+      temperature_c: 6.6
+      relative_humidity_percent: 49.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-04"
+    source_hour: 11
+    values:
+      temperature_c: 8.2
+      relative_humidity_percent: 43.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2021-02-04"
+    source_hour: 12
+    values:
+      temperature_c: 9.9
+      relative_humidity_percent: 35.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WNW
+  - source_date: "2021-02-04"
+    source_hour: 13
+    values:
+      temperature_c: 10.6
+      relative_humidity_percent: 35.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.4
+      wind_direction: WNW
+  - source_date: "2021-02-04"
+    source_hour: 14
+    values:
+      temperature_c: 11.0
+      relative_humidity_percent: 33.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 15
+    values:
+      temperature_c: 10.4
+      relative_humidity_percent: 36.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2021-02-04"
+    source_hour: 16
+    values:
+      temperature_c: 8.4
+      relative_humidity_percent: 41.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 17
+    values:
+      temperature_c: 5.8
+      relative_humidity_percent: 54.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-04"
+    source_hour: 18
+    values:
+      temperature_c: 4.1
+      relative_humidity_percent: 60.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-04"
+    source_hour: 19
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 69.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-04"
+    source_hour: 20
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 72.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-04"
+    source_hour: 21
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 78.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-04"
+    source_hour: 22
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 76.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-04"
+    source_hour: 23
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 88.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-04"
+    source_hour: 24
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 91.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-05"
+    source_hour: 1
+    values:
+      temperature_c: -3.6
+      relative_humidity_percent: 95.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-05"
+    source_hour: 2
+    values:
+      temperature_c: -3.7
+      relative_humidity_percent: 96.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-05"
+    source_hour: 3
+    values:
+      temperature_c: -3.7
+      relative_humidity_percent: 96.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-05"
+    source_hour: 4
+    values:
+      temperature_c: -4.6
+      relative_humidity_percent: 96.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 5
+    values:
+      temperature_c: -5.1
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-05"
+    source_hour: 6
+    values:
+      temperature_c: -5.7
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 7
+    values:
+      temperature_c: -4.6
+      relative_humidity_percent: 96.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: WNW
+  - source_date: "2021-02-05"
+    source_hour: 8
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 91.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: ESE
+  - source_date: "2021-02-05"
+    source_hour: 9
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 48.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-05"
+    source_hour: 10
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 43.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 11
+    values:
+      temperature_c: 6.9
+      relative_humidity_percent: 43.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 12
+    values:
+      temperature_c: 7.5
+      relative_humidity_percent: 39.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 13
+    values:
+      temperature_c: 9.0
+      relative_humidity_percent: 38.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 14
+    values:
+      temperature_c: 9.2
+      relative_humidity_percent: 37.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WSW
+  - source_date: "2021-02-05"
+    source_hour: 15
+    values:
+      temperature_c: 8.9
+      relative_humidity_percent: 39.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 16
+    values:
+      temperature_c: 7.4
+      relative_humidity_percent: 50.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-05"
+    source_hour: 17
+    values:
+      temperature_c: 4.1
+      relative_humidity_percent: 70.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-05"
+    source_hour: 18
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 83.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 19
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 87.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-05"
+    source_hour: 20
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 89.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-05"
+    source_hour: 21
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 86.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 22
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 85.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 23
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 84.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-05"
+    source_hour: 24
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 85.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WSW
+  - source_date: "2021-02-06"
+    source_hour: 1
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 88.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 2
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 91.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 3
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 94.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 4
+    values:
+      temperature_c: -1.1
+      relative_humidity_percent: 96.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 5
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 96.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 6
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 97.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 7
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 8
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 92.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 9
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 84.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-06"
+    source_hour: 10
+    values:
+      temperature_c: 9.7
+      relative_humidity_percent: 68.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-06"
+    source_hour: 11
+    values:
+      temperature_c: 12.1
+      relative_humidity_percent: 56.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: WNW
+  - source_date: "2021-02-06"
+    source_hour: 12
+    values:
+      temperature_c: 13.4
+      relative_humidity_percent: 43.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WSW
+  - source_date: "2021-02-06"
+    source_hour: 13
+    values:
+      temperature_c: 14.6
+      relative_humidity_percent: 35.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 14
+    values:
+      temperature_c: 14.8
+      relative_humidity_percent: 30.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 15
+    values:
+      temperature_c: 13.7
+      relative_humidity_percent: 34.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-06"
+    source_hour: 16
+    values:
+      temperature_c: 13.1
+      relative_humidity_percent: 55.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-06"
+    source_hour: 17
+    values:
+      temperature_c: 7.8
+      relative_humidity_percent: 77.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-06"
+    source_hour: 18
+    values:
+      temperature_c: 5.8
+      relative_humidity_percent: 85.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: WSW
+  - source_date: "2021-02-06"
+    source_hour: 19
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 92.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 20
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 92.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 21
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 89.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 22
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 88.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 23
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 92.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-06"
+    source_hour: 24
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 94.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 1
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 95.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 2
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 96.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 3
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 96.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 4
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 97.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 5
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 6
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 97.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 7
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 97.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 8
+    values:
+      temperature_c: 1.4
+      relative_humidity_percent: 92.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 9
+    values:
+      temperature_c: 5.4
+      relative_humidity_percent: 79.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 10
+    values:
+      temperature_c: 10.1
+      relative_humidity_percent: 68.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-07"
+    source_hour: 11
+    values:
+      temperature_c: 13.6
+      relative_humidity_percent: 47.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 12
+    values:
+      temperature_c: 14.4
+      relative_humidity_percent: 36.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 13
+    values:
+      temperature_c: 15.0
+      relative_humidity_percent: 33.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 14
+    values:
+      temperature_c: 15.1
+      relative_humidity_percent: 32.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 15
+    values:
+      temperature_c: 14.8
+      relative_humidity_percent: 36.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 16
+    values:
+      temperature_c: 12.7
+      relative_humidity_percent: 44.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 17
+    values:
+      temperature_c: 10.7
+      relative_humidity_percent: 49.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 18
+    values:
+      temperature_c: 8.4
+      relative_humidity_percent: 60.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 19
+    values:
+      temperature_c: 6.2
+      relative_humidity_percent: 68.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 20
+    values:
+      temperature_c: 5.4
+      relative_humidity_percent: 69.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 21
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 70.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 22
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 68.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-07"
+    source_hour: 23
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 69.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-07"
+    source_hour: 24
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 74.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 1
+    values:
+      temperature_c: 1.8
+      relative_humidity_percent: 73.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 2
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 78.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NNW
+  - source_date: "2021-02-08"
+    source_hour: 3
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 90.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 4
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 89.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 5
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 92.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 6
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 83.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 7
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 72.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 8
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 63.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 9
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 50.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: N
+  - source_date: "2021-02-08"
+    source_hour: 10
+    values:
+      temperature_c: 4.7
+      relative_humidity_percent: 43.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 11
+    values:
+      temperature_c: 6.7
+      relative_humidity_percent: 39.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 12
+    values:
+      temperature_c: 7.4
+      relative_humidity_percent: 36.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNE
+  - source_date: "2021-02-08"
+    source_hour: 13
+    values:
+      temperature_c: 6.3
+      relative_humidity_percent: 35.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NW
+  - source_date: "2021-02-08"
+    source_hour: 14
+    values:
+      temperature_c: 6.5
+      relative_humidity_percent: 37.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: WNW
+  - source_date: "2021-02-08"
+    source_hour: 15
+    values:
+      temperature_c: 6.1
+      relative_humidity_percent: 36.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-08"
+    source_hour: 16
+    values:
+      temperature_c: 6.1
+      relative_humidity_percent: 33.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: WNW
+  - source_date: "2021-02-08"
+    source_hour: 17
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 32.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 18
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 45.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-08"
+    source_hour: 19
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 60.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 20
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 69.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 21
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 74.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-08"
+    source_hour: 22
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 77.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-08"
+    source_hour: 23
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 77.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-08"
+    source_hour: 24
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 72.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 1
+    values:
+      temperature_c: -1.1
+      relative_humidity_percent: 62.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 2
+    values:
+      temperature_c: -2.1
+      relative_humidity_percent: 70.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 3
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 71.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-09"
+    source_hour: 4
+    values:
+      temperature_c: -3.2
+      relative_humidity_percent: 73.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-09"
+    source_hour: 5
+    values:
+      temperature_c: -2.8
+      relative_humidity_percent: 68.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 6
+    values:
+      temperature_c: -5.0
+      relative_humidity_percent: 86.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 7
+    values:
+      temperature_c: -5.7
+      relative_humidity_percent: 88.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 8
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 64.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: WSW
+  - source_date: "2021-02-09"
+    source_hour: 9
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 48.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 10
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 46.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 11
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 46.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 12
+    values:
+      temperature_c: 3.8
+      relative_humidity_percent: 42.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2021-02-09"
+    source_hour: 13
+    values:
+      temperature_c: 4.5
+      relative_humidity_percent: 43.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 14
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 41.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 15
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 42.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: WNW
+  - source_date: "2021-02-09"
+    source_hour: 16
+    values:
+      temperature_c: 4.5
+      relative_humidity_percent: 45.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 17
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 55.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 18
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 68.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 19
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 61.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 20
+    values:
+      temperature_c: -1.1
+      relative_humidity_percent: 70.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 21
+    values:
+      temperature_c: -3.1
+      relative_humidity_percent: 83.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 22
+    values:
+      temperature_c: -3.9
+      relative_humidity_percent: 88.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-09"
+    source_hour: 23
+    values:
+      temperature_c: -4.3
+      relative_humidity_percent: 92.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-09"
+    source_hour: 24
+    values:
+      temperature_c: -4.8
+      relative_humidity_percent: 93.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-10"
+    source_hour: 1
+    values:
+      temperature_c: -4.9
+      relative_humidity_percent: 94.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 2
+    values:
+      temperature_c: -5.1
+      relative_humidity_percent: 94.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-10"
+    source_hour: 3
+    values:
+      temperature_c: -5.5
+      relative_humidity_percent: 96.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 4
+    values:
+      temperature_c: -5.4
+      relative_humidity_percent: 95.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-10"
+    source_hour: 5
+    values:
+      temperature_c: -5.6
+      relative_humidity_percent: 96.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 6
+    values:
+      temperature_c: -4.8
+      relative_humidity_percent: 96.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 7
+    values:
+      temperature_c: -5.6
+      relative_humidity_percent: 96.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 8
+    values:
+      temperature_c: -1.9
+      relative_humidity_percent: 87.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 9
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 73.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-10"
+    source_hour: 10
+    values:
+      temperature_c: 6.5
+      relative_humidity_percent: 48.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: E
+  - source_date: "2021-02-10"
+    source_hour: 11
+    values:
+      temperature_c: 7.6
+      relative_humidity_percent: 44.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: E
+  - source_date: "2021-02-10"
+    source_hour: 12
+    values:
+      temperature_c: 8.7
+      relative_humidity_percent: 39.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 13
+    values:
+      temperature_c: 9.8
+      relative_humidity_percent: 36.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 14
+    values:
+      temperature_c: 9.7
+      relative_humidity_percent: 39.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WSW
+  - source_date: "2021-02-10"
+    source_hour: 15
+    values:
+      temperature_c: 9.8
+      relative_humidity_percent: 37.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 16
+    values:
+      temperature_c: 8.2
+      relative_humidity_percent: 46.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: SW
+  - source_date: "2021-02-10"
+    source_hour: 17
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 64.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-10"
+    source_hour: 18
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 78.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-10"
+    source_hour: 19
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 84.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 20
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 89.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 21
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 89.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 22
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 87.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 23
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 90.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-10"
+    source_hour: 24
+    values:
+      temperature_c: -2.6
+      relative_humidity_percent: 91.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 1
+    values:
+      temperature_c: -2.5
+      relative_humidity_percent: 91.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 2
+    values:
+      temperature_c: -2.6
+      relative_humidity_percent: 92.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 3
+    values:
+      temperature_c: -3.1
+      relative_humidity_percent: 92.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 4
+    values:
+      temperature_c: -3.1
+      relative_humidity_percent: 94.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 5
+    values:
+      temperature_c: -2.6
+      relative_humidity_percent: 94.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-11"
+    source_hour: 6
+    values:
+      temperature_c: -3.2
+      relative_humidity_percent: 95.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-11"
+    source_hour: 7
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 96.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 8
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 91.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WSW
+  - source_date: "2021-02-11"
+    source_hour: 9
+    values:
+      temperature_c: 6.0
+      relative_humidity_percent: 73.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: S
+  - source_date: "2021-02-11"
+    source_hour: 10
+    values:
+      temperature_c: 8.6
+      relative_humidity_percent: 48.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: WNW
+  - source_date: "2021-02-11"
+    source_hour: 11
+    values:
+      temperature_c: 10.4
+      relative_humidity_percent: 38.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 12
+    values:
+      temperature_c: 10.6
+      relative_humidity_percent: 35.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-11"
+    source_hour: 13
+    values:
+      temperature_c: 11.7
+      relative_humidity_percent: 35.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2021-02-11"
+    source_hour: 14
+    values:
+      temperature_c: 11.0
+      relative_humidity_percent: 36.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 15
+    values:
+      temperature_c: 10.5
+      relative_humidity_percent: 36.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WSW
+  - source_date: "2021-02-11"
+    source_hour: 16
+    values:
+      temperature_c: 9.8
+      relative_humidity_percent: 39.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NW
+  - source_date: "2021-02-11"
+    source_hour: 17
+    values:
+      temperature_c: 7.8
+      relative_humidity_percent: 45.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-11"
+    source_hour: 18
+    values:
+      temperature_c: 6.2
+      relative_humidity_percent: 53.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNE
+  - source_date: "2021-02-11"
+    source_hour: 19
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 70.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-11"
+    source_hour: 20
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 77.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-11"
+    source_hour: 21
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 83.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 22
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 84.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-11"
+    source_hour: 23
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 86.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-11"
+    source_hour: 24
+    values:
+      temperature_c: -1.3
+      relative_humidity_percent: 88.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NNW
+  - source_date: "2021-02-12"
+    source_hour: 1
+    values:
+      temperature_c: -2.2
+      relative_humidity_percent: 93.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-12"
+    source_hour: 2
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 95.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-12"
+    source_hour: 3
+    values:
+      temperature_c: -3.3
+      relative_humidity_percent: 96.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 4
+    values:
+      temperature_c: -3.4
+      relative_humidity_percent: 96.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 5
+    values:
+      temperature_c: -3.4
+      relative_humidity_percent: 96.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 6
+    values:
+      temperature_c: -4.2
+      relative_humidity_percent: 96.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 7
+    values:
+      temperature_c: -4.0
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 8
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 89.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 9
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 73.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-12"
+    source_hour: 10
+    values:
+      temperature_c: 6.5
+      relative_humidity_percent: 61.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-12"
+    source_hour: 11
+    values:
+      temperature_c: 9.6
+      relative_humidity_percent: 49.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: E
+  - source_date: "2021-02-12"
+    source_hour: 12
+    values:
+      temperature_c: 10.0
+      relative_humidity_percent: 49.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: E
+  - source_date: "2021-02-12"
+    source_hour: 13
+    values:
+      temperature_c: 9.5
+      relative_humidity_percent: 49.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: E
+  - source_date: "2021-02-12"
+    source_hour: 14
+    values:
+      temperature_c: 10.1
+      relative_humidity_percent: 57.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 15
+    values:
+      temperature_c: 9.7
+      relative_humidity_percent: 60.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: ESE
+  - source_date: "2021-02-12"
+    source_hour: 16
+    values:
+      temperature_c: 8.5
+      relative_humidity_percent: 67.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NE
+  - source_date: "2021-02-12"
+    source_hour: 17
+    values:
+      temperature_c: 7.3
+      relative_humidity_percent: 72.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: E
+  - source_date: "2021-02-12"
+    source_hour: 18
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 87.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NW
+  - source_date: "2021-02-12"
+    source_hour: 19
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 94.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 20
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 96.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 21
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 97.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 22
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 96.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 23
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-12"
+    source_hour: 24
+    values:
+      temperature_c: -0.5
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 1
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 2
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 3
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 4
+    values:
+      temperature_c: -1.9
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 5
+    values:
+      temperature_c: -2.2
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 6
+    values:
+      temperature_c: -2.3
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 7
+    values:
+      temperature_c: -2.2
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 8
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-13"
+    source_hour: 9
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 92.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-13"
+    source_hour: 10
+    values:
+      temperature_c: 10.6
+      relative_humidity_percent: 74.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: S
+  - source_date: "2021-02-13"
+    source_hour: 11
+    values:
+      temperature_c: 12.2
+      relative_humidity_percent: 64.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WSW
+  - source_date: "2021-02-13"
+    source_hour: 12
+    values:
+      temperature_c: 13.2
+      relative_humidity_percent: 57.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2021-02-13"
+    source_hour: 13
+    values:
+      temperature_c: 14.2
+      relative_humidity_percent: 55.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WSW
+  - source_date: "2021-02-13"
+    source_hour: 14
+    values:
+      temperature_c: 14.7
+      relative_humidity_percent: 53.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-13"
+    source_hour: 15
+    values:
+      temperature_c: 15.3
+      relative_humidity_percent: 52.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WSW
+  - source_date: "2021-02-13"
+    source_hour: 16
+    values:
+      temperature_c: 14.4
+      relative_humidity_percent: 53.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WSW
+  - source_date: "2021-02-13"
+    source_hour: 17
+    values:
+      temperature_c: 10.4
+      relative_humidity_percent: 72.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-13"
+    source_hour: 18
+    values:
+      temperature_c: 6.7
+      relative_humidity_percent: 86.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-13"
+    source_hour: 19
+    values:
+      temperature_c: 4.4
+      relative_humidity_percent: 94.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-13"
+    source_hour: 20
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 96.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-13"
+    source_hour: 21
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-13"
+    source_hour: 22
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-13"
+    source_hour: 23
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-13"
+    source_hour: 24
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 1
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: WNW
+  - source_date: "2021-02-14"
+    source_hour: 2
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 3
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-14"
+    source_hour: 4
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-14"
+    source_hour: 5
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 6
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 98.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 7
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 98.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 8
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 98.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 9
+    values:
+      temperature_c: 8.4
+      relative_humidity_percent: 93.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: SW
+  - source_date: "2021-02-14"
+    source_hour: 10
+    values:
+      temperature_c: 13.3
+      relative_humidity_percent: 75.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-14"
+    source_hour: 11
+    values:
+      temperature_c: 15.4
+      relative_humidity_percent: 66.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 12
+    values:
+      temperature_c: 15.8
+      relative_humidity_percent: 62.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 13
+    values:
+      temperature_c: 15.7
+      relative_humidity_percent: 63.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 14
+    values:
+      temperature_c: 16.2
+      relative_humidity_percent: 61.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: E
+  - source_date: "2021-02-14"
+    source_hour: 15
+    values:
+      temperature_c: 15.8
+      relative_humidity_percent: 60.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2021-02-14"
+    source_hour: 16
+    values:
+      temperature_c: 15.5
+      relative_humidity_percent: 60.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: E
+  - source_date: "2021-02-14"
+    source_hour: 17
+    values:
+      temperature_c: 13.0
+      relative_humidity_percent: 72.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-14"
+    source_hour: 18
+    values:
+      temperature_c: 9.6
+      relative_humidity_percent: 86.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-14"
+    source_hour: 19
+    values:
+      temperature_c: 8.6
+      relative_humidity_percent: 90.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 20
+    values:
+      temperature_c: 7.0
+      relative_humidity_percent: 95.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 21
+    values:
+      temperature_c: 7.1
+      relative_humidity_percent: 96.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 22
+    values:
+      temperature_c: 5.8
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 23
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-14"
+    source_hour: 24
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 1
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-15"
+    source_hour: 2
+    values:
+      temperature_c: 5.4
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 3
+    values:
+      temperature_c: 5.6
+      relative_humidity_percent: 98.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 4
+    values:
+      temperature_c: 6.2
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 5
+    values:
+      temperature_c: 6.3
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 6
+    values:
+      temperature_c: 6.8
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-15"
+    source_hour: 7
+    values:
+      temperature_c: 7.4
+      relative_humidity_percent: 98.3
+      precipitation_mm: 0.5
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 8
+    values:
+      temperature_c: 8.1
+      relative_humidity_percent: 98.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-15"
+    source_hour: 9
+    values:
+      temperature_c: 9.1
+      relative_humidity_percent: 98.5
+      precipitation_mm: 0.5
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 10
+    values:
+      temperature_c: 13.1
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.5
+      wind_speed_m_s: 1.8
+      wind_direction: E
+  - source_date: "2021-02-15"
+    source_hour: 11
+    values:
+      temperature_c: 13.1
+      relative_humidity_percent: 97.5
+      precipitation_mm: 4.0
+      wind_speed_m_s: 2.9
+      wind_direction: E
+  - source_date: "2021-02-15"
+    source_hour: 12
+    values:
+      temperature_c: 13.6
+      relative_humidity_percent: 97.7
+      precipitation_mm: 6.0
+      wind_speed_m_s: 2.0
+      wind_direction: E
+  - source_date: "2021-02-15"
+    source_hour: 13
+    values:
+      temperature_c: 14.2
+      relative_humidity_percent: 97.6
+      precipitation_mm: 7.0
+      wind_speed_m_s: 2.3
+      wind_direction: ESE
+  - source_date: "2021-02-15"
+    source_hour: 14
+    values:
+      temperature_c: 14.5
+      relative_humidity_percent: 97.7
+      precipitation_mm: 12.0
+      wind_speed_m_s: 1.4
+      wind_direction: ENE
+  - source_date: "2021-02-15"
+    source_hour: 15
+    values:
+      temperature_c: 14.0
+      relative_humidity_percent: 97.6
+      precipitation_mm: 16.5
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-15"
+    source_hour: 16
+    values:
+      temperature_c: 14.8
+      relative_humidity_percent: 97.6
+      precipitation_mm: 8.0
+      wind_speed_m_s: 3.3
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 17
+    values:
+      temperature_c: 12.4
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 18
+    values:
+      temperature_c: 9.8
+      relative_humidity_percent: 95.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2021-02-15"
+    source_hour: 19
+    values:
+      temperature_c: 8.6
+      relative_humidity_percent: 94.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-15"
+    source_hour: 20
+    values:
+      temperature_c: 6.5
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-15"
+    source_hour: 21
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 98.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-15"
+    source_hour: 22
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 98.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-15"
+    source_hour: 23
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 98.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-15"
+    source_hour: 24
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 98.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: WNW
+  - source_date: "2021-02-16"
+    source_hour: 1
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 98.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-16"
+    source_hour: 2
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 98.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-16"
+    source_hour: 3
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 98.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-16"
+    source_hour: 4
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 98.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: ESE
+  - source_date: "2021-02-16"
+    source_hour: 5
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 98.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: ENE
+  - source_date: "2021-02-16"
+    source_hour: 6
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: E
+  - source_date: "2021-02-16"
+    source_hour: 7
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 98.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: NNE
+  - source_date: "2021-02-16"
+    source_hour: 8
+    values:
+      temperature_c: 3.4
+      relative_humidity_percent: 98.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-16"
+    source_hour: 9
+    values:
+      temperature_c: 7.7
+      relative_humidity_percent: 66.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-16"
+    source_hour: 10
+    values:
+      temperature_c: 9.2
+      relative_humidity_percent: 56.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-16"
+    source_hour: 11
+    values:
+      temperature_c: 11.2
+      relative_humidity_percent: 45.2
+      precipitation_mm: 0.5
+      wind_speed_m_s: 2.0
+      wind_direction: WSW
+  - source_date: "2021-02-16"
+    source_hour: 12
+    values:
+      temperature_c: 11.9
+      relative_humidity_percent: 34.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: W
+  - source_date: "2021-02-16"
+    source_hour: 13
+    values:
+      temperature_c: 11.8
+      relative_humidity_percent: 34.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0
+      wind_direction: WNW
+  - source_date: "2021-02-16"
+    source_hour: 14
+    values:
+      temperature_c: 12.5
+      relative_humidity_percent: 34.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2021-02-16"
+    source_hour: 15
+    values:
+      temperature_c: 11.9
+      relative_humidity_percent: 27.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-16"
+    source_hour: 16
+    values:
+      temperature_c: 10.9
+      relative_humidity_percent: 31.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-16"
+    source_hour: 17
+    values:
+      temperature_c: 7.6
+      relative_humidity_percent: 38.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-16"
+    source_hour: 18
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 64.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-16"
+    source_hour: 19
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 53.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-16"
+    source_hour: 20
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 77.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-16"
+    source_hour: 21
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 83.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-16"
+    source_hour: 22
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 92.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-16"
+    source_hour: 23
+    values:
+      temperature_c: -1.3
+      relative_humidity_percent: 89.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-16"
+    source_hour: 24
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 91.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-17"
+    source_hour: 1
+    values:
+      temperature_c: -2.5
+      relative_humidity_percent: 95.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 2
+    values:
+      temperature_c: -2.6
+      relative_humidity_percent: 97.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 3
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 4
+    values:
+      temperature_c: -2.7
+      relative_humidity_percent: 97.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 5
+    values:
+      temperature_c: -2.7
+      relative_humidity_percent: 96.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-17"
+    source_hour: 6
+    values:
+      temperature_c: -3.1
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 7
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 8
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 87.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 9
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 76.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-17"
+    source_hour: 10
+    values:
+      temperature_c: 8.5
+      relative_humidity_percent: 47.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 11
+    values:
+      temperature_c: 9.5
+      relative_humidity_percent: 45.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WSW
+  - source_date: "2021-02-17"
+    source_hour: 12
+    values:
+      temperature_c: 9.9
+      relative_humidity_percent: 39.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 13
+    values:
+      temperature_c: 9.4
+      relative_humidity_percent: 41.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 14
+    values:
+      temperature_c: 6.9
+      relative_humidity_percent: 55.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2021-02-17"
+    source_hour: 15
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 67.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2021-02-17"
+    source_hour: 16
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 63.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 17
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 62.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 18
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 64.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 19
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 66.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-17"
+    source_hour: 20
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 70.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-17"
+    source_hour: 21
+    values:
+      temperature_c: -1.9
+      relative_humidity_percent: 88.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-17"
+    source_hour: 22
+    values:
+      temperature_c: -2.2
+      relative_humidity_percent: 90.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-17"
+    source_hour: 23
+    values:
+      temperature_c: -3.4
+      relative_humidity_percent: 95.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-17"
+    source_hour: 24
+    values:
+      temperature_c: -4.0
+      relative_humidity_percent: 97.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-18"
+    source_hour: 1
+    values:
+      temperature_c: -4.4
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-18"
+    source_hour: 2
+    values:
+      temperature_c: -4.6
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-18"
+    source_hour: 3
+    values:
+      temperature_c: -5.1
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-18"
+    source_hour: 4
+    values:
+      temperature_c: -5.0
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-18"
+    source_hour: 5
+    values:
+      temperature_c: -5.6
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-18"
+    source_hour: 6
+    values:
+      temperature_c: -5.5
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2021-02-18"
+    source_hour: 7
+    values:
+      temperature_c: -5.4
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-18"
+    source_hour: 8
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 84.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: SE
+  - source_date: "2021-02-18"
+    source_hour: 9
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 51.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WSW
+  - source_date: "2021-02-18"
+    source_hour: 10
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 45.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: WNW
+  - source_date: "2021-02-18"
+    source_hour: 11
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 42.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: W
+  - source_date: "2021-02-18"
+    source_hour: 12
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 37.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: W
+  - source_date: "2021-02-18"
+    source_hour: 13
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 39.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: W
+  - source_date: "2021-02-18"
+    source_hour: 14
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 39.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-18"
+    source_hour: 15
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: W
+    flags:
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-18"
+    source_hour: 16
+    values:
+      temperature_c: 6.0
+      relative_humidity_percent: 36.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: WNW
+  - source_date: "2021-02-18"
+    source_hour: 17
+    values:
+      temperature_c: 3.8
+      relative_humidity_percent: 44.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-18"
+    source_hour: 18
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 63.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-18"
+    source_hour: 19
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 81.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-18"
+    source_hour: 20
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 72.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NNW
+  - source_date: "2021-02-18"
+    source_hour: 21
+    values:
+      temperature_c: -2.3
+      relative_humidity_percent: 86.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-18"
+    source_hour: 22
+    values:
+      temperature_c: -2.3
+      relative_humidity_percent: 89.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-18"
+    source_hour: 23
+    values:
+      temperature_c: -3.2
+      relative_humidity_percent: 93.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-18"
+    source_hour: 24
+    values:
+      temperature_c: -3.5
+      relative_humidity_percent: 95.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-19"
+    source_hour: 1
+    values:
+      temperature_c: -4.0
+      relative_humidity_percent: 96.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-19"
+    source_hour: 2
+    values:
+      temperature_c: -4.6
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 3
+    values:
+      temperature_c: -3.4
+      relative_humidity_percent: 86.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: N
+  - source_date: "2021-02-19"
+    source_hour: 4
+    values:
+      temperature_c: -4.4
+      relative_humidity_percent: 92.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-19"
+    source_hour: 5
+    values:
+      temperature_c: -3.2
+      relative_humidity_percent: 88.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: E
+  - source_date: "2021-02-19"
+    source_hour: 6
+    values:
+      temperature_c: -3.6
+      relative_humidity_percent: 84.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: E
+  - source_date: "2021-02-19"
+    source_hour: 7
+    values:
+      temperature_c: -4.7
+      relative_humidity_percent: 94.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 8
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 85.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-19"
+    source_hour: 9
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 65.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: SE
+  - source_date: "2021-02-19"
+    source_hour: 10
+    values:
+      temperature_c: 4.8
+      relative_humidity_percent: 51.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-19"
+    source_hour: 11
+    values:
+      temperature_c: 6.9
+      relative_humidity_percent: 49.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-19"
+    source_hour: 12
+    values:
+      temperature_c: 9.3
+      relative_humidity_percent: 43.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 13
+    values:
+      temperature_c: 9.9
+      relative_humidity_percent: 41.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 14
+    values:
+      temperature_c: 10.8
+      relative_humidity_percent: 40.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WSW
+  - source_date: "2021-02-19"
+    source_hour: 15
+    values:
+      temperature_c: 10.4
+      relative_humidity_percent: 37.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 16
+    values:
+      temperature_c: 10.0
+      relative_humidity_percent: 36.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: W
+  - source_date: "2021-02-19"
+    source_hour: 17
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 61.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 18
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 77.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 19
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 85.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 20
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 86.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 21
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 92.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-19"
+    source_hour: 22
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 90.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-19"
+    source_hour: 23
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 93.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-19"
+    source_hour: 24
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 93.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 1
+    values:
+      temperature_c: -1.9
+      relative_humidity_percent: 95.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 2
+    values:
+      temperature_c: -2.3
+      relative_humidity_percent: 97.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 3
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 4
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-20"
+    source_hour: 5
+    values:
+      temperature_c: -3.3
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 6
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 7
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 8
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 96.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: S
+  - source_date: "2021-02-20"
+    source_hour: 9
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 84.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: SSE
+  - source_date: "2021-02-20"
+    source_hour: 10
+    values:
+      temperature_c: 9.7
+      relative_humidity_percent: 55.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: S
+  - source_date: "2021-02-20"
+    source_hour: 11
+    values:
+      temperature_c: 11.6
+      relative_humidity_percent: 52.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2021-02-20"
+    source_hour: 12
+    values:
+      temperature_c: 13.0
+      relative_humidity_percent: 46.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: WSW
+  - source_date: "2021-02-20"
+    source_hour: 13
+    values:
+      temperature_c: 14.3
+      relative_humidity_percent: 42.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: WNW
+  - source_date: "2021-02-20"
+    source_hour: 14
+    values:
+      temperature_c: 14.0
+      relative_humidity_percent: 38.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 15
+    values:
+      temperature_c: 14.4
+      relative_humidity_percent: 42.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-20"
+    source_hour: 16
+    values:
+      temperature_c: 13.0
+      relative_humidity_percent: 49.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 17
+    values:
+      temperature_c: 8.7
+      relative_humidity_percent: 67.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: WNW
+  - source_date: "2021-02-20"
+    source_hour: 18
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 82.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-20"
+    source_hour: 19
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 87.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 20
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 93.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 21
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 94.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 22
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 93.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-20"
+    source_hour: 23
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 95.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-20"
+    source_hour: 24
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 95.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 1
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 96.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 2
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-21"
+    source_hour: 3
+    values:
+      temperature_c: -0.5
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 4
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 5
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 6
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 7
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 8
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 93.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 9
+    values:
+      temperature_c: 8.7
+      relative_humidity_percent: 80.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-21"
+    source_hour: 10
+    values:
+      temperature_c: 14.4
+      relative_humidity_percent: 54.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+  - source_date: "2021-02-21"
+    source_hour: 11
+    values:
+      temperature_c: 17.2
+      relative_humidity_percent: 44.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: WNW
+  - source_date: "2021-02-21"
+    source_hour: 12
+    values:
+      temperature_c: 19.0
+      relative_humidity_percent: 38.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 13
+    values:
+      temperature_c: 20.0
+      relative_humidity_percent: 29.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 14
+    values:
+      temperature_c: 20.0
+      relative_humidity_percent: 31.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-21"
+    source_hour: 15
+    values:
+      temperature_c: 19.6
+      relative_humidity_percent: 31.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: SSE
+  - source_date: "2021-02-21"
+    source_hour: 16
+    values:
+      temperature_c: 18.5
+      relative_humidity_percent: 42.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-21"
+    source_hour: 17
+    values:
+      temperature_c: 13.4
+      relative_humidity_percent: 66.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2021-02-21"
+    source_hour: 18
+    values:
+      temperature_c: 9.9
+      relative_humidity_percent: 82.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-21"
+    source_hour: 19
+    values:
+      temperature_c: 8.5
+      relative_humidity_percent: 86.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: WNW
+  - source_date: "2021-02-21"
+    source_hour: 20
+    values:
+      temperature_c: 8.1
+      relative_humidity_percent: 81.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 21
+    values:
+      temperature_c: 6.9
+      relative_humidity_percent: 85.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 22
+    values:
+      temperature_c: 6.4
+      relative_humidity_percent: 85.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 23
+    values:
+      temperature_c: 6.0
+      relative_humidity_percent: 85.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: W
+  - source_date: "2021-02-21"
+    source_hour: 24
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 86.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 1
+    values:
+      temperature_c: 5.1
+      relative_humidity_percent: 88.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 2
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 93.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 3
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 94.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 4
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 96.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 5
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 97.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 6
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 7
+    values:
+      temperature_c: 2.8
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 8
+    values:
+      temperature_c: 5.8
+      relative_humidity_percent: 90.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2021-02-22"
+    source_hour: 9
+    values:
+      temperature_c: 11.0
+      relative_humidity_percent: 79.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-22"
+    source_hour: 10
+    values:
+      temperature_c: 15.8
+      relative_humidity_percent: 55.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-22"
+    source_hour: 11
+    values:
+      temperature_c: 18.0
+      relative_humidity_percent: 41.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 12
+    values:
+      temperature_c: 20.1
+      relative_humidity_percent: 38.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 13
+    values:
+      temperature_c: 20.5
+      relative_humidity_percent: 38.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: ESE
+  - source_date: "2021-02-22"
+    source_hour: 14
+    values:
+      temperature_c: 20.1
+      relative_humidity_percent: 41.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: E
+  - source_date: "2021-02-22"
+    source_hour: 15
+    values:
+      temperature_c: 20.2
+      relative_humidity_percent: 39.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: ENE
+  - source_date: "2021-02-22"
+    source_hour: 16
+    values:
+      temperature_c: 18.9
+      relative_humidity_percent: 41.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: ESE
+  - source_date: "2021-02-22"
+    source_hour: 17
+    values:
+      temperature_c: 13.8
+      relative_humidity_percent: 69.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NW
+  - source_date: "2021-02-22"
+    source_hour: 18
+    values:
+      temperature_c: 10.2
+      relative_humidity_percent: 85.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-22"
+    source_hour: 19
+    values:
+      temperature_c: 8.6
+      relative_humidity_percent: 86.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-22"
+    source_hour: 20
+    values:
+      temperature_c: 7.1
+      relative_humidity_percent: 95.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2021-02-22"
+    source_hour: 21
+    values:
+      temperature_c: 6.4
+      relative_humidity_percent: 95.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2021-02-22"
+    source_hour: 22
+    values:
+      temperature_c: 5.1
+      relative_humidity_percent: 96.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2021-02-22"
+    source_hour: 23
+    values:
+      temperature_c: 4.1
+      relative_humidity_percent: 97.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-22"
+    source_hour: 24
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-23"
+    source_hour: 1
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-23"
+    source_hour: 2
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 3
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NW
+  - source_date: "2021-02-23"
+    source_hour: 4
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 97.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 5
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NW
+  - source_date: "2021-02-23"
+    source_hour: 6
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 97.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-23"
+    source_hour: 7
+    values:
+      temperature_c: 7.5
+      relative_humidity_percent: 71.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 8
+    values:
+      temperature_c: 9.3
+      relative_humidity_percent: 61.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-23"
+    source_hour: 9
+    values:
+      temperature_c: 10.8
+      relative_humidity_percent: 48.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NW
+  - source_date: "2021-02-23"
+    source_hour: 10
+    values:
+      temperature_c: 11.8
+      relative_humidity_percent: 43.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: W
+  - source_date: "2021-02-23"
+    source_hour: 11
+    values:
+      temperature_c: 12.3
+      relative_humidity_percent: 40.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2021-02-23"
+    source_hour: 12
+    values:
+      temperature_c: 11.9
+      relative_humidity_percent: 38.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 13
+    values:
+      temperature_c: 10.8
+      relative_humidity_percent: 38.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2021-02-23"
+    source_hour: 14
+    values:
+      temperature_c: 10.1
+      relative_humidity_percent: 36.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: W
+  - source_date: "2021-02-23"
+    source_hour: 15
+    values:
+      temperature_c: 9.1
+      relative_humidity_percent: 34.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 16
+    values:
+      temperature_c: 7.5
+      relative_humidity_percent: 39.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 17
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 41.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 18
+    values:
+      temperature_c: 4.4
+      relative_humidity_percent: 44.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 19
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 50.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2021-02-23"
+    source_hour: 20
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 54.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: W
+  - source_date: "2021-02-23"
+    source_hour: 21
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 52.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 22
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 57.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 23
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 58.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-23"
+    source_hour: 24
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 55.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-24"
+    source_hour: 1
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 56.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NW
+  - source_date: "2021-02-24"
+    source_hour: 2
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 52.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 3
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 54.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: S
+  - source_date: "2021-02-24"
+    source_hour: 4
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 56.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: NNW
+  - source_date: "2021-02-24"
+    source_hour: 5
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 56.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-24"
+    source_hour: 6
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 62.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-24"
+    source_hour: 7
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 71.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: N
+  - source_date: "2021-02-24"
+    source_hour: 8
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 54.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-24"
+    source_hour: 9
+    values:
+      temperature_c: 5.2
+      relative_humidity_percent: 41.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: N
+  - source_date: "2021-02-24"
+    source_hour: 10
+    values:
+      temperature_c: 6.2
+      relative_humidity_percent: 38.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 11
+    values:
+      temperature_c: 7.2
+      relative_humidity_percent: 37.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: W
+  - source_date: "2021-02-24"
+    source_hour: 12
+    values:
+      temperature_c: 8.0
+      relative_humidity_percent: 35.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 13
+    values:
+      temperature_c: 7.7
+      relative_humidity_percent: 36.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NW
+  - source_date: "2021-02-24"
+    source_hour: 14
+    values:
+      temperature_c: 7.8
+      relative_humidity_percent: 35.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 15
+    values:
+      temperature_c: 7.5
+      relative_humidity_percent: 33.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 16
+    values:
+      temperature_c: 6.3
+      relative_humidity_percent: 37.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 17
+    values:
+      temperature_c: 4.8
+      relative_humidity_percent: 41.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 18
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 47.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 19
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 52.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-24"
+    source_hour: 20
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 50.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 21
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 54.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 22
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 57.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-24"
+    source_hour: 23
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 53.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+  - source_date: "2021-02-24"
+    source_hour: 24
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 64.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: N
+  - source_date: "2021-02-25"
+    source_hour: 1
+    values:
+      temperature_c: -3.2
+      relative_humidity_percent: 77.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 2
+    values:
+      temperature_c: -4.2
+      relative_humidity_percent: 83.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 3
+    values:
+      temperature_c: -4.7
+      relative_humidity_percent: 87.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+  - source_date: "2021-02-25"
+    source_hour: 4
+    values:
+      temperature_c: -5.1
+      relative_humidity_percent: 90.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 5
+    values:
+      temperature_c: -5.2
+      relative_humidity_percent: 91.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 6
+    values:
+      temperature_c: -5.4
+      relative_humidity_percent: 91.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 7
+    values:
+      temperature_c: -5.0
+      relative_humidity_percent: 92.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 8
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 75.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: SE
+  - source_date: "2021-02-25"
+    source_hour: 9
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 48.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 10
+    values:
+      temperature_c: 5.8
+      relative_humidity_percent: 43.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 11
+    values:
+      temperature_c: 7.4
+      relative_humidity_percent: 34.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: N
+  - source_date: "2021-02-25"
+    source_hour: 12
+    values:
+      temperature_c: 8.6
+      relative_humidity_percent: 30.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-25"
+    source_hour: 13
+    values:
+      temperature_c: 8.9
+      relative_humidity_percent: 32.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: ESE
+  - source_date: "2021-02-25"
+    source_hour: 14
+    values:
+      temperature_c: 8.3
+      relative_humidity_percent: 35.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: ESE
+  - source_date: "2021-02-25"
+    source_hour: 15
+    values:
+      temperature_c: 8.2
+      relative_humidity_percent: 42.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: ESE
+  - source_date: "2021-02-25"
+    source_hour: 16
+    values:
+      temperature_c: 7.4
+      relative_humidity_percent: 50.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: ENE
+  - source_date: "2021-02-25"
+    source_hour: 17
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 61.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-25"
+    source_hour: 18
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 78.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 19
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 86.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 20
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 91.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 21
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 91.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-25"
+    source_hour: 22
+    values:
+      temperature_c: 1.4
+      relative_humidity_percent: 85.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-25"
+    source_hour: 23
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 84.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-25"
+    source_hour: 24
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 84.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2021-02-26"
+    source_hour: 1
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 84.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-26"
+    source_hour: 2
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 92.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 3
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 95.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 4
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 96.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 5
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 97.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 6
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 7
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 96.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 8
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 87.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-26"
+    source_hour: 9
+    values:
+      temperature_c: 6.4
+      relative_humidity_percent: 75.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 10
+    values:
+      temperature_c: 9.7
+      relative_humidity_percent: 53.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: W
+  - source_date: "2021-02-26"
+    source_hour: 11
+    values:
+      temperature_c: 9.0
+      relative_humidity_percent: 55.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 12
+    values:
+      temperature_c: 9.5
+      relative_humidity_percent: 53.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 13
+    values:
+      temperature_c: 9.1
+      relative_humidity_percent: 53.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 14
+    values:
+      temperature_c: 9.5
+      relative_humidity_percent: 41.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+  - source_date: "2021-02-26"
+    source_hour: 15
+    values:
+      temperature_c: 8.8
+      relative_humidity_percent: 37.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-26"
+    source_hour: 16
+    values:
+      temperature_c: 7.8
+      relative_humidity_percent: 46.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WSW
+  - source_date: "2021-02-26"
+    source_hour: 17
+    values:
+      temperature_c: 6.8
+      relative_humidity_percent: 47.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-26"
+    source_hour: 18
+    values:
+      temperature_c: 5.2
+      relative_humidity_percent: 59.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: N
+  - source_date: "2021-02-26"
+    source_hour: 19
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 73.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: W
+  - source_date: "2021-02-26"
+    source_hour: 20
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: WNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-26"
+    source_hour: 21
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-26"
+    source_hour: 22
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-26"
+    source_hour: 23
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-26"
+    source_hour: 24
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: CALM
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 1
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: WNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 2
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 3
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 4
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 5
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 6
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 7
+    values:
+      temperature_c: null
+      relative_humidity_percent: null
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NNW
+    flags:
+      temperature_c: source_blank
+      relative_humidity_percent: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 8
+    values:
+      temperature_c: null
+      relative_humidity_percent: 0.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+    flags:
+      temperature_c: source_blank
+  - source_date: "2021-02-27"
+    source_hour: 9
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 47.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 10
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 42.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 11
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 41.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 12
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 37.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: W
+  - source_date: "2021-02-27"
+    source_hour: 13
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 38.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 14
+    values:
+      temperature_c: 5.2
+      relative_humidity_percent: 37.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 15
+    values:
+      temperature_c: 5.6
+      relative_humidity_percent: 38.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: W
+  - source_date: "2021-02-27"
+    source_hour: 16
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 39.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 17
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 43.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 18
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 60.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: N
+  - source_date: "2021-02-27"
+    source_hour: 19
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 76.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 20
+    values:
+      temperature_c: -2.2
+      relative_humidity_percent: 78.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 21
+    values:
+      temperature_c: -2.8
+      relative_humidity_percent: 81.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2021-02-27"
+    source_hour: 22
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 78.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 23
+    values:
+      temperature_c: -3.1
+      relative_humidity_percent: 81.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+  - source_date: "2021-02-27"
+    source_hour: 24
+    values:
+      temperature_c: -4.0
+      relative_humidity_percent: 84.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2021-02-28"
+    source_hour: 1
+    values:
+      temperature_c: -4.0
+      relative_humidity_percent: 84.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 2
+    values:
+      temperature_c: -3.9
+      relative_humidity_percent: 84.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 3
+    values:
+      temperature_c: -4.3
+      relative_humidity_percent: 84.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-28"
+    source_hour: 4
+    values:
+      temperature_c: -4.4
+      relative_humidity_percent: 85.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-28"
+    source_hour: 5
+    values:
+      temperature_c: -4.9
+      relative_humidity_percent: 85.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: W
+  - source_date: "2021-02-28"
+    source_hour: 6
+    values:
+      temperature_c: -5.4
+      relative_humidity_percent: 87.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2021-02-28"
+    source_hour: 7
+    values:
+      temperature_c: -4.8
+      relative_humidity_percent: 86.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2021-02-28"
+    source_hour: 8
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 76.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: CALM
+  - source_date: "2021-02-28"
+    source_hour: 9
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 61.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: SSE
+  - source_date: "2021-02-28"
+    source_hour: 10
+    values:
+      temperature_c: 6.8
+      relative_humidity_percent: 48.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 11
+    values:
+      temperature_c: 8.0
+      relative_humidity_percent: 42.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 12
+    values:
+      temperature_c: 8.9
+      relative_humidity_percent: 40.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2021-02-28"
+    source_hour: 13
+    values:
+      temperature_c: 10.5
+      relative_humidity_percent: 40.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 14
+    values:
+      temperature_c: 10.9
+      relative_humidity_percent: 39.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: ENE
+  - source_date: "2021-02-28"
+    source_hour: 15
+    values:
+      temperature_c: 10.8
+      relative_humidity_percent: 39.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 16
+    values:
+      temperature_c: 10.5
+      relative_humidity_percent: 38.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NNE
+  - source_date: "2021-02-28"
+    source_hour: 17
+    values:
+      temperature_c: 7.2
+      relative_humidity_percent: 54.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 18
+    values:
+      temperature_c: 3.4
+      relative_humidity_percent: 73.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 19
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 82.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: W
+  - source_date: "2021-02-28"
+    source_hour: 20
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 85.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 21
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 89.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 22
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 88.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 23
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 88.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2021-02-28"
+    source_hour: 24
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 91.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+daily_summaries:
+  - date: "2021-02-01"
+    temperature:
+      mean_c: 1.8958333333333328
+      maximum:
+        value_c: 8.7
+        time: '15:21'
+      minimum:
+        value_c: -4.7
+        time: 03:34
+    humidity:
+      mean_percent: 86.40833333333336
+      minimum:
+        value_percent: 74.0
+        time: '12:22'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.17916666666666667
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 1.2
+        time: 08:44
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 3.1
+        time: 08:21
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 4
+        WNW: 2
+        NW: 0
+        NNW: 0
+        CALM: 18
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-02"
+    temperature:
+      mean_c: 5.058333333333333
+      maximum:
+        value_c: 15.8
+        time: '13:25'
+      minimum:
+        value_c: -0.3
+        time: '23:57'
+    humidity:
+      mean_percent: 82.05416666666667
+      minimum:
+        value_percent: 58.4
+        time: '13:27'
+    precipitation:
+      total_mm: 2.5
+      maximum_one_hour:
+        value_mm: 2.5
+        time: 06:28
+      maximum_ten_minutes:
+        value_mm: 1.0
+        time: 06:13
+    wind:
+      mean_speed_m_s: 0.7416666666666668
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 4.0
+        time: '15:20'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 10.0
+        time: '15:12'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 9
+        WNW: 5
+        NW: 0
+        NNW: 0
+        CALM: 9
+      total_count: 24
+      most_frequent: W
+  - date: "2021-02-03"
+    temperature:
+      mean_c: 0.4791666666666667
+      maximum:
+        value_c: 8.6
+        time: '11:07'
+      minimum:
+        value_c: -4.8
+        time: 06:01
+    humidity:
+      mean_percent: 79.29583333333333
+      minimum:
+        value_percent: 42.4
+        time: '11:09'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.6791666666666666
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 2.6
+        time: '13:19'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 7.9
+        time: '10:51'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 2
+        W: 11
+        WNW: 2
+        NW: 2
+        NNW: 0
+        CALM: 5
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-04"
+    temperature:
+      mean_c: 1.8249999999999995
+      maximum:
+        value_c: 11.7
+        time: '14:19'
+      minimum:
+        value_c: -5.3
+        time: 06:53
+    humidity:
+      mean_percent: 70.47083333333335
+      minimum:
+        value_percent: 30.7
+        time: '11:56'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.075
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 4.4
+        time: '13:01'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 13.0
+        time: '12:52'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 11
+        WNW: 8
+        NW: 1
+        NNW: 0
+        CALM: 4
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-05"
+    temperature:
+      mean_c: 1.416666666666667
+      maximum:
+        value_c: 9.5
+        time: '13:55'
+      minimum:
+        value_c: -5.7
+        time: 06:03
+    humidity:
+      mean_percent: 74.22083333333335
+      minimum:
+        value_percent: 34.5
+        time: '13:56'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.75
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 2.5
+        time: '14:37'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 6.9
+        time: '11:44'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 1
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 11
+        WNW: 6
+        NW: 0
+        NNW: 0
+        CALM: 4
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-06"
+    temperature:
+      mean_c: 5.145833333333332
+      maximum:
+        value_c: 15.1
+        time: '14:10'
+      minimum:
+        value_c: -1.3
+        time: 06:38
+    humidity:
+      mean_percent: 78.27083333333336
+      minimum:
+        value_percent: 29.0
+        time: '13:47'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.7541666666666668
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 2.3
+        time: '13:46'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 4.2
+        time: '13:40'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 16
+        WNW: 1
+        NW: 0
+        NNW: 0
+        CALM: 5
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-07"
+    temperature:
+      mean_c: 5.837500000000001
+      maximum:
+        value_c: 15.6
+        time: '12:32'
+      minimum:
+        value_c: -1.5
+        time: 05:24
+    humidity:
+      mean_percent: 69.9875
+      minimum:
+        value_percent: 31.1
+        time: '14:44'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.2583333333333335
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 2.6
+        time: '18:15'
+      maximum_instantaneous:
+        direction: N
+        speed_m_s: 7.1
+        time: '15:48'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 14
+        WNW: 9
+        NW: 0
+        NNW: 0
+        CALM: 1
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-08"
+    temperature:
+      mean_c: 1.966666666666667
+      maximum:
+        value_c: 8.1
+        time: '12:29'
+      minimum:
+        value_c: -2.6
+        time: 05:19
+    humidity:
+      mean_percent: 61.05416666666667
+      minimum:
+        value_percent: 29.8
+        time: '16:25'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.8541666666666666
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 2.8
+        time: '12:39'
+      maximum_instantaneous:
+        direction: W
+        speed_m_s: 8.0
+        time: '16:26'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 1
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 14
+        WNW: 5
+        NW: 1
+        NNW: 1
+        CALM: 1
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-09"
+    temperature:
+      mean_c: -0.3416666666666666
+      maximum:
+        value_c: 6.0
+        time: '13:54'
+      minimum:
+        value_c: -6.1
+        time: 06:37
+    humidity:
+      mean_percent: 64.75833333333333
+      minimum:
+        value_percent: 38.9
+        time: '14:12'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.7458333333333332
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 3.0
+        time: '10:02'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 10.1
+        time: '13:44'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 9
+        WNW: 3
+        NW: 1
+        NNW: 0
+        CALM: 10
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-10"
+    temperature:
+      mean_c: 0.8249999999999998
+      maximum:
+        value_c: 10.4
+        time: '13:54'
+      minimum:
+        value_c: -6.1
+        time: 04:51
+    humidity:
+      mean_percent: 74.95833333333333
+      minimum:
+        value_percent: 34.8
+        time: '13:12'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.8583333333333335
+      maximum_10_minute:
+        direction: E
+        speed_m_s: 2.6
+        time: '10:48'
+      maximum_instantaneous:
+        direction: ESE
+        speed_m_s: 5.9
+        time: '10:42'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 2
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 1
+        W: 15
+        WNW: 2
+        NW: 0
+        NNW: 0
+        CALM: 3
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-11"
+    temperature:
+      mean_c: 3.1375000000000006
+      maximum:
+        value_c: 12.2
+        time: '13:08'
+      minimum:
+        value_c: -3.6
+        time: 06:34
+    humidity:
+      mean_percent: 70.12500000000001
+      minimum:
+        value_percent: 34.0
+        time: '12:42'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.05
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 3.1
+        time: '13:04'
+      maximum_instantaneous:
+        direction: W
+        speed_m_s: 9.2
+        time: '10:08'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 9
+        WNW: 8
+        NW: 1
+        NNW: 1
+        CALM: 1
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-12"
+    temperature:
+      mean_c: 2.5
+      maximum:
+        value_c: 10.6
+        time: '13:39'
+      minimum:
+        value_c: -4.4
+        time: 06:42
+    humidity:
+      mean_percent: 82.075
+      minimum:
+        value_percent: 46.4
+        time: '11:07'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.7041666666666667
+      maximum_10_minute:
+        direction: SE
+        speed_m_s: 2.8
+        time: '15:44'
+      maximum_instantaneous:
+        direction: SE
+        speed_m_s: 5.7
+        time: '15:38'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 0
+        E: 4
+        ESE: 1
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 13
+        WNW: 1
+        NW: 1
+        NNW: 0
+        CALM: 3
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-13"
+    temperature:
+      mean_c: 5.025000000000001
+      maximum:
+        value_c: 15.4
+        time: '15:13'
+      minimum:
+        value_c: -2.5
+        time: 06:48
+    humidity:
+      mean_percent: 84.57916666666668
+      minimum:
+        value_percent: 51.3
+        time: '15:47'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.7708333333333334
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 3.1
+        time: '12:21'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 6.4
+        time: '12:13'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 4
+        W: 9
+        WNW: 8
+        NW: 0
+        NNW: 0
+        CALM: 2
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-14"
+    temperature:
+      mean_c: 7.891666666666668
+      maximum:
+        value_c: 17.0
+        time: '13:15'
+      minimum:
+        value_c: 0.2
+        time: 06:47
+    humidity:
+      mean_percent: 85.92083333333335
+      minimum:
+        value_percent: 57.9
+        time: '13:18'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.7958333333333335
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 2.6
+        time: '11:42'
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 6.5
+        time: '11:38'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 2
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 0
+        W: 14
+        WNW: 4
+        NW: 0
+        NNW: 1
+        CALM: 2
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-15"
+    temperature:
+      mean_c: 8.904166666666667
+      maximum:
+        value_c: 15.0
+        time: '15:56'
+      minimum:
+        value_c: 3.9
+        time: '24:00'
+    humidity:
+      mean_percent: 97.83333333333331
+      minimum:
+        value_percent: 92.2
+        time: '17:53'
+    precipitation:
+      total_mm: 55.0
+      maximum_one_hour:
+        value_mm: 17.0
+        time: '15:13'
+      maximum_ten_minutes:
+        value_mm: 4.0
+        time: '15:07'
+    wind:
+      mean_speed_m_s: 0.9458333333333334
+      maximum_10_minute:
+        direction: ESE
+        speed_m_s: 4.3
+        time: '14:26'
+      maximum_instantaneous:
+        direction: SE
+        speed_m_s: 10.4
+        time: '14:11'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 3
+        ESE: 1
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 9
+        WNW: 2
+        NW: 1
+        NNW: 0
+        CALM: 7
+      total_count: 24
+      most_frequent: W
+  - date: "2021-02-16"
+    temperature:
+      mean_c: 5.066666666666666
+      maximum:
+        value_c: 12.8
+        time: '13:29'
+      minimum:
+        value_c: -1.7
+        time: '24:00'
+    humidity:
+      mean_percent: 71.23333333333333
+      minimum:
+        value_percent: 24.9
+        time: '14:48'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '11:19'
+      maximum_ten_minutes:
+        value_mm: 0.5
+        time: '10:29'
+    wind:
+      mean_speed_m_s: 0.8083333333333335
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 3.6
+        time: '13:50'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 10.7
+        time: '12:02'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 0
+        ENE: 1
+        E: 1
+        ESE: 1
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 7
+        WNW: 6
+        NW: 0
+        NNW: 0
+        CALM: 6
+      total_count: 24
+      most_frequent: W
+  - date: "2021-02-17"
+    temperature:
+      mean_c: 1.3375000000000001
+      maximum:
+        value_c: 11.0
+        time: '12:35'
+      minimum:
+        value_c: -4.0
+        time: '24:00'
+    humidity:
+      mean_percent: 76.63333333333334
+      minimum:
+        value_percent: 37.4
+        time: '11:57'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.8541666666666669
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 4.3
+        time: '13:13'
+      maximum_instantaneous:
+        direction: W
+        speed_m_s: 9.0
+        time: '13:11'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 14
+        WNW: 4
+        NW: 1
+        NNW: 0
+        CALM: 4
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-18"
+    temperature:
+      mean_c: -0.5333333333333333
+      maximum:
+        value_c: 7.0
+        time: '15:31'
+      minimum:
+        value_c: -5.9
+        time: 06:24
+    humidity:
+      mean_percent: 73.39999999999999
+      minimum:
+        value_percent: 33.4
+        time: '15:32'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.8416666666666667
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 3.6
+        time: '10:30'
+      maximum_instantaneous:
+        direction: N
+        speed_m_s: 9.0
+        time: '15:26'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 1
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 9
+        WNW: 5
+        NW: 0
+        NNW: 1
+        CALM: 7
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-19"
+    temperature:
+      mean_c: 1.6708333333333336
+      maximum:
+        value_c: 10.9
+        time: '14:02'
+      minimum:
+        value_c: -5.1
+        time: 06:38
+    humidity:
+      mean_percent: 73.87083333333334
+      minimum:
+        value_percent: 35.5
+        time: '14:50'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.8708333333333332
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 2.9
+        time: '13:37'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 6.6
+        time: '12:31'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 2
+        ESE: 0
+        SE: 1
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 6
+        WNW: 10
+        NW: 0
+        NNW: 0
+        CALM: 3
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-20"
+    temperature:
+      mean_c: 4.2458333333333345
+      maximum:
+        value_c: 14.7
+        time: '14:58'
+      minimum:
+        value_c: -3.4
+        time: 05:05
+    humidity:
+      mean_percent: 79.06666666666666
+      minimum:
+        value_percent: 38.1
+        time: '14:00'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.9166666666666666
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 2.8
+        time: '13:45'
+      maximum_instantaneous:
+        direction: SW
+        speed_m_s: 6.3
+        time: '11:53'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 2
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 13
+        WNW: 7
+        NW: 0
+        NNW: 0
+        CALM: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-21"
+    temperature:
+      mean_c: 8.583333333333334
+      maximum:
+        value_c: 20.4
+        time: '14:17'
+      minimum:
+        value_c: -0.7
+        time: 03:28
+    humidity:
+      mean_percent: 74.5625
+      minimum:
+        value_percent: 29.1
+        time: '13:12'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.0875000000000001
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 3.2
+        time: '11:21'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 7.7
+        time: '10:49'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 14
+        WNW: 6
+        NW: 0
+        NNW: 1
+        CALM: 2
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-22"
+    temperature:
+      mean_c: 9.737499999999999
+      maximum:
+        value_c: 20.9
+        time: '13:30'
+      minimum:
+        value_c: 2.2
+        time: 06:22
+    humidity:
+      mean_percent: 77.27916666666668
+      minimum:
+        value_percent: 34.6
+        time: '12:24'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.0791666666666666
+      maximum_10_minute:
+        direction: ESE
+        speed_m_s: 2.4
+        time: '13:58'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 5.7
+        time: '11:25'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 1
+        ESE: 2
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 11
+        WNW: 6
+        NW: 1
+        NNW: 0
+        CALM: 2
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-23"
+    temperature:
+      mean_c: 6.079166666666667
+      maximum:
+        value_c: 12.5
+        time: '11:02'
+      minimum:
+        value_c: 1.0
+        time: '23:38'
+    humidity:
+      mean_percent: 60.48333333333334
+      minimum:
+        value_percent: 33.1
+        time: '15:04'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.2791666666666666
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 3.4
+        time: '11:18'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 11.1
+        time: '13:13'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 8
+        WNW: 11
+        NW: 3
+        NNW: 1
+        CALM: 1
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-24"
+    temperature:
+      mean_c: 3.1124999999999994
+      maximum:
+        value_c: 8.8
+        time: '12:41'
+      minimum:
+        value_c: -1.8
+        time: 07:04
+    humidity:
+      mean_percent: 49.150000000000006
+      minimum:
+        value_percent: 33.5
+        time: '14:28'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.1041666666666672
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 3.9
+        time: '15:07'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 8.6
+        time: '14:12'
+    wind_direction:
+      counts:
+        N: 3
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 3
+        WNW: 11
+        NW: 2
+        NNW: 1
+        CALM: 3
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-25"
+    temperature:
+      mean_c: 1.6833333333333336
+      maximum:
+        value_c: 9.9
+        time: '13:28'
+      minimum:
+        value_c: -5.7
+        time: 06:08
+    humidity:
+      mean_percent: 69.57083333333334
+      minimum:
+        value_percent: 27.8
+        time: '13:30'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.6833333333333335
+      maximum_10_minute:
+        direction: ESE
+        speed_m_s: 3.1
+        time: '14:26'
+      maximum_instantaneous:
+        direction: ESE
+        speed_m_s: 7.1
+        time: '14:02'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 0
+        ESE: 3
+        SE: 1
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 3
+        WNW: 12
+        NW: 0
+        NNW: 0
+        CALM: 3
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-26"
+    temperature:
+      mean_c: 4.894736842105263
+      maximum:
+        value_c: 9.8
+        time: '14:14'
+      minimum:
+        value_c: null
+        time: null
+    humidity:
+      mean_percent: 70.66315789473686
+      minimum:
+        value_percent: 36.4
+        time: '15:02'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.8666666666666667
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 2.6
+        time: '12:50'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 6.9
+        time: '12:46'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 5
+        WNW: 15
+        NW: 0
+        NNW: 0
+        CALM: 2
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      temperature.minimum.value_c: source_blank
+      temperature.minimum.time: source_blank
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-27"
+    temperature:
+      mean_c: 1.5812499999999998
+      maximum:
+        value_c: 6.0
+        time: '15:08'
+      minimum:
+        value_c: null
+        time: null
+    humidity:
+      mean_percent: 53.44117647058823
+      minimum:
+        value_percent: 35.6
+        time: '12:08'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.4333333333333333
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 4.2
+        time: '12:28'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 11.1
+        time: 09:11
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 5
+        WNW: 14
+        NW: 2
+        NNW: 2
+        CALM: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      temperature.minimum.value_c: source_blank
+      temperature.minimum.time: source_blank
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2021-02-28"
+    temperature:
+      mean_c: 1.9208333333333332
+      maximum:
+        value_c: 11.6
+        time: '14:28'
+      minimum:
+        value_c: -5.4
+        time: 06:31
+    humidity:
+      mean_percent: 69.94166666666666
+      minimum:
+        value_percent: 37.3
+        time: '12:47'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: null
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 0.8916666666666666
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 3.0
+        time: 09:46
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 6.3
+        time: 09:52
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 0
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 7
+        WNW: 13
+        NW: 0
+        NNW: 0
+        CALM: 1
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.value_mm: source_blank
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+monthly_summary:
+  temperature:
+    mean_c: 3.6200303490136596
+    mean_daily_maximum_c: 12.0
+    mean_daily_minimum_c: -2.8961538461538465
+    hourly_mean_c:
+      1: -0.6037037037037039
+      2: -1.0185185185185184
+      3: -1.4259259259259258
+      4: -1.496296296296296
+      5: -1.5851851851851853
+      6: -1.714814814814815
+      7: -1.3592592592592594
+      8: 1.5925925925925926
+      9: 4.921428571428571
+      10: 7.992857142857143
+      11: 9.578571428571427
+      12: 10.539285714285715
+      13: 10.942857142857141
+      14: 10.935714285714285
+      15: 10.364285714285716
+      16: 9.635714285714288
+      17: 6.971428571428572
+      18: 4.4107142857142865
+      19: 2.764285714285715
+      20: 1.7703703703703706
+      21: 0.9703703703703702
+      22: 0.6555555555555556
+      23: 0.2592592592592593
+      24: -0.04444444444444441
+    class_day_counts:
+      mean_below_0c_days: 2
+      mean_at_least_25c_days: 0
+      minimum_below_0c_days: 22
+      minimum_at_least_25c_days: 0
+      maximum_below_0c_days: 0
+      maximum_at_least_25c_days: 0
+      maximum_at_least_30c_days: 0
+    extremes:
+      maximum:
+        value_c: 20.9
+        day: 22
+        time: '13:30'
+      minimum:
+        value_c: -6.1
+        day: 10
+        time: 04:51
+        additional_occurrences:
+          - day: 9
+            time: 06:37
+  humidity:
+    mean_percent: 73.85523520485582
+    mean_daily_minimum_percent: 40.074999999999996
+    hourly_mean_percent:
+      1: 89.71851851851851
+      2: 91.50740740740741
+      3: 92.72962962962964
+      4: 93.42222222222223
+      5: 93.10370370370367
+      6: 93.4851851851852
+      7: 92.91851851851852
+      8: 82.86785714285712
+      9: 70.60357142857141
+      10: 57.07857142857143
+      11: 50.89642857142856
+      12: 46.396428571428565
+      13: 45.189285714285724
+      14: 45.064285714285724
+      15: 45.592592592592595
+      16: 49.42857142857144
+      17: 59.99642857142856
+      18: 71.68928571428573
+      19: 78.33214285714288
+      20: 82.0037037037037
+      21: 85.27407407407408
+      22: 85.89629629629631
+      23: 86.97037037037036
+      24: 88.09629629629627
+    class_day_counts:
+      minimum_below_40_percent_days: 21
+    extremes:
+      minimum:
+        value_percent: 24.9
+        day: 16
+        time: '14:48'
+  precipitation:
+    total_mm: 58.0
+    hourly_total_mm:
+      1: 0.0
+      2: 0.0
+      3: 0.0
+      4: 0.0
+      5: 0.0
+      6: 1.0
+      7: 2.0
+      8: 0.0
+      9: 0.5
+      10: 0.5
+      11: 4.5
+      12: 6.0
+      13: 7.0
+      14: 12.0
+      15: 16.5
+      16: 8.0
+      17: 0.0
+      18: 0.0
+      19: 0.0
+      20: 0.0
+      21: 0.0
+      22: 0.0
+      23: 0.0
+      24: 0.0
+    class_day_counts:
+      at_least_0_5mm_days: 3
+      at_least_1mm_days: 2
+      at_least_10mm_days: 1
+      at_least_30mm_days: 1
+    extremes:
+      maximum_one_hour:
+        value_mm: 17.0
+        day: 15
+        time: '15:13'
+      maximum_ten_minutes:
+        value_mm: 4.0
+        day: 15
+        time: '15:07'
+      maximum_daily_total:
+        value_mm: 55.0
+        day: 15
+  wind:
+    mean_speed_m_s: 7.0
+    mean_daily_maximum_10_minute_speed_m_s: 3.1035714285714286
+    mean_daily_maximum_instantaneous_speed_m_s: 7.875
+    hourly_mean_speed_m_s:
+      1: 0.6678571428571429
+      2: 0.7357142857142858
+      3: 0.6571428571428571
+      4: 0.6464285714285716
+      5: 0.6285714285714287
+      6: 0.7535714285714287
+      7: 0.7285714285714285
+      8: 0.5464285714285714
+      9: 0.5071428571428571
+      10: 1.1071428571428574
+      11: 1.5285714285714287
+      12: 1.4071428571428573
+      13: 1.6607142857142858
+      14: 1.3571428571428565
+      15: 1.2535714285714286
+      16: 1.107142857142857
+      17: 0.7678571428571427
+      18: 0.7857142857142857
+      19: 0.7535714285714283
+      20: 0.7607142857142856
+      21: 0.8071428571428569
+      22: 0.7535714285714283
+      23: 0.7714285714285715
+      24: 0.6321428571428571
+    class_day_counts:
+      maximum_10_minute_at_least_10_m_s_days: 0
+      maximum_10_minute_at_least_15_m_s_days: 0
+      maximum_10_minute_at_least_30_m_s_days: 0
+    extremes:
+      maximum_10_minute:
+        speed_m_s: 4.4
+        direction: WNW
+        day: 4
+        time: '13:01'
+      maximum_instantaneous:
+        speed_m_s: 13.0
+        direction: WNW
+        day: 4
+        time: '12:52'
+  wind_direction:
+    counts:
+      N: 8
+      NNE: 4
+      NE: 1
+      ENE: 5
+      E: 15
+      ESE: 9
+      SE: 3
+      SSE: 4
+      S: 5
+      SSW: 0
+      SW: 3
+      WSW: 21
+      W: 273
+      WNW: 186
+      NW: 17
+      NNW: 9
+      CALM: 109
+    occurrence_rate_percent:
+      N: 1.1904761904761905
+      NNE: 0.5952380952380952
+      NE: 0.1488095238095238
+      ENE: 0.744047619047619
+      E: 2.232142857142857
+      ESE: 1.3392857142857142
+      SE: 0.4464285714285714
+      SSE: 0.5952380952380952
+      S: 0.744047619047619
+      SSW: 0.0
+      SW: 0.4464285714285714
+      WSW: 3.125
+      W: 40.625
+      WNW: 27.67857142857143
+      NW: 2.5297619047619047
+      NNW: 1.3392857142857142
+      CALM: 16.220238095238095
+    most_frequent: W
+    total_count: 672
+notes:
+  - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
+  - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
+  - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
+  - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
+  - 気温の月最低極値の行の次行に追加の発生日・時刻の記録があるため、additional_occurrencesとして保持した。
+  - temperature_cの時刻別欄にsource_blankが13セルある（26日20時, 26日21時, 26日22時, 26日23時, 26日24時, 27日1時, 27日2時, 27日3時,
+    27日4時, 27日5時, 27日6時, 27日7時, 27日8時）。nullとして記録した。
+  - 湿度の時刻値に0.0%の記録がある（27日8時）。欠測かどうか確定できないため、原資料どおり記録した。
+  - relative_humidity_percentの時刻別欄にsource_blankが13セルある（18日15時, 26日20時, 26日21時, 26日22時, 26日23時, 26日24時,
+    27日1時, 27日2時, 27日3時, 27日4時, 27日5時, 27日6時, 27日7時）。nullとして記録した。
+  - 風向別出現頻度表の最多風向欄が、出現回数の最大（静穏を含む、同数は表の順で先のもの）と異なる日がある（1日, 9日）。最多風向は原資料の欄どおり記録した。

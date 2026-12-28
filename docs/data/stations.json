@@ -30,5 +30,13 @@
     "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#motoyama",
     "index_path": "motoyama/index.json",
     "data_path_prefix": "motoyama/"
+  },
+  {
+    "id": "seibu",
+    "name_ja": "西部支所観測所",
+    "source_title_ja": "1時間値観測データ：その他の観測所（2000年以降）",
+    "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#seibu",
+    "index_path": "seibu/index.json",
+    "data_path_prefix": "seibu/"
   }
 ]

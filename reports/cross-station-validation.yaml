@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-checked_at: '2026-12-28T02:25:00+09:00'
+checked_at: '2026-12-28T09:45:00+09:00'
 method: numeric_hourly_and_source_daily_aggregates_evidence_only
 policy_ja: 観測所間の差は傍証。空欄は0に置換せず、数値のみの小計と観測カバレッジを明示する。正誤の自動判定は行わない。
 skipped_findings: []
@@ -50,6 +50,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-01-22'
   finding_ids:
   - juo-community-center-2013-01-maximum_daily_total-1aa3701211af
@@ -98,6 +100,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-02-07'
   finding_ids:
@@ -158,6 +162,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-02-13'
   finding_ids:
   - juo-community-center-2013-02-maximum_daily_total-1aa3701211af
@@ -214,6 +220,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-03-18'
   finding_ids:
@@ -274,6 +282,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-03-31'
   finding_ids:
   - juo-community-center-2013-03-maximum_daily_total-1aa3701211af
@@ -329,6 +339,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-04-06'
   finding_ids:
   - juo-community-center-2013-04-maximum_daily_total-1aa3701211af
@@ -381,6 +393,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-04-23'
   finding_ids:
@@ -445,6 +459,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-05-03'
   finding_ids:
   - juo-community-center-2013-05-maximum_daily_total-1aa3701211af
@@ -501,6 +517,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-05-11'
   finding_ids:
   - juo-community-center-2013-05-maximum_daily_total-1aa3701211af
@@ -541,6 +559,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-05-29'
   finding_ids:
@@ -593,6 +613,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-05-30'
   finding_ids:
   - juo-community-center-2013-05-maximum_one_hour-1aa3701211af
@@ -637,6 +659,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-06-16'
   finding_ids:
@@ -688,6 +712,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-06-19'
   finding_ids:
   - juo-community-center-2013-06-maximum_daily_total-1aa3701211af
@@ -735,6 +761,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-06-26'
   finding_ids:
@@ -784,6 +812,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-07-07'
   finding_ids:
@@ -843,6 +873,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-07-27'
   finding_ids:
   - juo-community-center-2013-07-maximum_daily_total-1aa3701211af
@@ -888,6 +920,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-08-11'
   finding_ids:
@@ -949,6 +983,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-08-21'
   finding_ids:
   - juo-community-center-2013-08-maximum_daily_total-1aa3701211af
@@ -997,6 +1033,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-09-02'
   finding_ids:
@@ -1059,6 +1097,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-09-15'
   finding_ids:
   - juo-community-center-2013-09-maximum_daily_total-1aa3701211af
@@ -1108,6 +1148,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-09-23'
   finding_ids:
@@ -1171,6 +1213,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-10-16'
   finding_ids:
   - juo-community-center-2013-10-maximum_daily_total-1aa3701211af
@@ -1221,6 +1265,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-10-23'
   finding_ids:
@@ -1282,6 +1328,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-11-17'
   finding_ids:
@@ -1346,6 +1394,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-11-25'
   finding_ids:
   - juo-community-center-2013-11-maximum_daily_total-1aa3701211af
@@ -1399,6 +1449,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    seibu:
+      status: not_collected
 - source_date: '2013-12-20'
   finding_ids:
   - juo-community-center-2013-12-maximum_daily_total-1aa3701211af
@@ -1445,6 +1497,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
 - source_date: '2013-12-30'
   finding_ids:
@@ -1508,4 +1562,6 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    seibu:
       status: not_collected
