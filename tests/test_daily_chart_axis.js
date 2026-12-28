@@ -9,9 +9,10 @@ const { test } = require("node:test");
 function createElement(tagName) {
   return {
     tagName, children: [], attributes: {}, textContent: "",
-    append(child) { this.children.push(child); },
+    append(child) { this.children.push(child); child.remove = () => { this.children = this.children.filter(node => node !== child); }; },
     setAttribute(name, value) { this.attributes[name] = value; },
-    querySelectorAll() { return []; },
+    removeAttribute(name) { delete this.attributes[name]; },
+    querySelectorAll(tag) { return this.children.filter(node => node.tagName === tag); },
   };
 }
 
@@ -92,7 +93,12 @@ test("SVG uses readable ticks, preserves raw values, and does not bridge missing
     renderDailyChart();
   `);
   const children = evaluate("elements.dailyChart.children.at(-1).children");
-  const labels = children.filter(node => node.tagName === "text" && node.textContent.endsWith("m/s"));
+  const axisChildren = evaluate("elements.dailyChartValueAxis.children.at(-1).children");
+  const labels = axisChildren.filter(node => node.tagName === "text");
+  assert.ok(children.every(node => !node.textContent.endsWith("m/s")));
+  const gridLines = children.filter(node => node.tagName === "line");
+  assert.equal(labels.length, gridLines.length);
+  labels.forEach((label, index) => assert.ok(Math.abs(label.attributes.y - 4 - gridLines[index].attributes.y1) < 1e-9));
   assert.deepEqual(Array.from(labels, node => node.textContent), ["0 m/s", "0.25 m/s", "0.5 m/s", "0.75 m/s", "1 m/s", "1.25 m/s", "1.5 m/s"]);
   for (const label of labels) {
     assert.ok(label.attributes.x >= label.textContent.length * 9 + 12);
@@ -103,4 +109,26 @@ test("SVG uses readable ticks, preserves raw values, and does not bridge missing
   assert.equal(children.filter(node => node.tagName === "polyline").length, 1);
   evaluate("state.observations = []; renderDailyChart();");
   assert.equal(evaluate("elements.chartEmptyMessage.hidden"), false);
+  assert.equal(evaluate("elements.dailyChartValueAxis.attributes.hidden"), "");
+  assert.equal(evaluate("elements.dailyChartScroll.hidden"), true);
+});
+
+test("fixed axis stays outside the scroll viewport and the plot fits wider screens", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../docs/index.html"), "utf8");
+  assert.match(html, /<svg id="daily-chart-value-axis"[^>]*><\/svg>\s*<div id="daily-chart-scroll"[^>]*>\s*<svg id="daily-chart"/);
+  evaluate(`
+    state.observations = [
+      {source_date: state.selectedDate, source_hour: 1, values: {wind_speed_m_s: 0.1}},
+      {source_date: state.selectedDate, source_hour: 24, values: {wind_speed_m_s: 1.3}},
+    ];
+    elements.dailyChartScroll.clientWidth = 200;
+    renderDailyChart();
+  `);
+  assert.equal(evaluate("elements.dailyChart.attributes.width"), 600);
+  const axisWidth = evaluate("elements.dailyChartValueAxis.attributes.width");
+  evaluate("elements.dailyChartScroll.clientWidth = 900; renderDailyChart();");
+  assert.equal(evaluate("elements.dailyChart.attributes.width"), 900);
+  assert.equal(evaluate("elements.dailyChartValueAxis.attributes.width"), axisWidth);
+  assert.equal(evaluate("elements.dailyChartValueAxis.children.length"), 1);
+  assert.equal(evaluate("elements.dailyChart.children.length"), 1);
 });

@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="日立市天気相談所が公開する気象観測データを、観測所・日付・時刻から閲覧できます。">
     <title>日立市天気相談所 観測データアーカイブ</title>
-    <link rel="stylesheet" href="style.css?v=20261227-stations">
+    <link rel="stylesheet" href="style.css?v=20261228-fixed-axis">
     <link rel="stylesheet" href="site-shell.css?v=1">
     <script src="site-shell.js?v=20261227-stations" defer></script>
-    <script src="app.js?v=20261228-nice-axis" defer></script>
+    <script src="app.js?v=20261228-fixed-axis" defer></script>
   </head>
   <body>
     <div id="site-header-slot"></div>
@@ -141,10 +141,13 @@
           </label>
         </div>
         <div class="chart-frame">
-          <svg id="daily-chart" viewBox="0 0 760 300" role="img" aria-labelledby="chart-title chart-description">
-            <title id="chart-title">一日の観測値グラフ</title>
-            <desc id="chart-description">選択した日と観測項目について、1時から24時までの値を示します。</desc>
-          </svg>
+          <svg id="daily-chart-value-axis" width="96" height="300" aria-hidden="true"></svg>
+          <div id="daily-chart-scroll" class="chart-scroll" role="region" aria-label="一日の変化（横スクロール）" tabindex="0">
+            <svg id="daily-chart" width="600" height="300" role="img" aria-labelledby="chart-title chart-description">
+              <title id="chart-title">一日の観測値グラフ</title>
+              <desc id="chart-description">選択した日と観測項目について、1時から24時までの値を示します。</desc>
+            </svg>
+          </div>
           <p id="chart-empty-message" class="chart-empty-message" hidden>この日は表示できる値がありません。</p>
         </div>
       </section>

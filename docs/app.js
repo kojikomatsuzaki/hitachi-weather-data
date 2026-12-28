@@ -71,6 +71,9 @@ const elements = {
   observationGrid: document.querySelector("#observation-grid"),
   chartElementSelect: document.querySelector("#chart-element-select"),
   dailyChart: document.querySelector("#daily-chart"),
+  dailyChartValueAxis: document.querySelector("#daily-chart-value-axis"),
+  dailyChartScroll: document.querySelector("#daily-chart-scroll"),
+  chartFrame: document.querySelector(".chart-frame"),
   chartTitle: document.querySelector("#chart-title"),
   chartDescription: document.querySelector("#chart-description"),
   chartEmptyMessage: document.querySelector("#chart-empty-message"),
@@ -271,6 +274,13 @@ function initializeControls() {
     state.selectedChartElement = event.target.value;
     renderDailyChart();
   });
+
+  // A shared pixel-coordinate system keeps the fixed axis and scrolling
+  // plot aligned when the device rotates or the viewport changes.
+  const chartResizeObserver = new ResizeObserver(() => {
+    if (state.selectedDate && !elements.chartSection.hidden) renderDailyChart();
+  });
+  chartResizeObserver.observe(elements.chartFrame);
 }
 
 /* ==========================================
@@ -559,41 +569,58 @@ function renderDailyChart() {
     }))
     .filter((point) => Number.isFinite(point.value));
 
-  elements.dailyChart.querySelectorAll("g").forEach((group) => group.remove());
+  for (const svg of [elements.dailyChartValueAxis, elements.dailyChart]) {
+    svg.querySelectorAll("g").forEach((group) => group.remove());
+  }
   elements.chartTitle.textContent = `${formatJapaneseDate(state.selectedDate)}の${elementDefinition.label}`;
   elements.chartDescription.textContent = `原資料に記録された時刻の${elementDefinition.label}を${elementDefinition.unit}で示します。`;
 
   if (points.length === 0) {
     elements.chartEmptyMessage.hidden = false;
+    elements.dailyChartScroll.hidden = true;
+    elements.dailyChartValueAxis.setAttribute("hidden", "");
     return;
   }
   elements.chartEmptyMessage.hidden = true;
+  elements.dailyChartScroll.hidden = false;
+  elements.dailyChartValueAxis.removeAttribute("hidden");
 
-  const width = 760;
   const height = 300;
   const axis = createNiceValueAxis(points.map((point) => point.value), elementDefinition);
   const tickLabels = axis.ticks.map((value) => `${formatAxisValue(value, axis.step)} ${elementDefinition.unit}`);
   // Reserve space for the longest label, including its sign and unit.
   const labelWidth = Math.max(...tickLabels.map((label) => label.length)) * 9;
-  const margin = { top: 28, right: 28, bottom: 46, left: Math.max(96, labelWidth + 24) };
+  const axisWidth = Math.max(84, labelWidth + 20);
+  elements.dailyChartValueAxis.setAttribute("width", axisWidth);
+  // Reading the viewport after sizing the axis lets desktop charts fill
+  // the available space without stretching labels or markers.
+  const width = Math.max(600, elements.dailyChartScroll.clientWidth || 0);
+  elements.dailyChart.setAttribute("width", width);
+  elements.chartDescription.textContent += ` 値軸は${tickLabels[0]}から${tickLabels.at(-1)}までです。`;
+  const margin = { top: 28, right: 28, bottom: 46, left: 12 };
   const plotWidth = width - margin.left - margin.right;
   const plotHeight = height - margin.top - margin.bottom;
 
   const x = (hour) => margin.left + ((hour - 1) / 23) * plotWidth;
   const y = (value) => margin.top + ((axis.maximum - value) / (axis.maximum - axis.minimum)) * plotHeight;
   const chartGroup = createSvgElement("g");
+  const axisGroup = createSvgElement("g");
 
   for (const [index, gridValue] of axis.ticks.entries()) {
     const gridY = y(gridValue);
     chartGroup.append(createSvgElement("line", {
-      x1: margin.left, y1: gridY, x2: width - margin.right, y2: gridY,
+      x1: 0, y1: gridY, x2: width - margin.right, y2: gridY,
       class: "chart-grid-line",
     }));
     const label = createSvgElement("text", {
-      x: margin.left - 12, y: gridY + 4, "text-anchor": "end", class: "chart-axis-label",
+      x: axisWidth - 8, y: gridY + 4, "text-anchor": "end", class: "chart-axis-label",
     });
     label.textContent = tickLabels[index];
-    chartGroup.append(label);
+    axisGroup.append(label);
+    axisGroup.append(createSvgElement("line", {
+      x1: axisWidth - 4, y1: gridY, x2: axisWidth, y2: gridY,
+      class: "chart-grid-line",
+    }));
   }
 
   for (const hour of [1, 6, 12, 18, 24]) {
@@ -626,6 +653,7 @@ function renderDailyChart() {
     chartGroup.append(circle);
   }
 
+  elements.dailyChartValueAxis.append(axisGroup);
   elements.dailyChart.append(chartGroup);
 }
 
