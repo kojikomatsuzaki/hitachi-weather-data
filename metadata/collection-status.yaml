@@ -228,6 +228,36 @@ scope:
           acceptance: project_owner
         out_of_scope: [years_before_2014, other_stations, changes_to_accepted_data]
         merge: requires_independent_validation_and_owner_acceptance
+      suwa_batch:
+        station_id: suwa
+        station_name_ja: 諏訪スポーツ広場観測所
+        reference_year: 2025
+        from_year: 2025
+        through_year: 2014
+        year_order: descending
+        elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+        status: batch_collected_pending_validation
+        automatic_validation: passed
+        independent_validation: pending
+        evidence_audit: pending
+        owner_acceptance: pending
+        base_commit: 03481af4398f2f428fd9ef947200dc1f6736a7e0
+        evidence_report: reports/validation-suwa-2025-2014.md
+        collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        held_years: [2022]
+        held_reason_ja: >-
+          公式一覧ページ（/obs/contents/921#suwa）上の2022年降水量ファイルリンクが
+          20230221_000000.xls（download=supc2022、連番部欠落）となっており、HTTP/2 302 で
+          /not-found へリダイレクトされ取得不能（source_unavailable）。
+          docs/collection-policy.md §2・§3.4 および batch_protocol.on_source_unavailable:
+          hold_year_and_continue に従い、部分年採録や推測URLによる補完を行わず2022年全体を保留とした。
+        responsibilities:
+          implementation: 中島ふたば
+          independent_validation: さやか
+          evidence_audit: ごまちゃん
+          acceptance: project_owner
+        out_of_scope: [years_before_2014, other_stations, changes_to_accepted_data]
+        merge: requires_independent_validation_and_owner_acceptance
       require_independent_validation_before_expansion: true
       preserve_existing_city_hall_data: true
     responsibilities:
@@ -328,8 +358,14 @@ scope:
           - from_year: 2014
             through_year: 2025
             elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
-      - name_ja: 諏訪スポーツ広場観測所
-        status: planned
+      - id: suwa
+        name_ja: 諏訪スポーツ広場観測所
+        status: batch_collected_pending_validation
+        collected_years: []
+        batch_collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_held_years: [2022]
+        batch_held_reason_ja: 公式一覧の2022年降水量リンク（20230221_000000.xls、download=supc2022）が HTTP/2 302 で /not-found へ転送されるため、部分年採録や推測URL補完を行わず2022年全体を取得不能（source_unavailable）として保留。公式修正または正式提供待ち。
+        trial_collected_years_pending_validation: []
         listed_from_year: 2002
         listed_through_year: 2025
         listed_element_periods:

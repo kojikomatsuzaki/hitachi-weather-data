@@ -1,0 +1,7188 @@
+schema_version: 0.2.0
+dataset:
+  station_id: suwa
+  location_period_id: suwa-sports-plaza
+  year: 2018
+  month: 2
+  timezone: Asia/Tokyo
+  source_period_id: other_stations_current_workbooks
+  source_manifest: ../../../metadata/sources/suwa-2018.yaml
+  generator: scripts/import_other_station_year.py
+  observation_schedules:
+    temperature_c: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    relative_humidity_percent: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+      21, 22, 23, 24]
+    precipitation_mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24]
+    wind_speed_m_s: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    wind_direction: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+  element_availability:
+    station_pressure_hpa:
+      status: not_available_for_period
+    sea_level_pressure_hpa:
+      status: not_available_for_period
+    global_solar_radiation_mj_m2:
+      status: not_available_for_period
+    sunshine_duration_h:
+      status: not_available_for_period
+    dew_point_temperature_c:
+      status: not_available_for_period
+    weather_code:
+      status: not_available_for_period
+observations:
+  - source_date: "2018-02-01"
+    source_hour: 1
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 71.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-01"
+    source_hour: 2
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 73.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-01"
+    source_hour: 3
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 68.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: NNW
+  - source_date: "2018-02-01"
+    source_hour: 4
+    values:
+      temperature_c: -2.0
+      relative_humidity_percent: 78.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-01"
+    source_hour: 5
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 73.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: N
+  - source_date: "2018-02-01"
+    source_hour: 6
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 80.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-01"
+    source_hour: 7
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 72.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNE
+  - source_date: "2018-02-01"
+    source_hour: 8
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 72.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NE
+  - source_date: "2018-02-01"
+    source_hour: 9
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 69.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NNE
+  - source_date: "2018-02-01"
+    source_hour: 10
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 64.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: NE
+  - source_date: "2018-02-01"
+    source_hour: 11
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 66.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NE
+  - source_date: "2018-02-01"
+    source_hour: 12
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 68.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: ENE
+  - source_date: "2018-02-01"
+    source_hour: 13
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 69.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: ENE
+  - source_date: "2018-02-01"
+    source_hour: 14
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 70.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: ENE
+  - source_date: "2018-02-01"
+    source_hour: 15
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 73.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: ENE
+  - source_date: "2018-02-01"
+    source_hour: 16
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 74.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: ENE
+  - source_date: "2018-02-01"
+    source_hour: 17
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 75.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NNE
+  - source_date: "2018-02-01"
+    source_hour: 18
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 77.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NNE
+  - source_date: "2018-02-01"
+    source_hour: 19
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 78.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: N
+  - source_date: "2018-02-01"
+    source_hour: 20
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 77.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: N
+  - source_date: "2018-02-01"
+    source_hour: 21
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 83.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: N
+  - source_date: "2018-02-01"
+    source_hour: 22
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 91.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: N
+  - source_date: "2018-02-01"
+    source_hour: 23
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 94.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: N
+  - source_date: "2018-02-01"
+    source_hour: 24
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 96.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 1
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 2
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 97.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 3
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 4
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 5
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 6
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 7
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.5
+      wind_speed_m_s: 1.5
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 8
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 9
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 97.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 10
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 95.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 11
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 94.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 12
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 88.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: NE
+  - source_date: "2018-02-02"
+    source_hour: 13
+    values:
+      temperature_c: 1.4
+      relative_humidity_percent: 87.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 14
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 84.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 15
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 81.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 16
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 82.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 17
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 84.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNE
+  - source_date: "2018-02-02"
+    source_hour: 18
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 84.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 19
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 84.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: N
+  - source_date: "2018-02-02"
+    source_hour: 20
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 88.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-02"
+    source_hour: 21
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 87.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-02"
+    source_hour: 22
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 92.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NNW
+  - source_date: "2018-02-02"
+    source_hour: 23
+    values:
+      temperature_c: -0.5
+      relative_humidity_percent: 94.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: NNW
+  - source_date: "2018-02-02"
+    source_hour: 24
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 91.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 1
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 82.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-03"
+    source_hour: 2
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 77.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 3
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 79.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 4
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 88.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 5
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 89.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 6
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 94.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-03"
+    source_hour: 7
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 92.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 8
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 89.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-03"
+    source_hour: 9
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 51.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: SE
+  - source_date: "2018-02-03"
+    source_hour: 10
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 51.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: ESE
+  - source_date: "2018-02-03"
+    source_hour: 11
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 67.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: ESE
+  - source_date: "2018-02-03"
+    source_hour: 12
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 66.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: SSE
+  - source_date: "2018-02-03"
+    source_hour: 13
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 72.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: SE
+  - source_date: "2018-02-03"
+    source_hour: 14
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 75.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: SE
+  - source_date: "2018-02-03"
+    source_hour: 15
+    values:
+      temperature_c: 4.5
+      relative_humidity_percent: 74.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: S
+  - source_date: "2018-02-03"
+    source_hour: 16
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 75.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: SE
+  - source_date: "2018-02-03"
+    source_hour: 17
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 77.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: ENE
+  - source_date: "2018-02-03"
+    source_hour: 18
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 87.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 19
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 91.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 20
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 95.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-03"
+    source_hour: 21
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 86.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-03"
+    source_hour: 22
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 73.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: S
+  - source_date: "2018-02-03"
+    source_hour: 23
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 73.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: SW
+  - source_date: "2018-02-03"
+    source_hour: 24
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 78.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-04"
+    source_hour: 1
+    values:
+      temperature_c: 1.4
+      relative_humidity_percent: 74.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-04"
+    source_hour: 2
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 76.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-04"
+    source_hour: 3
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 75.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-04"
+    source_hour: 4
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 73.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NW
+  - source_date: "2018-02-04"
+    source_hour: 5
+    values:
+      temperature_c: -1.1
+      relative_humidity_percent: 81.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-04"
+    source_hour: 6
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 75.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-04"
+    source_hour: 7
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 76.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-04"
+    source_hour: 8
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 72.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-04"
+    source_hour: 9
+    values:
+      temperature_c: 4.1
+      relative_humidity_percent: 49.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: SSE
+  - source_date: "2018-02-04"
+    source_hour: 10
+    values:
+      temperature_c: 4.8
+      relative_humidity_percent: 58.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7
+      wind_direction: SSE
+  - source_date: "2018-02-04"
+    source_hour: 11
+    values:
+      temperature_c: 5.2
+      relative_humidity_percent: 58.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: SSE
+  - source_date: "2018-02-04"
+    source_hour: 12
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 51.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: S
+  - source_date: "2018-02-04"
+    source_hour: 13
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 54.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7
+      wind_direction: SSE
+  - source_date: "2018-02-04"
+    source_hour: 14
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 63.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: SSE
+  - source_date: "2018-02-04"
+    source_hour: 15
+    values:
+      temperature_c: 6.3
+      relative_humidity_percent: 54.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.8
+      wind_direction: SSE
+  - source_date: "2018-02-04"
+    source_hour: 16
+    values:
+      temperature_c: 6.5
+      relative_humidity_percent: 47.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: S
+  - source_date: "2018-02-04"
+    source_hour: 17
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 51.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WSW
+  - source_date: "2018-02-04"
+    source_hour: 18
+    values:
+      temperature_c: 2.8
+      relative_humidity_percent: 62.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: NNW
+  - source_date: "2018-02-04"
+    source_hour: 19
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 70.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: NNE
+  - source_date: "2018-02-04"
+    source_hour: 20
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 75.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: W
+  - source_date: "2018-02-04"
+    source_hour: 21
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 81.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-04"
+    source_hour: 22
+    values:
+      temperature_c: -2.0
+      relative_humidity_percent: 88.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-04"
+    source_hour: 23
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 89.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NW
+  - source_date: "2018-02-04"
+    source_hour: 24
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 76.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: NW
+  - source_date: "2018-02-05"
+    source_hour: 1
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 62.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.6
+      wind_direction: NW
+  - source_date: "2018-02-05"
+    source_hour: 2
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 62.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0
+      wind_direction: NW
+  - source_date: "2018-02-05"
+    source_hour: 3
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 59.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-05"
+    source_hour: 4
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 63.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NE
+  - source_date: "2018-02-05"
+    source_hour: 5
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 63.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: SW
+  - source_date: "2018-02-05"
+    source_hour: 6
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 59.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: SW
+  - source_date: "2018-02-05"
+    source_hour: 7
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 61.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: N
+  - source_date: "2018-02-05"
+    source_hour: 8
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 52.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: N
+  - source_date: "2018-02-05"
+    source_hour: 9
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 43.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: SSE
+  - source_date: "2018-02-05"
+    source_hour: 10
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 46.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WSW
+  - source_date: "2018-02-05"
+    source_hour: 11
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 46.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: SW
+  - source_date: "2018-02-05"
+    source_hour: 12
+    values:
+      temperature_c: 3.8
+      relative_humidity_percent: 45.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: SSW
+  - source_date: "2018-02-05"
+    source_hour: 13
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 50.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: SSE
+  - source_date: "2018-02-05"
+    source_hour: 14
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 55.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.2
+      wind_direction: SSE
+  - source_date: "2018-02-05"
+    source_hour: 15
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 54.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.2
+      wind_direction: S
+  - source_date: "2018-02-05"
+    source_hour: 16
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 52.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SSE
+  - source_date: "2018-02-05"
+    source_hour: 17
+    values:
+      temperature_c: 3.8
+      relative_humidity_percent: 46.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: SSW
+  - source_date: "2018-02-05"
+    source_hour: 18
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 70.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NE
+  - source_date: "2018-02-05"
+    source_hour: 19
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 77.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: ENE
+  - source_date: "2018-02-05"
+    source_hour: 20
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 85.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: N
+  - source_date: "2018-02-05"
+    source_hour: 21
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 87.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NNW
+  - source_date: "2018-02-05"
+    source_hour: 22
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 88.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: N
+  - source_date: "2018-02-05"
+    source_hour: 23
+    values:
+      temperature_c: -1.3
+      relative_humidity_percent: 92.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-05"
+    source_hour: 24
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 91.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 1
+    values:
+      temperature_c: -2.1
+      relative_humidity_percent: 93.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 2
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 95.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 3
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 90.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 4
+    values:
+      temperature_c: -3.2
+      relative_humidity_percent: 94.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-06"
+    source_hour: 5
+    values:
+      temperature_c: -3.1
+      relative_humidity_percent: 90.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-06"
+    source_hour: 6
+    values:
+      temperature_c: -3.7
+      relative_humidity_percent: 90.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNW
+  - source_date: "2018-02-06"
+    source_hour: 7
+    values:
+      temperature_c: -3.9
+      relative_humidity_percent: 87.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 8
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 57.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: N
+  - source_date: "2018-02-06"
+    source_hour: 9
+    values:
+      temperature_c: 1.4
+      relative_humidity_percent: 47.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WSW
+  - source_date: "2018-02-06"
+    source_hour: 10
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 47.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 11
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 41.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WNW
+  - source_date: "2018-02-06"
+    source_hour: 12
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 39.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNE
+  - source_date: "2018-02-06"
+    source_hour: 13
+    values:
+      temperature_c: 4.5
+      relative_humidity_percent: 36.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: SW
+  - source_date: "2018-02-06"
+    source_hour: 14
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 35.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3
+      wind_direction: SW
+  - source_date: "2018-02-06"
+    source_hour: 15
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 31.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2018-02-06"
+    source_hour: 16
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 28.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: SW
+  - source_date: "2018-02-06"
+    source_hour: 17
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 46.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: N
+  - source_date: "2018-02-06"
+    source_hour: 18
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 60.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-06"
+    source_hour: 19
+    values:
+      temperature_c: -1.1
+      relative_humidity_percent: 67.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-06"
+    source_hour: 20
+    values:
+      temperature_c: -2.2
+      relative_humidity_percent: 72.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 21
+    values:
+      temperature_c: -2.5
+      relative_humidity_percent: 75.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 22
+    values:
+      temperature_c: -2.8
+      relative_humidity_percent: 71.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 23
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 71.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NW
+  - source_date: "2018-02-06"
+    source_hour: 24
+    values:
+      temperature_c: -2.7
+      relative_humidity_percent: 73.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NW
+  - source_date: "2018-02-07"
+    source_hour: 1
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 49.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: NW
+  - source_date: "2018-02-07"
+    source_hour: 2
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 40.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WNW
+  - source_date: "2018-02-07"
+    source_hour: 3
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 41.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1
+      wind_direction: WNW
+  - source_date: "2018-02-07"
+    source_hour: 4
+    values:
+      temperature_c: -1.3
+      relative_humidity_percent: 44.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0
+      wind_direction: NW
+  - source_date: "2018-02-07"
+    source_hour: 5
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 45.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6
+      wind_direction: WNW
+  - source_date: "2018-02-07"
+    source_hour: 6
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 45.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.2
+      wind_direction: WNW
+  - source_date: "2018-02-07"
+    source_hour: 7
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 44.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: W
+  - source_date: "2018-02-07"
+    source_hour: 8
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 43.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: NW
+  - source_date: "2018-02-07"
+    source_hour: 9
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 38.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WSW
+  - source_date: "2018-02-07"
+    source_hour: 10
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 38.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: WNW
+  - source_date: "2018-02-07"
+    source_hour: 11
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 30.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: W
+  - source_date: "2018-02-07"
+    source_hour: 12
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 29.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2018-02-07"
+    source_hour: 13
+    values:
+      temperature_c: 5.6
+      relative_humidity_percent: 30.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: SW
+  - source_date: "2018-02-07"
+    source_hour: 14
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 37.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: ENE
+  - source_date: "2018-02-07"
+    source_hour: 15
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 39.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: SE
+  - source_date: "2018-02-07"
+    source_hour: 16
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 43.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-07"
+    source_hour: 17
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 39.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: NNW
+  - source_date: "2018-02-07"
+    source_hour: 18
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 41.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: NNW
+  - source_date: "2018-02-07"
+    source_hour: 19
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 44.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9
+      wind_direction: NW
+  - source_date: "2018-02-07"
+    source_hour: 20
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 45.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: NNW
+  - source_date: "2018-02-07"
+    source_hour: 21
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 48.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: W
+  - source_date: "2018-02-07"
+    source_hour: 22
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 58.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-07"
+    source_hour: 23
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 58.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NW
+  - source_date: "2018-02-07"
+    source_hour: 24
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 63.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 1
+    values:
+      temperature_c: -3.2
+      relative_humidity_percent: 63.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 2
+    values:
+      temperature_c: -3.8
+      relative_humidity_percent: 68.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 3
+    values:
+      temperature_c: -3.8
+      relative_humidity_percent: 65.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-08"
+    source_hour: 4
+    values:
+      temperature_c: -3.5
+      relative_humidity_percent: 62.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 5
+    values:
+      temperature_c: -3.7
+      relative_humidity_percent: 62.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNW
+  - source_date: "2018-02-08"
+    source_hour: 6
+    values:
+      temperature_c: -4.2
+      relative_humidity_percent: 66.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 7
+    values:
+      temperature_c: -4.0
+      relative_humidity_percent: 67.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-08"
+    source_hour: 8
+    values:
+      temperature_c: -1.9
+      relative_humidity_percent: 63.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: NNW
+  - source_date: "2018-02-08"
+    source_hour: 9
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 40.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: E
+  - source_date: "2018-02-08"
+    source_hour: 10
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 42.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: SSW
+  - source_date: "2018-02-08"
+    source_hour: 11
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 32.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2018-02-08"
+    source_hour: 12
+    values:
+      temperature_c: 4.8
+      relative_humidity_percent: 30.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SW
+  - source_date: "2018-02-08"
+    source_hour: 13
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 35.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: SSW
+  - source_date: "2018-02-08"
+    source_hour: 14
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 45.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: S
+  - source_date: "2018-02-08"
+    source_hour: 15
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 49.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0
+      wind_direction: S
+  - source_date: "2018-02-08"
+    source_hour: 16
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 49.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: SSE
+  - source_date: "2018-02-08"
+    source_hour: 17
+    values:
+      temperature_c: 3.8
+      relative_humidity_percent: 55.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NE
+  - source_date: "2018-02-08"
+    source_hour: 18
+    values:
+      temperature_c: 1.8
+      relative_humidity_percent: 62.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: N
+  - source_date: "2018-02-08"
+    source_hour: 19
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 70.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 20
+    values:
+      temperature_c: -1.1
+      relative_humidity_percent: 72.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 21
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 51.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 22
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 50.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 23
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 53.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: NW
+  - source_date: "2018-02-08"
+    source_hour: 24
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 53.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2018-02-09"
+    source_hour: 1
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 52.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: SW
+  - source_date: "2018-02-09"
+    source_hour: 2
+    values:
+      temperature_c: -2.3
+      relative_humidity_percent: 61.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NW
+  - source_date: "2018-02-09"
+    source_hour: 3
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 67.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-09"
+    source_hour: 4
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 61.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: NW
+  - source_date: "2018-02-09"
+    source_hour: 5
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 66.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NW
+  - source_date: "2018-02-09"
+    source_hour: 6
+    values:
+      temperature_c: -3.1
+      relative_humidity_percent: 68.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NNW
+  - source_date: "2018-02-09"
+    source_hour: 7
+    values:
+      temperature_c: -2.8
+      relative_humidity_percent: 67.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNW
+  - source_date: "2018-02-09"
+    source_hour: 8
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 62.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-09"
+    source_hour: 9
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 39.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NNW
+  - source_date: "2018-02-09"
+    source_hour: 10
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 40.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: SSW
+  - source_date: "2018-02-09"
+    source_hour: 11
+    values:
+      temperature_c: 4.5
+      relative_humidity_percent: 40.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: SSW
+  - source_date: "2018-02-09"
+    source_hour: 12
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 34.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9
+      wind_direction: S
+  - source_date: "2018-02-09"
+    source_hour: 13
+    values:
+      temperature_c: 6.1
+      relative_humidity_percent: 36.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: SSW
+  - source_date: "2018-02-09"
+    source_hour: 14
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 45.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: S
+  - source_date: "2018-02-09"
+    source_hour: 15
+    values:
+      temperature_c: 6.9
+      relative_humidity_percent: 38.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: SSW
+  - source_date: "2018-02-09"
+    source_hour: 16
+    values:
+      temperature_c: 6.3
+      relative_humidity_percent: 38.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: SSW
+  - source_date: "2018-02-09"
+    source_hour: 17
+    values:
+      temperature_c: 5.1
+      relative_humidity_percent: 41.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: SW
+  - source_date: "2018-02-09"
+    source_hour: 18
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 58.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2018-02-09"
+    source_hour: 19
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 61.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2018-02-09"
+    source_hour: 20
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 66.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NNW
+  - source_date: "2018-02-09"
+    source_hour: 21
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 71.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NNW
+  - source_date: "2018-02-09"
+    source_hour: 22
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 74.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NNW
+  - source_date: "2018-02-09"
+    source_hour: 23
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 77.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: NNW
+  - source_date: "2018-02-09"
+    source_hour: 24
+    values:
+      temperature_c: -1.3
+      relative_humidity_percent: 81.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-10"
+    source_hour: 1
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 74.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NW
+  - source_date: "2018-02-10"
+    source_hour: 2
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 76.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: WNW
+  - source_date: "2018-02-10"
+    source_hour: 3
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 84.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-10"
+    source_hour: 4
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 81.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: NW
+  - source_date: "2018-02-10"
+    source_hour: 5
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 81.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: NNW
+  - source_date: "2018-02-10"
+    source_hour: 6
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 75.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NW
+  - source_date: "2018-02-10"
+    source_hour: 7
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 80.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-10"
+    source_hour: 8
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 65.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NW
+  - source_date: "2018-02-10"
+    source_hour: 9
+    values:
+      temperature_c: 6.2
+      relative_humidity_percent: 55.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: WSW
+  - source_date: "2018-02-10"
+    source_hour: 10
+    values:
+      temperature_c: 6.3
+      relative_humidity_percent: 52.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WSW
+  - source_date: "2018-02-10"
+    source_hour: 11
+    values:
+      temperature_c: 6.9
+      relative_humidity_percent: 49.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1
+      wind_direction: SSW
+  - source_date: "2018-02-10"
+    source_hour: 12
+    values:
+      temperature_c: 8.3
+      relative_humidity_percent: 45.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: SW
+  - source_date: "2018-02-10"
+    source_hour: 13
+    values:
+      temperature_c: 8.7
+      relative_humidity_percent: 46.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2018-02-10"
+    source_hour: 14
+    values:
+      temperature_c: 9.4
+      relative_humidity_percent: 44.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: SSW
+  - source_date: "2018-02-10"
+    source_hour: 15
+    values:
+      temperature_c: 9.9
+      relative_humidity_percent: 45.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: WSW
+  - source_date: "2018-02-10"
+    source_hour: 16
+    values:
+      temperature_c: 8.8
+      relative_humidity_percent: 46.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9
+      wind_direction: SW
+  - source_date: "2018-02-10"
+    source_hour: 17
+    values:
+      temperature_c: 8.0
+      relative_humidity_percent: 50.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WSW
+  - source_date: "2018-02-10"
+    source_hour: 18
+    values:
+      temperature_c: 7.1
+      relative_humidity_percent: 52.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WNW
+  - source_date: "2018-02-10"
+    source_hour: 19
+    values:
+      temperature_c: 7.2
+      relative_humidity_percent: 57.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2018-02-10"
+    source_hour: 20
+    values:
+      temperature_c: 7.7
+      relative_humidity_percent: 68.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: W
+  - source_date: "2018-02-10"
+    source_hour: 21
+    values:
+      temperature_c: 7.7
+      relative_humidity_percent: 72.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: SW
+  - source_date: "2018-02-10"
+    source_hour: 22
+    values:
+      temperature_c: 6.9
+      relative_humidity_percent: 82.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: W
+  - source_date: "2018-02-10"
+    source_hour: 23
+    values:
+      temperature_c: 5.9
+      relative_humidity_percent: 93.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WNW
+  - source_date: "2018-02-10"
+    source_hour: 24
+    values:
+      temperature_c: 5.8
+      relative_humidity_percent: 97.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WNW
+  - source_date: "2018-02-11"
+    source_hour: 1
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.5
+      wind_speed_m_s: 3.6
+      wind_direction: WNW
+  - source_date: "2018-02-11"
+    source_hour: 2
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 97.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.3
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 3
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.0
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 4
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 97.7
+      precipitation_mm: 1.0
+      wind_speed_m_s: 2.7
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 5
+    values:
+      temperature_c: 5.2
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNE
+  - source_date: "2018-02-11"
+    source_hour: 6
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 98.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 7
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 98.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 8
+    values:
+      temperature_c: 5.1
+      relative_humidity_percent: 99.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: SW
+  - source_date: "2018-02-11"
+    source_hour: 9
+    values:
+      temperature_c: 7.4
+      relative_humidity_percent: 90.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: ENE
+  - source_date: "2018-02-11"
+    source_hour: 10
+    values:
+      temperature_c: 8.9
+      relative_humidity_percent: 72.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: E
+  - source_date: "2018-02-11"
+    source_hour: 11
+    values:
+      temperature_c: 9.1
+      relative_humidity_percent: 71.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: SSE
+  - source_date: "2018-02-11"
+    source_hour: 12
+    values:
+      temperature_c: 8.8
+      relative_humidity_percent: 76.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6
+      wind_direction: SSE
+  - source_date: "2018-02-11"
+    source_hour: 13
+    values:
+      temperature_c: 8.5
+      relative_humidity_percent: 77.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.2
+      wind_direction: SSE
+  - source_date: "2018-02-11"
+    source_hour: 14
+    values:
+      temperature_c: 8.3
+      relative_humidity_percent: 73.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: SSE
+  - source_date: "2018-02-11"
+    source_hour: 15
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 96.3
+      precipitation_mm: 2.0
+      wind_speed_m_s: 0.1
+      wind_direction: WNW
+  - source_date: "2018-02-11"
+    source_hour: 16
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 89.7
+      precipitation_mm: 0.5
+      wind_speed_m_s: 1.1
+      wind_direction: NE
+  - source_date: "2018-02-11"
+    source_hour: 17
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 89.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 18
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 60.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: WSW
+  - source_date: "2018-02-11"
+    source_hour: 19
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 52.0
+      precipitation_mm: 0.5
+      wind_speed_m_s: 3.6
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 20
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 46.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 21
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 51.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 22
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 54.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 23
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 44.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: NW
+  - source_date: "2018-02-11"
+    source_hour: 24
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 39.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: NW
+  - source_date: "2018-02-12"
+    source_hour: 1
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 40.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 2
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 40.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 3
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 43.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: W
+  - source_date: "2018-02-12"
+    source_hour: 4
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 43.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 5
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 48.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: SSW
+  - source_date: "2018-02-12"
+    source_hour: 6
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 43.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 7
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 42.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 8
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 40.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: W
+  - source_date: "2018-02-12"
+    source_hour: 9
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 38.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WSW
+  - source_date: "2018-02-12"
+    source_hour: 10
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 33.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: SW
+  - source_date: "2018-02-12"
+    source_hour: 11
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 32.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.6
+      wind_direction: SW
+  - source_date: "2018-02-12"
+    source_hour: 12
+    values:
+      temperature_c: 4.1
+      relative_humidity_percent: 29.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5
+      wind_direction: WSW
+  - source_date: "2018-02-12"
+    source_hour: 13
+    values:
+      temperature_c: 5.2
+      relative_humidity_percent: 29.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: W
+  - source_date: "2018-02-12"
+    source_hour: 14
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 25.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7
+      wind_direction: W
+  - source_date: "2018-02-12"
+    source_hour: 15
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 27.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9
+      wind_direction: SW
+  - source_date: "2018-02-12"
+    source_hour: 16
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 26.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: WSW
+  - source_date: "2018-02-12"
+    source_hour: 17
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 26.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WSW
+  - source_date: "2018-02-12"
+    source_hour: 18
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 29.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 19
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 50.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-12"
+    source_hour: 20
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 54.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NW
+  - source_date: "2018-02-12"
+    source_hour: 21
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 33.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 22
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 38.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 23
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 48.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WNW
+  - source_date: "2018-02-12"
+    source_hour: 24
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 42.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 1
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 43.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9
+      wind_direction: WNW
+  - source_date: "2018-02-13"
+    source_hour: 2
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 45.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2018-02-13"
+    source_hour: 3
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 46.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WNW
+  - source_date: "2018-02-13"
+    source_hour: 4
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 48.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 5
+    values:
+      temperature_c: -2.0
+      relative_humidity_percent: 55.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 6
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 54.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 7
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 49.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 8
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 44.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4
+      wind_direction: WNW
+  - source_date: "2018-02-13"
+    source_hour: 9
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 41.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WNW
+  - source_date: "2018-02-13"
+    source_hour: 10
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 39.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: W
+  - source_date: "2018-02-13"
+    source_hour: 11
+    values:
+      temperature_c: 4.4
+      relative_humidity_percent: 32.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: WNW
+  - source_date: "2018-02-13"
+    source_hour: 12
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 33.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0
+      wind_direction: SW
+  - source_date: "2018-02-13"
+    source_hour: 13
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 30.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: W
+  - source_date: "2018-02-13"
+    source_hour: 14
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 31.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2018-02-13"
+    source_hour: 15
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 32.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 16
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 48.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NE
+  - source_date: "2018-02-13"
+    source_hour: 17
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 54.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: ENE
+  - source_date: "2018-02-13"
+    source_hour: 18
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 67.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 19
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 70.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 20
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 70.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 21
+    values:
+      temperature_c: -2.3
+      relative_humidity_percent: 70.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 22
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 67.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NW
+  - source_date: "2018-02-13"
+    source_hour: 23
+    values:
+      temperature_c: -2.7
+      relative_humidity_percent: 68.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: WNW
+  - source_date: "2018-02-13"
+    source_hour: 24
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 68.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NW
+  - source_date: "2018-02-14"
+    source_hour: 1
+    values:
+      temperature_c: -2.8
+      relative_humidity_percent: 67.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: WNW
+  - source_date: "2018-02-14"
+    source_hour: 2
+    values:
+      temperature_c: -3.1
+      relative_humidity_percent: 68.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: NW
+  - source_date: "2018-02-14"
+    source_hour: 3
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 57.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: NW
+  - source_date: "2018-02-14"
+    source_hour: 4
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 52.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: NW
+  - source_date: "2018-02-14"
+    source_hour: 5
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 46.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5
+      wind_direction: NW
+  - source_date: "2018-02-14"
+    source_hour: 6
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 47.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7
+      wind_direction: NW
+  - source_date: "2018-02-14"
+    source_hour: 7
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 48.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WNW
+  - source_date: "2018-02-14"
+    source_hour: 8
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 44.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2018-02-14"
+    source_hour: 9
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 42.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: W
+  - source_date: "2018-02-14"
+    source_hour: 10
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 39.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: WSW
+  - source_date: "2018-02-14"
+    source_hour: 11
+    values:
+      temperature_c: 5.8
+      relative_humidity_percent: 37.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: W
+  - source_date: "2018-02-14"
+    source_hour: 12
+    values:
+      temperature_c: 7.2
+      relative_humidity_percent: 37.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SSW
+  - source_date: "2018-02-14"
+    source_hour: 13
+    values:
+      temperature_c: 7.3
+      relative_humidity_percent: 45.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0
+      wind_direction: SSW
+  - source_date: "2018-02-14"
+    source_hour: 14
+    values:
+      temperature_c: 7.7
+      relative_humidity_percent: 41.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6
+      wind_direction: SW
+  - source_date: "2018-02-14"
+    source_hour: 15
+    values:
+      temperature_c: 7.8
+      relative_humidity_percent: 42.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.2
+      wind_direction: SSW
+  - source_date: "2018-02-14"
+    source_hour: 16
+    values:
+      temperature_c: 7.1
+      relative_humidity_percent: 55.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: S
+  - source_date: "2018-02-14"
+    source_hour: 17
+    values:
+      temperature_c: 6.5
+      relative_humidity_percent: 48.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2018-02-14"
+    source_hour: 18
+    values:
+      temperature_c: 4.8
+      relative_humidity_percent: 55.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: WNW
+  - source_date: "2018-02-14"
+    source_hour: 19
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 59.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WNW
+  - source_date: "2018-02-14"
+    source_hour: 20
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 63.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: WNW
+  - source_date: "2018-02-14"
+    source_hour: 21
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 65.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: WNW
+  - source_date: "2018-02-14"
+    source_hour: 22
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 64.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: WNW
+  - source_date: "2018-02-14"
+    source_hour: 23
+    values:
+      temperature_c: 2.8
+      relative_humidity_percent: 66.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: WNW
+  - source_date: "2018-02-14"
+    source_hour: 24
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 62.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WNW
+  - source_date: "2018-02-15"
+    source_hour: 1
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 62.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WNW
+  - source_date: "2018-02-15"
+    source_hour: 2
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 57.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: W
+  - source_date: "2018-02-15"
+    source_hour: 3
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 55.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: W
+  - source_date: "2018-02-15"
+    source_hour: 4
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 59.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 5
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 63.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 6
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 72.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 7
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 70.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 8
+    values:
+      temperature_c: 4.1
+      relative_humidity_percent: 62.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: S
+  - source_date: "2018-02-15"
+    source_hour: 9
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 56.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: SE
+  - source_date: "2018-02-15"
+    source_hour: 10
+    values:
+      temperature_c: 6.0
+      relative_humidity_percent: 58.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: SE
+  - source_date: "2018-02-15"
+    source_hour: 11
+    values:
+      temperature_c: 6.5
+      relative_humidity_percent: 62.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SE
+  - source_date: "2018-02-15"
+    source_hour: 12
+    values:
+      temperature_c: 7.0
+      relative_humidity_percent: 64.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: SSE
+  - source_date: "2018-02-15"
+    source_hour: 13
+    values:
+      temperature_c: 7.0
+      relative_humidity_percent: 64.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: SE
+  - source_date: "2018-02-15"
+    source_hour: 14
+    values:
+      temperature_c: 6.7
+      relative_humidity_percent: 64.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SE
+  - source_date: "2018-02-15"
+    source_hour: 15
+    values:
+      temperature_c: 5.9
+      relative_humidity_percent: 66.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: SE
+  - source_date: "2018-02-15"
+    source_hour: 16
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 65.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: SE
+  - source_date: "2018-02-15"
+    source_hour: 17
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 66.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 18
+    values:
+      temperature_c: 4.4
+      relative_humidity_percent: 66.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 19
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 50.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 20
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 50.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.1
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 21
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 49.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.4
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 22
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 48.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 23
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 47.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7
+      wind_direction: NW
+  - source_date: "2018-02-15"
+    source_hour: 24
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 47.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: NW
+  - source_date: "2018-02-16"
+    source_hour: 1
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 48.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: NW
+  - source_date: "2018-02-16"
+    source_hour: 2
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 50.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: NW
+  - source_date: "2018-02-16"
+    source_hour: 3
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 52.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-16"
+    source_hour: 4
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 54.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: N
+  - source_date: "2018-02-16"
+    source_hour: 5
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 55.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: W
+  - source_date: "2018-02-16"
+    source_hour: 6
+    values:
+      temperature_c: -2.5
+      relative_humidity_percent: 66.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-16"
+    source_hour: 7
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 70.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-16"
+    source_hour: 8
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 48.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: W
+  - source_date: "2018-02-16"
+    source_hour: 9
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 50.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: ESE
+  - source_date: "2018-02-16"
+    source_hour: 10
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 51.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: SE
+  - source_date: "2018-02-16"
+    source_hour: 11
+    values:
+      temperature_c: 2.8
+      relative_humidity_percent: 54.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: SSE
+  - source_date: "2018-02-16"
+    source_hour: 12
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 58.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: SSE
+  - source_date: "2018-02-16"
+    source_hour: 13
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 62.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: SSE
+  - source_date: "2018-02-16"
+    source_hour: 14
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 62.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: SSE
+  - source_date: "2018-02-16"
+    source_hour: 15
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 62.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: SE
+  - source_date: "2018-02-16"
+    source_hour: 16
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 65.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SSE
+  - source_date: "2018-02-16"
+    source_hour: 17
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 65.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: S
+  - source_date: "2018-02-16"
+    source_hour: 18
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 67.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: SSE
+  - source_date: "2018-02-16"
+    source_hour: 19
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 70.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: SSE
+  - source_date: "2018-02-16"
+    source_hour: 20
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 77.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: SSE
+  - source_date: "2018-02-16"
+    source_hour: 21
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 79.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: SE
+  - source_date: "2018-02-16"
+    source_hour: 22
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 79.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: ENE
+  - source_date: "2018-02-16"
+    source_hour: 23
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 81.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: ENE
+  - source_date: "2018-02-16"
+    source_hour: 24
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 82.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NE
+  - source_date: "2018-02-17"
+    source_hour: 1
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 82.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-17"
+    source_hour: 2
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 81.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NNE
+  - source_date: "2018-02-17"
+    source_hour: 3
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 81.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: N
+  - source_date: "2018-02-17"
+    source_hour: 4
+    values:
+      temperature_c: 2.4
+      relative_humidity_percent: 82.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: WNW
+  - source_date: "2018-02-17"
+    source_hour: 5
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 84.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-17"
+    source_hour: 6
+    values:
+      temperature_c: 1.8
+      relative_humidity_percent: 87.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2018-02-17"
+    source_hour: 7
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 93.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: SSE
+  - source_date: "2018-02-17"
+    source_hour: 8
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 84.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-17"
+    source_hour: 9
+    values:
+      temperature_c: 4.7
+      relative_humidity_percent: 75.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: W
+  - source_date: "2018-02-17"
+    source_hour: 10
+    values:
+      temperature_c: 5.6
+      relative_humidity_percent: 72.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4
+      wind_direction: SW
+  - source_date: "2018-02-17"
+    source_hour: 11
+    values:
+      temperature_c: 7.4
+      relative_humidity_percent: 63.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WNW
+  - source_date: "2018-02-17"
+    source_hour: 12
+    values:
+      temperature_c: 8.5
+      relative_humidity_percent: 51.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: WSW
+  - source_date: "2018-02-17"
+    source_hour: 13
+    values:
+      temperature_c: 8.8
+      relative_humidity_percent: 43.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: WSW
+  - source_date: "2018-02-17"
+    source_hour: 14
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 82.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: NW
+  - source_date: "2018-02-17"
+    source_hour: 15
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 50.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.0
+      wind_direction: NW
+  - source_date: "2018-02-17"
+    source_hour: 16
+    values:
+      temperature_c: 4.4
+      relative_humidity_percent: 37.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: NW
+  - source_date: "2018-02-17"
+    source_hour: 17
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 43.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.8
+      wind_direction: NNW
+  - source_date: "2018-02-17"
+    source_hour: 18
+    values:
+      temperature_c: 0.5
+      relative_humidity_percent: 51.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5
+      wind_direction: NNW
+  - source_date: "2018-02-17"
+    source_hour: 19
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 54.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.4
+      wind_direction: NNW
+  - source_date: "2018-02-17"
+    source_hour: 20
+    values:
+      temperature_c: -1.2
+      relative_humidity_percent: 64.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NNW
+  - source_date: "2018-02-17"
+    source_hour: 21
+    values:
+      temperature_c: -2.2
+      relative_humidity_percent: 71.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: NW
+  - source_date: "2018-02-17"
+    source_hour: 22
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 70.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-17"
+    source_hour: 23
+    values:
+      temperature_c: -2.5
+      relative_humidity_percent: 54.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: WNW
+  - source_date: "2018-02-17"
+    source_hour: 24
+    values:
+      temperature_c: -3.3
+      relative_humidity_percent: 63.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: NNW
+  - source_date: "2018-02-18"
+    source_hour: 1
+    values:
+      temperature_c: -3.8
+      relative_humidity_percent: 67.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-18"
+    source_hour: 2
+    values:
+      temperature_c: -3.9
+      relative_humidity_percent: 62.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-18"
+    source_hour: 3
+    values:
+      temperature_c: -3.6
+      relative_humidity_percent: 51.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-18"
+    source_hour: 4
+    values:
+      temperature_c: -3.6
+      relative_humidity_percent: 51.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: W
+  - source_date: "2018-02-18"
+    source_hour: 5
+    values:
+      temperature_c: -3.5
+      relative_humidity_percent: 50.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: W
+  - source_date: "2018-02-18"
+    source_hour: 6
+    values:
+      temperature_c: -4.3
+      relative_humidity_percent: 58.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: SW
+  - source_date: "2018-02-18"
+    source_hour: 7
+    values:
+      temperature_c: -4.3
+      relative_humidity_percent: 64.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: WNW
+  - source_date: "2018-02-18"
+    source_hour: 8
+    values:
+      temperature_c: -2.5
+      relative_humidity_percent: 58.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: W
+  - source_date: "2018-02-18"
+    source_hour: 9
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 50.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SSW
+  - source_date: "2018-02-18"
+    source_hour: 10
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 45.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: SW
+  - source_date: "2018-02-18"
+    source_hour: 11
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 41.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: WNW
+  - source_date: "2018-02-18"
+    source_hour: 12
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 37.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.0
+      wind_direction: NW
+  - source_date: "2018-02-18"
+    source_hour: 13
+    values:
+      temperature_c: 2.8
+      relative_humidity_percent: 37.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: WSW
+  - source_date: "2018-02-18"
+    source_hour: 14
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 34.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6
+      wind_direction: WNW
+  - source_date: "2018-02-18"
+    source_hour: 15
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 31.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: NW
+  - source_date: "2018-02-18"
+    source_hour: 16
+    values:
+      temperature_c: 2.6
+      relative_humidity_percent: 39.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4
+      wind_direction: NW
+  - source_date: "2018-02-18"
+    source_hour: 17
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 39.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: NW
+  - source_date: "2018-02-18"
+    source_hour: 18
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 42.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: NW
+  - source_date: "2018-02-18"
+    source_hour: 19
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 42.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.1
+      wind_direction: NW
+  - source_date: "2018-02-18"
+    source_hour: 20
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 44.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: NW
+  - source_date: "2018-02-18"
+    source_hour: 21
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 43.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2018-02-18"
+    source_hour: 22
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 48.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.0
+      wind_direction: CALM
+  - source_date: "2018-02-18"
+    source_hour: 23
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 52.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: NNE
+  - source_date: "2018-02-18"
+    source_hour: 24
+    values:
+      temperature_c: -2.1
+      relative_humidity_percent: 56.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: S
+  - source_date: "2018-02-19"
+    source_hour: 1
+    values:
+      temperature_c: -3.3
+      relative_humidity_percent: 62.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-19"
+    source_hour: 2
+    values:
+      temperature_c: -3.3
+      relative_humidity_percent: 62.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-19"
+    source_hour: 3
+    values:
+      temperature_c: -2.9
+      relative_humidity_percent: 61.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-19"
+    source_hour: 4
+    values:
+      temperature_c: -3.0
+      relative_humidity_percent: 62.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: SE
+  - source_date: "2018-02-19"
+    source_hour: 5
+    values:
+      temperature_c: -3.3
+      relative_humidity_percent: 66.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: WNW
+  - source_date: "2018-02-19"
+    source_hour: 6
+    values:
+      temperature_c: -4.4
+      relative_humidity_percent: 75.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NW
+  - source_date: "2018-02-19"
+    source_hour: 7
+    values:
+      temperature_c: -3.7
+      relative_humidity_percent: 70.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-19"
+    source_hour: 8
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 64.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-19"
+    source_hour: 9
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 51.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: SSE
+  - source_date: "2018-02-19"
+    source_hour: 10
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 44.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SSE
+  - source_date: "2018-02-19"
+    source_hour: 11
+    values:
+      temperature_c: 3.8
+      relative_humidity_percent: 40.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: SSW
+  - source_date: "2018-02-19"
+    source_hour: 12
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 39.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2018-02-19"
+    source_hour: 13
+    values:
+      temperature_c: 4.4
+      relative_humidity_percent: 46.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: S
+  - source_date: "2018-02-19"
+    source_hour: 14
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 44.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.0
+      wind_direction: S
+  - source_date: "2018-02-19"
+    source_hour: 15
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 42.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.0
+      wind_direction: SSW
+  - source_date: "2018-02-19"
+    source_hour: 16
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 45.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: SSW
+  - source_date: "2018-02-19"
+    source_hour: 17
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 57.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: ESE
+  - source_date: "2018-02-19"
+    source_hour: 18
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 70.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-19"
+    source_hour: 19
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 74.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NNW
+  - source_date: "2018-02-19"
+    source_hour: 20
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 78.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-19"
+    source_hour: 21
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 79.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NNW
+  - source_date: "2018-02-19"
+    source_hour: 22
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 77.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-19"
+    source_hour: 23
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 76.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NNW
+  - source_date: "2018-02-19"
+    source_hour: 24
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 76.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-20"
+    source_hour: 1
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 77.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NNW
+  - source_date: "2018-02-20"
+    source_hour: 2
+    values:
+      temperature_c: 0.6
+      relative_humidity_percent: 77.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NNW
+  - source_date: "2018-02-20"
+    source_hour: 3
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 78.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-20"
+    source_hour: 4
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 81.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-20"
+    source_hour: 5
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 84.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-20"
+    source_hour: 6
+    values:
+      temperature_c: -2.1
+      relative_humidity_percent: 91.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-20"
+    source_hour: 7
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 93.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-20"
+    source_hour: 8
+    values:
+      temperature_c: 1.4
+      relative_humidity_percent: 82.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-20"
+    source_hour: 9
+    values:
+      temperature_c: 4.7
+      relative_humidity_percent: 68.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: SE
+  - source_date: "2018-02-20"
+    source_hour: 10
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 67.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: SE
+  - source_date: "2018-02-20"
+    source_hour: 11
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 63.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: SSE
+  - source_date: "2018-02-20"
+    source_hour: 12
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 64.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: SE
+  - source_date: "2018-02-20"
+    source_hour: 13
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 64.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: SSE
+  - source_date: "2018-02-20"
+    source_hour: 14
+    values:
+      temperature_c: 6.2
+      relative_humidity_percent: 57.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: ESE
+  - source_date: "2018-02-20"
+    source_hour: 15
+    values:
+      temperature_c: 5.4
+      relative_humidity_percent: 58.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: ESE
+  - source_date: "2018-02-20"
+    source_hour: 16
+    values:
+      temperature_c: 4.8
+      relative_humidity_percent: 64.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: E
+  - source_date: "2018-02-20"
+    source_hour: 17
+    values:
+      temperature_c: 4.0
+      relative_humidity_percent: 66.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: SE
+  - source_date: "2018-02-20"
+    source_hour: 18
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 67.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: SE
+  - source_date: "2018-02-20"
+    source_hour: 19
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 66.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: SE
+  - source_date: "2018-02-20"
+    source_hour: 20
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 83.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-20"
+    source_hour: 21
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 85.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NNW
+  - source_date: "2018-02-20"
+    source_hour: 22
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 83.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNW
+  - source_date: "2018-02-20"
+    source_hour: 23
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 83.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-20"
+    source_hour: 24
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 86.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 1
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 89.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNW
+  - source_date: "2018-02-21"
+    source_hour: 2
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 85.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 3
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 64.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 4
+    values:
+      temperature_c: 1.8
+      relative_humidity_percent: 56.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: NNW
+  - source_date: "2018-02-21"
+    source_hour: 5
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 53.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 6
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 59.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 7
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 56.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: ENE
+  - source_date: "2018-02-21"
+    source_hour: 8
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 58.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: S
+  - source_date: "2018-02-21"
+    source_hour: 9
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 42.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 10
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 38.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: S
+  - source_date: "2018-02-21"
+    source_hour: 11
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 38.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 12
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 37.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-21"
+    source_hour: 13
+    values:
+      temperature_c: 4.1
+      relative_humidity_percent: 52.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.0
+      wind_direction: SSE
+  - source_date: "2018-02-21"
+    source_hour: 14
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 55.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3
+      wind_direction: SSE
+  - source_date: "2018-02-21"
+    source_hour: 15
+    values:
+      temperature_c: 3.7
+      relative_humidity_percent: 53.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: SSE
+  - source_date: "2018-02-21"
+    source_hour: 16
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 59.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: S
+  - source_date: "2018-02-21"
+    source_hour: 17
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 59.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: S
+  - source_date: "2018-02-21"
+    source_hour: 18
+    values:
+      temperature_c: 2.9
+      relative_humidity_percent: 64.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: W
+  - source_date: "2018-02-21"
+    source_hour: 19
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 60.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 20
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 60.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: NW
+  - source_date: "2018-02-21"
+    source_hour: 21
+    values:
+      temperature_c: 0.7
+      relative_humidity_percent: 64.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: SE
+  - source_date: "2018-02-21"
+    source_hour: 22
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 68.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: WNW
+  - source_date: "2018-02-21"
+    source_hour: 23
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 72.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-21"
+    source_hour: 24
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 74.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-22"
+    source_hour: 1
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 72.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.1
+      wind_direction: ENE
+  - source_date: "2018-02-22"
+    source_hour: 2
+    values:
+      temperature_c: -0.5
+      relative_humidity_percent: 73.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NE
+  - source_date: "2018-02-22"
+    source_hour: 3
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 74.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NE
+  - source_date: "2018-02-22"
+    source_hour: 4
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 82.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: NNW
+  - source_date: "2018-02-22"
+    source_hour: 5
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 95.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-22"
+    source_hour: 6
+    values:
+      temperature_c: -2.1
+      relative_humidity_percent: 95.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 7
+    values:
+      temperature_c: -1.9
+      relative_humidity_percent: 91.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 8
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 91.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNE
+  - source_date: "2018-02-22"
+    source_hour: 9
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 90.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 10
+    values:
+      temperature_c: -1.3
+      relative_humidity_percent: 82.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NE
+  - source_date: "2018-02-22"
+    source_hour: 11
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 86.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: NE
+  - source_date: "2018-02-22"
+    source_hour: 12
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 88.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: ENE
+  - source_date: "2018-02-22"
+    source_hour: 13
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 93.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: WNW
+  - source_date: "2018-02-22"
+    source_hour: 14
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 93.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: ENE
+  - source_date: "2018-02-22"
+    source_hour: 15
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 94.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NE
+  - source_date: "2018-02-22"
+    source_hour: 16
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 95.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NE
+  - source_date: "2018-02-22"
+    source_hour: 17
+    values:
+      temperature_c: -0.7
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNE
+  - source_date: "2018-02-22"
+    source_hour: 18
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 19
+    values:
+      temperature_c: -0.8
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 20
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 21
+    values:
+      temperature_c: -0.6
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 22
+    values:
+      temperature_c: -0.2
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 23
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: N
+  - source_date: "2018-02-22"
+    source_hour: 24
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 97.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: NW
+  - source_date: "2018-02-23"
+    source_hour: 1
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: N
+  - source_date: "2018-02-23"
+    source_hour: 2
+    values:
+      temperature_c: 0.1
+      relative_humidity_percent: 97.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: N
+  - source_date: "2018-02-23"
+    source_hour: 3
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNE
+  - source_date: "2018-02-23"
+    source_hour: 4
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 97.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: N
+  - source_date: "2018-02-23"
+    source_hour: 5
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 95.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNE
+  - source_date: "2018-02-23"
+    source_hour: 6
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 92.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NE
+  - source_date: "2018-02-23"
+    source_hour: 7
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 88.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNE
+  - source_date: "2018-02-23"
+    source_hour: 8
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 84.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: N
+  - source_date: "2018-02-23"
+    source_hour: 9
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 84.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: N
+  - source_date: "2018-02-23"
+    source_hour: 10
+    values:
+      temperature_c: 3.2
+      relative_humidity_percent: 84.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: NE
+  - source_date: "2018-02-23"
+    source_hour: 11
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 83.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NE
+  - source_date: "2018-02-23"
+    source_hour: 12
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 82.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNE
+  - source_date: "2018-02-23"
+    source_hour: 13
+    values:
+      temperature_c: 4.4
+      relative_humidity_percent: 82.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NE
+  - source_date: "2018-02-23"
+    source_hour: 14
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 87.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: SSE
+  - source_date: "2018-02-23"
+    source_hour: 15
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 84.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: E
+  - source_date: "2018-02-23"
+    source_hour: 16
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 83.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: E
+  - source_date: "2018-02-23"
+    source_hour: 17
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 87.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: E
+  - source_date: "2018-02-23"
+    source_hour: 18
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 96.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-23"
+    source_hour: 19
+    values:
+      temperature_c: 0.4
+      relative_humidity_percent: 96.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-23"
+    source_hour: 20
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-23"
+    source_hour: 21
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 97.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-23"
+    source_hour: 22
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 96.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: WNW
+  - source_date: "2018-02-23"
+    source_hour: 23
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: NW
+  - source_date: "2018-02-23"
+    source_hour: 24
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 98.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: NW
+  - source_date: "2018-02-24"
+    source_hour: 1
+    values:
+      temperature_c: -1.0
+      relative_humidity_percent: 98.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 2
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 3
+    values:
+      temperature_c: -1.8
+      relative_humidity_percent: 98.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 4
+    values:
+      temperature_c: -0.9
+      relative_humidity_percent: 91.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 5
+    values:
+      temperature_c: -2.6
+      relative_humidity_percent: 95.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NW
+  - source_date: "2018-02-24"
+    source_hour: 6
+    values:
+      temperature_c: -2.3
+      relative_humidity_percent: 95.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NW
+  - source_date: "2018-02-24"
+    source_hour: 7
+    values:
+      temperature_c: -1.5
+      relative_humidity_percent: 92.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 8
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 83.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 9
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 79.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: S
+  - source_date: "2018-02-24"
+    source_hour: 10
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 61.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9
+      wind_direction: S
+  - source_date: "2018-02-24"
+    source_hour: 11
+    values:
+      temperature_c: 6.1
+      relative_humidity_percent: 60.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1
+      wind_direction: SW
+  - source_date: "2018-02-24"
+    source_hour: 12
+    values:
+      temperature_c: 8.6
+      relative_humidity_percent: 50.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1
+      wind_direction: SSW
+  - source_date: "2018-02-24"
+    source_hour: 13
+    values:
+      temperature_c: 9.1
+      relative_humidity_percent: 52.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.4
+      wind_direction: SSW
+  - source_date: "2018-02-24"
+    source_hour: 14
+    values:
+      temperature_c: 10.1
+      relative_humidity_percent: 49.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: SW
+  - source_date: "2018-02-24"
+    source_hour: 15
+    values:
+      temperature_c: 10.0
+      relative_humidity_percent: 48.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: W
+  - source_date: "2018-02-24"
+    source_hour: 16
+    values:
+      temperature_c: 10.1
+      relative_humidity_percent: 42.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: W
+  - source_date: "2018-02-24"
+    source_hour: 17
+    values:
+      temperature_c: 7.6
+      relative_humidity_percent: 55.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NW
+  - source_date: "2018-02-24"
+    source_hour: 18
+    values:
+      temperature_c: 7.0
+      relative_humidity_percent: 56.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 19
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 61.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: NW
+  - source_date: "2018-02-24"
+    source_hour: 20
+    values:
+      temperature_c: 4.4
+      relative_humidity_percent: 58.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NW
+  - source_date: "2018-02-24"
+    source_hour: 21
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 58.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 22
+    values:
+      temperature_c: 3.0
+      relative_humidity_percent: 55.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 23
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 53.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: NNW
+  - source_date: "2018-02-24"
+    source_hour: 24
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 54.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NE
+  - source_date: "2018-02-25"
+    source_hour: 1
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 52.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.3
+      wind_direction: ESE
+  - source_date: "2018-02-25"
+    source_hour: 2
+    values:
+      temperature_c: 1.4
+      relative_humidity_percent: 51.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: E
+  - source_date: "2018-02-25"
+    source_hour: 3
+    values:
+      temperature_c: -0.1
+      relative_humidity_percent: 58.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NW
+  - source_date: "2018-02-25"
+    source_hour: 4
+    values:
+      temperature_c: -1.1
+      relative_humidity_percent: 61.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: WNW
+  - source_date: "2018-02-25"
+    source_hour: 5
+    values:
+      temperature_c: -1.6
+      relative_humidity_percent: 66.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NNW
+  - source_date: "2018-02-25"
+    source_hour: 6
+    values:
+      temperature_c: -2.6
+      relative_humidity_percent: 73.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-25"
+    source_hour: 7
+    values:
+      temperature_c: -1.4
+      relative_humidity_percent: 73.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-25"
+    source_hour: 8
+    values:
+      temperature_c: 0.9
+      relative_humidity_percent: 60.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4
+      wind_direction: SE
+  - source_date: "2018-02-25"
+    source_hour: 9
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 58.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: ESE
+  - source_date: "2018-02-25"
+    source_hour: 10
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 59.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: SE
+  - source_date: "2018-02-25"
+    source_hour: 11
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 62.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: E
+  - source_date: "2018-02-25"
+    source_hour: 12
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 64.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: E
+  - source_date: "2018-02-25"
+    source_hour: 13
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 65.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7
+      wind_direction: SE
+  - source_date: "2018-02-25"
+    source_hour: 14
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 66.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8
+      wind_direction: SE
+  - source_date: "2018-02-25"
+    source_hour: 15
+    values:
+      temperature_c: 2.5
+      relative_humidity_percent: 67.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: ESE
+  - source_date: "2018-02-25"
+    source_hour: 16
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 68.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: E
+  - source_date: "2018-02-25"
+    source_hour: 17
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 75.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: SE
+  - source_date: "2018-02-25"
+    source_hour: 18
+    values:
+      temperature_c: 2.0
+      relative_humidity_percent: 82.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: ESE
+  - source_date: "2018-02-25"
+    source_hour: 19
+    values:
+      temperature_c: 1.6
+      relative_humidity_percent: 90.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: SSE
+  - source_date: "2018-02-25"
+    source_hour: 20
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 96.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-25"
+    source_hour: 21
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 95.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-25"
+    source_hour: 22
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 94.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NW
+  - source_date: "2018-02-25"
+    source_hour: 23
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 94.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-25"
+    source_hour: 24
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 94.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 1
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 94.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 2
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 95.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.2
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 3
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 92.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 4
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 83.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 5
+    values:
+      temperature_c: 1.7
+      relative_humidity_percent: 70.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1
+      wind_direction: NE
+  - source_date: "2018-02-26"
+    source_hour: 6
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 71.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3
+      wind_direction: NNE
+  - source_date: "2018-02-26"
+    source_hour: 7
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 76.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: NNE
+  - source_date: "2018-02-26"
+    source_hour: 8
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 73.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: NNE
+  - source_date: "2018-02-26"
+    source_hour: 9
+    values:
+      temperature_c: 2.2
+      relative_humidity_percent: 69.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9
+      wind_direction: NE
+  - source_date: "2018-02-26"
+    source_hour: 10
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 68.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: E
+  - source_date: "2018-02-26"
+    source_hour: 11
+    values:
+      temperature_c: 3.3
+      relative_humidity_percent: 70.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: E
+  - source_date: "2018-02-26"
+    source_hour: 12
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 70.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7
+      wind_direction: ENE
+  - source_date: "2018-02-26"
+    source_hour: 13
+    values:
+      temperature_c: 3.6
+      relative_humidity_percent: 69.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: ENE
+  - source_date: "2018-02-26"
+    source_hour: 14
+    values:
+      temperature_c: 3.5
+      relative_humidity_percent: 69.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8
+      wind_direction: ENE
+  - source_date: "2018-02-26"
+    source_hour: 15
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 71.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4
+      wind_direction: ENE
+  - source_date: "2018-02-26"
+    source_hour: 16
+    values:
+      temperature_c: 2.7
+      relative_humidity_percent: 73.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2
+      wind_direction: E
+  - source_date: "2018-02-26"
+    source_hour: 17
+    values:
+      temperature_c: 2.1
+      relative_humidity_percent: 71.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: E
+  - source_date: "2018-02-26"
+    source_hour: 18
+    values:
+      temperature_c: 1.4
+      relative_humidity_percent: 74.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NE
+  - source_date: "2018-02-26"
+    source_hour: 19
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 75.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: N
+  - source_date: "2018-02-26"
+    source_hour: 20
+    values:
+      temperature_c: -0.3
+      relative_humidity_percent: 80.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 21
+    values:
+      temperature_c: -0.4
+      relative_humidity_percent: 81.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 22
+    values:
+      temperature_c: -1.7
+      relative_humidity_percent: 89.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 23
+    values:
+      temperature_c: -2.1
+      relative_humidity_percent: 91.7
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NNW
+  - source_date: "2018-02-26"
+    source_hour: 24
+    values:
+      temperature_c: -2.0
+      relative_humidity_percent: 90.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-27"
+    source_hour: 1
+    values:
+      temperature_c: -2.2
+      relative_humidity_percent: 89.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 2
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 87.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 3
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 84.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 4
+    values:
+      temperature_c: -2.4
+      relative_humidity_percent: 85.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 5
+    values:
+      temperature_c: -2.7
+      relative_humidity_percent: 86.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 6
+    values:
+      temperature_c: -2.8
+      relative_humidity_percent: 87.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 7
+    values:
+      temperature_c: -2.5
+      relative_humidity_percent: 89.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 8
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 79.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 9
+    values:
+      temperature_c: 2.8
+      relative_humidity_percent: 62.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: SSE
+  - source_date: "2018-02-27"
+    source_hour: 10
+    values:
+      temperature_c: 3.9
+      relative_humidity_percent: 66.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6
+      wind_direction: SSE
+  - source_date: "2018-02-27"
+    source_hour: 11
+    values:
+      temperature_c: 4.5
+      relative_humidity_percent: 65.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9
+      wind_direction: SSE
+  - source_date: "2018-02-27"
+    source_hour: 12
+    values:
+      temperature_c: 5.2
+      relative_humidity_percent: 65.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3
+      wind_direction: SSE
+  - source_date: "2018-02-27"
+    source_hour: 13
+    values:
+      temperature_c: 4.8
+      relative_humidity_percent: 69.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.1
+      wind_direction: SSE
+  - source_date: "2018-02-27"
+    source_hour: 14
+    values:
+      temperature_c: 5.2
+      relative_humidity_percent: 72.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4
+      wind_direction: SE
+  - source_date: "2018-02-27"
+    source_hour: 15
+    values:
+      temperature_c: 5.0
+      relative_humidity_percent: 75.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: SSE
+  - source_date: "2018-02-27"
+    source_hour: 16
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 75.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0
+      wind_direction: SSE
+  - source_date: "2018-02-27"
+    source_hour: 17
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 77.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: SSE
+  - source_date: "2018-02-27"
+    source_hour: 18
+    values:
+      temperature_c: 4.8
+      relative_humidity_percent: 80.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: ESE
+  - source_date: "2018-02-27"
+    source_hour: 19
+    values:
+      temperature_c: 3.1
+      relative_humidity_percent: 89.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 20
+    values:
+      temperature_c: 2.3
+      relative_humidity_percent: 95.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 21
+    values:
+      temperature_c: 1.9
+      relative_humidity_percent: 96.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 22
+    values:
+      temperature_c: 1.5
+      relative_humidity_percent: 96.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 23
+    values:
+      temperature_c: 1.2
+      relative_humidity_percent: 97.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-27"
+    source_hour: 24
+    values:
+      temperature_c: 1.1
+      relative_humidity_percent: 97.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NW
+  - source_date: "2018-02-28"
+    source_hour: 1
+    values:
+      temperature_c: 1.0
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-28"
+    source_hour: 2
+    values:
+      temperature_c: 1.3
+      relative_humidity_percent: 98.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NW
+  - source_date: "2018-02-28"
+    source_hour: 3
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 98.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3
+      wind_direction: NW
+  - source_date: "2018-02-28"
+    source_hour: 4
+    values:
+      temperature_c: 0.3
+      relative_humidity_percent: 98.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-28"
+    source_hour: 5
+    values:
+      temperature_c: 0.8
+      relative_humidity_percent: 98.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NW
+  - source_date: "2018-02-28"
+    source_hour: 6
+    values:
+      temperature_c: 0.2
+      relative_humidity_percent: 97.9
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4
+      wind_direction: NW
+  - source_date: "2018-02-28"
+    source_hour: 7
+    values:
+      temperature_c: 0.0
+      relative_humidity_percent: 98.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNW
+  - source_date: "2018-02-28"
+    source_hour: 8
+    values:
+      temperature_c: 4.2
+      relative_humidity_percent: 81.2
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9
+      wind_direction: N
+  - source_date: "2018-02-28"
+    source_hour: 9
+    values:
+      temperature_c: 6.8
+      relative_humidity_percent: 64.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6
+      wind_direction: ESE
+  - source_date: "2018-02-28"
+    source_hour: 10
+    values:
+      temperature_c: 6.5
+      relative_humidity_percent: 66.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: E
+  - source_date: "2018-02-28"
+    source_hour: 11
+    values:
+      temperature_c: 7.5
+      relative_humidity_percent: 52.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: SE
+  - source_date: "2018-02-28"
+    source_hour: 12
+    values:
+      temperature_c: 7.8
+      relative_humidity_percent: 50.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: SE
+  - source_date: "2018-02-28"
+    source_hour: 13
+    values:
+      temperature_c: 7.6
+      relative_humidity_percent: 43.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0
+      wind_direction: SE
+  - source_date: "2018-02-28"
+    source_hour: 14
+    values:
+      temperature_c: 6.8
+      relative_humidity_percent: 73.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: ENE
+  - source_date: "2018-02-28"
+    source_hour: 15
+    values:
+      temperature_c: 5.9
+      relative_humidity_percent: 72.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2
+      wind_direction: ENE
+  - source_date: "2018-02-28"
+    source_hour: 16
+    values:
+      temperature_c: 5.5
+      relative_humidity_percent: 76.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4
+      wind_direction: ENE
+  - source_date: "2018-02-28"
+    source_hour: 17
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 78.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1
+      wind_direction: NNE
+  - source_date: "2018-02-28"
+    source_hour: 18
+    values:
+      temperature_c: 4.5
+      relative_humidity_percent: 80.4
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7
+      wind_direction: N
+  - source_date: "2018-02-28"
+    source_hour: 19
+    values:
+      temperature_c: 4.3
+      relative_humidity_percent: 81.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NNE
+  - source_date: "2018-02-28"
+    source_hour: 20
+    values:
+      temperature_c: 4.6
+      relative_humidity_percent: 81.6
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8
+      wind_direction: NNE
+  - source_date: "2018-02-28"
+    source_hour: 21
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 81.1
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NE
+  - source_date: "2018-02-28"
+    source_hour: 22
+    values:
+      temperature_c: 4.9
+      relative_humidity_percent: 82.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2
+      wind_direction: NNE
+  - source_date: "2018-02-28"
+    source_hour: 23
+    values:
+      temperature_c: 5.3
+      relative_humidity_percent: 82.8
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0
+      wind_direction: NE
+  - source_date: "2018-02-28"
+    source_hour: 24
+    values:
+      temperature_c: 5.7
+      relative_humidity_percent: 84.3
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5
+      wind_direction: NE
+daily_summaries:
+  - date: "2018-02-01"
+    temperature:
+      mean_c: 0.6874999999999999
+      maximum:
+        value_c: 3.3
+        time: 0.5590277777777778
+      minimum:
+        value_c: -2.1
+        time: 0.25972222222222224
+    humidity:
+      mean_percent: 75.95416666666668
+      minimum:
+        value_percent: 62.6
+        time: 0.027777777777777776
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.5333333333333334
+      maximum_10_minute:
+        direction: ENE
+        speed_m_s: 3.5
+        time: 0.5854166666666667
+      maximum_instantaneous:
+        direction: ENE
+        speed_m_s: 8.5
+        time: 0.6458333333333334
+    wind_direction:
+      counts:
+        N: 7
+        NNE: 4
+        NE: 3
+        ENE: 5
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 5
+        CALM: 0
+      total_count: 24
+      most_frequent: N
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-02"
+    temperature:
+      mean_c: 0.19583333333333333
+      maximum:
+        value_c: 2.2
+        time: 0.5895833333333333
+      minimum:
+        value_c: -1.0
+        time: 0.24375
+    humidity:
+      mean_percent: 91.73333333333335
+      minimum:
+        value_percent: 80.1
+        time: 0.6444444444444445
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: 0.31180555555555556
+      maximum_ten_minutes:
+        value_mm: 0.5
+        time: 0.27708333333333335
+    wind:
+      mean_speed_m_s: 1.3583333333333332
+      maximum_10_minute:
+        direction: NNE
+        speed_m_s: 2.7
+        time: 0.4145833333333333
+      maximum_instantaneous:
+        direction: NNE
+        speed_m_s: 8.4
+        time: 0.43124999999999997
+    wind_direction:
+      counts:
+        N: 8
+        NNE: 10
+        NE: 1
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 1
+        NNW: 4
+        CALM: 0
+      total_count: 24
+      most_frequent: NNE
+  - date: "2018-02-03"
+    temperature:
+      mean_c: 1.6375000000000002
+      maximum:
+        value_c: 4.7
+        time: 0.6229166666666667
+      minimum:
+        value_c: -1.7
+        time: 0.24930555555555556
+    humidity:
+      mean_percent: 78.8625
+      minimum:
+        value_percent: 49.3
+        time: 0.38680555555555557
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 0.9333333333333332
+      maximum_10_minute:
+        direction: SE
+        speed_m_s: 2.1
+        time: 0.44097222222222227
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 4.2
+        time: 0.11180555555555556
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 0
+        ESE: 2
+        SE: 4
+        SSE: 1
+        S: 2
+        SSW: 0
+        SW: 1
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 8
+        NNW: 5
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-04"
+    temperature:
+      mean_c: 2.133333333333333
+      maximum:
+        value_c: 7.1
+        time: 0.6368055555555555
+      minimum:
+        value_c: -2.1
+        time: 0.9166666666666666
+    humidity:
+      mean_percent: 68.39999999999999
+      minimum:
+        value_percent: 38.3
+        time: 0.5104166666666666
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.7
+      maximum_10_minute:
+        direction: SSE
+        speed_m_s: 4.9
+        time: 0.5611111111111111
+      maximum_instantaneous:
+        direction: SSW
+        speed_m_s: 9.2
+        time: 0.4909722222222222
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 6
+        S: 2
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 1
+        WNW: 0
+        NW: 9
+        NNW: 4
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-05"
+    temperature:
+      mean_c: 1.1666666666666667
+      maximum:
+        value_c: 4.5
+        time: 0.5354166666666667
+      minimum:
+        value_c: -1.8
+        time: 0.27847222222222223
+    humidity:
+      mean_percent: 63.32916666666667
+      minimum:
+        value_percent: 40.4
+        time: 0.4847222222222222
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.6416666666666664
+      maximum_10_minute:
+        direction: NNW
+        speed_m_s: 5.5
+        time: 0.05486111111111111
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 11.6
+        time: 0.04305555555555556
+    wind_direction:
+      counts:
+        N: 4
+        NNE: 0
+        NE: 2
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 4
+        S: 1
+        SSW: 2
+        SW: 3
+        WSW: 1
+        W: 0
+        WNW: 0
+        NW: 3
+        NNW: 3
+        CALM: 0
+      total_count: 24
+      most_frequent: N
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-06"
+    temperature:
+      mean_c: -0.22916666666666652
+      maximum:
+        value_c: 4.8
+        time: 0.5770833333333333
+      minimum:
+        value_c: -4.1
+        time: 0.26875
+    humidity:
+      mean_percent: 64.39166666666667
+      minimum:
+        value_percent: 28.1
+        time: 0.6673611111111111
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.3833333333333335
+      maximum_10_minute:
+        direction: SW
+        speed_m_s: 3.6
+        time: 0.638888888888889
+      maximum_instantaneous:
+        direction: SSW
+        speed_m_s: 7.3
+        time: 0.5659722222222222
+    wind_direction:
+      counts:
+        N: 2
+        NNE: 1
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 3
+        WSW: 1
+        W: 0
+        WNW: 2
+        NW: 10
+        NNW: 5
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-07"
+    temperature:
+      mean_c: 0.7583333333333336
+      maximum:
+        value_c: 6.2
+        time: 0.5638888888888889
+      minimum:
+        value_c: -3.1
+        time: 0.9826388888888888
+    humidity:
+      mean_percent: 43.4125
+      minimum:
+        value_percent: 26.7
+        time: 0.5395833333333333
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.8
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 5.4
+        time: 0.23263888888888887
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 10.3
+        time: 0.22291666666666665
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 1
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 1
+        W: 4
+        WNW: 5
+        NW: 7
+        NNW: 4
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-08"
+    temperature:
+      mean_c: 0.4125000000000001
+      maximum:
+        value_c: 5.8
+        time: 0.5631944444444444
+      minimum:
+        value_c: -4.9
+        time: 0.2722222222222222
+    humidity:
+      mean_percent: 54.837499999999984
+      minimum:
+        value_percent: 30.0
+        time: 0.5006944444444444
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.5333333333333332
+      maximum_10_minute:
+        direction: SSE
+        speed_m_s: 4.4
+        time: 0.6
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 8.3
+        time: 0.9625
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 1
+        ENE: 0
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 2
+        SSW: 2
+        SW: 1
+        WSW: 0
+        W: 1
+        WNW: 1
+        NW: 9
+        NNW: 4
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-09"
+    temperature:
+      mean_c: 1.0999999999999999
+      maximum:
+        value_c: 6.9
+        time: 0.6256944444444444
+      minimum:
+        value_c: -3.9
+        time: 0.27638888888888885
+    humidity:
+      mean_percent: 56.42083333333332
+      minimum:
+        value_percent: 31.5
+        time: 0.4930555555555556
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.5791666666666666
+      maximum_10_minute:
+        direction: SSW
+        speed_m_s: 3.9
+        time: 0.5694444444444444
+      maximum_instantaneous:
+        direction: SSW
+        speed_m_s: 7.6
+        time: 0.5423611111111112
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 2
+        SSW: 5
+        SW: 2
+        WSW: 0
+        W: 0
+        WNW: 2
+        NW: 5
+        NNW: 8
+        CALM: 0
+      total_count: 24
+      most_frequent: NNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-10"
+    temperature:
+      mean_c: 4.895833333333334
+      maximum:
+        value_c: 9.9
+        time: 0.6263888888888889
+      minimum:
+        value_c: -1.8
+        time: 0.1423611111111111
+    humidity:
+      mean_percent: 65.81666666666666
+      minimum:
+        value_percent: 42.2
+        time: 0.4916666666666667
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.7166666666666666
+      maximum_10_minute:
+        direction: SSW
+        speed_m_s: 4.0
+        time: 0.6333333333333333
+      maximum_instantaneous:
+        direction: SW
+        speed_m_s: 8.2
+        time: 0.5951388888888889
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 2
+        SW: 3
+        WSW: 4
+        W: 3
+        WNW: 5
+        NW: 6
+        NNW: 1
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-11"
+    temperature:
+      mean_c: 4.891666666666667
+      maximum:
+        value_c: 9.8
+        time: 0.44166666666666665
+      minimum:
+        value_c: 0.8
+        time: 0.9791666666666666
+    humidity:
+      mean_percent: 77.87499999999999
+      minimum:
+        value_percent: 38.5
+        time: 0.9888888888888889
+    precipitation:
+      total_mm: 4.5
+      maximum_one_hour:
+        value_mm: 2.5
+        time: 0.6472222222222223
+      maximum_ten_minutes:
+        value_mm: 1.0
+        time: 0.6215277777777778
+    wind:
+      mean_speed_m_s: 2.0708333333333333
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 5.5
+        time: 0.15625
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 13.9
+        time: 0.8256944444444444
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 1
+        ENE: 1
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 4
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 1
+        W: 0
+        WNW: 2
+        NW: 12
+        NNW: 0
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+  - date: "2018-02-12"
+    temperature:
+      mean_c: 1.304166666666667
+      maximum:
+        value_c: 5.7
+        time: 0.5555555555555556
+      minimum:
+        value_c: -3.1
+        time: 0.23194444444444443
+    humidity:
+      mean_percent: 37.8125
+      minimum:
+        value_percent: 24.7
+        time: 0.579861111111111
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 2.3208333333333333
+      maximum_10_minute:
+        direction: SW
+        speed_m_s: 5.6
+        time: 0.47430555555555554
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 14.1
+        time: 0.4979166666666666
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 1
+        SW: 3
+        WSW: 4
+        W: 4
+        WNW: 9
+        NW: 3
+        NNW: 0
+        CALM: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-13"
+    temperature:
+      mean_c: 0.7291666666666669
+      maximum:
+        value_c: 5.6
+        time: 0.56875
+      minimum:
+        value_c: -3.2
+        time: 0.9645833333333332
+    humidity:
+      mean_percent: 50.574999999999996
+      minimum:
+        value_percent: 28.8
+        time: 0.5208333333333334
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 2.0083333333333333
+      maximum_10_minute:
+        direction: SW
+        speed_m_s: 5.0
+        time: 0.4756944444444444
+      maximum_instantaneous:
+        direction: SSW
+        speed_m_s: 9.9
+        time: 0.5097222222222222
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 0
+        W: 2
+        WNW: 8
+        NW: 11
+        NNW: 0
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-14"
+    temperature:
+      mean_c: 3.304166666666666
+      maximum:
+        value_c: 8.3
+        time: 0.5888888888888889
+      minimum:
+        value_c: -3.3
+        time: 0.005555555555555556
+    humidity:
+      mean_percent: 52.55833333333333
+      minimum:
+        value_percent: 32.8
+        time: 0.47361111111111115
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 2.2875000000000005
+      maximum_10_minute:
+        direction: SSW
+        speed_m_s: 4.4
+        time: 0.6152777777777778
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 8.8
+        time: 0.4618055555555556
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 3
+        SW: 1
+        WSW: 1
+        W: 4
+        WNW: 9
+        NW: 5
+        NNW: 0
+        CALM: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-15"
+    temperature:
+      mean_c: 4.066666666666666
+      maximum:
+        value_c: 7.4
+        time: 0.49583333333333335
+      minimum:
+        value_c: 0.4
+        time: 0.26458333333333334
+    humidity:
+      mean_percent: 59.65833333333333
+      minimum:
+        value_percent: 46.6
+        time: 0.9763888888888889
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 2.0625
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 5.1
+        time: 0.8548611111111111
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 11.9
+        time: 0.8298611111111112
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 7
+        SSE: 1
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 2
+        WNW: 1
+        NW: 12
+        NNW: 0
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-16"
+    temperature:
+      mean_c: 1.9791666666666663
+      maximum:
+        value_c: 4.0
+        time: 0.5076388888888889
+      minimum:
+        value_c: -3.2
+        time: 0.2777777777777778
+    humidity:
+      mean_percent: 63.29166666666668
+      minimum:
+        value_percent: 46.9
+        time: 0.3597222222222222
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.3875000000000002
+      maximum_10_minute:
+        direction: SSE
+        speed_m_s: 3.3
+        time: 0.5347222222222222
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 7.7
+        time: 0.0375
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 1
+        ENE: 2
+        E: 0
+        ESE: 1
+        SE: 3
+        SSE: 8
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 2
+        WNW: 0
+        NW: 3
+        NNW: 2
+        CALM: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-17"
+    temperature:
+      mean_c: 2.2833333333333337
+      maximum:
+        value_c: 9.6
+        time: 0.5375
+      minimum:
+        value_c: -3.3
+        time: 1.0
+    humidity:
+      mean_percent: 67.925
+      minimum:
+        value_percent: 36.3
+        time: 0.6701388888888888
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 2.004166666666667
+      maximum_10_minute:
+        direction: NNW
+        speed_m_s: 6.2
+        time: 0.7194444444444444
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 12.9
+        time: 0.5555555555555556
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 1
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 2
+        W: 1
+        WNW: 4
+        NW: 7
+        NNW: 6
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-18"
+    temperature:
+      mean_c: -0.6791666666666668
+      maximum:
+        value_c: 4.1
+        time: 0.6222222222222222
+      minimum:
+        value_c: -5.2
+        time: 0.27152777777777776
+    humidity:
+      mean_percent: 47.99583333333333
+      minimum:
+        value_percent: 31.1
+        time: 0.6229166666666667
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.8666666666666665
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 4.3
+        time: 0.5020833333333333
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 13.7
+        time: 0.6354166666666666
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 1
+        SW: 2
+        WSW: 1
+        W: 4
+        WNW: 3
+        NW: 8
+        NNW: 2
+        CALM: 1
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-19"
+    temperature:
+      mean_c: 0.4416666666666668
+      maximum:
+        value_c: 5.3
+        time: 0.6486111111111111
+      minimum:
+        value_c: -4.8
+        time: 0.2708333333333333
+    humidity:
+      mean_percent: 61.25416666666666
+      minimum:
+        value_percent: 38.2
+        time: 0.5361111111111111
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.4083333333333332
+      maximum_10_minute:
+        direction: SSE
+        speed_m_s: 4.8
+        time: 0.5993055555555555
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 8.0
+        time: 0.5506944444444445
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 1
+        SE: 1
+        SSE: 2
+        S: 2
+        SSW: 3
+        SW: 0
+        WSW: 0
+        W: 1
+        WNW: 1
+        NW: 5
+        NNW: 8
+        CALM: 0
+      total_count: 24
+      most_frequent: NNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-20"
+    temperature:
+      mean_c: 2.55
+      maximum:
+        value_c: 6.3
+        time: 0.5659722222222222
+      minimum:
+        value_c: -2.2
+        time: 0.2736111111111111
+    humidity:
+      mean_percent: 74.84166666666667
+      minimum:
+        value_percent: 54.2
+        time: 0.5895833333333333
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.2249999999999999
+      maximum_10_minute:
+        direction: SSE
+        speed_m_s: 2.9
+        time: 0.5402777777777777
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 5.8
+        time: 0.6402777777777778
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 1
+        ESE: 2
+        SE: 6
+        SSE: 2
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 6
+        NNW: 7
+        CALM: 0
+      total_count: 24
+      most_frequent: NNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-21"
+    temperature:
+      mean_c: 2.1500000000000004
+      maximum:
+        value_c: 5.6
+        time: 0.5201388888888888
+      minimum:
+        value_c: -0.9
+        time: 0.925
+    humidity:
+      mean_percent: 59.42916666666665
+      minimum:
+        value_percent: 37.1
+        time: 0.42291666666666666
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.508333333333333
+      maximum_10_minute:
+        direction: SSE
+        speed_m_s: 4.4
+        time: 0.5625
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 7.7
+        time: 0.4284722222222222
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 1
+        SSE: 3
+        S: 4
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 1
+        WNW: 1
+        NW: 8
+        NNW: 5
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-22"
+    temperature:
+      mean_c: -0.7333333333333334
+      maximum:
+        value_c: 0.3
+        time: 0.5881944444444445
+      minimum:
+        value_c: -2.1
+        time: 0.27847222222222223
+    humidity:
+      mean_percent: 90.90416666666668
+      minimum:
+        value_percent: 71.8
+        time: 0.015972222222222224
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 0.9166666666666669
+      maximum_10_minute:
+        direction: NE
+        speed_m_s: 2.1
+        time: 0.642361111111111
+      maximum_instantaneous:
+        direction: NNE
+        speed_m_s: 5.5
+        time: 0.46249999999999997
+    wind_direction:
+      counts:
+        N: 9
+        NNE: 2
+        NE: 6
+        ENE: 3
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 1
+        NW: 1
+        NNW: 2
+        CALM: 0
+      total_count: 24
+      most_frequent: N
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-23"
+    temperature:
+      mean_c: 1.3250000000000002
+      maximum:
+        value_c: 4.9
+        time: 0.6291666666666667
+      minimum:
+        value_c: -1.7
+        time: 0.9347222222222222
+    humidity:
+      mean_percent: 91.40000000000003
+      minimum:
+        value_percent: 80.4
+        time: 0.65
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.0833333333333333
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 2.3
+        time: 0.94375
+      maximum_instantaneous:
+        direction: E
+        speed_m_s: 6.1
+        time: 0.4583333333333333
+    wind_direction:
+      counts:
+        N: 5
+        NNE: 4
+        NE: 4
+        ENE: 0
+        E: 3
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 1
+        NW: 5
+        NNW: 1
+        CALM: 0
+      total_count: 24
+      most_frequent: N
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-24"
+    temperature:
+      mean_c: 3.8166666666666664
+      maximum:
+        value_c: 10.4
+        time: 0.5847222222222223
+      minimum:
+        value_c: -2.9
+        time: 0.26458333333333334
+    humidity:
+      mean_percent: 68.77083333333334
+      minimum:
+        value_percent: 42.2
+        time: 0.6666666666666666
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.8500000000000003
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 4.9
+        time: 0.5548611111111111
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 9.3
+        time: 0.811111111111111
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 2
+        SSW: 2
+        SW: 2
+        WSW: 0
+        W: 2
+        WNW: 0
+        NW: 5
+        NNW: 10
+        CALM: 0
+      total_count: 24
+      most_frequent: NNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-25"
+    temperature:
+      mean_c: 1.0958333333333337
+      maximum:
+        value_c: 2.9
+        time: 0.40138888888888885
+      minimum:
+        value_c: -2.7
+        time: 0.2513888888888889
+    humidity:
+      mean_percent: 72.34583333333333
+      minimum:
+        value_percent: 50.4
+        time: 0.10069444444444443
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 0.9541666666666667
+      maximum_10_minute:
+        direction: SE
+        speed_m_s: 2.8
+        time: 0.4076388888888889
+      maximum_instantaneous:
+        direction: ENE
+        speed_m_s: 5.1
+        time: 0.02152777777777778
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 4
+        ESE: 4
+        SE: 5
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 1
+        NW: 4
+        NNW: 5
+        CALM: 0
+      total_count: 24
+      most_frequent: SE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-26"
+    temperature:
+      mean_c: 1.3958333333333333
+      maximum:
+        value_c: 4.0
+        time: 0.5395833333333333
+      minimum:
+        value_c: -2.3
+        time: 0.9659722222222222
+    humidity:
+      mean_percent: 78.10000000000001
+      minimum:
+        value_percent: 62.0
+        time: 0.5673611111111111
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.7708333333333333
+      maximum_10_minute:
+        direction: E
+        speed_m_s: 4.9
+        time: 0.5152777777777778
+      maximum_instantaneous:
+        direction: E
+        speed_m_s: 13.1
+        time: 0.5666666666666667
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 3
+        NE: 3
+        ENE: 4
+        E: 4
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 1
+        NNW: 8
+        CALM: 0
+      total_count: 24
+      most_frequent: NNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-27"
+    temperature:
+      mean_c: 1.6833333333333333
+      maximum:
+        value_c: 5.7
+        time: 0.65
+      minimum:
+        value_c: -3.1
+        time: 0.2673611111111111
+    humidity:
+      mean_percent: 82.24166666666665
+      minimum:
+        value_percent: 61.7
+        time: 0.4923611111111111
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.620833333333333
+      maximum_10_minute:
+        direction: SSE
+        speed_m_s: 4.4
+        time: 0.5499999999999999
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 7.4
+        time: 0.5368055555555555
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 1
+        SE: 1
+        SSE: 8
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 1
+        NNW: 13
+        CALM: 0
+      total_count: 24
+      most_frequent: NNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2018-02-28"
+    temperature:
+      mean_c: 4.254166666666666
+      maximum:
+        value_c: 8.2
+        time: 0.53125
+      minimum:
+        value_c: -0.4
+        time: 0.2638888888888889
+    humidity:
+      mean_percent: 79.91249999999998
+      minimum:
+        value_percent: 43.4
+        time: 0.5416666666666666
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: 0.0
+        time: null
+    wind:
+      mean_speed_m_s: 1.2958333333333332
+      maximum_10_minute:
+        direction: ENE
+        speed_m_s: 3.7
+        time: 0.5972222222222222
+      maximum_instantaneous:
+        direction: ENE
+        speed_m_s: 7.6
+        time: 0.5958333333333333
+    wind_direction:
+      counts:
+        N: 2
+        NNE: 4
+        NE: 3
+        ENE: 3
+        E: 1
+        ESE: 1
+        SE: 3
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 6
+        NNW: 1
+        CALM: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+monthly_summary:
+  temperature:
+    mean_c: 1.736309523809524
+    mean_daily_maximum_c: 5.839285714285713
+    mean_daily_minimum_c: -2.4892857142857143
+    hourly_mean_c:
+      1: 0.010714285714285747
+      2: -0.17142857142857135
+      3: -0.3071428571428571
+      4: -0.46785714285714297
+      5: -0.8107142857142857
+      6: -1.2107142857142856
+      7: -1.0142857142857145
+      8: 0.8321428571428572
+      9: 2.775
+      10: 3.6035714285714286
+      11: 4.314285714285713
+      12: 4.939285714285715
+      13: 4.996428571428572
+      14: 4.717857142857143
+      15: 4.775
+      16: 4.432142857142856
+      17: 3.6071428571428568
+      18: 2.4250000000000003
+      19: 1.5285714285714285
+      20: 0.8607142857142858
+      21: 0.8250000000000001
+      22: 0.45357142857142857
+      23: 0.2892857142857142
+      24: 0.2678571428571429
+    class_day_counts:
+      mean_below_0c_days: 3
+      mean_at_least_25c_days: 0
+      minimum_below_0c_days: 26
+      minimum_at_least_25c_days: 0
+      maximum_below_0c_days: 0
+      maximum_at_least_25c_days: 0
+      maximum_at_least_30c_days: 0
+    extremes:
+      maximum:
+        value_c: 10.4
+        day: 24
+        time: 0.5847222222222223
+      minimum:
+        value_c: -5.2
+        day: 18
+        time: 0.27152777777777776
+  humidity:
+    mean_percent: 67.144642857143
+    mean_daily_minimum_percent: 44.86785714285715
+    hourly_mean_percent:
+      1: 73.73928571428573
+      2: 73.625
+      3: 72.35357142857143
+      4: 72.73214285714286
+      5: 73.83928571428571
+      6: 75.79999999999998
+      7: 75.60357142857141
+      8: 68.60000000000001
+      9: 59.017857142857146
+      10: 56.700000000000024
+      11: 55.28214285714285
+      12: 53.58214285714286
+      13: 55.41785714285715
+      14: 58.70357142857143
+      15: 57.842857142857135
+      16: 59.02142857142859
+      17: 61.70357142857142
+      18: 66.66071428571429
+      19: 69.51071428571429
+      20: 73.14642857142857
+      21: 73.07500000000002
+      22: 74.41785714285713
+      23: 75.37857142857142
+      24: 75.71785714285714
+    class_day_counts:
+      minimum_below_40_percent_days: 13
+    extremes:
+      minimum:
+        value_percent: 24.7
+        day: 12
+        time: 0.579861111111111
+  precipitation:
+    total_mm: 5.0
+    hourly_total_mm:
+      1: 0.5
+      2: 0.0
+      3: 0.0
+      4: 1.0
+      5: 0.0
+      6: 0.0
+      7: 0.5
+      8: 0.0
+      9: 0.0
+      10: 0.0
+      11: 0.0
+      12: 0.0
+      13: 0.0
+      14: 0.0
+      15: 2.0
+      16: 0.5
+      17: 0.0
+      18: 0.0
+      19: 0.5
+      20: 0.0
+      21: 0.0
+      22: 0.0
+      23: 0.0
+      24: 0.0
+    class_day_counts:
+      at_least_0_5mm_days: 2
+      at_least_1mm_days: 1
+      at_least_10mm_days: 0
+      at_least_30mm_days: 0
+    extremes:
+      maximum_one_hour:
+        value_mm: 2.5
+        day: 11
+        time: 0.6472222222222223
+      maximum_ten_minutes:
+        value_mm: 1.0
+        day: 11
+        time: 0.6215277777777778
+      maximum_daily_total:
+        value_mm: 4.5
+        day: 11
+  wind:
+    mean_speed_m_s: 1.6007440476190475
+    mean_daily_maximum_10_minute_speed_m_s: 4.164285714285715
+    mean_daily_maximum_instantaneous_speed_m_s: 9.003571428571428
+    hourly_mean_speed_m_s:
+      1: 1.4428571428571428
+      2: 1.4392857142857147
+      3: 1.392857142857143
+      4: 1.2249999999999999
+      5: 1.2892857142857144
+      6: 1.3357142857142856
+      7: 1.1178571428571429
+      8: 0.9999999999999999
+      9: 1.5107142857142857
+      10: 1.8571428571428577
+      11: 2.107142857142857
+      12: 2.1678571428571427
+      13: 2.4250000000000003
+      14: 2.6142857142857148
+      15: 2.2357142857142853
+      16: 1.8892857142857145
+      17: 1.2571428571428573
+      18: 1.4357142857142857
+      19: 1.667857142857143
+      20: 1.442857142857143
+      21: 1.4214285714285715
+      22: 1.3607142857142858
+      23: 1.4642857142857142
+      24: 1.3178571428571428
+    class_day_counts:
+      maximum_10_minute_at_least_10_m_s_days: 0
+      maximum_10_minute_at_least_15_m_s_days: 0
+      maximum_10_minute_at_least_30_m_s_days: 0
+    extremes:
+      maximum_10_minute:
+        speed_m_s: 6.2
+        direction: NNW
+        day: 17
+        time: 0.7194444444444444
+      maximum_instantaneous:
+        speed_m_s: 14.1
+        direction: WNW
+        day: 12
+        time: 0.4979166666666666
+  wind_direction:
+    counts:
+      N: 41
+      NNE: 32
+      NE: 27
+      ENE: 23
+      E: 15
+      ESE: 12
+      SE: 32
+      SSE: 43
+      S: 21
+      SSW: 21
+      SW: 25
+      WSW: 17
+      W: 32
+      WNW: 56
+      NW: 161
+      NNW: 113
+      CALM: 1
+    occurrence_rate_percent:
+      N: 6.101190476190476
+      NNE: 4.761904761904762
+      NE: 4.017857142857143
+      ENE: 3.422619047619048
+      E: 2.232142857142857
+      ESE: 1.7857142857142856
+      SE: 4.761904761904762
+      SSE: 6.398809523809524
+      S: 3.125
+      SSW: 3.125
+      SW: 3.7202380952380953
+      WSW: 2.5297619047619047
+      W: 4.761904761904762
+      WNW: 8.333333333333332
+      NW: 23.958333333333336
+      NNW: 16.815476190476193
+      CALM: 0.1488095238095238
+    most_frequent: NW
+    total_count: 672
+notes:
+  - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
+  - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
+  - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
+  - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。

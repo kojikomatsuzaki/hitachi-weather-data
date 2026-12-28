@@ -1639,3 +1639,267 @@ scans:
   - 12
   finding_ids: []
   scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2025-4b27213b78d6
+  station_id: suwa
+  year: 2025
+  source_revision:
+    manifest: metadata/sources/suwa-2025.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20260123_00000048.xls
+    sha256: 4b27213b78d6fae978394c3c87c0c10903322577123a5f7d7181896625937d01
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2024-127a7b68a029
+  station_id: suwa
+  year: 2024
+  source_revision:
+    manifest: metadata/sources/suwa-2024.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20250117_00000023.xls
+    sha256: 127a7b68a0293f6c2a6c596311f1089cfdbb0bc0b646feb79b35e70e3330f1be
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2023-7d61324e1410
+  station_id: suwa
+  year: 2023
+  source_revision:
+    manifest: metadata/sources/suwa-2023.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20240216_00000008.xls
+    sha256: 7d61324e141036c19552c1a61d8e6726f96b19761cf9cc1fe5501215b1149d98
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2021-d78d9cd9053e
+  station_id: suwa
+  year: 2021
+  source_revision:
+    manifest: metadata/sources/suwa-2021.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000410.xls
+    sha256: d78d9cd9053e90b8e051129e2f9efd055c6913c61be356cdfe5e89b56520e502
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2020-c2fa377e6a5e
+  station_id: suwa
+  year: 2020
+  source_revision:
+    manifest: metadata/sources/suwa-2020.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000409.xls
+    sha256: c2fa377e6a5eebcaccbcc69c4c398b7cea0cea380914ab2bebc7d01883d260bf
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2019-0f0ed0b17ecf
+  station_id: suwa
+  year: 2019
+  source_revision:
+    manifest: metadata/sources/suwa-2019.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000408.xls
+    sha256: 0f0ed0b17ecf77ba788195435f3a96bd0ddae1169ea9c56c1c0f8cf4485f4d6e
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2018-0a1c74f1424f
+  station_id: suwa
+  year: 2018
+  source_revision:
+    manifest: metadata/sources/suwa-2018.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000407.xls
+    sha256: 0a1c74f1424fa177bc3eb960a8965129aede2ac5995e880b88283e024a7409ce
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2017-632fce16b2a1
+  station_id: suwa
+  year: 2017
+  source_revision:
+    manifest: metadata/sources/suwa-2017.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000406.xls
+    sha256: 632fce16b2a13e3f32224e5fadcc16e656913ec096328f1a71ffc3613b443017
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2016-53162a7998bb
+  station_id: suwa
+  year: 2016
+  source_revision:
+    manifest: metadata/sources/suwa-2016.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000405.xls
+    sha256: 53162a7998bb559dbcfb112e2ad1b3455d1615a424a91d06f0a62ad11aacdcc7
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2015-51d44ebff534
+  station_id: suwa
+  year: 2015
+  source_revision:
+    manifest: metadata/sources/suwa-2015.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000404.xls
+    sha256: 51d44ebff534dc5ee3173d7d9336f88eb8ea0556e877a770793fc3dbddf3fce5
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2014-e01c8dac46c6
+  station_id: suwa
+  year: 2014
+  source_revision:
+    manifest: metadata/sources/suwa-2014.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000403.xls
+    sha256: e01c8dac46c671ffd2ce23460b27833c22ccd69a97a215ada8290f748a89fe69
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T11:40:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
