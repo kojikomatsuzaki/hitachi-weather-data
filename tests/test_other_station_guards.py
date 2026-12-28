@@ -1522,5 +1522,438 @@ class MultiLocationAnnualAndPerElementStartTest(unittest.TestCase):
         self.assertNotIn("location_period_id", annual_fields)
         self.assertEqual(gwd.extract_location_index_fields({"dataset": {"year": 2025}}, {}), {})
 
+    def test_verify_annual_wind_direction_frequency_skips_simple_mean_on_missing_dash(self) -> None:
+        """欠測月（'-'）を含む風向頻度年次シートで数値変換前に単純平均照合をスキップする。"""
+        from unittest import mock
+        import verify_other_station_year as vosy
+
+        class FakeSheet:
+            def __init__(self, name: str, grid: list[list[object]]) -> None:
+                self.name = name
+                self._grid = grid
+                self.nrows = len(grid)
+                self.ncols = len(grid[0])
+
+            def cell_value(self, row: int, col: int) -> object:
+                return self._grid[row][col]
+
+        class FakeBook:
+            def __init__(self, sheets: list[FakeSheet]) -> None:
+                self._sheets = sheets
+                self.nsheets = len(sheets)
+
+            def sheets(self) -> list[FakeSheet]:
+                return self._sheets
+
+            def sheet_by_index(self, idx: int) -> FakeSheet:
+                return self._sheets[idx]
+
+        # 9月（col=9）が全風向 '-'（欠測）の風向頻度シート
+        grid = [
+            ["試験　風向別出現頻度（％）", "", "", "", "", "", "", "", "", 2014.0, "年", "", "", ""],
+            ["月", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "全年"],
+            ["風向", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["N", 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, "-", 40.0, 40.0, 40.0, 40.0],
+            ["S", 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, "-", 60.0, 60.0, 60.0, 60.0],
+        ]
+        dummy_months = [FakeSheet(f"{m}月", [[""]]) for m in range(1, 13)]
+        fake_book = FakeBook(dummy_months + [FakeSheet("風向頻度", grid)])
+        annual_doc = {
+            "dataset": {"station_id": "test-station", "year": 2014},
+            "annual_sheets": [
+                {
+                    "source_element": "wind_direction",
+                    "sheet_name": "風向頻度",
+                    "frequency_rows": [
+                        {
+                            "direction": "N",
+                            "monthly_percent": {m: (None if m == 9 else 40.0) for m in range(1, 13)},
+                            "monthly_flags": {9: "source_dash"},
+                            "annual_percent": 40.0,
+                        },
+                        {
+                            "direction": "S",
+                            "monthly_percent": {m: (None if m == 9 else 60.0) for m in range(1, 13)},
+                            "monthly_flags": {9: "source_dash"},
+                            "annual_percent": 60.0,
+                        },
+                    ],
+                }
+            ],
+        }
+        station_meta = {"station": {"id": "test-station"}}
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            annual_path = tmp / "data" / "test-station" / "2014" / "annual-workbook-summaries.yaml"
+            annual_path.parent.mkdir(parents=True, exist_ok=True)
+            annual_path.write_text(yaml.safe_dump(annual_doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+            station_path = tmp / "metadata" / "stations" / "test-station.yaml"
+            station_path.parent.mkdir(parents=True, exist_ok=True)
+            station_path.write_text(yaml.safe_dump(station_meta, allow_unicode=True, sort_keys=False), encoding="utf-8")
+            dummy_xls = tmp / "wind_direction.xls"
+            dummy_xls.write_bytes(b"")
+
+            checker = vosy.Checker()
+            with mock.patch.object(vosy, "REPOSITORY_ROOT", tmp),                  mock.patch.object(vosy.xlrd, "open_workbook", return_value=fake_book):
+                vosy.verify_annual_workbook_summaries(
+                    checker, "test-station", 2014, {"wind_direction": dummy_xls}
+                )
+            self.assertEqual(checker.mismatches, [])
+            self.assertGreater(checker.checked, 0)
+
+
+class ApprovedSourceHeaderInconsistencyTest(unittest.TestCase):
+    """オーナー承認済みの原資料題字誤記に対する汎用取込・検証・拒否ガードを検証する。"""
+
+    def _make_manifest(self, element: str, sha: str, findings: list[dict]) -> dict:
+        return {
+            "schema_version": "0.2.0",
+            "source_collection": {"id": "test-2024", "station_id": "test-st", "year": 2024},
+            "files": [{"element": element, "url": "https://tenki.city.hitachi.lg.jp/x.xls", "sha256": sha}],
+            "source_structure_findings": findings,
+        }
+
+    def _make_annual_title_finding(self, sha: str, **overrides) -> dict:
+        base = {
+            "id": f"test-st-2024-annual-title-{sha[:12]}",
+            "source_element": "precipitation",
+            "sheet_scope": "annual",
+            "source_sheet": "年降水量",
+            "source_cell": "A1",
+            "raw_value": "別観測所\u3000降水量(mm)",
+            "expected_value": "試験",
+            "quality_flag": "source_annual_sheet_station_title_inconsistent",
+            "status": "owner_approved_source_header_inconsistency",
+            "approval_status": "owner_approved",
+            "approved_by": "オーナー",
+            "approved_on": "2026-12-28",
+            "reason_ja": "月別12シートと年次シートの日別値全件一致を確認済み。",
+            "detected_at": "2026-12-28T13:45:00+09:00",
+            "source_sha256": sha,
+        }
+        base.update(overrides)
+        return base
+
+    def _make_header_year_finding(self, sha: str, scope: str = "monthly", **overrides) -> dict:
+        base = {
+            "id": f"test-st-2017-header-year-{sha[:12]}-{scope}",
+            "source_element": "wind_speed",
+            "sheet_scope": scope,
+            "source_sheet": "１月" if scope == "monthly" else "平均風速",
+            "source_cell": "Z1" if scope == "monthly" else "I1",
+            "raw_value": 2016.0,
+            "expected_value": 2017.0,
+            "quality_flag": "source_header_year_inconsistent",
+            "status": "owner_approved_source_header_inconsistency",
+            "approval_status": "owner_approved",
+            "approved_by": "オーナー",
+            "approved_on": "2026-12-28",
+            "reason_ja": "2月29日空欄および月別・年次整合を確認済み。",
+            "detected_at": "2026-12-28T13:45:00+09:00",
+            "source_sha256": sha,
+        }
+        if scope == "monthly":
+            base["source_month"] = 1
+        base.update(overrides)
+        return base
+
+    def test_validate_approved_header_findings_accepts_valid_and_rejects_unapproved_or_mismatched(self) -> None:
+        import import_other_station_year as iosy
+        sha = "a" * 64
+        valid_title = self._make_annual_title_finding(sha)
+        manifest = self._make_manifest("precipitation", sha, [valid_title])
+        res = iosy.validate_approved_structure_findings(
+            "test-st", 2024, manifest, [valid_title], station_title_fragment="試験"
+        )
+        self.assertEqual(res, [valid_title])
+
+        # 未承認（approval_status != owner_approved）は拒否
+        unapproved = self._make_annual_title_finding(sha, approval_status="pending")
+        with self.assertRaises(ValueError):
+            iosy.validate_approved_structure_findings(
+                "test-st", 2024, self._make_manifest("precipitation", sha, [unapproved]),
+                [unapproved], station_title_fragment="試験",
+            )
+
+        # 出典版変更（SHA-256不一致）は拒否
+        wrong_sha = self._make_annual_title_finding("b" * 64)
+        with self.assertRaises(ValueError):
+            iosy.validate_approved_structure_findings(
+                "test-st", 2024, self._make_manifest("precipitation", sha, [wrong_sha]),
+                [wrong_sha], station_title_fragment="試験",
+            )
+
+        # expected_value不一致は拒否
+        wrong_exp = self._make_annual_title_finding(sha, expected_value="誤観測所")
+        with self.assertRaises(ValueError):
+            iosy.validate_approved_structure_findings(
+                "test-st", 2024, self._make_manifest("precipitation", sha, [wrong_exp]),
+                [wrong_exp], station_title_fragment="試験",
+            )
+
+    def test_import_and_verify_annual_station_title_and_header_year_guards(self) -> None:
+        import import_other_station_year as iosy
+        import verify_other_station_year as vosy
+
+        class FakeSheet:
+            def __init__(self, name: str, grid: list[list[object]]) -> None:
+                self.name = name
+                self._grid = grid
+                self.nrows = len(grid)
+                self.ncols = len(grid[0])
+
+            def cell_value(self, row: int, col: int) -> object:
+                return self._grid[row][col]
+
+        sha = "c" * 64
+        # 1. 年次シート観測所名誤記（承認済みで受理・原表記保全、未承認/原表記不一致/SHA不一致で拒否）
+        ann_grid = [
+            ["別観測所\u3000降水量(mm)", "", "", "", "", "", "", "", 2024.0, "年", "", "", ""],
+            ["月", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+            ["日", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["降水量階級別日数", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["1mm以上", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            ["10mm以上", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            ["30mm以上", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        ]
+        ann_sheet = FakeSheet("年降水量", ann_grid)
+
+        # 未承認では必ず停止
+        with self.assertRaises(ValueError):
+            iosy.extract_annual_sheet(ann_sheet, "precipitation", 2024, "試験")
+
+        # 承認済みでは受理し原表記を保持
+        finding = self._make_annual_title_finding(sha)
+        matched: list[dict] = []
+        rec = iosy.extract_annual_sheet(
+            ann_sheet, "precipitation", 2024, "試験",
+            approved_structure_findings=[finding],
+            source_sha256=sha,
+            matched_header_findings=matched,
+        )
+        self.assertEqual(rec["sheet_title_raw_ja"], "別観測所\u3000降水量(mm)")
+        self.assertEqual(rec["sheet_title_ja"], "降水量(mm)")
+        self.assertEqual(matched, [finding])
+
+        # SHA不一致または原表記不一致は停止
+        with self.assertRaises(ValueError):
+            iosy.extract_annual_sheet(
+                ann_sheet, "precipitation", 2024, "試験",
+                approved_structure_findings=[finding],
+                source_sha256="d" * 64,
+            )
+        wrong_raw = self._make_annual_title_finding(sha, raw_value="別の文字列")
+        with self.assertRaises(ValueError):
+            iosy.extract_annual_sheet(
+                ann_sheet, "precipitation", 2024, "試験",
+                approved_structure_findings=[wrong_raw],
+                source_sha256=sha,
+            )
+
+        # 2. 月次シート題字年誤記の検証側ガード（承認済みで受理、未承認・SHA不一致・原表記不一致で拒否）
+        row0 = ["試験", "風速"] + [""] * 23 + [2016.0, "年", 1.0, "月"]
+        m_sheet = FakeSheet("１月", [row0])
+        yr_finding = self._make_header_year_finding(sha, scope="monthly")
+
+        # 未承認は拒否
+        with self.assertRaises(ValueError):
+            vosy.validate_month_sheet_title(
+                m_sheet, path=Path("wind_speed.xls"), month=1,
+                source_element="wind_speed", year=2017, station_title_fragment="試験",
+            )
+        # 承認済みは受理
+        v_matched: list[dict] = []
+        vosy.validate_month_sheet_title(
+            m_sheet, path=Path("wind_speed.xls"), month=1,
+            source_element="wind_speed", year=2017, station_title_fragment="試験",
+            approved_structure_findings=[yr_finding],
+            actual_sha256=sha,
+            matched_header_findings=v_matched,
+        )
+        self.assertEqual(v_matched, [yr_finding])
+        # SHA不一致は拒否
+        with self.assertRaises(ValueError):
+            vosy.validate_month_sheet_title(
+                m_sheet, path=Path("wind_speed.xls"), month=1,
+                source_element="wind_speed", year=2017, station_title_fragment="試験",
+                approved_structure_findings=[yr_finding],
+                actual_sha256="e" * 64,
+            )
+        # セル座標不一致（AA1など）は拒否
+        wrong_cell = self._make_header_year_finding(sha, scope="monthly", source_cell="AA1")
+        with self.assertRaises(ValueError):
+            vosy.validate_month_sheet_title(
+                m_sheet, path=Path("wind_speed.xls"), month=1,
+                source_element="wind_speed", year=2017, station_title_fragment="試験",
+                approved_structure_findings=[wrong_cell],
+                actual_sha256=sha,
+            )
+
+
+    def test_verify_fail_closed_on_unknown_invalid_or_onesided_structure_findings(self) -> None:
+        """AUD-NANBU-01: 未知・不正・片側のみの source_structure_findings を月次・年次・マニフェスト全件で拒否する。"""
+        import copy
+        from unittest import mock
+        import verify_other_station_year as vosy
+
+        month_doc_orig = yaml.safe_load(
+            (vosy.REPOSITORY_ROOT / "data/nanbu/2024/01.yaml").read_text(encoding="utf-8")
+        )
+        annual_doc_orig = yaml.safe_load(
+            (vosy.REPOSITORY_ROOT / "data/nanbu/2024/annual-workbook-summaries.yaml").read_text(encoding="utf-8")
+        )
+        manifest_orig = yaml.safe_load(
+            (vosy.REPOSITORY_ROOT / "metadata/sources/nanbu-2024.yaml").read_text(encoding="utf-8")
+        )
+        real_meta = vosy.load_station_metadata("nanbu")
+        precip_sha = next(
+            e["sha256"] for e in manifest_orig["files"] if e["element"] == "precipitation"
+        )
+
+        synthetic_unknown = {
+            "id": "synthetic-unknown-finding",
+            "quality_flag": "unknown_structure_finding",
+            "source_element": "precipitation",
+            "source_month": 1,
+            "sheet_scope": "monthly",
+            "source_sheet": "１月",
+            "source_cell": "A1",
+            "raw_value": "南部",
+            "approval_status": "pending",
+        }
+
+        def run_month(doc: dict, manifest: dict) -> vosy.Checker:
+            checker = vosy.Checker()
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp = Path(tmpdir)
+                m_path = tmp / "data" / "nanbu" / "2024" / "01.yaml"
+                m_path.parent.mkdir(parents=True)
+                m_path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                mf_path = tmp / "metadata" / "sources" / "nanbu-2024.yaml"
+                mf_path.parent.mkdir(parents=True)
+                mf_path.write_text(yaml.safe_dump(manifest, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                with mock.patch.object(vosy, "REPOSITORY_ROOT", tmp), mock.patch.object(
+                    vosy, "load_station_metadata", return_value=real_meta
+                ):
+                    vosy.verify_month(checker, "nanbu", 2024, 1, {})
+            return checker
+
+        def run_annual(doc: dict, manifest: dict) -> vosy.Checker:
+            checker = vosy.Checker()
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp = Path(tmpdir)
+                a_path = tmp / "data" / "nanbu" / "2024" / "annual-workbook-summaries.yaml"
+                a_path.parent.mkdir(parents=True)
+                a_path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                mf_path = tmp / "metadata" / "sources" / "nanbu-2024.yaml"
+                mf_path.parent.mkdir(parents=True)
+                mf_path.write_text(yaml.safe_dump(manifest, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                with mock.patch.object(vosy, "REPOSITORY_ROOT", tmp), mock.patch.object(
+                    vosy, "load_station_metadata", return_value=real_meta
+                ):
+                    vosy.verify_annual_workbook_summaries(checker, "nanbu", 2024, {})
+            return checker
+
+        # 0. 無変更の正常系は不一致0
+        self.assertEqual(run_month(month_doc_orig, manifest_orig).mismatches, [])
+        self.assertEqual(run_annual(annual_doc_orig, manifest_orig).mismatches, [])
+
+        # 1. 未知疑義を月正本のみへ挿入 → 拒否
+        bad_month = copy.deepcopy(month_doc_orig)
+        bad_month["source_structure_findings"] = [synthetic_unknown]
+        self.assertGreater(len(run_month(bad_month, manifest_orig).mismatches), 0)
+
+        # 2. 未知疑義をマニフェストのみへ挿入 → 月次・年次とも拒否
+        bad_manifest = copy.deepcopy(manifest_orig)
+        bad_manifest["source_structure_findings"].append(synthetic_unknown)
+        self.assertGreater(len(run_month(month_doc_orig, bad_manifest).mismatches), 0)
+        self.assertGreater(len(run_annual(annual_doc_orig, bad_manifest).mismatches), 0)
+
+        # 3. 未知疑義を年次正本のみへ挿入 → 拒否
+        bad_annual = copy.deepcopy(annual_doc_orig)
+        bad_annual["source_structure_findings"].append(synthetic_unknown)
+        self.assertGreater(len(run_annual(bad_annual, manifest_orig).mismatches), 0)
+
+        # 4. 型不正（list以外・dict以外）を拒否
+        for bad_container in (None, "bad", {"id": "x"}, ["not-a-dict"]):
+            m_bad_type = copy.deepcopy(month_doc_orig)
+            m_bad_type["source_structure_findings"] = bad_container
+            self.assertGreater(len(run_month(m_bad_type, manifest_orig).mismatches), 0)
+
+            mf_bad_type = copy.deepcopy(manifest_orig)
+            mf_bad_type["source_structure_findings"] = bad_container
+            self.assertGreater(len(run_month(month_doc_orig, mf_bad_type).mismatches), 0)
+            self.assertGreater(len(run_annual(annual_doc_orig, mf_bad_type).mismatches), 0)
+
+        # 5. 重複ID・未承認・必須キー欠落・不正scope/月/座標・SHA不一致を拒否
+        valid_month_header = self._make_header_year_finding(
+            precip_sha,
+            scope="monthly",
+            source_element="precipitation",
+            expected_value=2024.0,
+            raw_value=2023.0,
+        )
+        # 5a. 重複ID
+        dup_id_mf = copy.deepcopy(manifest_orig)
+        dup_id_mf["source_structure_findings"].extend([valid_month_header, copy.deepcopy(valid_month_header)])
+        self.assertGreater(len(run_month(month_doc_orig, dup_id_mf).mismatches), 0)
+
+        # 5b. 未承認・不正座標・不正scope・不正月・SHA不一致・必須キー欠落
+        for overrides in (
+            {"approval_status": "pending"},
+            {"source_cell": "A2"},
+            {"source_cell": "INVALID"},
+            {"sheet_scope": "weekly"},
+            {"source_month": 13},
+            {"source_month": True},
+            {"source_sha256": "0" * 64},
+            {"approved_by": ""},
+        ):
+            bad_item = copy.deepcopy(valid_month_header)
+            bad_item.update(overrides)
+            mf_case = copy.deepcopy(manifest_orig)
+            mf_case["source_structure_findings"].append(bad_item)
+            self.assertGreater(len(run_month(month_doc_orig, mf_case).mismatches), 0)
+
+        missing_key_item = copy.deepcopy(valid_month_header)
+        del missing_key_item["reason_ja"]
+        mf_missing = copy.deepcopy(manifest_orig)
+        mf_missing["source_structure_findings"].append(missing_key_item)
+        self.assertGreater(len(run_month(month_doc_orig, mf_missing).mismatches), 0)
+
+        # 6. 片側のみの記録（マニフェストのみ／正本のみ）を拒否
+        # 6a. 有効な月次題字疑義が月正本のみにある
+        m_only = copy.deepcopy(month_doc_orig)
+        m_only["source_structure_findings"] = [valid_month_header]
+        self.assertGreater(len(run_month(m_only, manifest_orig).mismatches), 0)
+
+        # 6b. 有効な月次題字疑義がマニフェストのみにある
+        mf_only = copy.deepcopy(manifest_orig)
+        mf_only["source_structure_findings"].append(valid_month_header)
+        self.assertGreater(len(run_month(month_doc_orig, mf_only).mismatches), 0)
+
+        # 6c. 年次題字疑義が年次正本から欠落（マニフェストのみにある）
+        ann_missing = copy.deepcopy(annual_doc_orig)
+        ann_missing["source_structure_findings"] = []
+        self.assertGreater(len(run_annual(ann_missing, manifest_orig).mismatches), 0)
+
+        # 6d. 年次題字疑義が年次正本のみにある（マニフェストから欠落）
+        mf_ann_missing = copy.deepcopy(manifest_orig)
+        mf_ann_missing["source_structure_findings"] = []
+        self.assertGreater(len(run_annual(annual_doc_orig, mf_ann_missing).mismatches), 0)
+
+        # 7. scope誤配置（年次疑義を月正本へ、月次疑義を年次正本へ）を拒否
+        m_with_annual = copy.deepcopy(month_doc_orig)
+        m_with_annual["source_structure_findings"] = copy.deepcopy(annual_doc_orig["source_structure_findings"])
+        self.assertGreater(len(run_month(m_with_annual, manifest_orig).mismatches), 0)
+
+        ann_with_monthly = copy.deepcopy(annual_doc_orig)
+        ann_with_monthly["source_structure_findings"].append(valid_month_header)
+        self.assertGreater(len(run_annual(ann_with_monthly, manifest_orig).mismatches), 0)
+
+
 if __name__ == "__main__":
     unittest.main()

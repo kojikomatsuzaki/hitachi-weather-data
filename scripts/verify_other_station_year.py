@@ -15,7 +15,7 @@ import re
 import hashlib
 import sys
 import unicodedata
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -229,6 +229,403 @@ def resolve_month_sheet(workbook: xlrd.Book, month: int, path: Path) -> xlrd.she
     )
 
 
+HEADER_INCONSISTENCY_FLAGS = frozenset({
+    "source_annual_sheet_station_title_inconsistent",
+    "source_header_year_inconsistent",
+})
+KNOWN_STRUCTURE_FINDING_FLAGS = frozenset({
+    "source_duplicate_day_inconsistent",
+}) | HEADER_INCONSISTENCY_FLAGS
+SHA256_HEX_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+DUPLICATE_DAY_REQUIRED_KEYS = frozenset({
+    "id",
+    "source_element",
+    "source_date",
+    "source_sheet",
+    "source_cell",
+    "primary_day_cell",
+    "primary_day_raw",
+    "duplicate_day_raw",
+    "source_sha256",
+    "quality_flag",
+    "status",
+    "reason_ja",
+    "detected_at",
+})
+HEADER_FINDING_REQUIRED_KEYS = frozenset({
+    "id",
+    "source_element",
+    "sheet_scope",
+    "source_sheet",
+    "source_cell",
+    "raw_value",
+    "expected_value",
+    "quality_flag",
+    "status",
+    "approval_status",
+    "approved_by",
+    "approved_on",
+    "reason_ja",
+    "detected_at",
+    "source_sha256",
+})
+A1_CELL_PATTERN = re.compile(r"^([A-Z]+)([1-9][0-9]*)$")
+
+
+def parse_a1_cell(cell_ref: Any) -> tuple[int, int]:
+    """A1表記のセル参照を0始まりの (row, col) へ変換する。不正形式はValueError。"""
+    if not isinstance(cell_ref, str):
+        raise ValueError(f"セル参照が文字列ではありません: {cell_ref!r}")
+    match = A1_CELL_PATTERN.fullmatch(cell_ref.strip())
+    if not match:
+        raise ValueError(f"セル参照の形式が不正です: {cell_ref!r}")
+    col_letters, row_digits = match.groups()
+    col = 0
+    for ch in col_letters:
+        col = col * 26 + (ord(ch) - ord("A") + 1)
+    return int(row_digits) - 1, col - 1
+
+
+def is_valid_owner_approved_header_finding(
+    finding: Any,
+    *,
+    source_element: str,
+    sheet_scope: str,
+    source_sheet: str,
+    quality_flag: str,
+    actual_sha256: str,
+    sheet: Any,
+    year: int | None = None,
+    source_month: int | None = None,
+    station_title_fragment: str | None = None,
+) -> bool:
+    """検証側で独立に、承認済み題字誤記の条件・SHA-256・原セル・原表記を検証する。"""
+    if not isinstance(finding, dict):
+        return False
+    if finding.get("quality_flag") != quality_flag:
+        return False
+    if finding.get("status") != "owner_approved_source_header_inconsistency":
+        return False
+    if finding.get("approval_status") != "owner_approved":
+        return False
+    if not isinstance(finding.get("id"), str) or not finding["id"].strip():
+        return False
+    if not isinstance(finding.get("approved_by"), str) or not finding["approved_by"].strip():
+        return False
+    if not isinstance(finding.get("reason_ja"), str) or not finding["reason_ja"].strip():
+        return False
+    try:
+        date.fromisoformat(str(finding.get("approved_on", "")))
+        parsed_dt = datetime.fromisoformat(str(finding.get("detected_at", "")))
+        if parsed_dt.utcoffset() is None:
+            return False
+    except ValueError:
+        return False
+    if finding.get("source_element") != source_element:
+        return False
+    if finding.get("sheet_scope") != sheet_scope:
+        return False
+    if finding.get("source_sheet") != source_sheet:
+        return False
+    if finding.get("source_sha256") != actual_sha256:
+        return False
+    if sheet_scope == "monthly":
+        if finding.get("source_month") != source_month:
+            return False
+    else:
+        if finding.get("source_month") is not None:
+            return False
+    try:
+        row, col = parse_a1_cell(finding.get("source_cell"))
+    except ValueError:
+        return False
+    if row != 0 or col >= sheet.ncols:
+        return False
+    if quality_flag == "source_annual_sheet_station_title_inconsistent":
+        if finding.get("source_cell") != "A1":
+            return False
+        if station_title_fragment is not None and finding.get("expected_value") != station_title_fragment:
+            return False
+    else:
+        exp_val = finding.get("expected_value")
+        if year is not None and (not isinstance(exp_val, (int, float)) or float(exp_val) != float(year)):
+            return False
+    actual_raw = sheet.cell_value(row, col)
+    expected_raw = finding.get("raw_value")
+    if isinstance(expected_raw, (int, float)) and isinstance(actual_raw, (int, float)):
+        return float(actual_raw) == float(expected_raw)
+    return actual_raw == expected_raw
+
+
+def find_verified_header_finding(
+    approved: list[dict[str, Any]] | None,
+    *,
+    source_element: str,
+    sheet_scope: str,
+    source_sheet: str,
+    quality_flag: str,
+    actual_sha256: str,
+    sheet: Any,
+    year: int | None = None,
+    source_month: int | None = None,
+    station_title_fragment: str | None = None,
+) -> dict[str, Any] | None:
+    if not approved:
+        return None
+    matches = [
+        f for f in approved
+        if is_valid_owner_approved_header_finding(
+            f,
+            source_element=source_element,
+            sheet_scope=sheet_scope,
+            source_sheet=source_sheet,
+            quality_flag=quality_flag,
+            actual_sha256=actual_sha256,
+            sheet=sheet,
+            year=year,
+            source_month=source_month,
+            station_title_fragment=station_title_fragment,
+        )
+    ]
+    if len(matches) > 1:
+        raise ValueError(
+            f"承認済み題字誤記が重複一致しました: {source_element} {source_sheet!r} {quality_flag}"
+        )
+    return matches[0] if matches else None
+
+
+def _finding_sort_key(item: Any) -> str:
+    if isinstance(item, dict):
+        return f"0:{item.get('id', '')}:{item.get('quality_flag', '')}:{item.get('source_cell', '')}"
+    return f"1:{item!r}"
+
+
+def _manifest_sha_map(manifest: Any) -> dict[str, str]:
+    if not isinstance(manifest, dict):
+        return {}
+    files = manifest.get("files")
+    if not isinstance(files, list):
+        return {}
+    result: dict[str, str] = {}
+    for entry in files:
+        if isinstance(entry, dict) and isinstance(entry.get("element"), str) and isinstance(entry.get("sha256"), str):
+            result[entry["element"]] = entry["sha256"]
+    return result
+
+
+def _source_sha_map(source_paths: dict[str, Path]) -> dict[str, str]:
+    result: dict[str, str] = {}
+    for element, path in source_paths.items():
+        if path.is_file():
+            result[element] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return result
+
+
+def validate_structure_findings_collection(
+    checker: Checker,
+    container: Any,
+    *,
+    label: str,
+    year: int,
+    target_scope: str,
+    month: int | None = None,
+    manifest_sha_by_element: dict[str, str] | None = None,
+    source_sha_by_element: dict[str, str] | None = None,
+    station_title_fragment: str | None = None,
+) -> list[dict[str, Any]]:
+    """source_structure_findings 全体を種別分割前にfail-closed検証する（AUD-NANBU-01）。"""
+    if not isinstance(container, dict) or "source_structure_findings" not in container:
+        return []
+    raw_findings = container["source_structure_findings"]
+    if not isinstance(raw_findings, list):
+        checker.expect(
+            f"{label} source_structure_findings の型",
+            type(raw_findings).__name__,
+            "list",
+        )
+        return []
+
+    seen_ids: set[str] = set()
+    seen_targets: set[tuple[Any, ...]] = set()
+    valid_findings: list[dict[str, Any]] = []
+
+    for idx, finding in enumerate(raw_findings):
+        item_label = f"{label} source_structure_findings[{idx}]"
+        if not isinstance(finding, dict):
+            checker.expect(f"{item_label} の型", type(finding).__name__, "dict")
+            continue
+
+        fid = finding.get("id")
+        id_ok = isinstance(fid, str) and bool(fid.strip())
+        checker.expect(f"{item_label} id が非空文字列", id_ok, True)
+        if id_ok:
+            checker.expect(f"{item_label} id 重複なし", fid not in seen_ids, True)
+            seen_ids.add(fid)
+
+        qflag = finding.get("quality_flag")
+        checker.expect(
+            f"{item_label} quality_flag が既知種別",
+            qflag in KNOWN_STRUCTURE_FINDING_FLAGS,
+            True,
+        )
+        if qflag not in KNOWN_STRUCTURE_FINDING_FLAGS:
+            continue
+
+        source_element = finding.get("source_element")
+        checker.expect(
+            f"{item_label} source_element が既知要素",
+            source_element in ELEMENT_IDS,
+            True,
+        )
+        source_sheet = finding.get("source_sheet")
+        checker.expect(
+            f"{item_label} source_sheet が非空文字列",
+            isinstance(source_sheet, str) and bool(source_sheet.strip()),
+            True,
+        )
+        cell_row: int | None = None
+        try:
+            cell_row, _ = parse_a1_cell(finding.get("source_cell"))
+            cell_valid = True
+        except ValueError:
+            cell_valid = False
+        checker.expect(f"{item_label} source_cell のA1形式", cell_valid, True)
+
+        sha = finding.get("source_sha256")
+        sha_format_ok = isinstance(sha, str) and bool(SHA256_HEX_PATTERN.fullmatch(sha))
+        checker.expect(f"{item_label} source_sha256 の形式", sha_format_ok, True)
+        if manifest_sha_by_element and source_element in manifest_sha_by_element:
+            checker.expect(
+                f"{item_label} source_sha256 がマニフェストと一致",
+                sha,
+                manifest_sha_by_element[source_element],
+            )
+        if source_sha_by_element and source_element in source_sha_by_element:
+            checker.expect(
+                f"{item_label} source_sha256 が原Excelと一致",
+                sha,
+                source_sha_by_element[source_element],
+            )
+
+        reason = finding.get("reason_ja")
+        checker.expect(
+            f"{item_label} reason_ja が非空文字列",
+            isinstance(reason, str) and bool(reason.strip()),
+            True,
+        )
+        try:
+            parsed_dt = datetime.fromisoformat(str(finding.get("detected_at", "")))
+            detected_ok = parsed_dt.utcoffset() is not None
+        except ValueError:
+            detected_ok = False
+        checker.expect(f"{item_label} detected_at がTZ付きISO日時", detected_ok, True)
+
+        if qflag == "source_duplicate_day_inconsistent":
+            missing_keys = sorted(DUPLICATE_DAY_REQUIRED_KEYS - set(finding.keys()))
+            checker.expect(f"{item_label} 必須キー欠落なし", missing_keys, [])
+            checker.expect(
+                f"{item_label} 重複日付疑義に不要なscope/monthなし",
+                "sheet_scope" not in finding and "source_month" not in finding,
+                True,
+            )
+            checker.expect(f"{item_label} source_element", source_element, "precipitation")
+            checker.expect(f"{item_label} source_date", finding.get("source_date"), f"{year}-07-16")
+            checker.expect(f"{item_label} source_cell", finding.get("source_cell"), "AD19")
+            checker.expect(f"{item_label} primary_day_cell", finding.get("primary_day_cell"), "A19")
+            checker.expect(
+                f"{item_label} status",
+                finding.get("status"),
+                "suspected_source_inconsistency",
+            )
+            if target_scope == "annual":
+                checker.expect(f"{item_label} 年次正本に重複日付疑義を含めない", False, True)
+            elif target_scope == "monthly" and month != 7:
+                checker.expect(f"{item_label} 7月以外の月正本に重複日付疑義を含めない", month, 7)
+            target_key = (qflag, source_element, "monthly", 7, source_sheet, finding.get("source_cell"))
+            checker.expect(f"{item_label} 対象セル重複なし", target_key not in seen_targets, True)
+            seen_targets.add(target_key)
+        else:
+            missing_keys = sorted(HEADER_FINDING_REQUIRED_KEYS - set(finding.keys()))
+            checker.expect(f"{item_label} 必須キー欠落なし", missing_keys, [])
+            checker.expect(
+                f"{item_label} status",
+                finding.get("status"),
+                "owner_approved_source_header_inconsistency",
+            )
+            checker.expect(
+                f"{item_label} approval_status",
+                finding.get("approval_status"),
+                "owner_approved",
+            )
+            approved_by = finding.get("approved_by")
+            checker.expect(
+                f"{item_label} approved_by が非空文字列",
+                isinstance(approved_by, str) and bool(approved_by.strip()),
+                True,
+            )
+            try:
+                date.fromisoformat(str(finding.get("approved_on", "")))
+                approved_on_ok = True
+            except ValueError:
+                approved_on_ok = False
+            checker.expect(f"{item_label} approved_on がISO日付", approved_on_ok, True)
+
+            scope = finding.get("sheet_scope")
+            checker.expect(f"{item_label} sheet_scope が既知値", scope in ("monthly", "annual"), True)
+            if cell_valid:
+                checker.expect(f"{item_label} 題字行が1行目", cell_row, 0)
+
+            if qflag == "source_annual_sheet_station_title_inconsistent":
+                checker.expect(f"{item_label} 年次題字観測所名誤記のsheet_scope", scope, "annual")
+                checker.expect(f"{item_label} 年次題字観測所名誤記のsource_cell", finding.get("source_cell"), "A1")
+                if station_title_fragment is not None:
+                    checker.expect(
+                        f"{item_label} expected_value が観測所題字断片と一致",
+                        finding.get("expected_value"),
+                        station_title_fragment,
+                    )
+            else:
+                exp_val = finding.get("expected_value")
+                exp_year_ok = (
+                    isinstance(exp_val, (int, float))
+                    and not isinstance(exp_val, bool)
+                    and float(exp_val) == float(year)
+                )
+                checker.expect(f"{item_label} expected_value が対象年と一致", exp_year_ok, True)
+
+            if scope == "monthly":
+                sm = finding.get("source_month")
+                sm_ok = isinstance(sm, int) and not isinstance(sm, bool) and 1 <= sm <= 12
+                checker.expect(f"{item_label} source_month が1..12の整数", sm_ok, True)
+            elif scope == "annual":
+                checker.expect(
+                    f"{item_label} 年次疑義にsource_monthなし",
+                    finding.get("source_month"),
+                    None,
+                )
+
+            if target_scope == "monthly":
+                checker.expect(f"{item_label} 月正本のsheet_scope", scope, "monthly")
+                checker.expect(f"{item_label} 月正本のsource_month", finding.get("source_month"), month)
+            elif target_scope == "annual":
+                checker.expect(f"{item_label} 年次正本のsheet_scope", scope, "annual")
+
+            target_key = (
+                qflag,
+                source_element,
+                scope,
+                finding.get("source_month"),
+                source_sheet,
+                finding.get("source_cell"),
+            )
+            checker.expect(f"{item_label} 対象セル重複なし", target_key not in seen_targets, True)
+            seen_targets.add(target_key)
+
+        valid_findings.append(finding)
+
+    return valid_findings
+
+
 def validate_month_sheet_title(
     sheet: Any,
     *,
@@ -237,6 +634,9 @@ def validate_month_sheet_title(
     source_element: str,
     year: int | None = None,
     station_title_fragment: str | None = None,
+    approved_structure_findings: list[dict[str, Any]] | None = None,
+    actual_sha256: str | None = None,
+    matched_header_findings: list[dict[str, Any]] | None = None,
 ) -> None:
     """月シートの行0題字（観測所断片・要素名・年・月）を検証する（AUD-HOKUBU-BACKFILL-04）。"""
 
@@ -261,9 +661,26 @@ def validate_month_sheet_title(
             f"{path.name} {sheet.name!r}: 題字の月が{month}月と一致しません: {title_values!r}"
         )
     if year is not None and float(year) not in title_values:
-        raise ValueError(
-            f"{path.name} {sheet.name!r}: 題字の年が{year}年と一致しません: {title_values!r}"
+        digest = actual_sha256 if actual_sha256 is not None else (
+            hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ""
         )
+        matched = find_verified_header_finding(
+            approved_structure_findings,
+            source_element=source_element,
+            sheet_scope="monthly",
+            source_sheet=sheet.name,
+            quality_flag="source_header_year_inconsistent",
+            actual_sha256=digest,
+            sheet=sheet,
+            year=year,
+            source_month=month,
+        )
+        if matched is None:
+            raise ValueError(
+                f"{path.name} {sheet.name!r}: 題字の年が{year}年と一致しません: {title_values!r}"
+            )
+        if matched_header_findings is not None:
+            matched_header_findings.append(matched)
 
 
 def sheet_and_start(
@@ -273,6 +690,8 @@ def sheet_and_start(
     *,
     year: int | None = None,
     station_title_fragment: str | None = None,
+    approved_structure_findings: list[dict[str, Any]] | None = None,
+    matched_header_findings: list[dict[str, Any]] | None = None,
 ):
     workbook = xlrd.open_workbook(path)
     sheet = resolve_month_sheet(workbook, month, path)
@@ -283,6 +702,8 @@ def sheet_and_start(
         source_element=source_element,
         year=year,
         station_title_fragment=station_title_fragment,
+        approved_structure_findings=approved_structure_findings,
+        matched_header_findings=matched_header_findings,
     )
     header_row = None
     for row in range(4):
@@ -864,6 +1285,42 @@ def verify_month(
         for obs in document["observations"]
     }
 
+    manifest_path = REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml"
+    manifest_for_month = (
+        yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+        if manifest_path.is_file()
+        else {}
+    )
+    station_title_fragment_for_month = (
+        station_meta.get("source", {}).get("workbook_title_fragment_ja")
+        if isinstance(station_meta, dict)
+        else None
+    )
+    manifest_shas = _manifest_sha_map(manifest_for_month)
+    source_shas = _source_sha_map(source_paths)
+    all_manifest_findings = validate_structure_findings_collection(
+        checker,
+        manifest_for_month,
+        label=f"{month}月 マニフェスト",
+        year=year,
+        target_scope="manifest",
+        manifest_sha_by_element=manifest_shas,
+        source_sha_by_element=source_shas,
+        station_title_fragment=station_title_fragment_for_month,
+    )
+    validate_structure_findings_collection(
+        checker,
+        document,
+        label=f"{month}月 月正本",
+        year=year,
+        target_scope="monthly",
+        month=month,
+        manifest_sha_by_element=manifest_shas,
+        source_sha_by_element=source_shas,
+        station_title_fragment=station_title_fragment_for_month,
+    )
+    matched_month_header_findings: list[dict[str, Any]] = []
+
     for source_element, path in source_paths.items():
         element_id = ELEMENT_IDS[source_element]
         station_title_fragment = station_meta.get("source", {}).get("workbook_title_fragment_ja")
@@ -873,6 +1330,8 @@ def verify_month(
             source_element,
             year=year,
             station_title_fragment=station_title_fragment,
+            approved_structure_findings=all_manifest_findings,
+            matched_header_findings=matched_month_header_findings,
         )
         convert = (
             expected_direction
@@ -1058,23 +1517,24 @@ def verify_month(
             )
         elif source_element == "precipitation":
             approved_raw_mismatch = False
-            manifest_path = REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml"
-            manifest = (
-                yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
-                if manifest_path.is_file()
-                else {}
-            )
-            manifest_findings = manifest.get("source_structure_findings", [])
-            doc_findings = document.get("source_structure_findings", [])
+            dup_manifest_findings = [
+                f for f in all_manifest_findings
+                if isinstance(f, dict) and f.get("quality_flag") == "source_duplicate_day_inconsistent"
+            ]
+            doc_findings_all = document.get("source_structure_findings", []) or []
+            dup_doc_findings = [
+                f for f in doc_findings_all
+                if isinstance(f, dict) and f.get("quality_flag") == "source_duplicate_day_inconsistent"
+            ]
             if (
-                manifest_findings
-                or doc_findings
+                dup_manifest_findings
+                or dup_doc_findings
                 or (station_id == "juo-community-center" and 2008 <= year <= 2012)
             ):
                 approved_raw_mismatch = verify_source_structure_findings(
                     checker, station_id, year, month, sheet, start,
-                    manifest_findings if month == 7 else [],
-                    doc_findings,
+                    dup_manifest_findings if month == 7 else [],
+                    dup_doc_findings,
                     source_paths["precipitation"],
                 )
             for day in range(1, days + 1):
@@ -1295,6 +1755,31 @@ def verify_month(
                 expected_int_cell(sheet.cell_value(total_row, 30)),
             )
 
+    expected_month_dup_findings = [
+        f for f in all_manifest_findings
+        if f.get("quality_flag") == "source_duplicate_day_inconsistent"
+    ] if month == 7 else []
+    expected_month_header_findings = [
+        f for f in all_manifest_findings
+        if f.get("quality_flag") in HEADER_INCONSISTENCY_FLAGS
+        and f.get("sheet_scope") == "monthly"
+        and f.get("source_month") == month
+    ]
+    expected_month_all_findings = expected_month_dup_findings + expected_month_header_findings
+    raw_doc_month_findings = document.get("source_structure_findings", [])
+    if isinstance(raw_doc_month_findings, list):
+        checker.expect(
+            f"{month}月 構造疑義全体の正本保持",
+            sorted(raw_doc_month_findings, key=_finding_sort_key),
+            sorted(expected_month_all_findings, key=_finding_sort_key),
+        )
+    if source_paths or matched_month_header_findings:
+        checker.expect(
+            f"{month}月 題字誤記の承認・原セル一致",
+            sorted(matched_month_header_findings, key=_finding_sort_key),
+            sorted(expected_month_header_findings, key=_finding_sort_key),
+        )
+
 
 def verify_annual_workbook_summaries(
     checker: Checker,
@@ -1487,10 +1972,98 @@ def verify_annual_workbook_summaries(
                     "annual_quality_flag" in row,
                     False,
                 )
+    manifest_path = REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml"
+    manifest_for_annual = (
+        yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+        if manifest_path.is_file()
+        else {}
+    )
+    station_title_fragment = (
+        station_meta.get("source", {}).get("workbook_title_fragment_ja")
+        if isinstance(station_meta, dict)
+        else None
+    )
+    manifest_shas = _manifest_sha_map(manifest_for_annual)
+    source_shas = _source_sha_map(source_paths)
+    all_manifest_findings_annual = validate_structure_findings_collection(
+        checker,
+        manifest_for_annual,
+        label="年次集計 マニフェスト",
+        year=year,
+        target_scope="manifest",
+        manifest_sha_by_element=manifest_shas,
+        source_sha_by_element=source_shas,
+        station_title_fragment=station_title_fragment,
+    )
+    validate_structure_findings_collection(
+        checker,
+        document,
+        label="年次集計 年次正本",
+        year=year,
+        target_scope="annual",
+        manifest_sha_by_element=manifest_shas,
+        source_sha_by_element=source_shas,
+        station_title_fragment=station_title_fragment,
+    )
+    all_annual_manifest_findings = [
+        f for f in all_manifest_findings_annual
+        if f.get("quality_flag") in HEADER_INCONSISTENCY_FLAGS
+        and f.get("sheet_scope") == "annual"
+    ]
+    matched_annual_header_findings: list[dict[str, Any]] = []
+
     for source_element, path in source_paths.items():
+        actual_sha = hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ""
         workbook = xlrd.open_workbook(path)
         for index in range(12, workbook.nsheets):
             sheet = workbook.sheet_by_index(index)
+            if station_title_fragment is not None:
+                title_cell = str(sheet.cell_value(0, 0)).strip()
+                station_ok = (
+                    title_cell == station_title_fragment
+                    or (
+                        title_cell.startswith(station_title_fragment)
+                        and len(title_cell) > len(station_title_fragment)
+                    )
+                )
+                if not station_ok:
+                    matched_title = find_verified_header_finding(
+                        all_annual_manifest_findings,
+                        source_element=source_element,
+                        sheet_scope="annual",
+                        source_sheet=sheet.name,
+                        quality_flag="source_annual_sheet_station_title_inconsistent",
+                        actual_sha256=actual_sha,
+                        sheet=sheet,
+                        year=year,
+                        station_title_fragment=station_title_fragment,
+                    )
+                    checker.expect(
+                        f"年次集計 {source_element} {sheet.name} 題字観測所名（承認済み例外含む）",
+                        matched_title is not None,
+                        True,
+                    )
+                    if matched_title is not None:
+                        matched_annual_header_findings.append(matched_title)
+            title_values = [sheet.cell_value(0, column) for column in range(sheet.ncols)]
+            if float(year) not in title_values:
+                matched_year = find_verified_header_finding(
+                    all_annual_manifest_findings,
+                    source_element=source_element,
+                    sheet_scope="annual",
+                    source_sheet=sheet.name,
+                    quality_flag="source_header_year_inconsistent",
+                    actual_sha256=actual_sha,
+                    sheet=sheet,
+                    year=year,
+                )
+                checker.expect(
+                    f"年次集計 {source_element} {sheet.name} 題字年（承認済み例外含む）",
+                    matched_year is not None,
+                    True,
+                )
+                if matched_year is not None:
+                    matched_annual_header_findings.append(matched_year)
             record = sheets.get((source_element, sheet.name))
             checker.expect(
                 f"年次集計 {source_element} {sheet.name} 存在",
@@ -1554,12 +2127,14 @@ def verify_annual_workbook_summaries(
                     )
                     # 全年値は月別出現率の単純平均であり、日数・総数で
                     # 加重した年間出現率ではない（AUD-01b）。
+                    # 欠測月（'-' 等の非数値表記）を含む場合は単純平均の再計算対象外とし、
+                    # 数値変換を行う前にスキップする。
+                    if not simple_mean_applicable:
+                        continue
                     monthly = [
                         float(sheet.cell_value(row, month))
                         for month in range(1, 13)
                     ]
-                    if not simple_mean_applicable:
-                        continue
                     checker.expect_close(
                         f"風向頻度 {label.strip()} 全年（月別単純平均の再計算）",
                         entry["annual_percent"],
@@ -1677,7 +2252,19 @@ def verify_annual_workbook_summaries(
                         f"年次集計 {sheet.name} 階級行 {label} 件数",
                         labels.count(label), 1,
                     )
-
+    raw_doc_annual_findings = document.get("source_structure_findings", [])
+    if isinstance(raw_doc_annual_findings, list):
+        checker.expect(
+            "年次集計 構造疑義全体の正本保持",
+            sorted(raw_doc_annual_findings, key=_finding_sort_key),
+            sorted(all_annual_manifest_findings, key=_finding_sort_key),
+        )
+    if source_paths or matched_annual_header_findings:
+        checker.expect(
+            "年次集計 題字誤記の承認・原セル一致",
+            sorted(matched_annual_header_findings, key=_finding_sort_key),
+            sorted(all_annual_manifest_findings, key=_finding_sort_key),
+        )
 
 
 def parse_arguments() -> argparse.Namespace:

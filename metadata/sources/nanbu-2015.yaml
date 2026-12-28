@@ -1,0 +1,47 @@
+schema_version: 0.2.0
+source_collection:
+  id: nanbu-2015
+  station_id: nanbu
+  year: 2015
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000228.xls
+  sha256: 66b5eb1d798d710a30980be602004f0b669ebc4aa62073a606ca8a77d2f4e54c
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000183.xls
+  sha256: 28904ce7daf9934507caf53fe99c80927f65355ef82528251ad5a310cc4169a9
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000205.xls
+  sha256: 4cc0cb816033ce7afdc5934c8c4ef3069ee2d7ef0288653451920f9a4e14d0d3
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000275.xls
+  sha256: af119e67897889178817a8f73e15f5f7963811ee042382dedb66856ec2b428d4
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000253.xls
+  sha256: 6c5f55524b15ba7229e107d2222d65392adb9acd372dbfe27592ae2498c98999
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: nanbu-2015-07-duplicate-day-4cc0cb816033
+  source_element: precipitation
+  source_date: '2015-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-28T13:45:00+09:00'
+  source_sha256: 4cc0cb816033ce7afdc5934c8c4ef3069ee2d7ef0288653451920f9a4e14d0d3
