@@ -1087,3 +1087,267 @@ scans:
   - 12
   finding_ids: []
   scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2025-f440c766f701
+  station_id: motoyama
+  year: 2025
+  source_revision:
+    manifest: metadata/sources/motoyama-2025.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20260123_00000038.xls
+    sha256: f440c766f70159a004aa5e9bc6fe2e63b2492dd62e4e2d94f220af2a5773da31
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2024-5aa2e17d5cbc
+  station_id: motoyama
+  year: 2024
+  source_revision:
+    manifest: metadata/sources/motoyama-2024.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20250117_00000013.xls
+    sha256: 5aa2e17d5cbc189964962e32f78cc607a0d13d0fc5f4521a1e8cdcc601abfaff
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2023-2e8dd693b3af
+  station_id: motoyama
+  year: 2023
+  source_revision:
+    manifest: metadata/sources/motoyama-2023.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20240216_00000018.xls
+    sha256: 2e8dd693b3af8216cede64514f11974f8f257998d1e9d33422845f6738eb77b1
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2021-a698a472dfef
+  station_id: motoyama
+  year: 2021
+  source_revision:
+    manifest: metadata/sources/motoyama-2021.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000126.xls
+    sha256: a698a472dfefbff17b32e4452abc64133336c340ed28ec83a2f48b9e4e312a3a
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2020-b7532e7f10d1
+  station_id: motoyama
+  year: 2020
+  source_revision:
+    manifest: metadata/sources/motoyama-2020.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000125.xls
+    sha256: b7532e7f10d12608c14b1f57e45c3745d6a6fcf5cf852f7962e8e72898f50a1c
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2019-cdbde6283318
+  station_id: motoyama
+  year: 2019
+  source_revision:
+    manifest: metadata/sources/motoyama-2019.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000124.xls
+    sha256: cdbde6283318c111ab485aed06f35f1c54bec1c8a398e10c90bb3bee075f4329
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2018-9a55b67c50d3
+  station_id: motoyama
+  year: 2018
+  source_revision:
+    manifest: metadata/sources/motoyama-2018.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000123.xls
+    sha256: 9a55b67c50d3d822ba7c7994c45a6752681f463db520e75092ea6f7d32174cd8
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2017-30614cb0f4e5
+  station_id: motoyama
+  year: 2017
+  source_revision:
+    manifest: metadata/sources/motoyama-2017.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000122.xls
+    sha256: 30614cb0f4e5ac51d3bb67cc1c109407bf162acc6fa7fc9fcb4e24c9da650216
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2016-213505005437
+  station_id: motoyama
+  year: 2016
+  source_revision:
+    manifest: metadata/sources/motoyama-2016.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000121.xls
+    sha256: 213505005437b2c0bc84968a142793f335cf0433906b017b33e3342bf799fab0
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2015-79f4d4fa1512
+  station_id: motoyama
+  year: 2015
+  source_revision:
+    manifest: metadata/sources/motoyama-2015.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000120.xls
+    sha256: 79f4d4fa1512e0edabc72f944ddbe8744a8e0c28baeeeeb64f46947a947574be
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2014-fbb222368956
+  station_id: motoyama
+  year: 2014
+  source_revision:
+    manifest: metadata/sources/motoyama-2014.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000119.xls
+    sha256: fbb2223689564e216c48501fee8694816e72fa4153bc2dafc8a4ab794c63cfc0
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T02:25:00+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
