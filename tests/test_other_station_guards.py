@@ -1522,5 +1522,86 @@ class MultiLocationAnnualAndPerElementStartTest(unittest.TestCase):
         self.assertNotIn("location_period_id", annual_fields)
         self.assertEqual(gwd.extract_location_index_fields({"dataset": {"year": 2025}}, {}), {})
 
+    def test_verify_annual_wind_direction_frequency_skips_simple_mean_on_missing_dash(self) -> None:
+        """欠測月（'-'）を含む風向頻度年次シートで数値変換前に単純平均照合をスキップする。"""
+        from unittest import mock
+        import verify_other_station_year as vosy
+
+        class FakeSheet:
+            def __init__(self, name: str, grid: list[list[object]]) -> None:
+                self.name = name
+                self._grid = grid
+                self.nrows = len(grid)
+                self.ncols = len(grid[0])
+
+            def cell_value(self, row: int, col: int) -> object:
+                return self._grid[row][col]
+
+        class FakeBook:
+            def __init__(self, sheets: list[FakeSheet]) -> None:
+                self._sheets = sheets
+                self.nsheets = len(sheets)
+
+            def sheets(self) -> list[FakeSheet]:
+                return self._sheets
+
+            def sheet_by_index(self, idx: int) -> FakeSheet:
+                return self._sheets[idx]
+
+        # 9月（col=9）が全風向 '-'（欠測）の風向頻度シート
+        grid = [
+            ["試験　風向別出現頻度（％）", "", "", "", "", "", "", "", "", 2014.0, "年", "", "", ""],
+            ["月", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "全年"],
+            ["風向", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["N", 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0, "-", 40.0, 40.0, 40.0, 40.0],
+            ["S", 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, 60.0, "-", 60.0, 60.0, 60.0, 60.0],
+        ]
+        dummy_months = [FakeSheet(f"{m}月", [[""]]) for m in range(1, 13)]
+        fake_book = FakeBook(dummy_months + [FakeSheet("風向頻度", grid)])
+        annual_doc = {
+            "dataset": {"station_id": "test-station", "year": 2014},
+            "annual_sheets": [
+                {
+                    "source_element": "wind_direction",
+                    "sheet_name": "風向頻度",
+                    "frequency_rows": [
+                        {
+                            "direction": "N",
+                            "monthly_percent": {m: (None if m == 9 else 40.0) for m in range(1, 13)},
+                            "monthly_flags": {9: "source_dash"},
+                            "annual_percent": 40.0,
+                        },
+                        {
+                            "direction": "S",
+                            "monthly_percent": {m: (None if m == 9 else 60.0) for m in range(1, 13)},
+                            "monthly_flags": {9: "source_dash"},
+                            "annual_percent": 60.0,
+                        },
+                    ],
+                }
+            ],
+        }
+        station_meta = {"station": {"id": "test-station"}}
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            annual_path = tmp / "data" / "test-station" / "2014" / "annual-workbook-summaries.yaml"
+            annual_path.parent.mkdir(parents=True, exist_ok=True)
+            annual_path.write_text(yaml.safe_dump(annual_doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+            station_path = tmp / "metadata" / "stations" / "test-station.yaml"
+            station_path.parent.mkdir(parents=True, exist_ok=True)
+            station_path.write_text(yaml.safe_dump(station_meta, allow_unicode=True, sort_keys=False), encoding="utf-8")
+            dummy_xls = tmp / "wind_direction.xls"
+            dummy_xls.write_bytes(b"")
+
+            checker = vosy.Checker()
+            with mock.patch.object(vosy, "REPOSITORY_ROOT", tmp),                  mock.patch.object(vosy.xlrd, "open_workbook", return_value=fake_book):
+                vosy.verify_annual_workbook_summaries(
+                    checker, "test-station", 2014, {"wind_direction": dummy_xls}
+                )
+            self.assertEqual(checker.mismatches, [])
+            self.assertGreater(checker.checked, 0)
+
 if __name__ == "__main__":
     unittest.main()

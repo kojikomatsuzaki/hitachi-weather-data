@@ -1554,12 +1554,14 @@ def verify_annual_workbook_summaries(
                     )
                     # 全年値は月別出現率の単純平均であり、日数・総数で
                     # 加重した年間出現率ではない（AUD-01b）。
+                    # 欠測月（'-' 等の非数値表記）を含む場合は単純平均の再計算対象外とし、
+                    # 数値変換を行う前にスキップする。
+                    if not simple_mean_applicable:
+                        continue
                     monthly = [
                         float(sheet.cell_value(row, month))
                         for month in range(1, 13)
                     ]
-                    if not simple_mean_applicable:
-                        continue
                     checker.expect_close(
                         f"風向頻度 {label.strip()} 全年（月別単純平均の再計算）",
                         entry["annual_percent"],
