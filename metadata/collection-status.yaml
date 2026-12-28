@@ -207,14 +207,19 @@ scope:
         through_year: 2014
         year_order: descending
         elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
-        status: batch_collected_pending_validation
+        status: batch_accepted
         automatic_validation: passed
-        independent_validation: pending
-        evidence_audit: pending
-        owner_acceptance: pending
+        independent_validation: passed
+        evidence_audit: conditional_pass
+        owner_acceptance: accepted
+        accepted_on: "2026-12-28"
         base_commit: 40000efaabdb563ffa41b0133ec296819a8aeefa
-        evidence_report: reports/validation-seibu-2025-2014.md
-        collected_years_pending_validation: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        reviewed_commit: 851cb4fbc0f0c1830e02be8ea8d6c4314121f70e
+        submitted_commit: c216b7500390e11f44f9a9b51267b87340eeda60
+        pull_request: 15
+        evidence_report: reports/acceptance-seibu-2025-2014-pr15.md
+        validation_note_ja: 構築担当の原セル照合1,612,997件・不一致0、全146テストは固定証跡。独立対象87テスト、2022年風向1原Excel限定再照合36,599件・不一致0、引継ぎ後146テスト、476パス・3コミットtree一致。Actions共通94件・CI制御13件合格、証跡ゲート成功。独立証跡監査と追加監査で実物照合一致。証明範囲明記とartifact原本保全の条件を満たしオーナー受入。残り59原Excel独立再取得・全原セル照合の別環境再実行・verification-originals正式検証は未実施。
+        collected_years_pending_validation: []
         held_years: []
         responsibilities:
           implementation: 中島ふたば
@@ -309,9 +314,9 @@ scope:
             name_ja: 旧本山中学校敷地
       - id: seibu
         name_ja: 西部支所観測所
-        status: batch_collected_pending_validation
-        collected_years: []
-        batch_collected_years_pending_validation: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        status: batch_accepted
+        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_collected_years_pending_validation: []
         batch_held_years: []
         trial_collected_years_pending_validation: []
         listed_from_year: 2000
