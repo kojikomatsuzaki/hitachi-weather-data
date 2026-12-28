@@ -1,5 +1,5 @@
 schema_version: 0.1.0
-checked_at: '2026-12-28T11:40:14+09:00'
+checked_at: '2026-12-28T14:20:00+09:00'
 method: numeric_hourly_and_source_daily_aggregates_evidence_only
 policy_ja: 観測所間の差は傍証。空欄は0に置換せず、数値のみの小計と観測カバレッジを明示する。正誤の自動判定は行わない。
 skipped_findings: []
@@ -49,6 +49,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -102,6 +104,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -166,6 +170,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -226,6 +232,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -290,6 +298,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -349,6 +359,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -405,6 +417,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -473,6 +487,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -533,6 +549,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -577,6 +595,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -633,6 +653,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -681,6 +703,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -736,6 +760,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -787,6 +813,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -840,6 +868,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -903,6 +933,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -952,6 +984,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -1017,6 +1051,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -1069,6 +1105,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -1135,6 +1173,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -1188,6 +1228,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -1255,6 +1297,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -1309,6 +1353,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -1374,6 +1420,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -1442,6 +1490,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -1499,6 +1549,8 @@ dates:
         retrieved_date: '2026-12-27'
     motoyama:
       status: not_collected
+    nanbu:
+      status: not_collected
     seibu:
       status: not_collected
     suwa:
@@ -1549,6 +1601,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
@@ -1616,6 +1670,8 @@ dates:
         sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
         retrieved_date: '2026-12-27'
     motoyama:
+      status: not_collected
+    nanbu:
       status: not_collected
     seibu:
       status: not_collected
