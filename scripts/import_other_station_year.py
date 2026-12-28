@@ -45,6 +45,74 @@ GENERATOR_PATH = "scripts/import_other_station_year.py"
 SOURCE_PERIOD_ID = "other_stations_current_workbooks"
 HOURS = list(range(1, 25))
 
+HEADER_INCONSISTENCY_FLAGS = frozenset({
+    "source_annual_sheet_station_title_inconsistent",
+    "source_header_year_inconsistent",
+})
+A1_CELL_PATTERN = re.compile(r"^([A-Z]+)([1-9][0-9]*)$")
+
+
+def parse_a1_cell(cell_ref: Any) -> tuple[int, int]:
+    """A1表記のセル参照を0始まりの (row, col) へ変換する。不正形式はValueError。"""
+    if not isinstance(cell_ref, str):
+        raise ValueError(f"セル参照が文字列ではありません: {cell_ref!r}")
+    match = A1_CELL_PATTERN.fullmatch(cell_ref.strip())
+    if not match:
+        raise ValueError(f"セル参照の形式が不正です: {cell_ref!r}")
+    col_letters, row_digits = match.groups()
+    col = 0
+    for ch in col_letters:
+        col = col * 26 + (ord(ch) - ord("A") + 1)
+    return int(row_digits) - 1, col - 1
+
+
+def match_approved_header_finding(
+    approved: list[dict[str, Any]] | None,
+    *,
+    source_element: str,
+    sheet_scope: str,
+    source_sheet: str,
+    quality_flag: str,
+    source_sha256: str,
+    sheet: Any,
+    source_month: int | None = None,
+) -> dict[str, Any] | None:
+    """承認済み題字誤記から出典SHA-256・シート・セル・原表記が完全一致する1件を返す。"""
+    if not approved:
+        return None
+    matches: list[dict[str, Any]] = []
+    for finding in approved:
+        if finding.get("quality_flag") != quality_flag:
+            continue
+        if finding.get("approval_status") != "owner_approved":
+            continue
+        if finding.get("source_element") != source_element:
+            continue
+        if finding.get("sheet_scope") != sheet_scope:
+            continue
+        if finding.get("source_sheet") != source_sheet:
+            continue
+        if source_month is not None and finding.get("source_month") != source_month:
+            continue
+        if finding.get("source_sha256") != source_sha256:
+            continue
+        row, col = parse_a1_cell(finding.get("source_cell"))
+        if row != 0 or col >= sheet.ncols:
+            continue
+        actual_raw = sheet.cell_value(row, col)
+        expected_raw = finding.get("raw_value")
+        if isinstance(expected_raw, (int, float)) and isinstance(actual_raw, (int, float)):
+            raw_equal = float(actual_raw) == float(expected_raw)
+        else:
+            raw_equal = actual_raw == expected_raw
+        if raw_equal:
+            matches.append(finding)
+    if len(matches) > 1:
+        raise ValueError(
+            f"承認済み題字誤記が重複一致しました: {source_element} {source_sheet!r} {quality_flag}"
+        )
+    return matches[0] if matches else None
+
 # 出典マニフェストの要素キー -> 正本YAMLの要素ID・帳票題字・日別集計の見出し。
 ELEMENT_SPECS: dict[str, dict[str, Any]] = {
     "temperature": {
@@ -426,6 +494,8 @@ def open_month_sheet(
     year: int,
     source_element: str,
     station_title_fragment: str,
+    approved_structure_findings: list[dict[str, Any]] | None = None,
+    matched_header_findings: list[dict[str, Any]] | None = None,
 ) -> tuple[xlrd.sheet.Sheet, int]:
     """月シートを開き、題字・年月・時刻見出しを検証して日行の開始行を返す。"""
 
@@ -449,11 +519,30 @@ def open_month_sheet(
             f"{spec['title_fragment']!r}がありません: {sheet.cell_value(0, 1)!r}"
         )
     title_values = [sheet.cell_value(0, column) for column in range(sheet.ncols)]
-    if float(year) not in title_values or float(month) not in title_values:
+    if float(month) not in title_values:
         raise ValueError(
             f"{path.name} {sheet.name!r}: 題字の年月が{year}年{month}月と"
             f"一致しません: {title_values!r}"
         )
+    if float(year) not in title_values:
+        actual_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        matched = match_approved_header_finding(
+            approved_structure_findings,
+            source_element=source_element,
+            sheet_scope="monthly",
+            source_sheet=sheet.name,
+            quality_flag="source_header_year_inconsistent",
+            source_sha256=actual_sha,
+            sheet=sheet,
+            source_month=month,
+        )
+        if matched is None:
+            raise ValueError(
+                f"{path.name} {sheet.name!r}: 題字の年月が{year}年{month}月と"
+                f"一致しません: {title_values!r}"
+            )
+        if matched_header_findings is not None:
+            matched_header_findings.append(matched)
 
     header_row = None
     for row in range(min(4, sheet.nrows)):
@@ -1214,19 +1303,27 @@ def extract_month(
     for source_element in ELEMENT_SPECS:
         if source_element not in source_paths:
             continue
+        matched_header_findings: list[dict[str, Any]] = []
         sheet, start_row = open_month_sheet(
             source_paths[source_element],
             month,
             year,
             source_element,
             station["source"]["workbook_title_fragment_ja"],
+            approved_structure_findings=approved_structure_findings,
+            matched_header_findings=matched_header_findings,
         )
         extraction = MonthExtraction(
             source_element=source_element,
             element_id=ELEMENT_SPECS[source_element]["element_id"],
             station_id=station["station"]["id"],
             approved_structure_findings=approved_structure_findings or [],
+            source_structure_findings=list(matched_header_findings),
         )
+        if matched_header_findings:
+            extraction.notes.append(
+                "承認済み原資料題字誤記を source_structure_findings に原セル・原表記・承認来歴とともに保持した。"
+            )
         extraction.hourly = extract_hourly(
             sheet, start_row, year, month, source_element
         )
@@ -1300,6 +1397,10 @@ def extract_annual_sheet(
     source_element: str,
     year: int,
     station_title_fragment: str,
+    *,
+    approved_structure_findings: list[dict[str, Any]] | None = None,
+    source_sha256: str | None = None,
+    matched_header_findings: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """要素別帳票の年次集計シート1枚を全項目そのまま抽出する。
 
@@ -1322,16 +1423,50 @@ def extract_annual_sheet(
             " \u3000"
         )
     else:
-        raise ValueError(
-            f"{sheet.name!r}: 年次集計シートの題字の観測所名が"
-            f"{station_title_fragment!r}ではありません: {sheet.cell_value(0, 0)!r}"
+        matched_title = (
+            match_approved_header_finding(
+                approved_structure_findings,
+                source_element=source_element,
+                sheet_scope="annual",
+                source_sheet=sheet.name,
+                quality_flag="source_annual_sheet_station_title_inconsistent",
+                source_sha256=source_sha256,
+                sheet=sheet,
+            )
+            if source_sha256 is not None
+            else None
         )
+        if matched_title is None:
+            raise ValueError(
+                f"{sheet.name!r}: 年次集計シートの題字の観測所名が"
+                f"{station_title_fragment!r}ではありません: {sheet.cell_value(0, 0)!r}"
+            )
+        if matched_header_findings is not None:
+            matched_header_findings.append(matched_title)
+        parts = re.split(r"[ \u3000]+", title_cell, maxsplit=1)
+        sheet_title_ja = parts[1].strip() if len(parts) == 2 and parts[1].strip() else title_cell
     title_values = [sheet.cell_value(0, column) for column in range(sheet.ncols)]
     if float(year) not in title_values:
-        raise ValueError(
-            f"{sheet.name!r}: 年次集計シートの題字の年が{year}年と"
-            f"一致しません: {title_values!r}"
+        matched_year = (
+            match_approved_header_finding(
+                approved_structure_findings,
+                source_element=source_element,
+                sheet_scope="annual",
+                source_sheet=sheet.name,
+                quality_flag="source_header_year_inconsistent",
+                source_sha256=source_sha256,
+                sheet=sheet,
+            )
+            if source_sha256 is not None
+            else None
         )
+        if matched_year is None:
+            raise ValueError(
+                f"{sheet.name!r}: 年次集計シートの題字の年が{year}年と"
+                f"一致しません: {title_values!r}"
+            )
+        if matched_header_findings is not None:
+            matched_header_findings.append(matched_year)
     month_headers = [
         str(sheet.cell_value(2, column)).strip() for column in range(1, 13)
     ]
@@ -1949,17 +2084,21 @@ def assemble_annual_document(
     year: int,
     source_paths: dict[str, Path],
     station: dict[str, Any],
+    approved_structure_findings: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """年次集計シート全枚分の年単位正本を組み立てる。"""
 
     sheets: list[dict[str, Any]] = []
+    matched_annual_findings: list[dict[str, Any]] = []
     for source_element in ELEMENT_SPECS:
         if source_element not in source_paths:
             continue
-        workbook = xlrd.open_workbook(source_paths[source_element])
+        source_path = source_paths[source_element]
+        source_sha256 = hashlib.sha256(source_path.read_bytes()).hexdigest()
+        workbook = xlrd.open_workbook(source_path)
         if workbook.nsheets <= 12:
             raise ValueError(
-                f"{source_paths[source_element].name}: 年次集計シートがありません"
+                f"{source_path.name}: 年次集計シートがありません"
                 f"（{workbook.nsheets}枚）。取り込みを保留します。"
             )
         for index in range(12, workbook.nsheets):
@@ -1969,6 +2108,9 @@ def assemble_annual_document(
                     source_element,
                     year,
                     station["source"]["workbook_title_fragment_ja"],
+                    approved_structure_findings=approved_structure_findings,
+                    source_sha256=source_sha256,
+                    matched_header_findings=matched_annual_findings,
                 )
             )
     provided = {
@@ -2049,7 +2191,13 @@ def assemble_annual_document(
                 }
                 for p in year_location_periods
             ]
-    return {
+    expected_annual_approved = [
+        f for f in (approved_structure_findings or [])
+        if f.get("sheet_scope") == "annual"
+    ]
+    if sorted(matched_annual_findings, key=lambda x: x["id"]) != sorted(expected_annual_approved, key=lambda x: x["id"]):
+        raise ValueError("年次集計シートの承認済み構造疑義が原セルと一致しません")
+    annual_doc: dict[str, Any] = {
         "schema_version": "0.2.0",
         "dataset": {
             "station_id": station_id,
@@ -2080,6 +2228,9 @@ def assemble_annual_document(
         "annual_sheets": sheets,
         "notes": annual_document_notes(sheets, event, year_location_periods),
     }
+    if matched_annual_findings:
+        annual_doc["source_structure_findings"] = matched_annual_findings
+    return annual_doc
 
 
 # ==========================================
@@ -2429,45 +2580,122 @@ def validate_approved_structure_findings(
     year: int,
     manifest: dict[str, Any],
     approved: Any,
+    station_title_fragment: str | None = None,
 ) -> list[dict[str, Any]]:
-    """マニフェスト記載の出典版別構造疑義を観測所・年・SHA-256・形式まで検証する。"""
+    """マニフェスト記載の出典版別構造疑義を観測所・年・SHA-256・承認条件まで検証する。"""
 
     if not approved:
         return []
-    if not isinstance(approved, list) or len(approved) != 1 or not isinstance(approved[0], dict):
-        raise ValueError("出典版別の構造疑義の件数または形式が不正です")
-    precipitation_sha = next(
-        (entry["sha256"] for entry in manifest.get("files", []) if entry.get("element") == "precipitation"),
-        None,
-    )
-    if not precipitation_sha:
-        raise ValueError("降水量出典ファイルのSHA-256がマニフェストに存在しません")
-    finding = approved[0]
-    expected_fields = {
-        "id": f"{station_id}-{year}-07-duplicate-day-{precipitation_sha[:12]}",
-        "source_element": "precipitation",
-        "source_date": f"{year}-07-16",
-        "source_sheet": "７月",
-        "source_cell": "AD19",
-        "primary_day_cell": "A19",
-        "primary_day_raw": 16.0,
-        "duplicate_day_raw": 15.0,
-        "quality_flag": "source_duplicate_day_inconsistent",
-        "status": "suspected_source_inconsistency",
-        "source_sha256": precipitation_sha,
+    if not isinstance(approved, list) or not all(isinstance(item, dict) for item in approved):
+        raise ValueError("出典版別の構造疑義の形式が不正です")
+    sha_by_element = {
+        entry.get("element"): entry.get("sha256")
+        for entry in manifest.get("files", [])
+        if isinstance(entry, dict)
     }
-    for key, expected in expected_fields.items():
-        if finding.get(key) != expected:
-            raise ValueError(f"出典版別の構造疑義 {key} が一致しません: {finding.get(key)!r} != {expected!r}")
-    reason = finding.get("reason_ja")
-    if not isinstance(reason, str) or not reason.strip():
-        raise ValueError("出典版別の構造疑義 reason_ja が空です")
-    try:
-        parsed_dt = datetime.fromisoformat(str(finding.get("detected_at", "")))
-        if parsed_dt.utcoffset() is None:
-            raise ValueError("missing tz")
-    except ValueError as exc:
-        raise ValueError("出典版別の構造疑義 detected_at がタイムゾーン付きISO 8601ではありません") from exc
+    seen_ids: set[str] = set()
+    dup_count = 0
+    for finding in approved:
+        fid = finding.get("id")
+        if not isinstance(fid, str) or not fid.strip() or fid in seen_ids:
+            raise ValueError(f"出典版別の構造疑義 id が不正または重複しています: {fid!r}")
+        seen_ids.add(fid)
+        reason = finding.get("reason_ja")
+        if not isinstance(reason, str) or not reason.strip():
+            raise ValueError("出典版別の構造疑義 reason_ja が空です")
+        try:
+            parsed_dt = datetime.fromisoformat(str(finding.get("detected_at", "")))
+            if parsed_dt.utcoffset() is None:
+                raise ValueError("missing tz")
+        except ValueError as exc:
+            raise ValueError("出典版別の構造疑義 detected_at がタイムゾーン付きISO 8601ではありません") from exc
+
+        qflag = finding.get("quality_flag")
+        if qflag == "source_duplicate_day_inconsistent":
+            dup_count += 1
+            if dup_count > 1:
+                raise ValueError("日の重複欄の構造疑義は1件のみ許容されます")
+            precipitation_sha = sha_by_element.get("precipitation")
+            if not precipitation_sha:
+                raise ValueError("降水量出典ファイルのSHA-256がマニフェストに存在しません")
+            expected_fields = {
+                "id": f"{station_id}-{year}-07-duplicate-day-{precipitation_sha[:12]}",
+                "source_element": "precipitation",
+                "source_date": f"{year}-07-16",
+                "source_sheet": "７月",
+                "source_cell": "AD19",
+                "primary_day_cell": "A19",
+                "primary_day_raw": 16.0,
+                "duplicate_day_raw": 15.0,
+                "quality_flag": "source_duplicate_day_inconsistent",
+                "status": "suspected_source_inconsistency",
+                "source_sha256": precipitation_sha,
+            }
+            for key, expected in expected_fields.items():
+                if finding.get(key) != expected:
+                    raise ValueError(
+                        f"出典版別の構造疑義 {key} が一致しません: {finding.get(key)!r} != {expected!r}"
+                    )
+        elif qflag in HEADER_INCONSISTENCY_FLAGS:
+            source_element = finding.get("source_element")
+            if source_element not in ELEMENT_SPECS:
+                raise ValueError(f"題字誤記の source_element が不正です: {source_element!r}")
+            expected_sha = sha_by_element.get(source_element)
+            if not expected_sha or finding.get("source_sha256") != expected_sha:
+                raise ValueError(
+                    f"題字誤記の source_sha256 がマニフェストと一致しません: "
+                    f"{finding.get('source_sha256')!r} != {expected_sha!r}"
+                )
+            if finding.get("status") != "owner_approved_source_header_inconsistency":
+                raise ValueError(f"題字誤記の status が不正です: {finding.get('status')!r}")
+            if finding.get("approval_status") != "owner_approved":
+                raise ValueError(
+                    f"題字誤記はオーナー承認（approval_status='owner_approved'）が必要です: "
+                    f"{finding.get('approval_status')!r}"
+                )
+            approved_by = finding.get("approved_by")
+            if not isinstance(approved_by, str) or not approved_by.strip():
+                raise ValueError("題字誤記の approved_by が空です")
+            try:
+                date.fromisoformat(str(finding.get("approved_on", "")))
+            except ValueError as exc:
+                raise ValueError("題字誤記の approved_on がYYYY-MM-DD形式ではありません") from exc
+            source_sheet = finding.get("source_sheet")
+            if not isinstance(source_sheet, str) or not source_sheet.strip():
+                raise ValueError("題字誤記の source_sheet が空です")
+            row, _ = parse_a1_cell(finding.get("source_cell"))
+            if row != 0:
+                raise ValueError(f"題字誤記の source_cell は1行目である必要があります: {finding.get('source_cell')!r}")
+            scope = finding.get("sheet_scope")
+            if scope not in ("monthly", "annual"):
+                raise ValueError(f"題字誤記の sheet_scope が不正です: {scope!r}")
+            if qflag == "source_annual_sheet_station_title_inconsistent":
+                if scope != "annual" or finding.get("source_cell") != "A1":
+                    raise ValueError("年次シート観測所名誤記は sheet_scope='annual' かつ source_cell='A1' である必要があります")
+                if not isinstance(finding.get("raw_value"), str) or not finding["raw_value"].strip():
+                    raise ValueError("年次シート観測所名誤記の raw_value が空です")
+                if station_title_fragment is not None and finding.get("expected_value") != station_title_fragment:
+                    raise ValueError(
+                        f"年次シート観測所名誤記の expected_value が一致しません: "
+                        f"{finding.get('expected_value')!r} != {station_title_fragment!r}"
+                    )
+            else:
+                if not isinstance(finding.get("raw_value"), (int, float)):
+                    raise ValueError("題字年誤記の raw_value は数値である必要があります")
+                exp_val = finding.get("expected_value")
+                if not isinstance(exp_val, (int, float)) or float(exp_val) != float(year):
+                    raise ValueError(
+                        f"題字年誤記の expected_value が対象年と一致しません: {exp_val!r} != {year}"
+                    )
+                if scope == "monthly":
+                    sm = finding.get("source_month")
+                    if not isinstance(sm, int) or isinstance(sm, bool) or not (1 <= sm <= 12):
+                        raise ValueError(f"月次題字年誤記の source_month が不正です: {sm!r}")
+                else:
+                    if finding.get("source_month") is not None:
+                        raise ValueError("年次題字年誤記に source_month は設定できません")
+        else:
+            raise ValueError(f"未対応の quality_flag です: {qflag!r}")
     return approved
 
 
@@ -2507,6 +2735,7 @@ def main() -> int:
         arguments.year,
         manifest,
         manifest.get("source_structure_findings", []),
+        station_title_fragment=station["source"]["workbook_title_fragment_ja"],
     )
     months = [arguments.month] if arguments.month else list(range(1, 13))
     for month in months:
@@ -2516,7 +2745,13 @@ def main() -> int:
         document = assemble_month_document(
             arguments.station, arguments.year, month, extractions, station
         )
-        if document.get("source_structure_findings", []) != [f for f in approved if f["source_date"][:7] == f"{arguments.year}-{month:02d}"]:
+        expected_month_findings = [
+            f for f in approved
+            if (f.get("quality_flag") == "source_duplicate_day_inconsistent" and f["source_date"][:7] == f"{arguments.year}-{month:02d}")
+            or (f.get("sheet_scope") == "monthly" and f.get("source_month") == month)
+        ]
+        actual_month_findings = document.get("source_structure_findings", [])
+        if sorted(actual_month_findings, key=lambda x: x["id"]) != sorted(expected_month_findings, key=lambda x: x["id"]):
             raise ValueError("承認済み構造疑義の原セルが一致しない")
         # 原資料版と結び付いた疑義の参照だけを付与する。採録セルは変更しない。
         annotate_registered_findings(document, REPOSITORY_ROOT)
@@ -2547,7 +2782,8 @@ def main() -> int:
         print(f"Validated: {report_path.relative_to(REPOSITORY_ROOT)}")
 
     annual_document = assemble_annual_document(
-        arguments.station, arguments.year, source_paths, station
+        arguments.station, arguments.year, source_paths, station,
+        approved_structure_findings=approved,
     )
     annual_path = (
         REPOSITORY_ROOT

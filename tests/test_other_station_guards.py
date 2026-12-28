@@ -1603,5 +1603,194 @@ class MultiLocationAnnualAndPerElementStartTest(unittest.TestCase):
             self.assertEqual(checker.mismatches, [])
             self.assertGreater(checker.checked, 0)
 
+
+class ApprovedSourceHeaderInconsistencyTest(unittest.TestCase):
+    """オーナー承認済みの原資料題字誤記に対する汎用取込・検証・拒否ガードを検証する。"""
+
+    def _make_manifest(self, element: str, sha: str, findings: list[dict]) -> dict:
+        return {
+            "schema_version": "0.2.0",
+            "source_collection": {"id": "test-2024", "station_id": "test-st", "year": 2024},
+            "files": [{"element": element, "url": "https://tenki.city.hitachi.lg.jp/x.xls", "sha256": sha}],
+            "source_structure_findings": findings,
+        }
+
+    def _make_annual_title_finding(self, sha: str, **overrides) -> dict:
+        base = {
+            "id": f"test-st-2024-annual-title-{sha[:12]}",
+            "source_element": "precipitation",
+            "sheet_scope": "annual",
+            "source_sheet": "年降水量",
+            "source_cell": "A1",
+            "raw_value": "別観測所\u3000降水量(mm)",
+            "expected_value": "試験",
+            "quality_flag": "source_annual_sheet_station_title_inconsistent",
+            "status": "owner_approved_source_header_inconsistency",
+            "approval_status": "owner_approved",
+            "approved_by": "オーナー",
+            "approved_on": "2026-12-28",
+            "reason_ja": "月別12シートと年次シートの日別値全件一致を確認済み。",
+            "detected_at": "2026-12-28T13:45:00+09:00",
+            "source_sha256": sha,
+        }
+        base.update(overrides)
+        return base
+
+    def _make_header_year_finding(self, sha: str, scope: str = "monthly", **overrides) -> dict:
+        base = {
+            "id": f"test-st-2017-header-year-{sha[:12]}-{scope}",
+            "source_element": "wind_speed",
+            "sheet_scope": scope,
+            "source_sheet": "１月" if scope == "monthly" else "平均風速",
+            "source_cell": "Z1" if scope == "monthly" else "I1",
+            "raw_value": 2016.0,
+            "expected_value": 2017.0,
+            "quality_flag": "source_header_year_inconsistent",
+            "status": "owner_approved_source_header_inconsistency",
+            "approval_status": "owner_approved",
+            "approved_by": "オーナー",
+            "approved_on": "2026-12-28",
+            "reason_ja": "2月29日空欄および月別・年次整合を確認済み。",
+            "detected_at": "2026-12-28T13:45:00+09:00",
+            "source_sha256": sha,
+        }
+        if scope == "monthly":
+            base["source_month"] = 1
+        base.update(overrides)
+        return base
+
+    def test_validate_approved_header_findings_accepts_valid_and_rejects_unapproved_or_mismatched(self) -> None:
+        import import_other_station_year as iosy
+        sha = "a" * 64
+        valid_title = self._make_annual_title_finding(sha)
+        manifest = self._make_manifest("precipitation", sha, [valid_title])
+        res = iosy.validate_approved_structure_findings(
+            "test-st", 2024, manifest, [valid_title], station_title_fragment="試験"
+        )
+        self.assertEqual(res, [valid_title])
+
+        # 未承認（approval_status != owner_approved）は拒否
+        unapproved = self._make_annual_title_finding(sha, approval_status="pending")
+        with self.assertRaises(ValueError):
+            iosy.validate_approved_structure_findings(
+                "test-st", 2024, self._make_manifest("precipitation", sha, [unapproved]),
+                [unapproved], station_title_fragment="試験",
+            )
+
+        # 出典版変更（SHA-256不一致）は拒否
+        wrong_sha = self._make_annual_title_finding("b" * 64)
+        with self.assertRaises(ValueError):
+            iosy.validate_approved_structure_findings(
+                "test-st", 2024, self._make_manifest("precipitation", sha, [wrong_sha]),
+                [wrong_sha], station_title_fragment="試験",
+            )
+
+        # expected_value不一致は拒否
+        wrong_exp = self._make_annual_title_finding(sha, expected_value="誤観測所")
+        with self.assertRaises(ValueError):
+            iosy.validate_approved_structure_findings(
+                "test-st", 2024, self._make_manifest("precipitation", sha, [wrong_exp]),
+                [wrong_exp], station_title_fragment="試験",
+            )
+
+    def test_import_and_verify_annual_station_title_and_header_year_guards(self) -> None:
+        import import_other_station_year as iosy
+        import verify_other_station_year as vosy
+
+        class FakeSheet:
+            def __init__(self, name: str, grid: list[list[object]]) -> None:
+                self.name = name
+                self._grid = grid
+                self.nrows = len(grid)
+                self.ncols = len(grid[0])
+
+            def cell_value(self, row: int, col: int) -> object:
+                return self._grid[row][col]
+
+        sha = "c" * 64
+        # 1. 年次シート観測所名誤記（承認済みで受理・原表記保全、未承認/原表記不一致/SHA不一致で拒否）
+        ann_grid = [
+            ["別観測所\u3000降水量(mm)", "", "", "", "", "", "", "", 2024.0, "年", "", "", ""],
+            ["月", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"],
+            ["日", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["降水量階級別日数", "", "", "", "", "", "", "", "", "", "", "", ""],
+            ["1mm以上", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            ["10mm以上", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            ["30mm以上", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+        ]
+        ann_sheet = FakeSheet("年降水量", ann_grid)
+
+        # 未承認では必ず停止
+        with self.assertRaises(ValueError):
+            iosy.extract_annual_sheet(ann_sheet, "precipitation", 2024, "試験")
+
+        # 承認済みでは受理し原表記を保持
+        finding = self._make_annual_title_finding(sha)
+        matched: list[dict] = []
+        rec = iosy.extract_annual_sheet(
+            ann_sheet, "precipitation", 2024, "試験",
+            approved_structure_findings=[finding],
+            source_sha256=sha,
+            matched_header_findings=matched,
+        )
+        self.assertEqual(rec["sheet_title_raw_ja"], "別観測所\u3000降水量(mm)")
+        self.assertEqual(rec["sheet_title_ja"], "降水量(mm)")
+        self.assertEqual(matched, [finding])
+
+        # SHA不一致または原表記不一致は停止
+        with self.assertRaises(ValueError):
+            iosy.extract_annual_sheet(
+                ann_sheet, "precipitation", 2024, "試験",
+                approved_structure_findings=[finding],
+                source_sha256="d" * 64,
+            )
+        wrong_raw = self._make_annual_title_finding(sha, raw_value="別の文字列")
+        with self.assertRaises(ValueError):
+            iosy.extract_annual_sheet(
+                ann_sheet, "precipitation", 2024, "試験",
+                approved_structure_findings=[wrong_raw],
+                source_sha256=sha,
+            )
+
+        # 2. 月次シート題字年誤記の検証側ガード（承認済みで受理、未承認・SHA不一致・原表記不一致で拒否）
+        row0 = ["試験", "風速"] + [""] * 23 + [2016.0, "年", 1.0, "月"]
+        m_sheet = FakeSheet("１月", [row0])
+        yr_finding = self._make_header_year_finding(sha, scope="monthly")
+
+        # 未承認は拒否
+        with self.assertRaises(ValueError):
+            vosy.validate_month_sheet_title(
+                m_sheet, path=Path("wind_speed.xls"), month=1,
+                source_element="wind_speed", year=2017, station_title_fragment="試験",
+            )
+        # 承認済みは受理
+        v_matched: list[dict] = []
+        vosy.validate_month_sheet_title(
+            m_sheet, path=Path("wind_speed.xls"), month=1,
+            source_element="wind_speed", year=2017, station_title_fragment="試験",
+            approved_structure_findings=[yr_finding],
+            actual_sha256=sha,
+            matched_header_findings=v_matched,
+        )
+        self.assertEqual(v_matched, [yr_finding])
+        # SHA不一致は拒否
+        with self.assertRaises(ValueError):
+            vosy.validate_month_sheet_title(
+                m_sheet, path=Path("wind_speed.xls"), month=1,
+                source_element="wind_speed", year=2017, station_title_fragment="試験",
+                approved_structure_findings=[yr_finding],
+                actual_sha256="e" * 64,
+            )
+        # セル座標不一致（AA1など）は拒否
+        wrong_cell = self._make_header_year_finding(sha, scope="monthly", source_cell="AA1")
+        with self.assertRaises(ValueError):
+            vosy.validate_month_sheet_title(
+                m_sheet, path=Path("wind_speed.xls"), month=1,
+                source_element="wind_speed", year=2017, station_title_fragment="試験",
+                approved_structure_findings=[wrong_cell],
+                actual_sha256=sha,
+            )
+
 if __name__ == "__main__":
     unittest.main()
