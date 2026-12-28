@@ -78,12 +78,14 @@ const elements = {
   validationReportLink: document.querySelector("#validation-report-link"),
   availabilityMessage: document.querySelector("#availability-message"),
   availabilityMessageText: document.querySelector("#availability-message-text"),
+  locationPeriodNote: document.querySelector("#location-period-note"),
   weatherLabel: document.querySelector("#weather-label"),
   sourceTitle: document.querySelector("#source-title"),
   officialSourceLink: document.querySelector("#official-source-link"),
   annualSummaryLinks: document.querySelector("#annual-summary-links"),
   annualYamlLink: document.querySelector("#annual-yaml-link"),
   annualJsonLink: document.querySelector("#annual-json-link"),
+  annualLocationPeriodsNote: document.querySelector("#annual-location-periods-note"),
   detailPanel: document.querySelector(".detail-panel"),
   chartSection: document.querySelector(".daily-chart-section"),
   provenanceSection: document.querySelector(".provenance-section"),
@@ -312,17 +314,69 @@ function populateDateOptions() {
   elements.dateSelect.value = state.selectedDate;
 }
 
+function formatMonthRangeJa(months) {
+  if (!Array.isArray(months) || !months.length) return "";
+  const sorted = [...months].map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+  if (!sorted.length) return "";
+  if (sorted.length === 1) return `${sorted[0]}月`;
+  const contiguous = sorted.every((month, index) => index === 0 || month === sorted[index - 1] + 1);
+  return contiguous
+    ? `${sorted[0]}〜${sorted.at(-1)}月`
+    : sorted.map((month) => `${month}月`).join("・");
+}
+
+function getSelectedLocationLabel() {
+  const nameJa = state.selectedDataset?.location_period_name_ja;
+  if (typeof nameJa === "string" && nameJa.trim()) return nameJa.trim();
+  const periodId = state.selectedDataset?.location_period_id;
+  if (typeof periodId === "string" && periodId.trim()) return periodId.trim();
+  return null;
+}
+
 function updateProvenanceLinks() {
   const repositoryBaseUrl = "https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/";
   elements.canonicalDataLink.href = repositoryBaseUrl + state.selectedDataset.yaml_path;
   elements.validationReportLink.href = repositoryBaseUrl + state.selectedDataset.report_path;
   elements.sourceTitle.textContent = `日立市天気相談所「${state.selectedStation.source_title_ja}」`;
   elements.officialSourceLink.href = state.selectedStation.source_url;
+
+  const locationLabel = getSelectedLocationLabel();
+  if (elements.locationPeriodNote) {
+    if (locationLabel) {
+      elements.locationPeriodNote.textContent = `観測地点：${locationLabel}`;
+      elements.locationPeriodNote.hidden = false;
+    } else {
+      elements.locationPeriodNote.textContent = "";
+      elements.locationPeriodNote.hidden = true;
+    }
+  }
+
   const annual = state.annualDatasets.find((dataset) => dataset.year === state.selectedDataset.year);
   elements.annualSummaryLinks.hidden = !annual;
   if (annual) {
     elements.annualYamlLink.href = repositoryBaseUrl + annual.yaml_path;
     elements.annualJsonLink.href = `data/${state.selectedStation.data_path_prefix}${annual.data_path}`;
+  }
+  if (elements.annualLocationPeriodsNote) {
+    if (
+      annual?.spans_multiple_location_periods === true
+      && Array.isArray(annual.location_periods)
+      && annual.location_periods.length > 1
+    ) {
+      const periodText = annual.location_periods
+        .map((period) => {
+          const range = formatMonthRangeJa(period.months);
+          const name = period.name_ja || period.id;
+          return range ? `${range}：${name}` : String(name);
+        })
+        .join("、");
+      elements.annualLocationPeriodsNote.textContent =
+        `※ この年の年次集計は複数の観測地点にまたがります（${periodText}）。`;
+      elements.annualLocationPeriodsNote.hidden = false;
+    } else {
+      elements.annualLocationPeriodsNote.textContent = "";
+      elements.annualLocationPeriodsNote.hidden = true;
+    }
   }
 }
 
@@ -338,7 +392,11 @@ function renderSelectedObservation() {
 
   const hourLabel = state.selectedHour === null ? "時刻別記録なし" : `${state.selectedHour}時`;
   elements.hourOutput.textContent = hourLabel;
-  elements.selectedMoment.textContent = `${state.selectedStation.name_ja} · ${formatJapaneseDate(state.selectedDate)} ${hourLabel}`;
+  const locationLabel = getSelectedLocationLabel();
+  const stationHeading = locationLabel
+    ? `${state.selectedStation.name_ja}（${locationLabel}）`
+    : state.selectedStation.name_ja;
+  elements.selectedMoment.textContent = `${stationHeading} · ${formatJapaneseDate(state.selectedDate)} ${hourLabel}`;
 
   const displayValues = {
     ...observation.values,

@@ -131,3 +131,25 @@
 
 - **構築担当（中島ふたば）が確認・固定した範囲**：公式一次資料からの原Excel取得（HTTP/2 200・Content-Length/ETag一致・SHA-256固定）、11年分55ファイルの取込・派生生成、原セル独立照合（1,438,846件・不一致0）、正本・派生143組一致確認、横断照合、全142ユニットテスト実行、既存受入データ不変確認。
 - **未実施（独立検収・独立監査・CIの責務）**：別環境での原Excel独立再取得・原セル全件照合の再実行、GitHubへのpush・PR作成・GitHub Actions CI実行、固定証跡の独立監査、オーナー最終受入。
+
+---
+
+## 8. 独立検収指摘への対応（再提出）
+
+独立検収（2026-12-28 JST）の指摘事項 `AUD-MOTOYAMA-01`〜`03` に対し、観測値・集計値・出典55件および既受入データを一切変更せず（2022年は保留を維持）、共通処理・テスト・Web表示・データモデル文書を独立コミットとして修正した。
+
+1. **`AUD-MOTOYAMA-01`（要素別開始来歴・品質フラグの独立検証強化）**：
+   - 取込側（`scripts/import_other_station_year.py`）と検証側（`scripts/verify_other_station_year.py`）双方に `validate_first_valid_hourly_observation` を独立実装し、`by_element` の型・`element_ids` とのキー完全一致（暗黙フォールバック禁止）・対象年内の実在日付・時刻範囲（`1..24`、bool拒否）・代表値との最早一致を厳格検証。十王・北部の `by_element` なし形式は互換維持。
+   - 検証側の月別・年次照合で `dataset.quality_provenance`（`by_element` 含む）の全項目、原Excelの要素別最初の有効時刻別観測値（開始前月0件・開始月の一致）、および日別・月別（`suspected_placeholder_monthly_paths` 含む）・年次（`daily_values`・`summary_rows`・`frequency_rows`）の要素別品質フラグを独立に全件検証。
+2. **`AUD-MOTOYAMA-02`（年次・月次所在地メタデータの矛盾キー・`null` 拒否）**：
+   - 検証側でキー未存在と `null` 値を厳密に区別し、単一地点年への `location_periods`／`spans_multiple_location_periods` 併記（`false`・`null`・空配列含む）、複数地点年への `location_period_id` 併記（`null` 含む）、所在地履歴未定義観測所への所在地キー混入を拒否。北部既受入年次のキー未存在のみ互換維持し、`null` や誤IDは拒否。
+3. **`AUD-MOTOYAMA-03`（Web表示の所在地日本語名・複数地点年注記・データモデル文書）**：
+   - `scripts/generate_web_data.py` を拡張し、観測所メタデータから解決した日本語名称 `location_period_name_ja` を `docs/data/motoyama/index.json` へ出力（既受入観測所の `index.json`・`stations.json`・本山の月別／年次JSONは不変）。
+   - `docs/index.html`・`docs/app.js` を更新し、画面側のハードコードなしで月選択時の観測地点名（例：2014年7月「もとやま自然の村キャンプ場」、8月「旧本山中学校敷地」）および年次集計リンク付近の複数地点年注記を表示（他観測所・所在地未定義・既受入索引と後方互換、`node --check docs/app.js` 通過）。
+   - `docs/data-model.md` §7.2・§7.3 に年次所在地メタデータ規則、`by_element` 規則、および既受入観測所を再生成した場合の差分影響（暗黙変更禁止）を明記。
+4. **再提出時の再検証結果**：
+   - 原Excel独立照合（全11年・55ファイル）：**1,480,750件／不一致0**（初回1,438,846件から +41,904件の独立検証項目を追加）。
+   - 正本YAML・派生JSON意味的一致：**143/143組一致**。
+   - 観測値・集計値・出典マニフェスト55件の前回提出（`9ef8c57`）からの差分：**0行**。
+   - 既受入データ（日立市役所・十王・北部）の基準 `main`（`fb91039`）からの差分：**0行**。
+   - 全自動テスト：**146件全件合格**（`AUD-MOTOYAMA-01`〜`03` の回帰テスト4件を追加）。
