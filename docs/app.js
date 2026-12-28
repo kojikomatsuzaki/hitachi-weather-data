@@ -16,11 +16,11 @@ const weatherNames = {
 };
 
 const chartElements = {
-  temperature_c: { label: "気温", unit: "℃" },
-  relative_humidity_percent: { label: "相対湿度", unit: "%" },
-  wind_speed_m_s: { label: "風速", unit: "m/s" },
-  station_pressure_hpa: { label: "現地気圧", unit: "hPa" },
-  precipitation_mm: { label: "降水量", unit: "mm" },
+  temperature_c: { label: "気温", unit: "℃", minimumStep: 0.1 },
+  relative_humidity_percent: { label: "相対湿度", unit: "%", minimumStep: 1, lowerLimit: 0, upperLimit: 100 },
+  wind_speed_m_s: { label: "風速", unit: "m/s", minimumStep: 0.1, lowerLimit: 0 },
+  station_pressure_hpa: { label: "現地気圧", unit: "hPa", minimumStep: 0.1 },
+  precipitation_mm: { label: "降水量", unit: "mm", minimumStep: 0.1, lowerLimit: 0, includeZero: true },
 };
 
 const elementNames = {
@@ -571,24 +571,20 @@ function renderDailyChart() {
 
   const width = 760;
   const height = 300;
-  const margin = { top: 28, right: 28, bottom: 46, left: 68 };
+  const axis = createNiceValueAxis(points.map((point) => point.value), elementDefinition);
+  const tickLabels = axis.ticks.map((value) => `${formatAxisValue(value, axis.step)} ${elementDefinition.unit}`);
+  // Reserve space for the longest label, including its sign and unit.
+  const labelWidth = Math.max(...tickLabels.map((label) => label.length)) * 9;
+  const margin = { top: 28, right: 28, bottom: 46, left: Math.max(96, labelWidth + 24) };
   const plotWidth = width - margin.left - margin.right;
   const plotHeight = height - margin.top - margin.bottom;
-  const values = points.map((point) => point.value);
-  let minimum = Math.min(...values);
-  let maximum = Math.max(...values);
-  const rawRange = maximum - minimum;
-  const padding = rawRange === 0 ? Math.max(Math.abs(maximum) * 0.1, 1) : rawRange * 0.12;
-  minimum -= padding;
-  maximum += padding;
 
   const x = (hour) => margin.left + ((hour - 1) / 23) * plotWidth;
-  const y = (value) => margin.top + ((maximum - value) / (maximum - minimum)) * plotHeight;
+  const y = (value) => margin.top + ((axis.maximum - value) / (axis.maximum - axis.minimum)) * plotHeight;
   const chartGroup = createSvgElement("g");
 
-  for (let index = 0; index <= 4; index += 1) {
-    const gridY = margin.top + (index / 4) * plotHeight;
-    const gridValue = maximum - (index / 4) * (maximum - minimum);
+  for (const [index, gridValue] of axis.ticks.entries()) {
+    const gridY = y(gridValue);
     chartGroup.append(createSvgElement("line", {
       x1: margin.left, y1: gridY, x2: width - margin.right, y2: gridY,
       class: "chart-grid-line",
@@ -596,7 +592,7 @@ function renderDailyChart() {
     const label = createSvgElement("text", {
       x: margin.left - 12, y: gridY + 4, "text-anchor": "end", class: "chart-axis-label",
     });
-    label.textContent = `${formatAxisValue(gridValue)} ${elementDefinition.unit}`;
+    label.textContent = tickLabels[index];
     chartGroup.append(label);
   }
 
@@ -648,10 +644,81 @@ function splitIntoContiguousSegments(points) {
   return segments;
 }
 
-function formatAxisValue(value) {
-  if (Math.abs(value) >= 100) return value.toFixed(0);
-  if (Math.abs(value) >= 10) return value.toFixed(1);
-  return value.toFixed(2);
+/* ==========================================
+   Readable value axes
+========================================== */
+
+// Use 1, 2, 2.5 and 5 times powers of ten instead of dividing
+// arbitrary padded extrema into equal parts.
+function chooseNiceAxisStep(desiredStep) {
+  const magnitude = 10 ** Math.floor(Math.log10(desiredStep));
+  return [1, 2, 2.5, 5, 10]
+    .map((multiplier) => Number((multiplier * magnitude).toPrecision(12)))
+    .find((step) => step >= desiredStep * (1 - 1e-12));
+}
+
+function axisDecimalPlaces(step) {
+  const wholePlaces = Math.max(0, -Math.floor(Math.log10(step)));
+  const scaledStep = step * 10 ** wholePlaces;
+  return Math.abs(scaledStep - Math.round(scaledStep)) < 1e-9
+    ? wholePlaces
+    : wholePlaces + 1;
+}
+
+function formatAxisValue(value, step) {
+  // Number conversion removes unnecessary trailing zeros and negative zero.
+  return String(Number(value.toFixed(axisDecimalPlaces(step))));
+}
+
+function createNiceValueAxis(values, definition) {
+  const observedMinimum = Math.min(...values);
+  const observedMaximum = Math.max(...values);
+  let lower = observedMinimum;
+  let upper = observedMaximum;
+
+  // Keep a meaningful range even when the observations are constant.
+  const minimumSpan = 4 * definition.minimumStep;
+  if (upper - lower < minimumSpan) {
+    const center = (lower + upper) / 2;
+    lower = center - minimumSpan / 2;
+    upper = center + minimumSpan / 2;
+  }
+
+  // Physical limits guide the display, never the source values.
+  // Out-of-range observations must remain visible for quality review.
+  const validLower = definition.lowerLimit === undefined
+    || observedMinimum >= definition.lowerLimit;
+  const validUpper = definition.upperLimit === undefined
+    || observedMaximum <= definition.upperLimit;
+  const lowerLimit = validLower && validUpper ? definition.lowerLimit : undefined;
+  const upperLimit = validLower && validUpper ? definition.upperLimit : undefined;
+  if (lowerLimit !== undefined && lower < lowerLimit) {
+    upper += lowerLimit - lower;
+    lower = lowerLimit;
+  }
+  if (upperLimit !== undefined && upper > upperLimit) {
+    lower -= upper - upperLimit;
+    upper = upperLimit;
+  }
+  if (definition.includeZero) {
+    lower = Math.min(lower, 0);
+    upper = Math.max(upper, 0);
+  }
+
+  const step = chooseNiceAxisStep(Math.max((upper - lower) / 5, definition.minimumStep));
+  const decimals = axisDecimalPlaces(step);
+  const tickAt = (index) => Number((index * step).toFixed(decimals));
+  let first = Math.floor(lower / step + 1e-10);
+  let last = Math.ceil(upper / step - 1e-10);
+  // Do not round an actual observation outside the plotted range.
+  if (tickAt(first) > observedMinimum) first -= 1;
+  if (tickAt(last) < observedMaximum) last += 1;
+
+  const ticks = [];
+  for (let index = first; index <= last; index += 1) {
+    ticks.push(tickAt(index));
+  }
+  return { minimum: ticks[0], maximum: ticks.at(-1), step, ticks };
 }
 
 function createSvgElement(tagName, attributes = {}) {
