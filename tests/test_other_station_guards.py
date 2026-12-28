@@ -1792,5 +1792,168 @@ class ApprovedSourceHeaderInconsistencyTest(unittest.TestCase):
                 actual_sha256=sha,
             )
 
+
+    def test_verify_fail_closed_on_unknown_invalid_or_onesided_structure_findings(self) -> None:
+        """AUD-NANBU-01: 未知・不正・片側のみの source_structure_findings を月次・年次・マニフェスト全件で拒否する。"""
+        import copy
+        from unittest import mock
+        import verify_other_station_year as vosy
+
+        month_doc_orig = yaml.safe_load(
+            (vosy.REPOSITORY_ROOT / "data/nanbu/2024/01.yaml").read_text(encoding="utf-8")
+        )
+        annual_doc_orig = yaml.safe_load(
+            (vosy.REPOSITORY_ROOT / "data/nanbu/2024/annual-workbook-summaries.yaml").read_text(encoding="utf-8")
+        )
+        manifest_orig = yaml.safe_load(
+            (vosy.REPOSITORY_ROOT / "metadata/sources/nanbu-2024.yaml").read_text(encoding="utf-8")
+        )
+        real_meta = vosy.load_station_metadata("nanbu")
+        precip_sha = next(
+            e["sha256"] for e in manifest_orig["files"] if e["element"] == "precipitation"
+        )
+
+        synthetic_unknown = {
+            "id": "synthetic-unknown-finding",
+            "quality_flag": "unknown_structure_finding",
+            "source_element": "precipitation",
+            "source_month": 1,
+            "sheet_scope": "monthly",
+            "source_sheet": "１月",
+            "source_cell": "A1",
+            "raw_value": "南部",
+            "approval_status": "pending",
+        }
+
+        def run_month(doc: dict, manifest: dict) -> vosy.Checker:
+            checker = vosy.Checker()
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp = Path(tmpdir)
+                m_path = tmp / "data" / "nanbu" / "2024" / "01.yaml"
+                m_path.parent.mkdir(parents=True)
+                m_path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                mf_path = tmp / "metadata" / "sources" / "nanbu-2024.yaml"
+                mf_path.parent.mkdir(parents=True)
+                mf_path.write_text(yaml.safe_dump(manifest, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                with mock.patch.object(vosy, "REPOSITORY_ROOT", tmp), mock.patch.object(
+                    vosy, "load_station_metadata", return_value=real_meta
+                ):
+                    vosy.verify_month(checker, "nanbu", 2024, 1, {})
+            return checker
+
+        def run_annual(doc: dict, manifest: dict) -> vosy.Checker:
+            checker = vosy.Checker()
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp = Path(tmpdir)
+                a_path = tmp / "data" / "nanbu" / "2024" / "annual-workbook-summaries.yaml"
+                a_path.parent.mkdir(parents=True)
+                a_path.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                mf_path = tmp / "metadata" / "sources" / "nanbu-2024.yaml"
+                mf_path.parent.mkdir(parents=True)
+                mf_path.write_text(yaml.safe_dump(manifest, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                with mock.patch.object(vosy, "REPOSITORY_ROOT", tmp), mock.patch.object(
+                    vosy, "load_station_metadata", return_value=real_meta
+                ):
+                    vosy.verify_annual_workbook_summaries(checker, "nanbu", 2024, {})
+            return checker
+
+        # 0. 無変更の正常系は不一致0
+        self.assertEqual(run_month(month_doc_orig, manifest_orig).mismatches, [])
+        self.assertEqual(run_annual(annual_doc_orig, manifest_orig).mismatches, [])
+
+        # 1. 未知疑義を月正本のみへ挿入 → 拒否
+        bad_month = copy.deepcopy(month_doc_orig)
+        bad_month["source_structure_findings"] = [synthetic_unknown]
+        self.assertGreater(len(run_month(bad_month, manifest_orig).mismatches), 0)
+
+        # 2. 未知疑義をマニフェストのみへ挿入 → 月次・年次とも拒否
+        bad_manifest = copy.deepcopy(manifest_orig)
+        bad_manifest["source_structure_findings"].append(synthetic_unknown)
+        self.assertGreater(len(run_month(month_doc_orig, bad_manifest).mismatches), 0)
+        self.assertGreater(len(run_annual(annual_doc_orig, bad_manifest).mismatches), 0)
+
+        # 3. 未知疑義を年次正本のみへ挿入 → 拒否
+        bad_annual = copy.deepcopy(annual_doc_orig)
+        bad_annual["source_structure_findings"].append(synthetic_unknown)
+        self.assertGreater(len(run_annual(bad_annual, manifest_orig).mismatches), 0)
+
+        # 4. 型不正（list以外・dict以外）を拒否
+        for bad_container in (None, "bad", {"id": "x"}, ["not-a-dict"]):
+            m_bad_type = copy.deepcopy(month_doc_orig)
+            m_bad_type["source_structure_findings"] = bad_container
+            self.assertGreater(len(run_month(m_bad_type, manifest_orig).mismatches), 0)
+
+            mf_bad_type = copy.deepcopy(manifest_orig)
+            mf_bad_type["source_structure_findings"] = bad_container
+            self.assertGreater(len(run_month(month_doc_orig, mf_bad_type).mismatches), 0)
+            self.assertGreater(len(run_annual(annual_doc_orig, mf_bad_type).mismatches), 0)
+
+        # 5. 重複ID・未承認・必須キー欠落・不正scope/月/座標・SHA不一致を拒否
+        valid_month_header = self._make_header_year_finding(
+            precip_sha,
+            scope="monthly",
+            source_element="precipitation",
+            expected_value=2024.0,
+            raw_value=2023.0,
+        )
+        # 5a. 重複ID
+        dup_id_mf = copy.deepcopy(manifest_orig)
+        dup_id_mf["source_structure_findings"].extend([valid_month_header, copy.deepcopy(valid_month_header)])
+        self.assertGreater(len(run_month(month_doc_orig, dup_id_mf).mismatches), 0)
+
+        # 5b. 未承認・不正座標・不正scope・不正月・SHA不一致・必須キー欠落
+        for overrides in (
+            {"approval_status": "pending"},
+            {"source_cell": "A2"},
+            {"source_cell": "INVALID"},
+            {"sheet_scope": "weekly"},
+            {"source_month": 13},
+            {"source_month": True},
+            {"source_sha256": "0" * 64},
+            {"approved_by": ""},
+        ):
+            bad_item = copy.deepcopy(valid_month_header)
+            bad_item.update(overrides)
+            mf_case = copy.deepcopy(manifest_orig)
+            mf_case["source_structure_findings"].append(bad_item)
+            self.assertGreater(len(run_month(month_doc_orig, mf_case).mismatches), 0)
+
+        missing_key_item = copy.deepcopy(valid_month_header)
+        del missing_key_item["reason_ja"]
+        mf_missing = copy.deepcopy(manifest_orig)
+        mf_missing["source_structure_findings"].append(missing_key_item)
+        self.assertGreater(len(run_month(month_doc_orig, mf_missing).mismatches), 0)
+
+        # 6. 片側のみの記録（マニフェストのみ／正本のみ）を拒否
+        # 6a. 有効な月次題字疑義が月正本のみにある
+        m_only = copy.deepcopy(month_doc_orig)
+        m_only["source_structure_findings"] = [valid_month_header]
+        self.assertGreater(len(run_month(m_only, manifest_orig).mismatches), 0)
+
+        # 6b. 有効な月次題字疑義がマニフェストのみにある
+        mf_only = copy.deepcopy(manifest_orig)
+        mf_only["source_structure_findings"].append(valid_month_header)
+        self.assertGreater(len(run_month(month_doc_orig, mf_only).mismatches), 0)
+
+        # 6c. 年次題字疑義が年次正本から欠落（マニフェストのみにある）
+        ann_missing = copy.deepcopy(annual_doc_orig)
+        ann_missing["source_structure_findings"] = []
+        self.assertGreater(len(run_annual(ann_missing, manifest_orig).mismatches), 0)
+
+        # 6d. 年次題字疑義が年次正本のみにある（マニフェストから欠落）
+        mf_ann_missing = copy.deepcopy(manifest_orig)
+        mf_ann_missing["source_structure_findings"] = []
+        self.assertGreater(len(run_annual(annual_doc_orig, mf_ann_missing).mismatches), 0)
+
+        # 7. scope誤配置（年次疑義を月正本へ、月次疑義を年次正本へ）を拒否
+        m_with_annual = copy.deepcopy(month_doc_orig)
+        m_with_annual["source_structure_findings"] = copy.deepcopy(annual_doc_orig["source_structure_findings"])
+        self.assertGreater(len(run_month(m_with_annual, manifest_orig).mismatches), 0)
+
+        ann_with_monthly = copy.deepcopy(annual_doc_orig)
+        ann_with_monthly["source_structure_findings"].append(valid_month_header)
+        self.assertGreater(len(run_annual(ann_with_monthly, manifest_orig).mismatches), 0)
+
+
 if __name__ == "__main__":
     unittest.main()
