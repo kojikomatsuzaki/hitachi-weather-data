@@ -38,5 +38,13 @@
     "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#seibu",
     "index_path": "seibu/index.json",
     "data_path_prefix": "seibu/"
+  },
+  {
+    "id": "suwa",
+    "name_ja": "諏訪スポーツ広場観測所",
+    "source_title_ja": "1時間値観測データ：その他の観測所（2000年以降）",
+    "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#suwa",
+    "index_path": "suwa/index.json",
+    "data_path_prefix": "suwa/"
   }
 ]
