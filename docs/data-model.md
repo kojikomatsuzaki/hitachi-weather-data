@@ -514,6 +514,23 @@ dataset:
   month: 8
 ```
 
+年次集計正本（`annual-workbook-summaries.yaml`）および表示用索引（`docs/data/<station_id>/index.json`）では、
+対象年1〜12月の所在地期間を次のように表現する。
+
+1. **単一地点年**：`dataset.location_period_id` に一意の所在地IDを記録し、`spans_multiple_location_periods` および `location_periods` は付与しない（`null`・`false`・空配列での併記も不可）。表示用索引（`index.json`）には観測所メタデータから解決した日本語名称 `location_period_name_ja` を併記し、画面表示に用いる。
+2. **複数地点にまたがる年**（例：本山観測所2014年）：単一の `dataset.location_period_id` は付与せず、`dataset.spans_multiple_location_periods: true` と `dataset.location_periods`（各要素に `id`・`name_ja`・`months`）を記録する。原資料の年次集計シートの値は分割・再計算せずそのまま保持する。
+3. **所在地履歴未定義の観測所**：月別・年次正本のいずれにも `location_period_id`、`spans_multiple_location_periods`、`location_periods` を付与しない。
+
+既受入データ（例：北部消防署観測所2014〜2025年の年次正本・2025年の月別正本および既受入の `index.json`）は不変とする。共通生成器（`scripts/generate_web_data.py` 等）を既受入観測所に対して再実行すると `location_period_id` や `location_period_name_ja` が新たに追加され差分が生じるため、既受入データの再生成は明示的な合意なく暗黙に実施しない。
+
+### 7.3 観測装置更新・観測開始来歴の要素別管理（`by_element`）
+
+観測装置の更新や新設に伴う最初の有効な時刻別観測値が要素によって異なる場合、`metadata/stations/<station_id>.yaml` の `observation_history[].first_valid_hourly_observation` および正本 `dataset.quality_provenance.first_valid_hourly_observation` に、代表値（全対象要素の中で最も早い `source_date` / `source_hour`）に加えて要素別の `by_element` を記録できる。
+
+- `by_element` を定義する場合、キー集合は `element_ids` と完全一致しなければならない（欠落・未知要素・空定義・暗黙フォールバックはエラーとして拒否する）。
+- 各要素の `source_date` は対象年の実在日付（`YYYY-MM-DD`）、`source_hour` は `1..24` の整数でなければならず、全要素の最早 `(source_date, source_hour)` は代表の `source_date` / `source_hour` と一致しなければならない。
+- 既受入の十王・北部など全対象要素の開始時刻が同一で `by_element` を持たない形式は従来どおり互換維持する。
+
 ## 8. 今後確認する事項
 
 1. 1時から24時までの各値が示す観測・集計区間。

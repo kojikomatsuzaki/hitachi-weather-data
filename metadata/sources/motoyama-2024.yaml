@@ -1,0 +1,33 @@
+schema_version: 0.2.0
+source_collection:
+  id: motoyama-2024
+  station_id: motoyama
+  year: 2024
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20250117_00000011.xls
+  sha256: 936bddca16508e5c2123d6d65efdefd2423ab8484bb232a59112ad8536d9c9c5
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20250117_00000012.xls
+  sha256: 03a92b51be705251567ac30a3e1d05bc56980f21a9a0374b4ada279410075f73
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20250117_00000013.xls
+  sha256: 5aa2e17d5cbc189964962e32f78cc607a0d13d0fc5f4521a1e8cdcc601abfaff
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20250117_00000014.xls
+  sha256: 47649956e4c70ae8d0fb3cb33704efaefac9d89cfbb20f94511daba87a431537
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20250117_00000015.xls
+  sha256: ecf103ce6744a1ad730d691302210074f40c2da9557111b85b34d149ab0eac7c
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。

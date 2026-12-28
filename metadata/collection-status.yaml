@@ -162,6 +162,35 @@ scope:
           acceptance: project_owner
         out_of_scope: [years_before_2014, post_2026_02_17_relocation_series, other_stations, changes_to_accepted_data]
         merge: requires_independent_validation_and_owner_acceptance
+      motoyama_batch:
+        station_id: motoyama
+        station_name_ja: 本山観測所
+        reference_year: 2025
+        from_year: 2025
+        through_year: 2014
+        year_order: descending
+        elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
+        status: batch_pending_validation
+        automatic_validation: passed
+        independent_validation: pending
+        evidence_audit: pending
+        owner_acceptance: pending
+        base_commit: fb91039b7cf5d76bcccaa98913405de0ee43d3fe
+        collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        held_years: [2022]
+        held_reason_ja: >-
+          公式一覧ページ（/obs/contents/921）上の2022年気温ファイルリンクが
+          20230221_00000052..xls（ドット重複）となっており、HTTP 302 で /not-found へ
+          リダイレクトされ取得不能（source_unavailable）。docs/collection-policy.md §2・§3.4
+          および batch_protocol.on_source_unavailable: hold_year_and_continue に従い、
+          URL推測や部分年採録を行わず2022年全体を保留とした。
+        responsibilities:
+          implementation: 中島ふたば
+          independent_validation: さやか
+          evidence_audit: ごまちゃん
+          acceptance: project_owner
+        out_of_scope: [years_before_2014, other_stations, changes_to_accepted_data]
+        merge: requires_independent_validation_and_owner_acceptance
       require_independent_validation_before_expansion: true
       preserve_existing_city_hall_data: true
     responsibilities:
@@ -214,8 +243,14 @@ scope:
           - from_year: 2014
             through_year: 2025
             elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
-      - name_ja: 本山観測所
-        status: planned
+      - id: motoyama
+        name_ja: 本山観測所
+        status: batch_pending_validation
+        collected_years: []
+        batch_collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_held_years: [2022]
+        batch_held_reason_ja: 公式一覧ページの2022年気温ファイルリンク（20230221_00000052..xls）が /not-found へリダイレクトされ取得不能（source_unavailable）のため、規定に従い2022年全体を保留。
+        trial_collected_years_pending_validation: []
         listed_from_year: 2000
         listed_through_year: 2025
         listed_element_periods:

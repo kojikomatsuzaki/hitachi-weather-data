@@ -1564,17 +1564,8 @@ def _parse_period_bound(value: Any, *, is_end: bool) -> tuple[int, int, int]:
     raise ValueError(f"Invalid location_period bound format: {value!r}")
 
 
-def resolve_location_period_id(
-    station: dict[str, Any] | None,
-    year: int,
-    month: int,
-) -> str | None:
-    """観測所メタデータのlocation_periodsから対象年月に一意一致するlocation_period_idを返す。
-
-    docs/data-model.md §7.2 に従い、station.location_periods またはトップレベル
-    location_periods を参照する。月内での移転や複数期間の重複、期間外参照は推測で
-    割り当てず ValueError で停止する。location_periods 未定義の観測所では None を返す。
-    """
+def _extract_location_periods(station: dict[str, Any] | None) -> list[dict[str, Any]] | None:
+    """観測所メタデータから location_periods を抽出し、構造とID一意性を検証する。"""
     if not station:
         return None
     station_obj = station.get("station")
@@ -1590,11 +1581,7 @@ def resolve_location_period_id(
         periods = station_obj["location_periods"] if has_nested else station["location_periods"]
     if not isinstance(periods, list) or len(periods) == 0:
         raise ValueError(f"location_periods must be a non-empty list, got: {periods!r}")
-
-    month_start = (year, month, 1)
-    month_end = (year, month, calendar.monthrange(year, month)[1])
     seen_ids: set[str] = set()
-    overlapping: list[tuple[str, tuple[int, int, int], tuple[int, int, int] | None]] = []
     for entry in periods:
         if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not entry["id"].strip():
             raise ValueError(f"Invalid location_period entry: {entry!r}")
@@ -1608,6 +1595,31 @@ def resolve_location_period_id(
         p_end = _parse_period_bound(entry["to"], is_end=True) if entry.get("to") is not None else None
         if p_end is not None and p_start > p_end:
             raise ValueError(f"location_period {pid!r} has reversed bounds: {entry['from']}..{entry['to']}")
+    return periods
+
+
+def resolve_location_period_id(
+    station: dict[str, Any] | None,
+    year: int,
+    month: int,
+) -> str | None:
+    """観測所メタデータのlocation_periodsから対象年月に一意一致するlocation_period_idを返す。
+
+    docs/data-model.md §7.2 に従い、station.location_periods またはトップレベル
+    location_periods を参照する。月内での移転や複数期間の重複、期間外参照は推測で
+    割り当てず ValueError で停止する。location_periods 未定義の観測所では None を返す。
+    """
+    periods = _extract_location_periods(station)
+    if periods is None:
+        return None
+
+    month_start = (year, month, 1)
+    month_end = (year, month, calendar.monthrange(year, month)[1])
+    overlapping: list[tuple[str, tuple[int, int, int], tuple[int, int, int] | None]] = []
+    for entry in periods:
+        pid = entry["id"].strip()
+        p_start = _parse_period_bound(entry["from"], is_end=False)
+        p_end = _parse_period_bound(entry["to"], is_end=True) if entry.get("to") is not None else None
         if p_start <= month_end and (p_end is None or p_end >= month_start):
             overlapping.append((pid, p_start, p_end))
 
@@ -1628,6 +1640,123 @@ def resolve_location_period_id(
     return period_id
 
 
+def resolve_year_location_periods(
+    station: dict[str, Any] | None,
+    year: int,
+) -> list[dict[str, Any]] | None:
+    """対象年1〜12月の所在地期間一覧を月順に返す。location_periods未定義時はNone。"""
+    periods = _extract_location_periods(station)
+    if periods is None:
+        return None
+    name_by_id = {
+        entry["id"].strip(): entry.get("name_ja")
+        for entry in periods
+    }
+    ordered: list[dict[str, Any]] = []
+    by_id: dict[str, dict[str, Any]] = {}
+    for month in range(1, 13):
+        pid = resolve_location_period_id(station, year, month)
+        assert pid is not None
+        if pid not in by_id:
+            item: dict[str, Any] = {"id": pid}
+            if name_by_id.get(pid) is not None:
+                item["name_ja"] = name_by_id[pid]
+            item["months"] = []
+            by_id[pid] = item
+            ordered.append(item)
+        by_id[pid]["months"].append(month)
+    return ordered
+
+
+def _format_month_range_ja(months: list[int]) -> str:
+    if not months:
+        return ""
+    if len(months) == 1:
+        return f"{months[0]}月"
+    if months == list(range(months[0], months[-1] + 1)):
+        return f"{months[0]}〜{months[-1]}月"
+    return "・".join(f"{m}月" for m in months)
+
+
+def _validate_observation_date_hour(
+    source_date: Any, source_hour: Any, year: int, label: str
+) -> tuple[str, int]:
+    """観測開始日時 (YYYY-MM-DD, 1..24) の型・実在日付・対象年一致を厳格に検証する。"""
+
+    if not isinstance(source_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", source_date):
+        raise ValueError(f"{label}: invalid source_date format: {source_date!r}")
+    y, m, d = int(source_date[:4]), int(source_date[5:7]), int(source_date[8:10])
+    if y != year:
+        raise ValueError(f"{label}: source_date year {y} does not match target year {year}")
+    if not 1 <= m <= 12 or not 1 <= d <= calendar.monthrange(y, m)[1]:
+        raise ValueError(f"{label}: invalid calendar date: {source_date!r}")
+    if not isinstance(source_hour, int) or isinstance(source_hour, bool) or not 1 <= source_hour <= 24:
+        raise ValueError(f"{label}: source_hour must be an int in 1..24, got: {source_hour!r}")
+    return source_date, source_hour
+
+
+def validate_first_valid_hourly_observation(
+    event: dict[str, Any], year: int
+) -> dict[str, tuple[str, int]]:
+    """first_valid_hourly_observation と by_element を検証し、要素別開始日時を返す。
+
+    by_element が未定義の既受入形式（十王・北部）は互換維持する一方、by_element キーが
+    存在する場合は dict であること・element_ids との完全一致・有効日付/時刻・代表値との
+    最早一致を必須とし、不正定義や暗黙フォールバックを拒否する（AUD-MOTOYAMA-01）。
+    """
+
+    first = event.get("first_valid_hourly_observation")
+    if not isinstance(first, dict):
+        raise ValueError(f"first_valid_hourly_observation must be a dict, got: {first!r}")
+    element_ids = first.get("element_ids")
+    if not isinstance(element_ids, list) or len(element_ids) == 0:
+        raise ValueError(f"first_valid_hourly_observation.element_ids must be a non-empty list: {element_ids!r}")
+    seen: set[str] = set()
+    for eid in element_ids:
+        if not isinstance(eid, str) or eid not in AGGREGATE_ROOTS:
+            raise ValueError(f"Unknown element_id in first_valid_hourly_observation.element_ids: {eid!r}")
+        if eid in seen:
+            raise ValueError(f"Duplicate element_id in first_valid_hourly_observation.element_ids: {eid!r}")
+        seen.add(eid)
+    rep_date, rep_hour = _validate_observation_date_hour(
+        first.get("source_date"),
+        first.get("source_hour"),
+        year,
+        "first_valid_hourly_observation",
+    )
+    if "by_element" not in first:
+        return {eid: (rep_date, rep_hour) for eid in element_ids}
+    by_element = first["by_element"]
+    if not isinstance(by_element, dict) or len(by_element) == 0:
+        raise ValueError(f"first_valid_hourly_observation.by_element must be a non-empty dict, got: {by_element!r}")
+    by_keys = set(by_element.keys())
+    if by_keys != seen:
+        missing = sorted(seen - by_keys)
+        extra = sorted(by_keys - seen)
+        raise ValueError(
+            f"first_valid_hourly_observation.by_element keys must match element_ids "
+            f"(missing={missing}, extra={extra})"
+        )
+    resolved: dict[str, tuple[str, int]] = {}
+    for eid in element_ids:
+        entry = by_element[eid]
+        if not isinstance(entry, dict):
+            raise ValueError(f"by_element[{eid!r}] must be a dict, got: {entry!r}")
+        resolved[eid] = _validate_observation_date_hour(
+            entry.get("source_date"),
+            entry.get("source_hour"),
+            year,
+            f"by_element[{eid!r}]",
+        )
+    earliest = min(resolved.values())
+    if earliest != (rep_date, rep_hour):
+        raise ValueError(
+            f"Representative first_valid_hourly_observation {(rep_date, rep_hour)} "
+            f"does not match earliest by_element {earliest}"
+        )
+    return resolved
+
+
 def observation_start_event(
     station: dict[str, Any] | None, year: int
 ) -> dict[str, Any] | None:
@@ -1637,21 +1766,49 @@ def observation_start_event(
         return None
     for event in station.get("observation_history", []):
         first = event.get("first_valid_hourly_observation") or {}
-        if str(first.get("source_date", "")).startswith(f"{year}-"):
+        if isinstance(first, dict) and str(first.get("source_date", "")).startswith(f"{year}-"):
+            validate_first_valid_hourly_observation(event, year)
             return event
     return None
 
 
+def element_first_observation(
+    event: dict[str, Any], element_id: str
+) -> tuple[str, int]:
+    """要素別の最初の有効な時刻別観測値 (source_date, source_hour) を返す。"""
+    first = event.get("first_valid_hourly_observation")
+    if not isinstance(first, dict) or not isinstance(first.get("source_date"), str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first["source_date"]):
+        raise ValueError(f"Invalid first_valid_hourly_observation.source_date: {first!r}")
+    year = int(first["source_date"][:4])
+    resolved = validate_first_valid_hourly_observation(event, year)
+    if element_id not in resolved:
+        raise ValueError(f"Unknown element_id for observation start event: {element_id!r}")
+    return resolved[element_id]
+
+
 def quality_provenance(event: dict[str, Any]) -> dict[str, Any]:
-    first = event["first_valid_hourly_observation"]
+    first = event.get("first_valid_hourly_observation")
+    if not isinstance(first, dict) or not isinstance(first.get("source_date"), str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first["source_date"]):
+        raise ValueError(f"Invalid first_valid_hourly_observation.source_date: {first!r}")
+    year = int(first["source_date"][:4])
+    resolved = validate_first_valid_hourly_observation(event, year)
+    first_payload: dict[str, Any] = {
+        "source_date": first["source_date"],
+        "source_hour": first["source_hour"],
+        "element_ids": list(first["element_ids"]),
+        "basis_ja": first["basis_ja"],
+    }
+    if "by_element" in first:
+        first_payload["by_element"] = {
+            eid: {
+                "source_date": resolved[eid][0],
+                "source_hour": resolved[eid][1],
+            }
+            for eid in first["by_element"]
+        }
     return {
         "equipment_change_date": event["effective_date"],
-        "first_valid_hourly_observation": {
-            "source_date": first["source_date"],
-            "source_hour": first["source_hour"],
-            "element_ids": list(first["element_ids"]),
-            "basis_ja": first["basis_ja"],
-        },
+        "first_valid_hourly_observation": first_payload,
         "pre_observation_aggregate_quality_flag": SUSPECTED_PLACEHOLDER_FLAG,
         "partial_period_aggregate_quality_flag": PARTIAL_PERIOD_FLAG,
         "policy_ja": (
@@ -1685,11 +1842,17 @@ def annotate_aggregate_quality(
     container: dict[str, Any],
     event: dict[str, Any],
     flag: str,
+    element_ids: list[str] | None = None,
 ) -> None:
     """対象要素の集計値（非null）へ品質フラグを付与する。値は変えない。"""
 
     quality: dict[str, str] = container.setdefault("quality_flags", {})
-    for element_id in event["first_valid_hourly_observation"]["element_ids"]:
+    target_elements = (
+        element_ids
+        if element_ids is not None
+        else event["first_valid_hourly_observation"]["element_ids"]
+    )
+    for element_id in target_elements:
         root = AGGREGATE_ROOTS[element_id]
         if root in container:
             for path in leaf_paths(container[root], root):
@@ -1701,6 +1864,7 @@ def annotate_aggregate_quality(
 def annual_document_notes(
     sheets: list[dict[str, Any]],
     event: dict[str, Any] | None = None,
+    year_location_periods: list[dict[str, Any]] | None = None,
 ) -> list[str]:
     """年次集計シートの実在項目に応じた注記を作る。
 
@@ -1760,6 +1924,15 @@ def annual_document_notes(
     notes.append(
         "集計方法は再計算で確認できた行にだけaggregation_method_jaを明示した。"
     )
+    if year_location_periods is not None and len(year_location_periods) > 1:
+        period_desc = "、".join(
+            f"{_format_month_range_ja(p['months'])}：{p.get('name_ja') or p['id']}"
+            for p in year_location_periods
+        )
+        notes.append(
+            f"この年は観測地点の移転により複数の所在地期間にまたがる（{period_desc}）。"
+            "原資料の年次集計シートの値は恣意的に分割・再計算せず、そのまま保持した。"
+        )
     if event is not None:
         first = event["first_valid_hourly_observation"]
         notes.append(
@@ -1804,18 +1977,18 @@ def assemble_annual_document(
     event = observation_start_event(station, year)
     if event is not None:
         first = event["first_valid_hourly_observation"]
-        first_date = first["source_date"]
-        first_month = int(first_date[5:7])
         affected = set(first["element_ids"])
         for sheet in sheets:
             if sheet["element_id"] not in affected:
                 continue
+            el_first_date, el_first_hour = element_first_observation(event, sheet["element_id"])
+            el_first_month = int(el_first_date[5:7])
             for entry in sheet.get("daily_values", []):
                 if entry["value"] is None:
                     continue
-                if entry["date"] < first_date:
+                if entry["date"] < el_first_date:
                     entry["quality_flag"] = SUSPECTED_PLACEHOLDER_FLAG
-                elif entry["date"] == first_date:
+                elif entry["date"] == el_first_date and el_first_hour > 1:
                     entry["quality_flag"] = PARTIAL_PERIOD_FLAG
             for row in sheet.get("summary_rows", []):
                 label = row["label_ja"]
@@ -1825,9 +1998,9 @@ def assemble_annual_document(
                 for month, value in row["values_by_month"].items():
                     if value is None:
                         continue
-                    if month < first_month:
+                    if month < el_first_month:
                         quality_by_month[month] = SUSPECTED_PLACEHOLDER_FLAG
-                    elif month == first_month:
+                    elif month == el_first_month:
                         quality_by_month[month] = PARTIAL_PERIOD_FLAG
                 if quality_by_month:
                     row["quality_flags_by_month"] = quality_by_month
@@ -1835,11 +2008,11 @@ def assemble_annual_document(
                 monthly_quality = {
                     month: (
                         SUSPECTED_PLACEHOLDER_FLAG
-                        if month < first_month
+                        if month < el_first_month
                         else PARTIAL_PERIOD_FLAG
                     )
                     for month, value in row["monthly_percent"].items()
-                    if value is not None and month <= first_month
+                    if value is not None and month <= el_first_month
                 }
                 if monthly_quality:
                     row["monthly_quality_flags"] = monthly_quality
@@ -1861,10 +2034,26 @@ def assemble_annual_document(
             "出典シートと集計方法を区別するため、上書き・統合せず分けて"
             f"保持する。この年の年次集計シートは「{sheet_names}」のみである。"
         )
+    year_location_periods = resolve_year_location_periods(station, year)
+    location_dataset_fields: dict[str, Any] = {}
+    if year_location_periods is not None:
+        if len(year_location_periods) == 1:
+            location_dataset_fields["location_period_id"] = year_location_periods[0]["id"]
+        else:
+            location_dataset_fields["spans_multiple_location_periods"] = True
+            location_dataset_fields["location_periods"] = [
+                {
+                    **({"id": p["id"]}),
+                    **({"name_ja": p["name_ja"]} if "name_ja" in p else {}),
+                    "months": FlowSequence(p["months"]),
+                }
+                for p in year_location_periods
+            ]
     return {
         "schema_version": "0.2.0",
         "dataset": {
             "station_id": station_id,
+            **location_dataset_fields,
             "year": year,
             "document_type": "annual_workbook_summaries",
             "timezone": "Asia/Tokyo",
@@ -1889,7 +2078,7 @@ def assemble_annual_document(
             "separation_policy_ja": separation_policy,
         },
         "annual_sheets": sheets,
-        "notes": annual_document_notes(sheets, event),
+        "notes": annual_document_notes(sheets, event, year_location_periods),
     }
 
 
@@ -1984,24 +2173,40 @@ def assemble_month_document(
     event = observation_start_event(station, year)
     if event is not None:
         first = event["first_valid_hourly_observation"]
-        first_date = first["source_date"]
-        first_month = int(first_date[5:7])
+        affected_elements = list(first["element_ids"])
         for summary in daily_summaries:
-            if summary["date"] < first_date:
+            pre_els: list[str] = []
+            partial_els: list[str] = []
+            for eid in affected_elements:
+                el_date, el_hour = element_first_observation(event, eid)
+                if summary["date"] < el_date:
+                    pre_els.append(eid)
+                elif summary["date"] == el_date and el_hour > 1:
+                    partial_els.append(eid)
+            if pre_els:
                 annotate_aggregate_quality(
-                    summary, event, SUSPECTED_PLACEHOLDER_FLAG
+                    summary, event, SUSPECTED_PLACEHOLDER_FLAG, pre_els
                 )
-            elif summary["date"] == first_date:
+            if partial_els:
                 annotate_aggregate_quality(
-                    summary, event, PARTIAL_PERIOD_FLAG
+                    summary, event, PARTIAL_PERIOD_FLAG, partial_els
                 )
-        if month < first_month:
+        pre_month_els: list[str] = []
+        partial_month_els: list[str] = []
+        for eid in affected_elements:
+            el_date, _ = element_first_observation(event, eid)
+            el_month = int(el_date[5:7])
+            if month < el_month:
+                pre_month_els.append(eid)
+            elif month == el_month:
+                partial_month_els.append(eid)
+        if pre_month_els:
             annotate_aggregate_quality(
-                monthly_summary, event, SUSPECTED_PLACEHOLDER_FLAG
+                monthly_summary, event, SUSPECTED_PLACEHOLDER_FLAG, pre_month_els
             )
-        elif month == first_month:
+        if partial_month_els:
             annotate_aggregate_quality(
-                monthly_summary, event, PARTIAL_PERIOD_FLAG
+                monthly_summary, event, PARTIAL_PERIOD_FLAG, partial_month_els
             )
             # 観測開始月でもプレースホルダのまま残る既知の集計欄は、
             # 観測所メタデータで明示されたパスだけを格上げする。

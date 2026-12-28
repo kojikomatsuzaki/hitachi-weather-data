@@ -22,5 +22,13 @@
     "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#hokubu",
     "index_path": "hokubu/index.json",
     "data_path_prefix": "hokubu/"
+  },
+  {
+    "id": "motoyama",
+    "name_ja": "本山観測所",
+    "source_title_ja": "1時間値観測データ：その他の観測所（2000年以降）",
+    "source_url": "https://tenki.city.hitachi.lg.jp/obs/contents/921#motoyama",
+    "index_path": "motoyama/index.json",
+    "data_path_prefix": "motoyama/"
   }
 ]

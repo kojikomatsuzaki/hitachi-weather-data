@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css?v=20261227-stations">
     <link rel="stylesheet" href="site-shell.css?v=1">
     <script src="site-shell.js?v=20261227-stations" defer></script>
-    <script src="app.js?v=20261227-stations" defer></script>
+    <script src="app.js?v=20261228-locations" defer></script>
   </head>
   <body>
     <div id="site-header-slot"></div>
@@ -78,6 +78,7 @@
           <span id="availability-message-text"></span>
           <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/docs/collection-policy.md#4-値が存在しない状態の区別">採録方針</a>
         </div>
+        <div id="location-period-note" class="availability-message" hidden></div>
 
         <div id="observation-grid" class="observation-grid" hidden>
           <article class="observation-card observation-card--temperature">
@@ -169,6 +170,7 @@
               <a id="annual-yaml-link">正本YAML</a> ·
               <a id="annual-json-link">派生JSON</a>
             </p>
+            <p id="annual-location-periods-note" hidden></p>
           </div>
         </div>
       </section>

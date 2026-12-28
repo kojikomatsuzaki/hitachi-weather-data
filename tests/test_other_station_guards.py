@@ -13,6 +13,7 @@ import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
+import unittest.mock
 from pathlib import Path
 
 import yaml
@@ -970,7 +971,7 @@ class MonthSheetResolutionAndHokubuDuplicateTests(unittest.TestCase):
             yaml_text = yaml.safe_dump(doc, allow_unicode=True)
             fake_path = mock.MagicMock()
             fake_path.read_text.return_value = yaml_text
-            with mock.patch.object(verifier, "checked_path", return_value=fake_path), mock.patch.object(
+            with unittest.mock.patch.object(verifier, "checked_path", return_value=fake_path), unittest.mock.patch.object(
                 verifier, "load_station_metadata", return_value=meta
             ):
                 verifier.verify_month(checker, "hokubu", year, 1, {})
@@ -1051,6 +1052,475 @@ class MonthSheetResolutionAndHokubuDuplicateTests(unittest.TestCase):
                     station_title_fragment="北部",
                 )
 
+
+
+
+class MultiLocationAnnualAndPerElementStartTest(unittest.TestCase):
+    """複数地点にまたがる年の年次集計明示・要素別開始日時・index.json反映の回帰テスト。"""
+
+    MULTI_SITE_STATION = {
+        "station": {"id": "test-station", "name_ja": "試験観測所"},
+        "source": {
+            "landing_page": "https://tenki.city.hitachi.lg.jp/obs",
+            "section_anchor": "test",
+            "workbook_title_fragment_ja": "試験",
+        },
+        "location_periods": [
+            {"id": "site-a", "name_ja": "旧地点A", "from": "2012-01", "to": "2014-07"},
+            {"id": "site-b", "name_ja": "新地点B", "from": "2014-08", "to": None},
+        ],
+    }
+
+    def test_resolve_year_location_periods_single_and_multi(self) -> None:
+        for mod in (importer, verifier):
+            single = mod.resolve_year_location_periods(self.MULTI_SITE_STATION, 2015)
+            self.assertEqual(
+                single,
+                [{"id": "site-b", "name_ja": "新地点B", "months": list(range(1, 13))}],
+            )
+            multi = mod.resolve_year_location_periods(self.MULTI_SITE_STATION, 2014)
+            self.assertEqual(
+                multi,
+                [
+                    {"id": "site-a", "name_ja": "旧地点A", "months": [1, 2, 3, 4, 5, 6, 7]},
+                    {"id": "site-b", "name_ja": "新地点B", "months": [8, 9, 10, 11, 12]},
+                ],
+            )
+            self.assertIsNone(mod.resolve_year_location_periods({"station": {"id": "plain"}}, 2014))
+
+    def test_annual_notes_and_verifier_for_multi_location_year(self) -> None:
+        from unittest import mock
+
+        year_periods = importer.resolve_year_location_periods(self.MULTI_SITE_STATION, 2014)
+        notes = importer.annual_document_notes([{"sheet_name": "年降水量", "summary_rows": []}], None, year_periods)
+        joined = "\n".join(notes)
+        self.assertIn("1〜7月：旧地点A", joined)
+        self.assertIn("8〜12月：新地点B", joined)
+        self.assertIn("恣意的に分割・再計算せず", joined)
+
+        # 検証側: 正常な複数地点年次正本は合格
+        valid_doc = {
+            "dataset": {
+                "station_id": "test-station",
+                "spans_multiple_location_periods": True,
+                "location_periods": year_periods,
+                "year": 2014,
+            },
+            "annual_sheets": [],
+        }
+
+        def run_annual(doc: dict, station_id: str, year: int, meta: dict) -> verifier.Checker:
+            checker = verifier.Checker()
+            fake_path = mock.MagicMock()
+            fake_path.read_text.return_value = yaml.safe_dump(doc, allow_unicode=True)
+            with unittest.mock.patch.object(verifier, "checked_path", return_value=fake_path), unittest.mock.patch.object(
+                verifier, "load_station_metadata", return_value=meta
+            ):
+                verifier.verify_annual_workbook_summaries(checker, station_id, year, {})
+            return checker
+
+        self.assertEqual(len(run_annual(valid_doc, "test-station", 2014, self.MULTI_SITE_STATION).mismatches), 0)
+
+        # 複数地点年に spans_multiple_location_periods や location_periods が欠落すると不一致
+        bad_doc = {"dataset": {"station_id": "test-station", "year": 2014}, "annual_sheets": []}
+        self.assertGreaterEqual(
+            len(run_annual(bad_doc, "test-station", 2014, self.MULTI_SITE_STATION).mismatches), 2
+        )
+
+        # 単一地点年: location_period_id ありは合格、欠落は不一致
+        single_ok = {
+            "dataset": {"station_id": "test-station", "year": 2015, "location_period_id": "site-b"},
+            "annual_sheets": [],
+        }
+        self.assertEqual(len(run_annual(single_ok, "test-station", 2015, self.MULTI_SITE_STATION).mismatches), 0)
+        single_missing = {"dataset": {"station_id": "test-station", "year": 2015}, "annual_sheets": []}
+        self.assertEqual(len(run_annual(single_missing, "test-station", 2015, self.MULTI_SITE_STATION).mismatches), 1)
+
+        # 既受入の hokubu 2014〜2025 年次正本は未付与のみ互換許容、誤ったIDは拒否
+        hokubu_meta = {
+            "station": {"id": "hokubu"},
+            "location_periods": [{"id": "hokubu-fire-station", "from": "1983-05", "to": "2026-02-16"}],
+        }
+        hokubu_legacy = {"dataset": {"station_id": "hokubu", "year": 2024}, "annual_sheets": []}
+        self.assertEqual(len(run_annual(hokubu_legacy, "hokubu", 2024, hokubu_meta).mismatches), 0)
+        hokubu_wrong = {
+            "dataset": {"station_id": "hokubu", "year": 2024, "location_period_id": "wrong"},
+            "annual_sheets": [],
+        }
+        self.assertEqual(len(run_annual(hokubu_wrong, "hokubu", 2024, hokubu_meta).mismatches), 1)
+
+    def test_per_element_first_valid_observation_flags(self) -> None:
+        station = {
+            **STATION,
+            "observation_history": [
+                {
+                    "effective_date": "2014-08-27",
+                    "first_valid_hourly_observation": {
+                        "source_date": "2014-09-05",
+                        "source_hour": 18,
+                        "element_ids": ["temperature_c", "relative_humidity_percent"],
+                        "by_element": {
+                            "temperature_c": {"source_date": "2014-09-05", "source_hour": 18},
+                            "relative_humidity_percent": {"source_date": "2014-09-06", "source_hour": 1},
+                        },
+                        "basis_ja": "要素別開始テスト",
+                    },
+                }
+            ],
+        }
+        temp_ext = importer.MonthExtraction(source_element="temperature", element_id="temperature_c")
+        hum_ext = importer.MonthExtraction(source_element="humidity", element_id="relative_humidity_percent")
+        for day in range(1, 31):
+            for hour in importer.HOURS:
+                temp_ext.hourly[(day, hour)] = importer.SourceCell(None, "source_blank")
+                hum_ext.hourly[(day, hour)] = importer.SourceCell(None, "source_blank")
+            temp_ext.daily.append({"temperature": {"mean_c": 20.0}})
+            temp_ext.daily_flags.append({})
+            temp_ext.daily_raw.append({})
+            hum_ext.daily.append({"humidity": {"mean_percent": 7.0 if day <= 5 else 80.0}})
+            hum_ext.daily_flags.append({})
+            hum_ext.daily_raw.append({})
+        temp_ext.monthly = {"temperature": {"mean_c": 20.0}}
+        hum_ext.monthly = {"humidity": {"mean_percent": 80.0}}
+
+        doc = importer.assemble_month_document("test-station", 2014, 9, [temp_ext, hum_ext], station)
+        # 9月5日: temperature は部分期間、humidity は観測開始前プレースホルダ疑い
+        d5_flags = doc["daily_summaries"][4].get("quality_flags", {})
+        self.assertEqual(d5_flags.get("temperature.mean_c"), "aggregate_includes_pre_observation_period")
+        self.assertEqual(d5_flags.get("humidity.mean_percent"), "suspected_placeholder_pre_observation")
+        # 9月6日: humidity は1時欄開始（全24時間対象）のため開始前フラグなし
+        d6_flags = doc["daily_summaries"][5].get("quality_flags", {})
+        self.assertNotIn("humidity.mean_percent", d6_flags)
+
+
+    def test_validate_first_valid_hourly_observation_strict_by_element(self) -> None:
+        """AUD-MOTOYAMA-01: 取込側・検証側ともに by_element の不正定義と暗黙フォールバックを拒否する。"""
+        base_event = {
+            "effective_date": "2014-08-27",
+            "first_valid_hourly_observation": {
+                "source_date": "2014-09-05",
+                "source_hour": 18,
+                "element_ids": [
+                    "temperature_c",
+                    "relative_humidity_percent",
+                    "wind_speed_m_s",
+                    "wind_direction",
+                ],
+                "by_element": {
+                    "temperature_c": {"source_date": "2014-09-05", "source_hour": 18},
+                    "wind_direction": {"source_date": "2014-09-05", "source_hour": 18},
+                    "relative_humidity_percent": {"source_date": "2014-09-06", "source_hour": 1},
+                    "wind_speed_m_s": {"source_date": "2014-09-06", "source_hour": 1},
+                },
+                "basis_ja": "テスト",
+            },
+        }
+        for mod in (importer, verifier):
+            resolved = mod.validate_first_valid_hourly_observation(base_event, 2014)
+            self.assertEqual(resolved["temperature_c"], ("2014-09-05", 18))
+            self.assertEqual(resolved["relative_humidity_percent"], ("2014-09-06", 1))
+
+            # レガシー形式（by_element 未定義：十王・北部）は互換維持
+            legacy = {
+                "effective_date": "2014-08-27",
+                "first_valid_hourly_observation": {
+                    "source_date": "2014-08-27",
+                    "source_hour": 17,
+                    "element_ids": ["temperature_c", "relative_humidity_percent"],
+                    "basis_ja": "レガシー",
+                },
+            }
+            legacy_res = mod.validate_first_valid_hourly_observation(legacy, 2014)
+            self.assertEqual(
+                legacy_res,
+                {
+                    "temperature_c": ("2014-08-27", 17),
+                    "relative_humidity_percent": ("2014-08-27", 17),
+                },
+            )
+
+            # 不正型（None, [], {}, False）は拒否
+            for bad_by_el in (None, [], {}, False, "2014-09-05"):
+                ev = {
+                    "effective_date": "2014-08-27",
+                    "first_valid_hourly_observation": {
+                        **base_event["first_valid_hourly_observation"],
+                        "by_element": bad_by_el,
+                    },
+                }
+                with self.assertRaises(ValueError):
+                    mod.validate_first_valid_hourly_observation(ev, 2014)
+
+            # 要素欠落（暗黙フォールバック禁止）
+            missing_el = dict(base_event["first_valid_hourly_observation"]["by_element"])
+            del missing_el["wind_speed_m_s"]
+            ev_missing = {
+                "effective_date": "2014-08-27",
+                "first_valid_hourly_observation": {
+                    **base_event["first_valid_hourly_observation"],
+                    "by_element": missing_el,
+                },
+            }
+            with self.assertRaises(ValueError):
+                mod.validate_first_valid_hourly_observation(ev_missing, 2014)
+
+            # 未知要素・余剰要素の混入を拒否
+            extra_el = {
+                **base_event["first_valid_hourly_observation"]["by_element"],
+                "precipitation_mm": {"source_date": "2014-09-06", "source_hour": 1},
+            }
+            ev_extra = {
+                "effective_date": "2014-08-27",
+                "first_valid_hourly_observation": {
+                    **base_event["first_valid_hourly_observation"],
+                    "by_element": extra_el,
+                },
+            }
+            with self.assertRaises(ValueError):
+                mod.validate_first_valid_hourly_observation(ev_extra, 2014)
+
+            # 不正な日付・対象年不一致・不正な時刻（0, 25, bool）を拒否
+            for bad_date, bad_hour in (
+                ("2014-02-30", 1),
+                ("2015-09-06", 1),
+                ("2014-09-06", 0),
+                ("2014-09-06", 25),
+                ("2014-09-06", True),
+            ):
+                bad_map = {
+                    **base_event["first_valid_hourly_observation"]["by_element"],
+                    "wind_speed_m_s": {"source_date": bad_date, "source_hour": bad_hour},
+                }
+                ev_bad_dt = {
+                    "effective_date": "2014-08-27",
+                    "first_valid_hourly_observation": {
+                        **base_event["first_valid_hourly_observation"],
+                        "by_element": bad_map,
+                    },
+                }
+                with self.assertRaises(ValueError):
+                    mod.validate_first_valid_hourly_observation(ev_bad_dt, 2014)
+
+            # 代表 (source_date, source_hour) が by_element の最早と不一致なら拒否
+            ev_rep_mismatch = {
+                "effective_date": "2014-08-27",
+                "first_valid_hourly_observation": {
+                    **base_event["first_valid_hourly_observation"],
+                    "source_date": "2014-09-05",
+                    "source_hour": 17,
+                },
+            }
+            with self.assertRaises(ValueError):
+                mod.validate_first_valid_hourly_observation(ev_rep_mismatch, 2014)
+
+    def test_verify_month_and_annual_detect_by_element_and_quality_flag_errors(self) -> None:
+        """AUD-MOTOYAMA-01: 検証側が quality_provenance.by_element と要素別品質フラグ欠落・誤付与を検出する。"""
+        import copy
+        import yaml
+
+        # 本山2014年9月の実正本をベースに異常注入し、検証側が確実に検出することを確認
+        month_doc_orig = yaml.safe_load(
+            (verifier.REPOSITORY_ROOT / "data/motoyama/2014/09.yaml").read_text(encoding="utf-8")
+        )
+        annual_doc_orig = yaml.safe_load(
+            (verifier.REPOSITORY_ROOT / "data/motoyama/2014/annual-workbook-summaries.yaml").read_text(encoding="utf-8")
+        )
+
+        def run_month_doc(doc: dict) -> verifier.Checker:
+            checker = verifier.Checker()
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp_root = Path(tmpdir)
+                target = tmp_root / "data" / "motoyama" / "2014" / "09.yaml"
+                target.parent.mkdir(parents=True)
+                target.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                orig_load_meta = verifier.load_station_metadata
+                real_meta = orig_load_meta("motoyama")
+                with unittest.mock.patch.object(verifier, "REPOSITORY_ROOT", tmp_root), unittest.mock.patch.object(
+                    verifier, "load_station_metadata", return_value=real_meta
+                ):
+                    verifier.verify_month(checker, "motoyama", 2014, 9, {})
+            return checker
+
+        def run_annual_doc(doc: dict) -> verifier.Checker:
+            checker = verifier.Checker()
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp_root = Path(tmpdir)
+                target = tmp_root / "data" / "motoyama" / "2014" / "annual-workbook-summaries.yaml"
+                target.parent.mkdir(parents=True)
+                target.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                orig_load_meta = verifier.load_station_metadata
+                real_meta = orig_load_meta("motoyama")
+                with unittest.mock.patch.object(verifier, "REPOSITORY_ROOT", tmp_root), unittest.mock.patch.object(
+                    verifier, "load_station_metadata", return_value=real_meta
+                ):
+                    verifier.verify_annual_workbook_summaries(checker, "motoyama", 2014, {})
+            return checker
+
+        # 正常系
+        self.assertEqual(len(run_month_doc(month_doc_orig).mismatches), 0)
+        self.assertEqual(len(run_annual_doc(annual_doc_orig).mismatches), 0)
+
+        # 1) quality_provenance.by_element の欠落・改ざんを検出
+        bad_by_el = copy.deepcopy(month_doc_orig)
+        del bad_by_el["dataset"]["quality_provenance"]["first_valid_hourly_observation"]["by_element"]
+        self.assertGreater(len(run_month_doc(bad_by_el).mismatches), 0)
+
+        # 2) 9月5日（気温は部分期間、湿度は開始前プレースホルダ）の品質フラグ誤りを検出
+        bad_d5 = copy.deepcopy(month_doc_orig)
+        bad_d5["daily_summaries"][4]["quality_flags"]["humidity.mean_percent"] = (
+            "aggregate_includes_pre_observation_period"
+        )
+        self.assertGreater(len(run_month_doc(bad_d5).mismatches), 0)
+
+        # 3) 9月6日（湿度1時開始でフラグなし）への誤付与を検出
+        bad_d6 = copy.deepcopy(month_doc_orig)
+        bad_d6["daily_summaries"][5]["quality_flags"] = {
+            "humidity.mean_percent": "aggregate_includes_pre_observation_period"
+        }
+        self.assertGreater(len(run_month_doc(bad_d6).mismatches), 0)
+
+        # 4) 月別集計の suspected_placeholder_monthly_paths（wind.mean_speed_m_s）欠落を検出
+        bad_monthly = copy.deepcopy(month_doc_orig)
+        bad_monthly["monthly_summary"]["quality_flags"]["wind.mean_speed_m_s"] = (
+            "aggregate_includes_pre_observation_period"
+        )
+        self.assertGreater(len(run_month_doc(bad_monthly).mismatches), 0)
+
+        # 5) 年次シートの daily_values / summary_rows / frequency_rows 品質フラグ欠落を検出
+        bad_ann_daily = copy.deepcopy(annual_doc_orig)
+        for sheet in bad_ann_daily["annual_sheets"]:
+            if sheet["element_id"] == "relative_humidity_percent":
+                for entry in sheet["daily_values"]:
+                    if entry["date"] == "2014-09-05":
+                        entry.pop("quality_flag", None)
+        self.assertGreater(len(run_annual_doc(bad_ann_daily).mismatches), 0)
+
+        bad_ann_freq = copy.deepcopy(annual_doc_orig)
+        for sheet in bad_ann_freq["annual_sheets"]:
+            if sheet["source_element"] == "wind_direction":
+                sheet["frequency_rows"][0].pop("annual_quality_flag", None)
+        self.assertGreater(len(run_annual_doc(bad_ann_freq).mismatches), 0)
+
+    def test_verify_annual_and_month_reject_contradictory_location_metadata(self) -> None:
+        """AUD-MOTOYAMA-02: 単一地点年・複数地点年・未定義観測所の所在地メタデータ矛盾とnullを拒否する。"""
+        import yaml
+
+        motoyama_meta = {
+            "station": {"id": "motoyama"},
+            "location_periods": [
+                {"id": "campground", "name_ja": "キャンプ場", "from": "2012-01", "to": "2014-07"},
+                {"id": "school", "name_ja": "旧中学校", "from": "2014-08", "to": None},
+            ],
+        }
+        no_loc_meta = {"station": {"id": "juo-community-center"}}
+        hokubu_meta = {
+            "station": {"id": "hokubu"},
+            "location_periods": [{"id": "hokubu-fire-station", "from": "1983-05", "to": "2026-02-16"}],
+        }
+
+        def run_annual(doc: dict, station_id: str, year: int, meta: dict) -> verifier.Checker:
+            checker = verifier.Checker()
+            with tempfile.TemporaryDirectory() as tmpdir:
+                tmp_root = Path(tmpdir)
+                target = tmp_root / "data" / station_id / str(year) / "annual-workbook-summaries.yaml"
+                target.parent.mkdir(parents=True)
+                target.write_text(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), encoding="utf-8")
+                with unittest.mock.patch.object(verifier, "REPOSITORY_ROOT", tmp_root), unittest.mock.patch.object(
+                    verifier, "load_station_metadata", return_value=meta
+                ):
+                    verifier.verify_annual_workbook_summaries(checker, station_id, year, {})
+            return checker
+
+        # 単一地点年（2025年）に location_periods を併記したら拒否
+        single_with_periods = {
+            "dataset": {
+                "station_id": "motoyama",
+                "location_period_id": "school",
+                "location_periods": [{"id": "school", "name_ja": "旧中学校", "months": list(range(1, 13))}],
+                "year": 2025,
+            },
+            "annual_sheets": [],
+        }
+        self.assertGreater(len(run_annual(single_with_periods, "motoyama", 2025, motoyama_meta).mismatches), 0)
+
+        # 単一地点年に spans_multiple_location_periods: False や None を置いたら拒否
+        for bad_val in (False, None):
+            single_with_spans = {
+                "dataset": {
+                    "station_id": "motoyama",
+                    "location_period_id": "school",
+                    "spans_multiple_location_periods": bad_val,
+                    "year": 2025,
+                },
+                "annual_sheets": [],
+            }
+            self.assertGreater(len(run_annual(single_with_spans, "motoyama", 2025, motoyama_meta).mismatches), 0)
+
+        # 複数地点年（2014年）に location_period_id: None を置いたら拒否
+        multi_with_null_id = {
+            "dataset": {
+                "station_id": "motoyama",
+                "location_period_id": None,
+                "spans_multiple_location_periods": True,
+                "location_periods": [
+                    {"id": "campground", "name_ja": "キャンプ場", "months": [1, 2, 3, 4, 5, 6, 7]},
+                    {"id": "school", "name_ja": "旧中学校", "months": [8, 9, 10, 11, 12]},
+                ],
+                "year": 2014,
+            },
+            "annual_sheets": [],
+        }
+        self.assertGreater(len(run_annual(multi_with_null_id, "motoyama", 2014, motoyama_meta).mismatches), 0)
+
+        # 所在地履歴未定義の観測所で null キーを置いたら拒否
+        for key in ("location_period_id", "spans_multiple_location_periods", "location_periods"):
+            no_loc_null = {
+                "dataset": {"station_id": "juo-community-center", key: None, "year": 2025},
+                "annual_sheets": [],
+            }
+            self.assertGreater(len(run_annual(no_loc_null, "juo-community-center", 2025, no_loc_meta).mismatches), 0)
+
+        # 北部既受入年次はキー未存在のみ許容、location_period_id: None は拒否
+        hokubu_null = {
+            "dataset": {"station_id": "hokubu", "location_period_id": None, "year": 2024},
+            "annual_sheets": [],
+        }
+        self.assertGreater(len(run_annual(hokubu_null, "hokubu", 2024, hokubu_meta).mismatches), 0)
+
+    def test_generate_web_data_location_period_name_ja(self) -> None:
+        """AUD-MOTOYAMA-03: generate_web_data が観測所メタデータから日本語地点名を解決する。"""
+        import generate_web_data as gwd
+
+        names = gwd.load_location_period_names("motoyama")
+        self.assertEqual(names.get("motoyama-shizen-no-mura-campground"), "もとやま自然の村キャンプ場")
+        self.assertEqual(names.get("former-motoyama-junior-high-school-site"), "旧本山中学校敷地")
+
+        july_fields = gwd.extract_location_index_fields(
+            {"dataset": {"location_period_id": "motoyama-shizen-no-mura-campground"}},
+            names,
+        )
+        self.assertEqual(
+            july_fields,
+            {
+                "location_period_id": "motoyama-shizen-no-mura-campground",
+                "location_period_name_ja": "もとやま自然の村キャンプ場",
+            },
+        )
+        annual_fields = gwd.extract_location_index_fields(
+            {
+                "dataset": {
+                    "spans_multiple_location_periods": True,
+                    "location_periods": [
+                        {"id": "motoyama-shizen-no-mura-campground", "name_ja": "もとやま自然の村キャンプ場", "months": [1, 2, 3, 4, 5, 6, 7]},
+                        {"id": "former-motoyama-junior-high-school-site", "name_ja": "旧本山中学校敷地", "months": [8, 9, 10, 11, 12]},
+                    ],
+                }
+            },
+            names,
+        )
+        self.assertTrue(annual_fields["spans_multiple_location_periods"])
+        self.assertNotIn("location_period_id", annual_fields)
+        self.assertEqual(gwd.extract_location_index_fields({"dataset": {"year": 2025}}, {}), {})
 
 if __name__ == "__main__":
     unittest.main()
