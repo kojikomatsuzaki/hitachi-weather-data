@@ -1678,6 +1678,85 @@ def _format_month_range_ja(months: list[int]) -> str:
     return "・".join(f"{m}月" for m in months)
 
 
+def _validate_observation_date_hour(
+    source_date: Any, source_hour: Any, year: int, label: str
+) -> tuple[str, int]:
+    """観測開始日時 (YYYY-MM-DD, 1..24) の型・実在日付・対象年一致を厳格に検証する。"""
+
+    if not isinstance(source_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", source_date):
+        raise ValueError(f"{label}: invalid source_date format: {source_date!r}")
+    y, m, d = int(source_date[:4]), int(source_date[5:7]), int(source_date[8:10])
+    if y != year:
+        raise ValueError(f"{label}: source_date year {y} does not match target year {year}")
+    if not 1 <= m <= 12 or not 1 <= d <= calendar.monthrange(y, m)[1]:
+        raise ValueError(f"{label}: invalid calendar date: {source_date!r}")
+    if not isinstance(source_hour, int) or isinstance(source_hour, bool) or not 1 <= source_hour <= 24:
+        raise ValueError(f"{label}: source_hour must be an int in 1..24, got: {source_hour!r}")
+    return source_date, source_hour
+
+
+def validate_first_valid_hourly_observation(
+    event: dict[str, Any], year: int
+) -> dict[str, tuple[str, int]]:
+    """first_valid_hourly_observation と by_element を検証し、要素別開始日時を返す。
+
+    by_element が未定義の既受入形式（十王・北部）は互換維持する一方、by_element キーが
+    存在する場合は dict であること・element_ids との完全一致・有効日付/時刻・代表値との
+    最早一致を必須とし、不正定義や暗黙フォールバックを拒否する（AUD-MOTOYAMA-01）。
+    """
+
+    first = event.get("first_valid_hourly_observation")
+    if not isinstance(first, dict):
+        raise ValueError(f"first_valid_hourly_observation must be a dict, got: {first!r}")
+    element_ids = first.get("element_ids")
+    if not isinstance(element_ids, list) or len(element_ids) == 0:
+        raise ValueError(f"first_valid_hourly_observation.element_ids must be a non-empty list: {element_ids!r}")
+    seen: set[str] = set()
+    for eid in element_ids:
+        if not isinstance(eid, str) or eid not in AGGREGATE_ROOTS:
+            raise ValueError(f"Unknown element_id in first_valid_hourly_observation.element_ids: {eid!r}")
+        if eid in seen:
+            raise ValueError(f"Duplicate element_id in first_valid_hourly_observation.element_ids: {eid!r}")
+        seen.add(eid)
+    rep_date, rep_hour = _validate_observation_date_hour(
+        first.get("source_date"),
+        first.get("source_hour"),
+        year,
+        "first_valid_hourly_observation",
+    )
+    if "by_element" not in first:
+        return {eid: (rep_date, rep_hour) for eid in element_ids}
+    by_element = first["by_element"]
+    if not isinstance(by_element, dict) or len(by_element) == 0:
+        raise ValueError(f"first_valid_hourly_observation.by_element must be a non-empty dict, got: {by_element!r}")
+    by_keys = set(by_element.keys())
+    if by_keys != seen:
+        missing = sorted(seen - by_keys)
+        extra = sorted(by_keys - seen)
+        raise ValueError(
+            f"first_valid_hourly_observation.by_element keys must match element_ids "
+            f"(missing={missing}, extra={extra})"
+        )
+    resolved: dict[str, tuple[str, int]] = {}
+    for eid in element_ids:
+        entry = by_element[eid]
+        if not isinstance(entry, dict):
+            raise ValueError(f"by_element[{eid!r}] must be a dict, got: {entry!r}")
+        resolved[eid] = _validate_observation_date_hour(
+            entry.get("source_date"),
+            entry.get("source_hour"),
+            year,
+            f"by_element[{eid!r}]",
+        )
+    earliest = min(resolved.values())
+    if earliest != (rep_date, rep_hour):
+        raise ValueError(
+            f"Representative first_valid_hourly_observation {(rep_date, rep_hour)} "
+            f"does not match earliest by_element {earliest}"
+        )
+    return resolved
+
+
 def observation_start_event(
     station: dict[str, Any] | None, year: int
 ) -> dict[str, Any] | None:
@@ -1687,7 +1766,8 @@ def observation_start_event(
         return None
     for event in station.get("observation_history", []):
         first = event.get("first_valid_hourly_observation") or {}
-        if str(first.get("source_date", "")).startswith(f"{year}-"):
+        if isinstance(first, dict) and str(first.get("source_date", "")).startswith(f"{year}-"):
+            validate_first_valid_hourly_observation(event, year)
             return event
     return None
 
@@ -1696,29 +1776,35 @@ def element_first_observation(
     event: dict[str, Any], element_id: str
 ) -> tuple[str, int]:
     """要素別の最初の有効な時刻別観測値 (source_date, source_hour) を返す。"""
-    first = event["first_valid_hourly_observation"]
-    by_element = first.get("by_element")
-    if isinstance(by_element, dict) and element_id in by_element:
-        entry = by_element[element_id]
-        return str(entry["source_date"]), int(entry["source_hour"])
-    return str(first["source_date"]), int(first["source_hour"])
+    first = event.get("first_valid_hourly_observation")
+    if not isinstance(first, dict) or not isinstance(first.get("source_date"), str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first["source_date"]):
+        raise ValueError(f"Invalid first_valid_hourly_observation.source_date: {first!r}")
+    year = int(first["source_date"][:4])
+    resolved = validate_first_valid_hourly_observation(event, year)
+    if element_id not in resolved:
+        raise ValueError(f"Unknown element_id for observation start event: {element_id!r}")
+    return resolved[element_id]
 
 
 def quality_provenance(event: dict[str, Any]) -> dict[str, Any]:
-    first = event["first_valid_hourly_observation"]
+    first = event.get("first_valid_hourly_observation")
+    if not isinstance(first, dict) or not isinstance(first.get("source_date"), str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", first["source_date"]):
+        raise ValueError(f"Invalid first_valid_hourly_observation.source_date: {first!r}")
+    year = int(first["source_date"][:4])
+    resolved = validate_first_valid_hourly_observation(event, year)
     first_payload: dict[str, Any] = {
         "source_date": first["source_date"],
         "source_hour": first["source_hour"],
         "element_ids": list(first["element_ids"]),
         "basis_ja": first["basis_ja"],
     }
-    if isinstance(first.get("by_element"), dict):
+    if "by_element" in first:
         first_payload["by_element"] = {
             eid: {
-                "source_date": info["source_date"],
-                "source_hour": info["source_hour"],
+                "source_date": resolved[eid][0],
+                "source_hour": resolved[eid][1],
             }
-            for eid, info in first["by_element"].items()
+            for eid in first["by_element"]
         }
     return {
         "equipment_change_date": event["effective_date"],

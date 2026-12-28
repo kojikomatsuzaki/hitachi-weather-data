@@ -67,6 +67,15 @@ ELEMENT_IDS = {
     "wind_speed": "wind_speed_m_s",
     "wind_direction": "wind_direction",
 }
+AGGREGATE_ROOTS = {
+    "temperature_c": "temperature",
+    "relative_humidity_percent": "humidity",
+    "precipitation_mm": "precipitation",
+    "wind_speed_m_s": "wind",
+    "wind_direction": "wind_direction",
+}
+SUSPECTED_PLACEHOLDER_FLAG = "suspected_placeholder_pre_observation"
+PARTIAL_PERIOD_FLAG = "aggregate_includes_pre_observation_period"
 
 
 class Checker:
@@ -553,6 +562,87 @@ def resolve_year_location_periods(
     return ordered
 
 
+def _leaf_paths(node: Any, prefix: str) -> list[str]:
+    if isinstance(node, dict):
+        paths: list[str] = []
+        for key, value in node.items():
+            paths.extend(_leaf_paths(value, f"{prefix}.{key}"))
+        return paths
+    return [prefix] if node is not None else []
+
+
+def _validate_observation_date_hour(
+    source_date: Any, source_hour: Any, year: int, label: str
+) -> tuple[str, int]:
+    """観測開始日時 (YYYY-MM-DD, 1..24) の型・実在日付・対象年一致を検証する。"""
+    if not isinstance(source_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", source_date):
+        raise ValueError(f"{label}: invalid source_date format: {source_date!r}")
+    y, m, d = int(source_date[:4]), int(source_date[5:7]), int(source_date[8:10])
+    if y != year:
+        raise ValueError(f"{label}: source_date year {y} does not match target year {year}")
+    if not 1 <= m <= 12 or not 1 <= d <= calendar.monthrange(y, m)[1]:
+        raise ValueError(f"{label}: invalid calendar date: {source_date!r}")
+    if not isinstance(source_hour, int) or isinstance(source_hour, bool) or not 1 <= source_hour <= 24:
+        raise ValueError(f"{label}: source_hour must be an int in 1..24, got: {source_hour!r}")
+    return source_date, source_hour
+
+
+def validate_first_valid_hourly_observation(
+    event: dict[str, Any], year: int
+) -> dict[str, tuple[str, int]]:
+    """first_valid_hourly_observation と by_element を独立に厳格検証する（AUD-MOTOYAMA-01）。"""
+    first = event.get("first_valid_hourly_observation")
+    if not isinstance(first, dict):
+        raise ValueError(f"first_valid_hourly_observation must be a dict, got: {first!r}")
+    element_ids = first.get("element_ids")
+    if not isinstance(element_ids, list) or len(element_ids) == 0:
+        raise ValueError(f"first_valid_hourly_observation.element_ids must be a non-empty list: {element_ids!r}")
+    seen: set[str] = set()
+    for eid in element_ids:
+        if not isinstance(eid, str) or eid not in AGGREGATE_ROOTS:
+            raise ValueError(f"Unknown element_id in first_valid_hourly_observation.element_ids: {eid!r}")
+        if eid in seen:
+            raise ValueError(f"Duplicate element_id in first_valid_hourly_observation.element_ids: {eid!r}")
+        seen.add(eid)
+    rep_date, rep_hour = _validate_observation_date_hour(
+        first.get("source_date"),
+        first.get("source_hour"),
+        year,
+        "first_valid_hourly_observation",
+    )
+    if "by_element" not in first:
+        return {eid: (rep_date, rep_hour) for eid in element_ids}
+    by_element = first["by_element"]
+    if not isinstance(by_element, dict) or len(by_element) == 0:
+        raise ValueError(f"first_valid_hourly_observation.by_element must be a non-empty dict, got: {by_element!r}")
+    by_keys = set(by_element.keys())
+    if by_keys != seen:
+        missing = sorted(seen - by_keys)
+        extra = sorted(by_keys - seen)
+        raise ValueError(
+            f"first_valid_hourly_observation.by_element keys must match element_ids "
+            f"(missing={missing}, extra={extra})"
+        )
+    resolved: dict[str, tuple[str, int]] = {}
+    for eid in element_ids:
+        entry = by_element[eid]
+        if not isinstance(entry, dict):
+            raise ValueError(f"by_element[{eid!r}] must be a dict, got: {entry!r}")
+        resolved[eid] = _validate_observation_date_hour(
+            entry.get("source_date"),
+            entry.get("source_hour"),
+            year,
+            f"by_element[{eid!r}]",
+        )
+    earliest = min(resolved.values())
+    if earliest != (rep_date, rep_hour):
+        raise ValueError(
+            f"Representative first_valid_hourly_observation {(rep_date, rep_hour)} "
+            f"does not match earliest by_element {earliest}"
+        )
+    return resolved
+
+
 def observation_start_event(
     station: dict[str, Any] | None,
     year: int,
@@ -561,9 +651,92 @@ def observation_start_event(
         return None
     for event in station.get("observation_history", []):
         first = event.get("first_valid_hourly_observation") or {}
-        if str(first.get("source_date", "")).startswith(f"{year}-"):
+        if isinstance(first, dict) and str(first.get("source_date", "")).startswith(f"{year}-"):
+            validate_first_valid_hourly_observation(event, year)
             return event
     return None
+
+
+def _verify_quality_provenance(
+    checker: Checker,
+    label_prefix: str,
+    dataset: dict[str, Any],
+    start_event: dict[str, Any] | None,
+    year: int,
+) -> dict[str, tuple[str, int]]:
+    """dataset.quality_provenance の全フィールド（by_element含む）を独立検証する。"""
+    if start_event is None:
+        checker.expect(
+            f"{label_prefix} dataset.quality_provenance 未設定",
+            "quality_provenance" in dataset,
+            False,
+        )
+        return {}
+    per_element_start = validate_first_valid_hourly_observation(start_event, year)
+    expected_first = start_event["first_valid_hourly_observation"]
+    provenance = dataset.get("quality_provenance")
+    checker.expect(
+        f"{label_prefix} dataset.quality_provenance 存在",
+        isinstance(provenance, dict),
+        True,
+    )
+    if not isinstance(provenance, dict):
+        return per_element_start
+    checker.expect(
+        f"{label_prefix} quality_provenance.equipment_change_date",
+        provenance.get("equipment_change_date"),
+        start_event.get("effective_date"),
+    )
+    first = provenance.get("first_valid_hourly_observation")
+    checker.expect(
+        f"{label_prefix} quality_provenance.first_valid_hourly_observation 存在",
+        isinstance(first, dict),
+        True,
+    )
+    if not isinstance(first, dict):
+        return per_element_start
+    checker.expect(
+        f"{label_prefix} quality_provenance 最初の有効値の日付",
+        first.get("source_date"),
+        expected_first["source_date"],
+    )
+    checker.expect(
+        f"{label_prefix} quality_provenance 最初の有効値の時刻欄",
+        first.get("source_hour"),
+        expected_first["source_hour"],
+    )
+    checker.expect(
+        f"{label_prefix} quality_provenance element_ids",
+        first.get("element_ids"),
+        list(expected_first["element_ids"]),
+    )
+    checker.expect(
+        f"{label_prefix} quality_provenance basis_ja",
+        first.get("basis_ja"),
+        expected_first["basis_ja"],
+    )
+    if "by_element" in expected_first:
+        checker.expect(
+            f"{label_prefix} quality_provenance by_element 存在",
+            "by_element" in first,
+            True,
+        )
+        expected_by_element = {
+            eid: {"source_date": d, "source_hour": h}
+            for eid, (d, h) in per_element_start.items()
+        }
+        checker.expect(
+            f"{label_prefix} quality_provenance by_element",
+            first.get("by_element"),
+            expected_by_element,
+        )
+    else:
+        checker.expect(
+            f"{label_prefix} quality_provenance by_element 未設定",
+            "by_element" in first,
+            False,
+        )
+    return per_element_start
 
 
 def verify_month(
@@ -584,66 +757,107 @@ def verify_month(
     checker.expect(f"{month}月 observations件数", len(document["observations"]), days * 24)
     checker.expect(f"{month}月 daily_summaries件数", len(document["daily_summaries"]), days)
     station_meta = load_station_metadata(station_id)
+    dataset = document["dataset"]
     expected_location_period_id = resolve_location_period_id(station_meta, year, month)
     if expected_location_period_id is not None:
         if not (
-            "location_period_id" not in document["dataset"]
+            "location_period_id" not in dataset
             and (station_id, year) in LEGACY_LOCATION_PERIOD_ID_OPTIONAL
         ):
-            checker.expect(
-                f"{month}月 dataset.location_period_id",
-                document["dataset"].get("location_period_id"),
-                expected_location_period_id,
-            )
-    elif "location_period_id" in document["dataset"]:
+            if "location_period_id" not in dataset:
+                checker.expect(
+                    f"{month}月 dataset.location_period_id 存在",
+                    False,
+                    True,
+                )
+            else:
+                checker.expect(
+                    f"{month}月 dataset.location_period_id",
+                    dataset.get("location_period_id"),
+                    expected_location_period_id,
+                )
+    else:
         checker.expect(
-            f"{month}月 dataset.location_period_id",
-            document["dataset"].get("location_period_id"),
-            None,
+            f"{month}月 dataset.location_period_id 未設定",
+            "location_period_id" in dataset,
+            False,
         )
+    for unexpected_month_loc_key in ("spans_multiple_location_periods", "location_periods"):
+        checker.expect(
+            f"{month}月 dataset.{unexpected_month_loc_key} 未設定",
+            unexpected_month_loc_key in dataset,
+            False,
+        )
+
     start_event = observation_start_event(station_meta, year)
-    if start_event is not None:
-        expected_first = start_event["first_valid_hourly_observation"]
-        expected_date = expected_first["source_date"]
-        expected_hour = expected_first["source_hour"]
-        expected_first_month = int(expected_date[5:7])
-        affected_elements = set(expected_first.get("element_ids", []))
-        provenance = document["dataset"].get("quality_provenance", {})
-        first = provenance.get("first_valid_hourly_observation", {})
-        checker.expect(
-            f"{month}月 quality_provenance 最初の有効値の日付",
-            first.get("source_date"), expected_date,
-        )
-        checker.expect(
-            f"{month}月 quality_provenance 最初の有効値の時刻欄",
-            first.get("source_hour"), expected_hour,
-        )
-        if month < expected_first_month and "temperature_c" in affected_elements:
-            if document["monthly_summary"].get("temperature", {}).get("mean_c") is not None:
-                checker.expect(
-                    f"{month}月 月別集計 気温平均の品質フラグ",
-                    document["monthly_summary"].get("quality_flags", {}).get(
-                        "temperature.mean_c"
-                    ),
-                    "suspected_placeholder_pre_observation",
-                )
-            if document["daily_summaries"][0].get("temperature", {}).get("mean_c") is not None:
-                checker.expect(
-                    f"{month}月1日 日別集計 気温平均の品質フラグ",
-                    document["daily_summaries"][0].get("quality_flags", {}).get(
-                        "temperature.mean_c"
-                    ),
-                    "suspected_placeholder_pre_observation",
-                )
-        if month == expected_first_month:
-            for suspected_path in start_event.get("suspected_placeholder_monthly_paths", []):
-                checker.expect(
-                    f"{month}月 月別集計 {suspected_path} の品質フラグ",
-                    document["monthly_summary"].get("quality_flags", {}).get(
-                        suspected_path
-                    ),
-                    "suspected_placeholder_pre_observation",
-                )
+    per_element_start = _verify_quality_provenance(
+        checker, f"{month}月", dataset, start_event, year
+    )
+    # 要素別の日別・月別集計 quality_flags を独立に全件検証する（AUD-MOTOYAMA-01）。
+    for idx, summary in enumerate(document["daily_summaries"], 1):
+        summary_date = summary.get("date", f"{year}-{month:02d}-{idx:02d}")
+        expected_daily_qf: dict[str, str] = {}
+        for eid, (el_date, el_hour) in per_element_start.items():
+            if summary_date < el_date:
+                flag = SUSPECTED_PLACEHOLDER_FLAG
+            elif summary_date == el_date and el_hour > 1:
+                flag = PARTIAL_PERIOD_FLAG
+            else:
+                flag = None
+            if flag is not None:
+                root = AGGREGATE_ROOTS[eid]
+                if root in summary:
+                    for path_name in _leaf_paths(summary[root], root):
+                        expected_daily_qf.setdefault(path_name, flag)
+        actual_daily_qf = summary.get("quality_flags")
+        if expected_daily_qf:
+            checker.expect(
+                f"{month}月 {summary_date} 日別集計 quality_flags",
+                actual_daily_qf,
+                expected_daily_qf,
+            )
+        else:
+            checker.expect(
+                f"{month}月 {summary_date} 日別集計 quality_flags 未設定",
+                "quality_flags" in summary,
+                False,
+            )
+
+    monthly_summary = document["monthly_summary"]
+    expected_monthly_start_qf: dict[str, str] = {}
+    has_partial_month_element = False
+    for eid, (el_date, _) in per_element_start.items():
+        el_month = int(el_date[5:7])
+        if month < el_month:
+            flag = SUSPECTED_PLACEHOLDER_FLAG
+        elif month == el_month:
+            flag = PARTIAL_PERIOD_FLAG
+            has_partial_month_element = True
+        else:
+            flag = None
+        if flag is not None:
+            root = AGGREGATE_ROOTS[eid]
+            if root in monthly_summary:
+                for path_name in _leaf_paths(monthly_summary[root], root):
+                    expected_monthly_start_qf.setdefault(path_name, flag)
+    if start_event is not None and has_partial_month_element:
+        for suspected_path in start_event.get("suspected_placeholder_monthly_paths", []):
+            if dig(monthly_summary, suspected_path) is not None:
+                expected_monthly_start_qf[suspected_path] = SUSPECTED_PLACEHOLDER_FLAG
+    raw_monthly_qf = monthly_summary.get("quality_flags", {})
+    if raw_monthly_qf is None:
+        raw_monthly_qf = {}
+    actual_monthly_start_qf = {
+        k: v
+        for k, v in raw_monthly_qf.items()
+        if v in (SUSPECTED_PLACEHOLDER_FLAG, PARTIAL_PERIOD_FLAG)
+        or k in expected_monthly_start_qf
+    }
+    checker.expect(
+        f"{month}月 月別集計 quality_flags（観測開始関連）",
+        actual_monthly_start_qf,
+        expected_monthly_start_qf,
+    )
 
     observation_index = {
         (obs["source_date"], obs["source_hour"]): obs
@@ -665,16 +879,36 @@ def verify_month(
             if source_element == "wind_direction"
             else expected_numeric
         )
+        earliest_raw_valid: tuple[str, int] | None = None
         for day in range(1, days + 1):
+            date_text = f"{year}-{month:02d}-{day:02d}"
             for hour in range(1, 25):
-                obs = observation_index[(f"{year}-{month:02d}-{day:02d}", hour)]
+                expected_cell = convert(sheet.cell_value(start + day - 1, hour))
+                if earliest_raw_valid is None and expected_cell[0] is not None:
+                    earliest_raw_valid = (date_text, hour)
+                obs = observation_index[(date_text, hour)]
                 check_cell(
                     checker,
                     f"{month}月{day}日{hour}時 {element_id}",
                     obs["values"].get(element_id),
                     obs.get("flags", {}).get(element_id),
                     obs.get("raw_values", {}).get(element_id),
-                    convert(sheet.cell_value(start + day - 1, hour)),
+                    expected_cell,
+                )
+        if element_id in per_element_start:
+            el_date, el_hour = per_element_start[element_id]
+            el_month = int(el_date[5:7])
+            if month < el_month:
+                checker.expect(
+                    f"{month}月 {element_id} 原Excel観測開始前月の有効時刻別値なし",
+                    earliest_raw_valid,
+                    None,
+                )
+            elif month == el_month:
+                checker.expect(
+                    f"{month}月 {element_id} 原Excel最初の有効時刻別観測値",
+                    earliest_raw_valid,
+                    (el_date, el_hour),
                 )
 
         daily = document["daily_summaries"]
@@ -1082,7 +1316,7 @@ def verify_annual_workbook_summaries(
         (sheet["source_element"], sheet["sheet_name"]): sheet
         for sheet in document["annual_sheets"]
     }
-    # 観測地点履歴（年次集計の単一地点・複数地点明示を検証）。
+    # 観測地点履歴（年次集計の単一地点・複数地点明示および矛盾キー拒否を検証。AUD-MOTOYAMA-02）。
     station_meta = load_station_metadata(station_id)
     expected_year_periods = resolve_year_location_periods(station_meta, year)
     dataset = document["dataset"]
@@ -1092,15 +1326,27 @@ def verify_annual_workbook_summaries(
                 "location_period_id" not in dataset
                 and (station_id, year) in LEGACY_ANNUAL_LOCATION_PERIOD_ID_OPTIONAL
             ):
-                checker.expect(
-                    "年次 dataset.location_period_id",
-                    dataset.get("location_period_id"),
-                    expected_year_periods[0]["id"],
-                )
+                if "location_period_id" not in dataset:
+                    checker.expect(
+                        "年次 dataset.location_period_id 存在",
+                        False,
+                        True,
+                    )
+                else:
+                    checker.expect(
+                        "年次 dataset.location_period_id",
+                        dataset.get("location_period_id"),
+                        expected_year_periods[0]["id"],
+                    )
             checker.expect(
-                "年次 dataset.spans_multiple_location_periods",
-                dataset.get("spans_multiple_location_periods"),
-                None,
+                "年次 dataset.spans_multiple_location_periods 未設定",
+                "spans_multiple_location_periods" in dataset,
+                False,
+            )
+            checker.expect(
+                "年次 dataset.location_periods 未設定",
+                "location_periods" in dataset,
+                False,
             )
         else:
             checker.expect(
@@ -1114,54 +1360,133 @@ def verify_annual_workbook_summaries(
                 expected_year_periods,
             )
             checker.expect(
-                "年次 dataset.location_period_id（複数地点年では未設定）",
-                dataset.get("location_period_id"),
-                None,
+                "年次 dataset.location_period_id 未設定",
+                "location_period_id" in dataset,
+                False,
             )
     else:
         for unexpected_key in ("location_period_id", "spans_multiple_location_periods", "location_periods"):
-            if unexpected_key in dataset:
-                checker.expect(f"年次 dataset.{unexpected_key}", dataset.get(unexpected_key), None)
-    # 観測開始来歴と品質情報（メタデータ駆動。AUD-07-04一般化）。
-    start_event = observation_start_event(station_meta, year)
-    if start_event is not None:
-        expected_first = start_event["first_valid_hourly_observation"]
-        expected_date = expected_first["source_date"]
-        expected_hour = expected_first["source_hour"]
-        expected_first_month = int(expected_date[5:7])
-        affected_elements = set(expected_first.get("element_ids", []))
-        provenance = document["dataset"].get("quality_provenance", {})
-        first = provenance.get("first_valid_hourly_observation", {})
-        checker.expect(
-            "年次 quality_provenance 最初の有効値の日付",
-            first.get("source_date"), expected_date,
-        )
-        checker.expect(
-            "年次 quality_provenance 最初の有効値の時刻欄",
-            first.get("source_hour"), expected_hour,
-        )
-        if "wind_direction" in affected_elements and expected_first_month > 1:
-            frequency = next(
-                (
-                    sheet for sheet in document["annual_sheets"]
-                    if sheet["source_element"] == "wind_direction"
-                ),
-                None,
+            checker.expect(
+                f"年次 dataset.{unexpected_key} 未設定",
+                unexpected_key in dataset,
+                False,
             )
-            if frequency is not None:
-                for row in frequency["frequency_rows"]:
-                    if row.get("monthly_counts", {}).get(1) is not None:
-                        checker.expect(
-                            f"風向頻度 {row['direction']} 1月品質フラグ",
-                            row.get("monthly_quality_flags", {}).get(1),
-                            "suspected_placeholder_pre_observation",
-                        )
-                    if row.get("annual_count") is not None:
-                        checker.expect(
-                            f"風向頻度 {row['direction']} 全年品質フラグ",
-                            row.get("annual_quality_flag"),
-                            "suspected_placeholder_pre_observation",
-                        )
+    # 観測開始来歴と要素別の品質フラグを独立検証する（AUD-MOTOYAMA-01）。
+    start_event = observation_start_event(station_meta, year)
+    per_element_start = _verify_quality_provenance(
+        checker, "年次", dataset, start_event, year
+    )
+    for annual_sheet in document["annual_sheets"]:
+        sheet_eid = annual_sheet.get("element_id")
+        sheet_name = annual_sheet.get("sheet_name", "")
+        if sheet_eid in per_element_start:
+            el_first_date, el_first_hour = per_element_start[sheet_eid]
+            el_first_month = int(el_first_date[5:7])
+            for entry in annual_sheet.get("daily_values", []):
+                expected_flag = None
+                if entry.get("value") is not None:
+                    if entry["date"] < el_first_date:
+                        expected_flag = SUSPECTED_PLACEHOLDER_FLAG
+                    elif entry["date"] == el_first_date and el_first_hour > 1:
+                        expected_flag = PARTIAL_PERIOD_FLAG
+                if expected_flag is not None:
+                    checker.expect(
+                        f"年次集計 {sheet_name} {entry['date']} quality_flag",
+                        entry.get("quality_flag"),
+                        expected_flag,
+                    )
+                else:
+                    checker.expect(
+                        f"年次集計 {sheet_name} {entry['date']} quality_flag 未設定",
+                        "quality_flag" in entry,
+                        False,
+                    )
+            for row in annual_sheet.get("summary_rows", []):
+                label = row.get("label_ja")
+                expected_qbm: dict[int, str] = {}
+                if label is not None and not str(label).startswith("条件"):
+                    for m, value in row.get("values_by_month", {}).items():
+                        if value is None:
+                            continue
+                        if m < el_first_month:
+                            expected_qbm[m] = SUSPECTED_PLACEHOLDER_FLAG
+                        elif m == el_first_month:
+                            expected_qbm[m] = PARTIAL_PERIOD_FLAG
+                if expected_qbm:
+                    checker.expect(
+                        f"年次集計 {sheet_name} {label} quality_flags_by_month",
+                        row.get("quality_flags_by_month"),
+                        expected_qbm,
+                    )
+                else:
+                    checker.expect(
+                        f"年次集計 {sheet_name} {label} quality_flags_by_month 未設定",
+                        "quality_flags_by_month" in row,
+                        False,
+                    )
+            for row in annual_sheet.get("frequency_rows", []):
+                expected_mqf = {
+                    m: (
+                        SUSPECTED_PLACEHOLDER_FLAG
+                        if m < el_first_month
+                        else PARTIAL_PERIOD_FLAG
+                    )
+                    for m, value in row.get("monthly_percent", {}).items()
+                    if value is not None and m <= el_first_month
+                }
+                if expected_mqf:
+                    checker.expect(
+                        f"風向頻度 {row['direction']} monthly_quality_flags",
+                        row.get("monthly_quality_flags"),
+                        expected_mqf,
+                    )
+                else:
+                    checker.expect(
+                        f"風向頻度 {row['direction']} monthly_quality_flags 未設定",
+                        "monthly_quality_flags" in row,
+                        False,
+                    )
+                expected_aqf = (
+                    SUSPECTED_PLACEHOLDER_FLAG
+                    if row.get("annual_percent") is not None
+                    else None
+                )
+                if expected_aqf is not None:
+                    checker.expect(
+                        f"風向頻度 {row['direction']} annual_quality_flag",
+                        row.get("annual_quality_flag"),
+                        expected_aqf,
+                    )
+                else:
+                    checker.expect(
+                        f"風向頻度 {row['direction']} annual_quality_flag 未設定",
+                        "annual_quality_flag" in row,
+                        False,
+                    )
+        else:
+            for entry in annual_sheet.get("daily_values", []):
+                checker.expect(
+                    f"年次集計 {sheet_name} {entry['date']} quality_flag 未設定",
+                    "quality_flag" in entry,
+                    False,
+                )
+            for row in annual_sheet.get("summary_rows", []):
+                checker.expect(
+                    f"年次集計 {sheet_name} {row.get('label_ja')} quality_flags_by_month 未設定",
+                    "quality_flags_by_month" in row,
+                    False,
+                )
+            for row in annual_sheet.get("frequency_rows", []):
+                checker.expect(
+                    f"風向頻度 {row['direction']} monthly_quality_flags 未設定",
+                    "monthly_quality_flags" in row,
+                    False,
+                )
+                checker.expect(
+                    f"風向頻度 {row['direction']} annual_quality_flag 未設定",
+                    "annual_quality_flag" in row,
+                    False,
+                )
     for source_element, path in source_paths.items():
         workbook = xlrd.open_workbook(path)
         for index in range(12, workbook.nsheets):
