@@ -1,0 +1,47 @@
+schema_version: 0.2.0
+source_collection:
+  id: seibu-2015
+  station_id: seibu
+  year: 2015
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: temperature
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000319.xls
+  sha256: eb70af427cd66a09dff928fbf9276941f16a34065e913e1b16571c72d1e98bee
+- element: humidity
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000287.xls
+  sha256: b7813ef833c2832558c8296c1c35579218c18281ccde9053e4c5b3d6259538b4
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000310.xls
+  sha256: a27f9362fbe4becd789fe88556d60eeeca35c1b5b310cacaa43a2234eb55fa37
+- element: wind_speed
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000335.xls
+  sha256: 8e0a0d566ccc56ecb3a8982dc3419ee875fc614897333a0ad2c35b4904033de5
+- element: wind_direction
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000327.xls
+  sha256: 532ed81cc8514cb82f02c90deba6ba58854d56ddd7ded48a037562c8a7bd648e
+notes:
+- 公式のその他の観測所一覧から、観測所の節と年の行によりURLを取得した。
+- URLのファイル名は内容を示さないため、表の列見出しによりelementとの対応を記録した。
+- 原Excelは再配布せず、公式URLと取得時のSHA-256を記録する。
+- 複数要素が同一URLを指す場合は取得前に停止する。
+- 既存マニフェストとURLまたはSHA-256が異なる場合は上書きせず停止し、変更前後の来歴を別ファイルへ記録する。
+- 原資料変更履歴は検知日と変更内容のハッシュで識別し、同日複数回の変更でも既存の履歴を上書きしない。
+source_structure_findings:
+- id: seibu-2015-07-duplicate-day-a27f9362fbe4
+  source_element: precipitation
+  source_date: '2015-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。
+  detected_at: '2026-12-28T09:38:58+09:00'
+  source_sha256: a27f9362fbe4becd789fe88556d60eeeca35c1b5b310cacaa43a2234eb55fa37

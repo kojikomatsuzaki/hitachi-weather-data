@@ -1,0 +1,147 @@
+schema_version: 0.2.0
+
+station:
+  id: seibu
+  name_ja: 西部支所観測所
+  operator:
+    name_ja: 日立市天気相談所
+    type: local_government
+  address_ja: 茨城県日立市東河内町1947-4
+  location:
+    latitude: null
+    longitude: null
+    elevation_m: null
+  timezone: Asia/Tokyo
+  listed_from_year: 2000
+  listed_through_year: 2025
+  status: listed
+
+source:
+  title_ja: 1時間値観測データ：その他の観測所（2000年以降）
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  section_anchor: seibu
+  section_name_ja: 西部支所
+  workbook_title_fragment_ja: 西部
+
+# 公式一覧ページ（/obs/contents/921#seibu）および地区別ページ（/area/seibu）に基づく所在地履歴。
+# 移転履歴の記載はなく、単一の観測地点（西部支所、日立市東河内町1947-4）として管理する。
+# 期間境界 from は公式一覧の掲載開始年（2000年）に合わせた表現であり、
+# 1986年5月の観測所設置年月・1986年5月21日の自記雨量計設置日・実際の初回観測日とは区別する。
+location_periods:
+  - id: seibu-branch
+    name_ja: 西部支所
+    address_ja: 茨城県日立市東河内町1947-4
+    from: "2000-01"
+    to: null
+    source_url: https://tenki.city.hitachi.lg.jp/area/seibu
+    note_ja: >-
+      公式地区別ページ（/area/seibu）の記載「所在地：日立市東河内町1947-4」「施設名：西部支所」に基づく。
+      開始月 2000-01 は公式年別一覧（/obs/contents/921#seibu）の掲載開始年に合わせた表現であり、
+      1986年5月の観測所設置年月や実際の観測開始日とは区別して管理する。
+
+observation_history:
+  - effective_date: "1986-05"
+    era_date_ja: 昭和61年5月
+    event_type: station_installed_reported
+    description_ja: >-
+      西部観測所（西部支所、日立市東河内町1947-4）の設置年月。公式地区別ページ（SEIBU-INSTALL-01）は
+      「1986(平成8)年5月」と記載しており、西暦1986年（昭和61年）と平成8年（1996年）で10年の不整合がある。
+      公式沿革（SEIBU-INSTALL-02）が1986年の西部観測所設置を明示し、旧概要資料（SEIBU-INSTALL-03）も
+      1986年5月の自記雨量計設置を裏付けるため、オーナー判断により本アーカイブでは1986年5月（昭和61年5月）を
+      採用する。「平成8」は原資料の元号表記誤りと判断するが原文は改変せず保持し、2000年以降の公開データ範囲・
+      所在地履歴境界・実際の初回観測日とは区別する。
+    reconciliation_decision:
+      adopted_date: "1986-05"
+      adopted_era_ja: 昭和61年5月
+      decided_on: "2026-12-28"
+      decided_by: 小松崎浩司
+      investigated_by: さやか
+      discrepancy_ja: >-
+        SEIBU-INSTALL-01 の原表記「1986(平成8)年5月」は西暦1986年（昭和61年）と平成8年（1996年）が
+        矛盾している。SEIBU-INSTALL-02（公式沿革：1986年 西部観測所設置）および SEIBU-INSTALL-03
+        （旧概要資料：1986年05月21日 西部支所に自記雨量計を設置）が1986年5月を支持するため1986年5月を
+        採用し、原表記は引用・来歴として保持する（公式ページ自体を訂正したとは扱わない）。
+    source_evidence:
+      - evidence_id: SEIBU-INSTALL-01
+        source_type: official_web_page
+        title_ja: 西部支所｜地区別天気予報｜日立市天気相談所
+        url: https://tenki.city.hitachi.lg.jp/area/seibu
+        section_ja: 「西部観測所」内「設置日」
+        last_accessed: "2026-12-28"
+        verification_status: direct_http_200_verified
+        fetched_html_sha256: c2e81804efa2800b1af9aec684e3385487f65d06588da9c6e452a872dc4cfd00
+        raw_text_ja: "1986(平成8)年5月"
+        note_ja: 動的Webページの取得時点バイト列のSHA-256。同一記載内に西暦1986年と平成8年（1996年）の10年不整合あり。
+      - evidence_id: SEIBU-INSTALL-02
+        source_type: official_web_page
+        title_ja: 天気相談所の歴史｜天気相談所について｜日立市天気相談所
+        url: https://tenki.city.hitachi.lg.jp/about/history
+        section_ja: 「日立の気象観測の年表」中の1986年の項
+        last_accessed: "2026-12-28"
+        verification_status: direct_http_200_verified
+        fetched_html_sha256: 4c94d2587adcaf4bf6486409b60d6c2a1d73a9c1a855f528dcaae818d58d33d3
+        raw_text_ja: "1986年 西部観測所設置"
+        note_ja: SEIBU-INSTALL-01の西暦1986年と一致し、観測所設置年の直接的な裏付け。
+      - evidence_id: SEIBU-INSTALL-03
+        source_type: legacy_profile_pdf
+        title_ja: 天気相談所『日立市天気相談所の概要』2020年1月更新版
+        url: https://www.jsdi.or.jp/~hctenso/HC_clim/materials/profile/profiel1.pdf
+        page_url: https://www.jsdi.or.jp/~hctenso/HC_clim/materials/profile/profiel1.pdf#page=6
+        edition_ja: 2020年1月更新
+        section_ja: 第6章「天気相談所のあゆみ」（1986年05月21日の年表項目）
+        last_accessed: "2026-12-28"
+        verification_status: search_index_text_only_direct_get_http_403
+        pdf_sha256: null
+        raw_text_ja: "1986年05月21日　西部支所に自記雨量計を設置"
+        note_ja: >-
+          ウェブ検索の索引化本文で確認。PDF原本の直接GETはHTTP 403、ページ画像も未取得のため、
+          原本バイト・SHA-256・印刷ページ番号の独立検証は未実施（#page=6 は検索結果のページ指定）。
+  - effective_date: "1986-05-21"
+    event_type: rain_gauge_installed_reported
+    description_ja: >-
+      旧概要資料（SEIBU-INSTALL-03）第6章「天気相談所のあゆみ」に記載された西部支所への自記雨量計設置日。
+      観測所の正式開設日、実際の初回観測日、他要素の観測開始日、2000年以降の公開年別データ範囲とは
+      別事象として管理し、1986年からの欠損レコードを推測生成しない。
+    source_evidence:
+      evidence_id: SEIBU-INSTALL-03
+      source_type: legacy_profile_pdf
+      title_ja: 天気相談所『日立市天気相談所の概要』2020年1月更新版
+      url: https://www.jsdi.or.jp/~hctenso/HC_clim/materials/profile/profiel1.pdf
+      page_url: https://www.jsdi.or.jp/~hctenso/HC_clim/materials/profile/profiel1.pdf#page=6
+      edition_ja: 2020年1月更新
+      section_ja: 第6章「天気相談所のあゆみ」（1986年05月21日の年表項目）
+      last_accessed: "2026-12-28"
+      verification_status: search_index_text_only_direct_get_http_403
+      pdf_sha256: null
+      raw_text_ja: "1986年05月21日　西部支所に自記雨量計を設置"
+      note_ja: PDF原本の直接取得はHTTP 403のため未確認。直接取得可能になった場合は原本の版・ページ・SHA-256を追記する。
+  - effective_date: "2014-08-27"
+    event_type: equipment_updated_reported
+    description_ja: >-
+      観測装置の更新（公式一覧ページの共通注記）。2014年原Excel全5ファイルの直接確認では、
+      気温・相対湿度・風速・風向の4要素とも8月27日17時欄から同時に有効な時刻別観測値が開始している。
+    source_evidence:
+      url: https://tenki.city.hitachi.lg.jp/obs/contents/921
+      raw_text_ja: "※2014年8月27日から観測装置を更新しました。2014年のデータは8月27日から新しい装置の観測結果に変わっています。"
+    first_valid_hourly_observation:
+      source_date: "2014-08-27"
+      source_hour: 17
+      element_ids:
+        - temperature_c
+        - relative_humidity_percent
+        - wind_speed_m_s
+        - wind_direction
+      basis_ja: >-
+        2014年原Excel全5ファイルを直接確認した結果、降水量は2014年1月1日1時欄（0.0mm）から
+        通年観測されている一方、気温・相対湿度・風速・風向は1〜7月が全時刻空欄またはハイフン表記であり、
+        最初の有効な時刻別観測値は4要素とも2014年8月27日17時欄（気温20.9℃、相対湿度82.2%、
+        風速0.4m/s、風向東南東）であることを確認した。
+    suspected_placeholder_monthly_paths:
+      - wind.mean_speed_m_s
+
+notes:
+  - 緯度、経度、標高は公式一次資料で未確認のためnullとし、推測で補わない。
+  - 公式地区別ページの設置日表記「1986(平成8)年5月」の西暦・元号矛盾については、公式沿革（1986年）および旧概要資料（1986年5月21日）と照合したオーナー判断により1986年5月（昭和61年5月）を採用し、原文および3出典の検証範囲をobservation_historyに保全している。
+  - 自記雨量計設置日（1986-05-21）、観測所設置年月（1986-05）、所在地履歴境界（2000-01）、2014年装置更新後の観測開始日（2014-08-27）および公開年別データ掲載範囲（2000–2025年）はそれぞれ別概念として管理し、欠損レコードの推測生成は行わない。
+  - listed_from_yearとlisted_through_yearは公式一覧の掲載範囲であり、観測開始年や原ファイルの取得成功を意味しない。
+  - 提供要素の期間別一覧と整備順序はmetadata/collection-status.yamlで管理する。
