@@ -528,6 +528,81 @@ footer a {
 }
 
 /* ==========================================
+   Collection coverage table
+========================================== */
+
+/* Preserve a real table for screen readers and comparison across stations.
+   Narrow screens scroll only this region, not the entire page. */
+.coverage-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.2rem 0 0.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+}
+
+.coverage-table-scroll:focus-visible {
+  outline: 3px solid var(--color-blue-deep);
+  outline-offset: 3px;
+}
+
+.coverage-table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.coverage-table th,
+.coverage-table td {
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+}
+
+.coverage-table thead th {
+  color: var(--color-blue-deep);
+  background: var(--color-blue-pale);
+}
+
+.coverage-table tbody th {
+  font-weight: 700;
+}
+
+.coverage-table tbody tr:nth-child(even) {
+  background: rgb(23 107 135 / 4%);
+}
+
+.coverage-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.coverage-table__detail,
+.coverage-table__scroll-hint {
+  color: var(--color-ink-soft);
+  font-size: 0.85rem;
+}
+
+.coverage-table__scroll-hint {
+  display: none;
+  margin: 0;
+}
+
+.coverage-notes summary {
+  cursor: pointer;
+  color: var(--color-blue-deep);
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .coverage-table__scroll-hint {
+    display: block;
+  }
+}
+
+/* ==========================================
    Responsive layout
 ========================================== */
 

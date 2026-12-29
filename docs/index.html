@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="日立市天気相談所が公開する気象観測データを、観測所・日付・時刻から閲覧できます。">
     <title>日立市天気相談所 観測データアーカイブ</title>
-    <link rel="stylesheet" href="style.css?v=20261228-fixed-axis">
+    <link rel="stylesheet" href="style.css?v=20261229-coverage-table">
     <link rel="stylesheet" href="site-shell.css?v=1">
     <script src="site-shell.js?v=20261227-stations" defer></script>
     <script src="app.js?v=20261228-fixed-axis" defer></script>
@@ -16,17 +16,74 @@
     <main>
       <section class="provenance-section" aria-labelledby="coverage-heading">
         <h2 id="coverage-heading">収録状況</h2>
-        <p><time datetime="2026-12-29">2026年12月29日</time>：北部消防署・本山・西部支所・諏訪スポーツ広場・南部支所の2013年以前の遡及採録（5観測所・68観測所年）を受入・公開しました。諏訪スポーツ広場は2002年から収録しています。</p>
-        <ul>
-          <li><strong>日立市役所観測所：</strong>1953–2017年・2019–2025年（2018年は風向の原資料確認待ち）</li>
-          <li><strong>十王交流センター観測所：</strong>2008–2013年は降水量、2014–2025年は気温・湿度・降水量・風速・風向（2014年8月27日の装置更新前は降水量のみの記録）</li>
-          <li><strong>北部消防署観測所：</strong>2000–2025年（全26年）。2000–2013年は降水量のみ。2026年2月17日の移転・改称後（日高観測所）との系列継続性は未確認。</li>
-          <li><strong>本山観測所：</strong>2000–2025年（2022年を除く25年）。2000年・2012–2013年は降水量、2001–2011年は気温・降水量。2022年は気温の原資料取得不能のため保留。2014年は公式一覧の期間区分で1〜7月がもとやま自然の村キャンプ場、8〜12月が旧本山中学校敷地（旧概要資料の記載との相違は受入記録を参照）。</li>
-          <li><strong>西部支所観測所：</strong>2000–2025年（全26年）。2000–2013年は降水量のみ。</li>
-          <li><strong>諏訪スポーツ広場観測所：</strong>2002–2025年（2022年を除く23年）。2002–2013年は降水量のみ。2022年は降水量の原資料取得不能のため保留。</li>
-          <li><strong>南部支所観測所：</strong>2000–2025年（全26年）。2000年は降水量、2001–2013年は気温・降水量・風速・風向。</li>
-        </ul>
-        <p>上記5観測所の2014–2025年の掲載要素は気温・湿度・降水量・風速・風向です。2014年の装置更新前は降水量のみの記録です。掲載要素と実際の記録の有無は区別し、原資料の空欄や未解釈表記はそのまま保持します。</p>
+        <p>日立市内7観測所の気象観測データを収録しています（最新公開年：2025年）。</p>
+        <div class="coverage-table-scroll" role="region" aria-label="観測所別の収録状況（横スクロール）" tabindex="0">
+          <table class="coverage-table" aria-label="観測所別の収録状況">
+            <thead>
+              <tr>
+                <th scope="col">観測所</th>
+                <th scope="col">収録期間</th>
+                <th scope="col">2013年以前の掲載要素</th>
+                <th scope="col">保留年</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">日立市役所</th>
+                <td>1953–2017年・2019–2025年<br><span class="coverage-table__detail">72年分</span></td>
+                <td>年代・原資料によって異なる</td>
+                <td>2018年<br><span class="coverage-table__detail">風向資料の確認待ち</span></td>
+              </tr>
+              <tr>
+                <th scope="row">十王交流センター</th>
+                <td>2008–2025年<br><span class="coverage-table__detail">18年分</span></td>
+                <td>降水量</td>
+                <td>なし</td>
+              </tr>
+              <tr>
+                <th scope="row">北部消防署</th>
+                <td>2000–2025年<br><span class="coverage-table__detail">26年分</span></td>
+                <td>降水量</td>
+                <td>なし</td>
+              </tr>
+              <tr>
+                <th scope="row">本山</th>
+                <td>2000–2025年（2022年を除く）<br><span class="coverage-table__detail">25年分</span></td>
+                <td>2000年・2012–2013年：降水量<br>2001–2011年：気温・降水量</td>
+                <td>2022年<br><span class="coverage-table__detail">気温資料の取得不能</span></td>
+              </tr>
+              <tr>
+                <th scope="row">西部支所</th>
+                <td>2000–2025年<br><span class="coverage-table__detail">26年分</span></td>
+                <td>降水量</td>
+                <td>なし</td>
+              </tr>
+              <tr>
+                <th scope="row">諏訪スポーツ広場</th>
+                <td>2002–2025年（2022年を除く）<br><span class="coverage-table__detail">23年分</span></td>
+                <td>降水量</td>
+                <td>2022年<br><span class="coverage-table__detail">降水量資料の取得不能</span></td>
+              </tr>
+              <tr>
+                <th scope="row">南部支所</th>
+                <td>2000–2025年<br><span class="coverage-table__detail">26年分</span></td>
+                <td>2000年：降水量<br>2001–2013年：気温・降水量・風速・風向</td>
+                <td>なし</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="coverage-table__scroll-hint">表は横にスクロールできます。</p>
+        <p><strong>2014年以降の掲載要素：</strong>市役所以外の6観測所は気温・湿度・降水量・風速・風向。2014年8月27日の装置更新前は降水量のみの記録です。掲載要素と実際の記録の有無は区別し、空欄や未解釈表記はそのまま保持します。</p>
+        <details class="coverage-notes">
+          <summary>観測地点の変更・収録上の注意</summary>
+          <ul>
+            <li>北部消防署：2026年2月17日の移転・改称後（日高観測所）との系列継続性は未確認です。</li>
+            <li>本山：2014年は公式一覧の期間区分に従い、1〜7月はもとやま自然の村キャンプ場、8〜12月は旧本山中学校敷地とします。旧概要資料との相違は受入記録を参照してください。</li>
+            <li>諏訪スポーツ広場：2000–2001年は公式一覧の掲載対象外です。</li>
+          </ul>
+        </details>
+        <p><time datetime="2026-12-29">2026年12月29日</time>：<a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/releases/tag/v.26">v.26</a>で5観測所・68観測所年の遡及採録を受入・公開しました。</p>
         <p><a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/metadata/collection-status.yaml">収録範囲・計画の正本YAML</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/reports/validation-juo-community-center-2008-2012-aud11.md">十王の再検証報告</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/reports/acceptance-hokubu-2025-pr12.md">北部消防署2025年受入記録</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/reports/acceptance-hokubu-2024-2014-pr13.md">北部消防署2024–2014年受入記録</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/reports/acceptance-motoyama-2025-2014-pr14.md">本山観測所受入記録</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/reports/acceptance-seibu-2025-2014-pr15.md">西部支所観測所受入記録</a> · <a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/pull/21">2013–2000年遡及採録・受入</a></p>
       </section>
 
