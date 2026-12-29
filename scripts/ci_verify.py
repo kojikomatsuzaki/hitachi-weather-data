@@ -13,6 +13,8 @@ import platform
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
@@ -22,6 +24,12 @@ CONTROL = Path(__file__).resolve().parents[1]
 CONFIG = CONTROL / "config/verification-expectations.yaml"
 HOST = "tenki.city.hitachi.lg.jp"
 LIMIT = 64 * 1024 * 1024
+VALID_ELEMENTS = frozenset({"temperature", "humidity", "precipitation", "wind_speed", "wind_direction"})
+STATION_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+TEST_FILE_RE = re.compile(r"^test_[a-z0-9_]+\.py$")
+RETRY_ATTEMPTS = 4
+RETRY_BACKOFF_SECONDS = (1.0, 2.0, 4.0)
+TRANSIENT_HTTP_CODES = frozenset({429, 502, 503, 504})
 
 
 def require(condition, message):
@@ -67,18 +75,147 @@ class OfficialRedirect(urllib.request.HTTPRedirectHandler):
 def retrieve(url):
     validate_url(url)
     opener = urllib.request.build_opener(OfficialRedirect())
-    request = urllib.request.Request(url, headers={"User-Agent": "hitachi-weather-data-ci/1.0"})
-    with opener.open(request, timeout=60) as response:
-        validate_url(response.geturl())
-        content = response.read(LIMIT + 1)
-    require(len(content) <= LIMIT, "Source exceeds 64 MiB")
-    return content
+    for attempt in range(RETRY_ATTEMPTS):
+        validate_url(url)
+        request = urllib.request.Request(url, headers={"User-Agent": "hitachi-weather-data-ci/1.0"})
+        try:
+            with opener.open(request, timeout=60) as response:
+                validate_url(response.geturl())
+                content = response.read(LIMIT + 1)
+            require(len(content) <= LIMIT, "Source exceeds 64 MiB")
+            return content
+        except urllib.error.HTTPError as error:
+            if error.code not in TRANSIENT_HTTP_CODES or attempt == RETRY_ATTEMPTS - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == RETRY_ATTEMPTS - 1:
+                raise
+        time.sleep(RETRY_BACKOFF_SECONDS[min(attempt, len(RETRY_BACKOFF_SECONDS) - 1)])
+    raise RuntimeError(f"Failed to retrieve source: {url}")
+
+
+def is_multi_station_profile(profile):
+    return "targets" in profile
+
+
+def profile_targets(profile):
+    has_targets = "targets" in profile
+    has_years = "years" in profile
+    require(has_targets ^ has_years, "Profile must specify exactly one of 'targets' or 'years'")
+    targets = []
+    seen = set()
+    if has_targets:
+        require("station" not in profile, "Multi-station profile must not set top-level 'station'")
+        raw_targets = profile["targets"]
+        require(isinstance(raw_targets, list) and len(raw_targets) > 0, "Profile targets must be non-empty")
+        for spec in raw_targets:
+            station = spec["station"]
+            year = spec["year"]
+            elements = spec["elements"]
+            require(isinstance(station, str) and STATION_RE.fullmatch(station), f"Invalid station ID: {station}")
+            require(type(year) is int, f"Invalid year: {year}")
+            require((station, year) not in seen, f"Duplicate target: {station}/{year}")
+            seen.add((station, year))
+            require(isinstance(elements, list) and len(elements) > 0
+                    and len(set(elements)) == len(elements)
+                    and all(element in VALID_ELEMENTS for element in elements),
+                    f"Invalid elements for {station}/{year}")
+            if "expected_comparisons" in spec:
+                require(type(spec["expected_comparisons"]) is int and spec["expected_comparisons"] > 0,
+                        f"Invalid expected_comparisons for {station}/{year}")
+            if "expected_mismatches" in spec:
+                require(type(spec["expected_mismatches"]) is int and spec["expected_mismatches"] == 0,
+                        f"Invalid expected_mismatches for {station}/{year}")
+            targets.append({
+                "station": station,
+                "year": year,
+                "elements": list(elements),
+                "expected_comparisons": spec.get("expected_comparisons"),
+                "expected_mismatches": spec.get("expected_mismatches"),
+            })
+    else:
+        station = profile["station"]
+        require(isinstance(station, str) and STATION_RE.fullmatch(station), "Invalid station ID")
+        raw_years = profile["years"]
+        require(isinstance(raw_years, list) and len(raw_years) > 0, "Profile years must be non-empty")
+        for spec in raw_years:
+            year = spec["year"]
+            elements = spec["elements"]
+            require(type(year) is int, f"Invalid year: {year}")
+            require((station, year) not in seen, f"Duplicate target: {station}/{year}")
+            seen.add((station, year))
+            require(isinstance(elements, list) and len(elements) > 0
+                    and len(set(elements)) == len(elements)
+                    and all(element in VALID_ELEMENTS for element in elements),
+                    f"Invalid elements for {station}/{year}")
+            targets.append({
+                "station": station,
+                "year": year,
+                "elements": list(elements),
+                "expected_comparisons": spec.get("expected_comparisons"),
+                "expected_mismatches": spec.get("expected_mismatches"),
+            })
+    return targets
+
+
+def profile_regenerate_targets(profile):
+    valid_keys = {(item["station"], item["year"]) for item in profile_targets(profile)}
+    seen = set()
+    result = []
+    if is_multi_station_profile(profile):
+        require("regenerate_targets" in profile and "regenerate_years" not in profile,
+                "Multi-station profile must use 'regenerate_targets'")
+        raw = profile["regenerate_targets"]
+        require(isinstance(raw, list) and len(raw) > 0, "Profile regenerate_targets must be non-empty")
+        for item in raw:
+            key = (item["station"], item["year"])
+            require(key in valid_keys, f"Regenerate target not in profile targets: {key}")
+            require(key not in seen, f"Duplicate regenerate target: {key}")
+            seen.add(key)
+            result.append(key)
+    else:
+        require("regenerate_years" in profile and "regenerate_targets" not in profile,
+                "Single-station profile must use 'regenerate_years'")
+        raw = profile["regenerate_years"]
+        require(isinstance(raw, list) and len(raw) > 0, "Profile regenerate_years must be non-empty")
+        station = profile["station"]
+        for year in raw:
+            key = (station, year)
+            require(key in valid_keys, f"Regenerate year not in profile years: {year}")
+            require(key not in seen, f"Duplicate regenerate year: {year}")
+            seen.add(key)
+            result.append(key)
+    return result
+
+
+def expected_unit_files(config, profile=None):
+    if profile and "unit_files" in profile:
+        files = list(profile["unit_files"])
+        require(len(files) > 0 and len(set(files)) == len(files)
+                and all(isinstance(name, str) and TEST_FILE_RE.fullmatch(name) for name in files),
+                "Invalid profile unit_files")
+        return files
+    return list(config["unit"]["required_files"]) + list(config["unit"]["additional_files"])
+
+
+def log_name(profile, prefix, station, year):
+    if is_multi_station_profile(profile):
+        return f"{prefix}-{station}-{year}.log"
+    return f"{prefix}-{year}.log"
 
 
 def profile_for(config, name, commit):
     profile = config["profiles"][name]
     require(re.fullmatch(r"[0-9a-f]{40}", commit) and commit == profile["target_commit"],
             "Requested commit does not match the reviewed profile")
+    targets = profile_targets(profile)
+    profile_regenerate_targets(profile)
+    expected_unit_files(config, profile)
+    require(all(type(t["expected_comparisons"]) is int and t["expected_comparisons"] > 0
+                and type(t["expected_mismatches"]) is int and t["expected_mismatches"] == 0
+                for t in targets), "Incomplete target expectations")
+    require(sum(t["expected_comparisons"] for t in targets) == profile["expected_total_comparisons"],
+            "Profile total comparison mismatch")
     return profile
 
 
@@ -170,17 +307,27 @@ def check_evidence(out, commit, mode, workflow, config, profile=None):
                 "Evidence base mismatch")
         require(report["verification_scope"] == "fixed reviewed target replay; not an independent reimplementation",
                 "Incorrect verification scope")
-        require(report["unit_files"] == config["unit"]["required_files"] + config["unit"]["additional_files"],
+        require(report["unit_files"] == expected_unit_files(config, profile),
                 "Incorrect test file inventory")
         artifact_file("target-diff-stat.log")
-        expected = {item["year"]: [item["expected_comparisons"], item["expected_mismatches"]]
-                    for item in profile["years"]}
+        targets = profile_targets(profile)
         comparisons = report["comparisons"]
-        require(len(comparisons) == len(expected)
-                and {item["year"]: item["actual"] for item in comparisons} == expected
-                and all(item["match"] is True for item in comparisons), "Comparison evidence mismatch")
-        source_paths = {f"build/ci-sources/{profile['station']}/{item['year']}/{element}.xls"
-                        for item in profile["years"] for element in item["elements"]}
+        if is_multi_station_profile(profile):
+            expected = {(item["station"], item["year"]): [item["expected_comparisons"], item["expected_mismatches"]]
+                        for item in targets}
+            require(len(comparisons) == len(expected)
+                    and {(item["station"], item["year"]): item["actual"] for item in comparisons} == expected
+                    and sum(item["actual"][0] for item in comparisons) == profile["expected_total_comparisons"]
+                    and all(item["match"] is True for item in comparisons), "Comparison evidence mismatch")
+        else:
+            expected = {item["year"]: [item["expected_comparisons"], item["expected_mismatches"]]
+                        for item in targets}
+            require(len(comparisons) == len(expected)
+                    and {item["year"]: item["actual"] for item in comparisons} == expected
+                    and sum(item["actual"][0] for item in comparisons) == profile["expected_total_comparisons"]
+                    and all(item["match"] is True for item in comparisons), "Comparison evidence mismatch")
+        source_paths = {f"build/ci-sources/{item['station']}/{item['year']}/{element}.xls"
+                        for item in targets for element in item["elements"]}
         sources = report["sources"]
         require(len(sources) == len(source_paths)
                 and {item["path"] for item in sources} == source_paths
@@ -201,27 +348,35 @@ def check_evidence(out, commit, mode, workflow, config, profile=None):
                 and report["regression"]["findings"] == profile["expected_findings"]
                 and report["regression"]["dates"] == profile["expected_dates"], "Regression evidence mismatch")
         artifact_file("cross-station.log")
-        for year in expected:
-            artifact_file(f"verify-{year}.log")
-        for year in profile["regenerate_years"]:
-            artifact_file(f"import-{year}.log")
-            artifact_file(f"web-{year}.log")
+        for item in targets:
+            artifact_file(log_name(profile, "verify", item["station"], item["year"]))
+        for station, year in profile_regenerate_targets(profile):
+            artifact_file(log_name(profile, "import", station, year))
+            artifact_file(log_name(profile, "web", station, year))
     return True
 
 
 def unit_tests(root, out, config, report, profile=None, base=None):
-    files = list(config["unit"]["required_files"])
-    for name in config["unit"]["additional_files"]:
-        present = (root / "tests" / name).is_file()
-        # After the new safety tests enter main, removing them must fail CI.
-        if profile or (base and subprocess.run(
-                ["git", "cat-file", "-e", f"{base}:tests/{name}"],
-                cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0):
-            require(present, f"Required test file missing: {name}")
-        if present:
-            files.append(name)
+    if profile and "unit_files" in profile:
+        files = expected_unit_files(config, profile)
+        for name in files:
+            require((root / "tests" / name).is_file(), f"Required test file missing: {name}")
+    else:
+        files = list(config["unit"]["required_files"])
+        extra_candidates = list(config["unit"]["additional_files"])
+        if not profile:
+            extra_candidates.extend(config["unit"].get("optional_files", []))
+        for name in extra_candidates:
+            present = (root / "tests" / name).is_file()
+            # After the new safety tests enter main, removing them must fail CI.
+            if profile or (base and subprocess.run(
+                    ["git", "cat-file", "-e", f"{base}:tests/{name}"],
+                    cwd=root, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0):
+                require(present, f"Required test file missing: {name}")
+            if present and name not in files:
+                files.append(name)
     for name in files:
-        require(re.fullmatch(r"test_[a-z0-9_]+\.py", name), "Invalid test filename")
+        require(TEST_FILE_RE.fullmatch(name), "Invalid test filename")
         require(checked_target_path(root, "tests/" + name).is_file(), f"Missing test file {name}")
     result_path = out / "unittest.json"
     report["unit_files"] = files
@@ -234,36 +389,42 @@ def unit_tests(root, out, config, report, profile=None, base=None):
 
 
 def get_sources(root, profile, report, fixture_root=None):
-    station = profile["station"]
-    require(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", station), "Invalid station ID")
+    targets = profile_targets(profile)
+    multi = is_multi_station_profile(profile)
     report["sources"] = []
-    directories = {}
-    for spec in profile["years"]:
+    # Pre-validate all target manifests before creating directories or making any requests.
+    validated = []
+    for spec in targets:
+        station = spec["station"]
         year = spec["year"]
         manifest_path = checked_target_path(root, f"metadata/sources/{station}-{year}.yaml")
         manifest = read_yaml(manifest_path)
         identity = manifest["source_collection"]
         require(identity["station_id"] == station and identity["year"] == year,
-                "Manifest identity mismatch")
+                f"Manifest identity mismatch: {station}/{year}")
         validate_url(identity["landing_page"])
         files = manifest["files"]
-        require(sorted(f["element"] for f in files) == sorted(spec["elements"]), "Manifest elements mismatch")
-        require(len({f["url"] for f in files}) == len(files), "Duplicate URLs")
-        # Pre-validate the whole year, before making any requests.
+        require(sorted(f["element"] for f in files) == sorted(spec["elements"]),
+                f"Manifest elements mismatch: {station}/{year}")
+        require(len({f["url"] for f in files}) == len(files), f"Duplicate URLs: {station}/{year}")
         for entry in files:
             validate_url(entry["url"])
-            require(re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]), "Invalid expected SHA")
+            require(re.fullmatch(r"[0-9a-f]{64}", entry["sha256"]), f"Invalid expected SHA: {station}/{year}")
+            require(entry["element"] in VALID_ELEMENTS, f"Invalid element: {entry['element']}")
+        validated.append((station, year, files))
+
+    directories = {}
+    for station, year, files in validated:
         directory = checked_target_path(root, f"build/ci-sources/{station}/{year}")
         directory.mkdir(parents=True, exist_ok=True)
-        directories[year] = directory
+        directories[(station, year)] = directory
         for entry in files:
             element = entry["element"]
-            require(element in {"temperature", "humidity", "precipitation", "wind_speed", "wind_direction"},
-                    "Invalid element")
             relative = f"build/ci-sources/{station}/{year}/{element}.xls"
             path = checked_target_path(root, relative)
             if fixture_root is not None:
-                content = (fixture_root / str(year) / (element + ".xls")).read_bytes()
+                fixture_path = (fixture_root / station / str(year) / (element + ".xls")) if multi else (fixture_root / str(year) / (element + ".xls"))
+                content = fixture_path.read_bytes()
             else:
                 content = retrieve(entry["url"])
             actual = hashlib.sha256(content).hexdigest()
@@ -277,30 +438,35 @@ def get_sources(root, profile, report, fixture_root=None):
 
 
 def audit_data(root, out, profile, report, fixture_root=None):
-    station = profile["station"]
+    targets = profile_targets(profile)
+    multi = is_multi_station_profile(profile)
     directories = get_sources(root, profile, report, fixture_root)
     report["comparisons"] = []
-    for spec in profile["years"]:
+    for spec in targets:
+        station = spec["station"]
         year = spec["year"]
         output = run([sys.executable, "scripts/verify_other_station_year.py", "--station", station,
-                      "--year", str(year), "--source-directory", str(directories[year])],
-                     root, out / f"verify-{year}.log")
+                      "--year", str(year), "--source-directory", str(directories[(station, year)])],
+                     root, out / log_name(profile, "verify", station, year))
         pair = parse_comparison_counts(output)
         expected = [spec["expected_comparisons"], spec["expected_mismatches"]]
-        report["comparisons"].append({"year": year, "actual": pair, "expected": expected, "match": pair == expected})
-        require(pair == expected and pair[1] == 0, f"Comparison mismatch: {year}")
+        entry = {"year": year, "actual": pair, "expected": expected, "match": pair == expected}
+        if multi:
+            entry = {"station": station, **entry}
+        report["comparisons"].append(entry)
+        require(pair == expected and pair[1] == 0, f"Comparison mismatch: {station}/{year}")
     require(sum(item["actual"][0] for item in report["comparisons"]) ==
             profile["expected_total_comparisons"], "Total comparison count mismatch")
     files = profile["invariant_files"]
     require(len(files) == len(set(files)) == profile["expected_invariant_count"], "Invalid invariant inventory")
     before = hashes(root, files)
     write_json(out / "sha256_before.json", before)
-    for year in profile["regenerate_years"]:
+    for station, year in profile_regenerate_targets(profile):
         run([sys.executable, "scripts/import_other_station_year.py", "--station", station,
-             "--year", str(year), "--source-directory", str(directories[year])],
-            root, out / f"import-{year}.log")
+             "--year", str(year), "--source-directory", str(directories[(station, year)])],
+            root, out / log_name(profile, "import", station, year))
         run([sys.executable, "scripts/generate_web_data.py", "--station", station, "--year", str(year)],
-            root, out / f"web-{year}.log")
+            root, out / log_name(profile, "web", station, year))
     timestamp = profile["cross_station_checked_at"]
     report["cross_station_checked_at"] = timestamp
     run([sys.executable, "scripts/verify_cross_station.py", "--checked-at", timestamp],
@@ -401,9 +567,14 @@ def main():
         if "unit" in report:
             summary += f"\n## Unit tests\n\n{report['unit']}\n"
         if "comparisons" in report:
-            summary += "\n## Source comparisons\n\n| Year | Expected (count, mismatches) | Actual | Match |\n|---|---|---|---|\n"
-            for item in report["comparisons"]:
-                summary += f"| {item['year']} | {item['expected']} | {item['actual']} | {item['match']} |\n"
+            if report["comparisons"] and "station" in report["comparisons"][0]:
+                summary += "\n## Source comparisons\n\n| Station | Year | Expected (count, mismatches) | Actual | Match |\n|---|---|---|---|---|\n"
+                for item in report["comparisons"]:
+                    summary += f"| {item['station']} | {item['year']} | {item['expected']} | {item['actual']} | {item['match']} |\n"
+            else:
+                summary += "\n## Source comparisons\n\n| Year | Expected (count, mismatches) | Actual | Match |\n|---|---|---|---|\n"
+                for item in report["comparisons"]:
+                    summary += f"| {item['year']} | {item['expected']} | {item['actual']} | {item['match']} |\n"
         if "sources" in report:
             summary += "\n## Source hashes\n\n| Path | Expected SHA-256 | Actual SHA-256 | Match |\n|---|---|---|---|\n"
             for item in report["sources"]:

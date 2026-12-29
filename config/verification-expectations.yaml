@@ -7,6 +7,11 @@ unit:
   additional_files:
     - test_other_station_safety.py
     - test_package_audit_evidence.py
+  optional_files:
+    - test_other_station_legacy_findings.py
+    - test_other_station_legacy_layout.py
+    - test_other_station_legacy_phase4.py
+    - test_other_station_listing_attribution.py
   minimum_tests: 26
 profiles:
   pr9-juo-io:
@@ -66,3 +71,482 @@ profiles:
     known_observations:
       - metadata の許可範囲は静的検収の軽微な改善候補。横断照合の実行後に全作業ツリーの不変性を確認する。
       - 未知要素拒否前の build/ 作成は静的検収の軽微な改善候補。通常の提供要素に対する全件照合で回帰を確認する。
+  v26-backfill-2013-2000:
+    target_commit: 1261438783cf34f13006171065aa6365bbcb39b7
+    base_commit: 8595b208c50e614f106488f228fcb4f2ad645b71
+    expected_tests: 111
+    unit_files:
+      - test_other_station_guards.py
+      - test_cross_station.py
+      - test_other_station_safety.py
+      - test_package_audit_evidence.py
+      - test_other_station_legacy_findings.py
+      - test_other_station_legacy_layout.py
+      - test_other_station_legacy_phase4.py
+      - test_other_station_listing_attribution.py
+    targets:
+      - station: hokubu
+        year: 2000
+        elements: [precipitation]
+        expected_comparisons: 31216
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2001
+        elements: [precipitation]
+        expected_comparisons: 28531
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2002
+        elements: [precipitation]
+        expected_comparisons: 27947
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2003
+        elements: [precipitation]
+        expected_comparisons: 25102
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2004
+        elements: [precipitation]
+        expected_comparisons: 25070
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2005
+        elements: [precipitation]
+        expected_comparisons: 25070
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2006
+        elements: [precipitation]
+        expected_comparisons: 25032
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2007
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2008
+        elements: [precipitation]
+        expected_comparisons: 25071
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2009
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2010
+        elements: [precipitation]
+        expected_comparisons: 25010
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2011
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2012
+        elements: [precipitation]
+        expected_comparisons: 25070
+        expected_mismatches: 0
+      - station: hokubu
+        year: 2013
+        elements: [precipitation]
+        expected_comparisons: 25210
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2000
+        elements: [precipitation]
+        expected_comparisons: 27542
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2001
+        elements: [temperature, precipitation]
+        expected_comparisons: 54044
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2002
+        elements: [temperature, precipitation]
+        expected_comparisons: 55444
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2003
+        elements: [temperature, precipitation]
+        expected_comparisons: 52102
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2004
+        elements: [temperature, precipitation]
+        expected_comparisons: 51676
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2005
+        elements: [temperature, precipitation]
+        expected_comparisons: 51604
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2006
+        elements: [temperature, precipitation]
+        expected_comparisons: 51546
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2007
+        elements: [temperature, precipitation]
+        expected_comparisons: 51544
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2008
+        elements: [temperature, precipitation]
+        expected_comparisons: 51676
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2009
+        elements: [temperature, precipitation]
+        expected_comparisons: 51631
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2010
+        elements: [temperature, precipitation]
+        expected_comparisons: 51708
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2011
+        elements: [temperature, precipitation]
+        expected_comparisons: 51762
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2012
+        elements: [precipitation]
+        expected_comparisons: 25362
+        expected_mismatches: 0
+      - station: motoyama
+        year: 2013
+        elements: [precipitation]
+        expected_comparisons: 25161
+        expected_mismatches: 0
+      - station: seibu
+        year: 2000
+        elements: [precipitation]
+        expected_comparisons: 27552
+        expected_mismatches: 0
+      - station: seibu
+        year: 2001
+        elements: [precipitation]
+        expected_comparisons: 27518
+        expected_mismatches: 0
+      - station: seibu
+        year: 2002
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: seibu
+        year: 2003
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: seibu
+        year: 2004
+        elements: [precipitation]
+        expected_comparisons: 25106
+        expected_mismatches: 0
+      - station: seibu
+        year: 2005
+        elements: [precipitation]
+        expected_comparisons: 25130
+        expected_mismatches: 0
+      - station: seibu
+        year: 2006
+        elements: [precipitation]
+        expected_comparisons: 25008
+        expected_mismatches: 0
+      - station: seibu
+        year: 2007
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: seibu
+        year: 2008
+        elements: [precipitation]
+        expected_comparisons: 25071
+        expected_mismatches: 0
+      - station: seibu
+        year: 2009
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: seibu
+        year: 2010
+        elements: [precipitation]
+        expected_comparisons: 25040
+        expected_mismatches: 0
+      - station: seibu
+        year: 2011
+        elements: [precipitation]
+        expected_comparisons: 25007
+        expected_mismatches: 0
+      - station: seibu
+        year: 2012
+        elements: [precipitation]
+        expected_comparisons: 25070
+        expected_mismatches: 0
+      - station: seibu
+        year: 2013
+        elements: [precipitation]
+        expected_comparisons: 25195
+        expected_mismatches: 0
+      - station: suwa
+        year: 2002
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: suwa
+        year: 2003
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: suwa
+        year: 2004
+        elements: [precipitation]
+        expected_comparisons: 25087
+        expected_mismatches: 0
+      - station: suwa
+        year: 2005
+        elements: [precipitation]
+        expected_comparisons: 25146
+        expected_mismatches: 0
+      - station: suwa
+        year: 2006
+        elements: [precipitation]
+        expected_comparisons: 25014
+        expected_mismatches: 0
+      - station: suwa
+        year: 2007
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: suwa
+        year: 2008
+        elements: [precipitation]
+        expected_comparisons: 31016
+        expected_mismatches: 0
+      - station: suwa
+        year: 2009
+        elements: [precipitation]
+        expected_comparisons: 25026
+        expected_mismatches: 0
+      - station: suwa
+        year: 2010
+        elements: [precipitation]
+        expected_comparisons: 25032
+        expected_mismatches: 0
+      - station: suwa
+        year: 2011
+        elements: [precipitation]
+        expected_comparisons: 25006
+        expected_mismatches: 0
+      - station: suwa
+        year: 2012
+        elements: [precipitation]
+        expected_comparisons: 25070
+        expected_mismatches: 0
+      - station: suwa
+        year: 2013
+        elements: [precipitation]
+        expected_comparisons: 25210
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2000
+        elements: [precipitation]
+        expected_comparisons: 26875
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2001
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 118150
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2002
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115142
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2003
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115138
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2004
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115631
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2005
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115212
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2006
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115146
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2007
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115137
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2008
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115429
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2009
+        elements: [temperature, precipitation, wind_direction]
+        expected_comparisons: 87332
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2010
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115424
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2011
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 115500
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2012
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 126947
+        expected_mismatches: 0
+      - station: nanbu
+        year: 2013
+        elements: [temperature, precipitation, wind_speed, wind_direction]
+        expected_comparisons: 127443
+        expected_mismatches: 0
+    expected_total_comparisons: 3203001
+    regenerate_targets:
+      - station: motoyama
+        year: 2001
+      - station: seibu
+        year: 2000
+      - station: suwa
+        year: 2002
+      - station: nanbu
+        year: 2000
+    invariant_files:
+      - data/motoyama/2001/01.yaml
+      - data/motoyama/2001/02.yaml
+      - data/motoyama/2001/03.yaml
+      - data/motoyama/2001/04.yaml
+      - data/motoyama/2001/05.yaml
+      - data/motoyama/2001/06.yaml
+      - data/motoyama/2001/07.yaml
+      - data/motoyama/2001/08.yaml
+      - data/motoyama/2001/09.yaml
+      - data/motoyama/2001/10.yaml
+      - data/motoyama/2001/11.yaml
+      - data/motoyama/2001/12.yaml
+      - data/motoyama/2001/annual-workbook-summaries.yaml
+      - docs/data/motoyama/2001/01.json
+      - docs/data/motoyama/2001/02.json
+      - docs/data/motoyama/2001/03.json
+      - docs/data/motoyama/2001/04.json
+      - docs/data/motoyama/2001/05.json
+      - docs/data/motoyama/2001/06.json
+      - docs/data/motoyama/2001/07.json
+      - docs/data/motoyama/2001/08.json
+      - docs/data/motoyama/2001/09.json
+      - docs/data/motoyama/2001/10.json
+      - docs/data/motoyama/2001/11.json
+      - docs/data/motoyama/2001/12.json
+      - docs/data/motoyama/2001/annual-workbook-summaries.json
+      - data/seibu/2000/01.yaml
+      - data/seibu/2000/02.yaml
+      - data/seibu/2000/03.yaml
+      - data/seibu/2000/04.yaml
+      - data/seibu/2000/05.yaml
+      - data/seibu/2000/06.yaml
+      - data/seibu/2000/07.yaml
+      - data/seibu/2000/08.yaml
+      - data/seibu/2000/09.yaml
+      - data/seibu/2000/10.yaml
+      - data/seibu/2000/11.yaml
+      - data/seibu/2000/12.yaml
+      - data/seibu/2000/annual-workbook-summaries.yaml
+      - docs/data/seibu/2000/01.json
+      - docs/data/seibu/2000/02.json
+      - docs/data/seibu/2000/03.json
+      - docs/data/seibu/2000/04.json
+      - docs/data/seibu/2000/05.json
+      - docs/data/seibu/2000/06.json
+      - docs/data/seibu/2000/07.json
+      - docs/data/seibu/2000/08.json
+      - docs/data/seibu/2000/09.json
+      - docs/data/seibu/2000/10.json
+      - docs/data/seibu/2000/11.json
+      - docs/data/seibu/2000/12.json
+      - docs/data/seibu/2000/annual-workbook-summaries.json
+      - data/suwa/2002/01.yaml
+      - data/suwa/2002/02.yaml
+      - data/suwa/2002/03.yaml
+      - data/suwa/2002/04.yaml
+      - data/suwa/2002/05.yaml
+      - data/suwa/2002/06.yaml
+      - data/suwa/2002/07.yaml
+      - data/suwa/2002/08.yaml
+      - data/suwa/2002/09.yaml
+      - data/suwa/2002/10.yaml
+      - data/suwa/2002/11.yaml
+      - data/suwa/2002/12.yaml
+      - data/suwa/2002/annual-workbook-summaries.yaml
+      - docs/data/suwa/2002/01.json
+      - docs/data/suwa/2002/02.json
+      - docs/data/suwa/2002/03.json
+      - docs/data/suwa/2002/04.json
+      - docs/data/suwa/2002/05.json
+      - docs/data/suwa/2002/06.json
+      - docs/data/suwa/2002/07.json
+      - docs/data/suwa/2002/08.json
+      - docs/data/suwa/2002/09.json
+      - docs/data/suwa/2002/10.json
+      - docs/data/suwa/2002/11.json
+      - docs/data/suwa/2002/12.json
+      - docs/data/suwa/2002/annual-workbook-summaries.json
+      - data/nanbu/2000/01.yaml
+      - data/nanbu/2000/02.yaml
+      - data/nanbu/2000/03.yaml
+      - data/nanbu/2000/04.yaml
+      - data/nanbu/2000/05.yaml
+      - data/nanbu/2000/06.yaml
+      - data/nanbu/2000/07.yaml
+      - data/nanbu/2000/08.yaml
+      - data/nanbu/2000/09.yaml
+      - data/nanbu/2000/10.yaml
+      - data/nanbu/2000/11.yaml
+      - data/nanbu/2000/12.yaml
+      - data/nanbu/2000/annual-workbook-summaries.yaml
+      - docs/data/nanbu/2000/01.json
+      - docs/data/nanbu/2000/02.json
+      - docs/data/nanbu/2000/03.json
+      - docs/data/nanbu/2000/04.json
+      - docs/data/nanbu/2000/05.json
+      - docs/data/nanbu/2000/06.json
+      - docs/data/nanbu/2000/07.json
+      - docs/data/nanbu/2000/08.json
+      - docs/data/nanbu/2000/09.json
+      - docs/data/nanbu/2000/10.json
+      - docs/data/nanbu/2000/11.json
+      - docs/data/nanbu/2000/12.json
+      - docs/data/nanbu/2000/annual-workbook-summaries.json
+      - metadata/anomaly-register.yaml
+      - reports/cross-station-validation.yaml
+      - reports/cross-station-validation.md
+    expected_invariant_count: 107
+    cross_station_checked_at: "2026-12-29T00:43:52+09:00"
+    expected_findings: 178
+    expected_dates: 120
+    known_observations:
+      - 本山観測所および諏訪スポーツ広場観測所の2022年は公式リンク不備（HTTP 302 -> /not-found）により保留を維持する。
+      - 北部消防署観測所の既受入2014-2025年 docs/data/hokubu/index.json は location_period_id 導入前の形式のため、既受入データ不変原則に従い再生成不変対象から除外し、motoyama/2001・seibu/2000・suwa/2002・nanbu/2000 の4観測所年（107ファイル）を対象とする。北部を含む全68観測所年・117原Excelの原セル全件照合（3,203,001件、不一致0）とは別検査であり、北部の再生成不変性は未立証として次期保守で移行方針と回帰テストを検討する。

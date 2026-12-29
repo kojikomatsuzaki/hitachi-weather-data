@@ -1,6 +1,7 @@
-"""Offline checks of the CI controller rather than the target's 45 tests."""
+"""Offline checks of the CI controller rather than the target's domain tests."""
 import sys
 import json
+import urllib.error
 import urllib.request
 import tempfile
 import unittest
@@ -20,6 +21,46 @@ class ControllerTests(unittest.TestCase):
             ci.profile_for(config, "pr9-juo-io", "0" * 40)
         with self.assertRaises(KeyError):
             ci.profile_for(config, "not-approved", profile["target_commit"])
+
+    def test_v26_multi_station_profile_inventory_and_commit(self):
+        config = ci.read_yaml(ci.CONFIG)
+        profile = config["profiles"]["v26-backfill-2013-2000"]
+        self.assertEqual(ci.profile_for(config, "v26-backfill-2013-2000", profile["target_commit"]), profile)
+        targets = ci.profile_targets(profile)
+        self.assertEqual(len(targets), 68)
+        self.assertEqual({t["station"] for t in targets}, {"hokubu", "motoyama", "seibu", "suwa", "nanbu"})
+        self.assertEqual(sum(len(t["elements"]) for t in targets), 117)
+        self.assertEqual(sum(t["expected_comparisons"] for t in targets), 3203001)
+        self.assertEqual(profile["expected_total_comparisons"], 3203001)
+        self.assertEqual(len(ci.profile_regenerate_targets(profile)), 4)
+        self.assertEqual(len(set(profile["invariant_files"])), profile["expected_invariant_count"])
+        self.assertEqual(len(ci.expected_unit_files(config, profile)), 8)
+        self.assertEqual(profile["expected_tests"], 111)
+        with self.assertRaises(RuntimeError):
+            ci.profile_for(config, "v26-backfill-2013-2000", "f" * 40)
+
+    def test_multi_station_schema_fails_closed(self):
+        valid_target = {"station": "seibu", "year": 2000, "elements": ["precipitation"],
+                        "expected_comparisons": 100, "expected_mismatches": 0}
+        # Both targets and years
+        with self.assertRaises(RuntimeError):
+            ci.profile_targets({"targets": [valid_target], "years": [{"year": 2000, "elements": ["precipitation"]}]})
+        # Top-level station with targets
+        with self.assertRaises(RuntimeError):
+            ci.profile_targets({"station": "seibu", "targets": [valid_target]})
+        # Duplicate (station, year)
+        with self.assertRaises(RuntimeError):
+            ci.profile_targets({"targets": [valid_target, valid_target]})
+        # Unknown element
+        with self.assertRaises(RuntimeError):
+            ci.profile_targets({"targets": [dict(valid_target, elements=["pressure"])]})
+        # Invalid station ID
+        with self.assertRaises(RuntimeError):
+            ci.profile_targets({"targets": [dict(valid_target, station="../bad")]})
+        # Regenerate target not in targets
+        with self.assertRaises(RuntimeError):
+            ci.profile_regenerate_targets({"targets": [valid_target],
+                                           "regenerate_targets": [{"station": "seibu", "year": 2001}]})
 
     def test_path_refuses_traversal_and_symlinks(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -67,9 +108,34 @@ class ControllerTests(unittest.TestCase):
             with self.assertRaisesRegex(RuntimeError, "64 MiB"):
                 ci.retrieve(url)
 
+    def test_retrieve_retries_transient_503_and_fails_fast_on_404(self):
+        url = "https://tenki.city.hitachi.lg.jp/a.xls"
+        response = MagicMock()
+        response.geturl.return_value = url
+        response.read.return_value = b"ok"
+        ctx = MagicMock()
+        ctx.__enter__.return_value = response
+
+        err_503 = urllib.error.HTTPError(url, 503, "Service Unavailable", {}, None)
+        with patch("ci_verify.urllib.request.build_opener") as build, patch("ci_verify.time.sleep") as sleep:
+            opener = build.return_value
+            opener.open.side_effect = [err_503, err_503, ctx]
+            self.assertEqual(ci.retrieve(url), b"ok")
+            self.assertEqual(opener.open.call_count, 3)
+            self.assertEqual(sleep.call_count, 2)
+
+        err_404 = urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        with patch("ci_verify.urllib.request.build_opener") as build, patch("ci_verify.time.sleep") as sleep:
+            opener = build.return_value
+            opener.open.side_effect = err_404
+            with self.assertRaises(urllib.error.HTTPError):
+                ci.retrieve(url)
+            self.assertEqual(opener.open.call_count, 1)
+            sleep.assert_not_called()
+
     @staticmethod
-    def passing_unit_result():
-        return {"total": 45, "passed": 45, "failures": 0, "errors": 0, "skipped": 0,
+    def passing_unit_result(total=45):
+        return {"total": total, "passed": total, "failures": 0, "errors": 0, "skipped": 0,
                 "expected_failures": 0, "unexpected_successes": 0}
 
     def test_skips_and_failures_cannot_pass(self):
@@ -126,6 +192,38 @@ files:
                 retrieve.assert_not_called()
                 self.assertFalse((root / "build").exists())
 
+    def test_multi_station_manifest_prevalidates_all_targets_before_fetch(self):
+        profile = {"targets": [
+            {"station": "hokubu", "year": 2000, "elements": ["precipitation"]},
+            {"station": "seibu", "year": 2000, "elements": ["precipitation"]},
+        ]}
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            (root / "metadata/sources").mkdir(parents=True)
+            (root / "metadata/sources/hokubu-2000.yaml").write_text("""source_collection:
+  station_id: hokubu
+  year: 2000
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+files:
+  - element: precipitation
+    url: https://tenki.city.hitachi.lg.jp/hokubu.xls
+    sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+""")
+            (root / "metadata/sources/seibu-2000.yaml").write_text("""source_collection:
+  station_id: seibu
+  year: 2000
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+files:
+  - element: precipitation
+    url: https://example.org/evil.xls
+    sha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+""")
+            with patch("ci_verify.retrieve") as retrieve:
+                with self.assertRaisesRegex(RuntimeError, "outside official origin"):
+                    ci.get_sources(root, profile, {})
+                retrieve.assert_not_called()
+                self.assertFalse((root / "build").exists())
+
     def test_evidence_requires_current_pass_artifact_and_matching_unit_result(self):
         config = ci.read_yaml(ci.CONFIG)
         workflow = ci.CONTROL / ".github/workflows/verification-tests.yml"
@@ -160,7 +258,6 @@ files:
                 (out / "unittest.log").unlink()
                 with self.assertRaisesRegex(RuntimeError, "Missing evidence"):
                     ci.check_evidence(out, commit, "unit", workflow, config)
-
 
     def test_full_evidence_rejects_incomplete_or_inconsistent_replay(self):
         config = ci.read_yaml(ci.CONFIG)
@@ -212,6 +309,112 @@ files:
                 with self.assertRaisesRegex(RuntimeError, "Incomplete invariant evidence"):
                     ci.check_evidence(out, commit, "full", workflow, config, profile)
 
+    def test_v26_multi_station_full_evidence_contract(self):
+        config = ci.read_yaml(ci.CONFIG)
+        profile = config["profiles"]["v26-backfill-2013-2000"]
+        workflow = ci.CONTROL / ".github/workflows/verification-originals.yml"
+        commit = profile["target_commit"]
+        digest = "c" * 64
+        targets = ci.profile_targets(profile)
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            unit = self.passing_unit_result(profile["expected_tests"])
+            hashes = dict.fromkeys(profile["invariant_files"], digest)
+            report = {
+                "status": "PASS", "mode": "full", "worktree_clean": True, "unit": unit,
+                "verification_scope": "fixed reviewed target replay; not an independent reimplementation",
+                "unit_files": ci.expected_unit_files(config, profile),
+                "metadata": {"head": commit, "base": profile["base_commit"], "merge_base": profile["base_commit"],
+                             "local_fixtures": False, "run_id": "456", "run_attempt": "1",
+                             "workflow_sha256": ci.sha256(workflow), "profile_sha256": ci.sha256(ci.CONFIG),
+                             "controller_sha256": ci.sha256(Path(ci.__file__))},
+                "comparisons": [{"station": t["station"], "year": t["year"],
+                                 "actual": [t["expected_comparisons"], 0], "match": True}
+                                for t in targets],
+                "sources": [{"path": f"build/ci-sources/{t['station']}/{t['year']}/{e}.xls",
+                             "expected_sha256": digest, "actual_sha256": digest, "match": True}
+                            for t in targets for e in t["elements"]],
+                "invariant_files": [{"path": f, "before": digest, "after": digest, "match": True}
+                                    for f in profile["invariant_files"]],
+                "cross_station_checked_at": profile["cross_station_checked_at"],
+                "regression": {"findings": profile["expected_findings"], "dates": profile["expected_dates"]},
+            }
+            for name in ("report.md", "unittest.log", "pip-freeze.log", "git-status.log", "git-diff-stat.log",
+                         "target-diff-stat.log", "cross-station.log"):
+                (out / name).write_text("synthetic v26 evidence")
+            for t in targets:
+                (out / f"verify-{t['station']}-{t['year']}.log").write_text("verify log")
+            for st, yr in ci.profile_regenerate_targets(profile):
+                (out / f"import-{st}-{yr}.log").write_text("import log")
+                (out / f"web-{st}-{yr}.log").write_text("web log")
+            ci.write_json(out / "unittest.json", unit)
+            ci.write_json(out / "sha256_before.json", hashes)
+            ci.write_json(out / "sha256_after.json", hashes)
+            ci.write_json(out / "report.json", report)
+            with patch.dict("os.environ", {"GITHUB_RUN_ID": "456", "GITHUB_RUN_ATTEMPT": "1"}):
+                self.assertTrue(ci.check_evidence(out, commit, "full", workflow, config, profile))
+                # Missing one station-year comparison must fail
+                ci.write_json(out / "report.json", dict(report, comparisons=report["comparisons"][:-1]))
+                with self.assertRaisesRegex(RuntimeError, "Comparison evidence mismatch"):
+                    ci.check_evidence(out, commit, "full", workflow, config, profile)
+                # Missing one verify log must fail
+                ci.write_json(out / "report.json", report)
+                (out / "verify-nanbu-2013.log").unlink()
+                with self.assertRaisesRegex(RuntimeError, "Missing evidence"):
+                    ci.check_evidence(out, commit, "full", workflow, config, profile)
+
+
+    def test_regenerate_schema_symmetric_and_non_empty(self):
+        config = ci.read_yaml(ci.CONFIG)
+        legacy = dict(config["profiles"]["pr9-juo-io"])
+        # Legacy profile with regenerate_targets added must fail closed (V26-CI-02)
+        with self.assertRaises(RuntimeError):
+            ci.profile_regenerate_targets(dict(legacy, regenerate_targets=[{"station": "juo-community-center", "year": 2013}]))
+        # Legacy profile with empty regenerate_years must fail closed
+        with self.assertRaises(RuntimeError):
+            ci.profile_regenerate_targets(dict(legacy, regenerate_years=[]))
+        # Multi-station profile with regenerate_years added must fail closed
+        multi = dict(config["profiles"]["v26-backfill-2013-2000"])
+        with self.assertRaises(RuntimeError):
+            ci.profile_regenerate_targets(dict(multi, regenerate_years=[2000]))
+        # Multi-station profile with empty regenerate_targets must fail closed
+        with self.assertRaises(RuntimeError):
+            ci.profile_regenerate_targets(dict(multi, regenerate_targets=[]))
+
+    def test_retrieve_retries_transient_url_and_timeout_errors(self):
+        url = "https://tenki.city.hitachi.lg.jp/a.xls"
+        response = MagicMock()
+        response.geturl.return_value = url
+        response.read.return_value = b"recovered"
+        ctx = MagicMock()
+        ctx.__enter__.return_value = response
+
+        with patch("ci_verify.urllib.request.build_opener") as build, patch("ci_verify.time.sleep") as sleep:
+            opener = build.return_value
+            opener.open.side_effect = [urllib.error.URLError("temporary reset"), TimeoutError("timed out"), ctx]
+            self.assertEqual(ci.retrieve(url), b"recovered")
+            self.assertEqual(opener.open.call_count, 3)
+            self.assertEqual(sleep.call_count, 2)
+
+        with patch("ci_verify.urllib.request.build_opener") as build, patch("ci_verify.time.sleep") as sleep:
+            opener = build.return_value
+            opener.open.side_effect = TimeoutError("persistent timeout")
+            with self.assertRaises(TimeoutError):
+                ci.retrieve(url)
+            self.assertEqual(opener.open.call_count, ci.RETRY_ATTEMPTS)
+            self.assertEqual(sleep.call_count, ci.RETRY_ATTEMPTS - 1)
+
+    def test_full_suite_and_pages_workflow_contract(self):
+        wf_path = ci.CONTROL / ".github/workflows/full-suite-and-pages.yml"
+        self.assertTrue(wf_path.is_file())
+        raw = wf_path.read_text(encoding="utf-8")
+        wf = ci.read_yaml(wf_path)
+        self.assertIn("full-suite", wf["jobs"])
+        self.assertIn("evidence-gate", wf["jobs"])
+        self.assertIn("python -m unittest discover -s tests -v", raw)
+        self.assertIn("node --test tests/test_daily_chart_axis.js", raw)
+        self.assertIn("python-full-discovery.log", raw)
+        self.assertIn("pages-node-test.log", raw)
 
 if __name__ == "__main__":
     unittest.main()

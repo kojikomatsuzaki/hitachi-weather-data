@@ -1,0 +1,90 @@
+name: Full Python suite and Pages tests
+'on':
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: full-suite-and-pages-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  full-suite:
+    # Only standard free public-repository runners. No draft runs.
+    if: github.event.repository.visibility == 'public' && (github.event_name != 'pull_request' || github.event.pull_request.draft == false)
+    outputs:
+      artifact_id: ${{ steps.upload_evidence.outputs['artifact-id'] }}
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: "3.12.16"
+      - name: Install pinned CI dependencies
+        run: python -m pip install --disable-pip-version-check -r config/verification-requirements.txt
+      - name: Record runtime environment
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/full-suite-evidence"
+          {
+            echo "commit=$(git rev-parse HEAD)"
+            echo "python=$(python --version)"
+            echo "node=$(node --version)"
+            echo "--- pip freeze ---"
+            python -m pip freeze
+          } > "$RUNNER_TEMP/full-suite-evidence/environment.log"
+      - name: Run full Python unittest discovery
+        shell: bash
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/full-suite-evidence/python-full-discovery.log"
+      - name: Run Pages JavaScript tests
+        shell: bash
+        run: |
+          set -o pipefail
+          node --test tests/test_daily_chart_axis.js 2>&1 | tee "$RUNNER_TEMP/full-suite-evidence/pages-node-test.log"
+      - name: Confirm clean worktree after tests
+        shell: bash
+        run: |
+          git status --short --untracked-files=all | tee "$RUNNER_TEMP/full-suite-evidence/git-status.log"
+          if [[ -s "$RUNNER_TEMP/full-suite-evidence/git-status.log" ]]; then
+            echo "::error::Worktree is dirty after running tests."
+            exit 1
+          fi
+      - name: Upload full-suite and Pages test logs
+        id: upload_evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: full-suite-and-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/full-suite-evidence/
+          retention-days: 3
+          if-no-files-found: error
+  evidence-gate:
+    name: Full suite and Pages evidence gate
+    needs: full-suite
+    if: always() && github.event.repository.visibility == 'public'
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    env:
+      SUITE_RESULT: ${{ needs.full-suite.result }}
+      ARTIFACT_ID: ${{ needs.full-suite.outputs.artifact_id }}
+    steps:
+      - name: Require passing full suite, Pages tests, and uploaded logs
+        shell: bash
+        run: |
+          if [[ "$SUITE_RESULT" != success || ! "$ARTIFACT_ID" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Full Python suite or Pages tests did not pass or lack uploaded evidence."
+            exit 1
+          fi
+          echo "Full-suite and Pages evidence uploaded: $ARTIFACT_ID"
