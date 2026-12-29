@@ -1,0 +1,7101 @@
+{
+  "schema_version": "0.2.0",
+  "dataset": {
+    "station_id": "motoyama",
+    "location_period_id": "akasawa-sanso",
+    "year": 2010,
+    "month": 7,
+    "timezone": "Asia/Tokyo",
+    "source_period_id": "other_stations_current_workbooks",
+    "source_manifest": "../../../metadata/sources/motoyama-2010.yaml",
+    "generator": "scripts/import_other_station_year.py",
+    "observation_schedules": {
+      "temperature_c": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "precipitation_mm": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ]
+    },
+    "element_availability": {
+      "relative_humidity_percent": {
+        "status": "not_available_for_period"
+      },
+      "wind_speed_m_s": {
+        "status": "not_available_for_period"
+      },
+      "wind_direction": {
+        "status": "not_available_for_period"
+      },
+      "station_pressure_hpa": {
+        "status": "not_available_for_period"
+      },
+      "sea_level_pressure_hpa": {
+        "status": "not_available_for_period"
+      },
+      "global_solar_radiation_mj_m2": {
+        "status": "not_available_for_period"
+      },
+      "sunshine_duration_h": {
+        "status": "not_available_for_period"
+      },
+      "dew_point_temperature_c": {
+        "status": "not_available_for_period"
+      },
+      "weather_code": {
+        "status": "not_available_for_period"
+      }
+    }
+  },
+  "observations": [
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 19.239999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 19.510000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 19.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 19.709999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 19.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 20.760000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 21.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 23.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 24.0,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 24.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 24.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 24.899999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 25.68000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 24.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 23.59000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 22.149999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 22.280000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.260000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.899999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.399999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 20.790000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 20.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-01",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.030000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 20.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 20.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 20.010000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 19.600000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 19.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 20.8700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 22.3799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 22.260000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 22.1200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 21.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 24.1200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 24.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 24.010000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 25.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 25.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 24.959999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 23.93000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 22.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.920000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 22.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 22.010000228881836,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.65999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-02",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.34000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.290000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.389999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.56999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.6200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.5,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 22.889999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.040000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 23.860000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 24.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 24.920000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 23.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 23.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 23.270000457763672,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 23.239999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 23.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 22.709999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 22.81999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.3799991607666,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 22.270000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.479999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-03",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.3799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.3799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.010000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 20.920000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 20.93000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 22.010000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.049999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 24.1299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 25.579999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 25.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 25.020000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 25.959999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 26.299999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 25.709999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 24.920000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 23.559999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 23.40999984741211,
+        "precipitation_mm": 7.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 22.239999771118164,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.15999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.209999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-04",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.700000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.850000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.969999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.190000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.059999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.579999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 23.3799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 22.600000381469727,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 22.469999313354492,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 22.920000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 23.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 22.709999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 23.200000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 23.309999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 22.280000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 21.719999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 20.899999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 20.329999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 20.670000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 20.84000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-05",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.299999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.329999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.329999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.1200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.239999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.850000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 22.059999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 22.149999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 22.68000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 22.450000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 22.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 23.889999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 24.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 25.40999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 24.690000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 24.700000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 23.450000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 22.389999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 21.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.209999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.360000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.34000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.450000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-06",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.700000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.770000457763672,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.65999984741211,
+        "precipitation_mm": 4.5
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.3700008392334,
+        "precipitation_mm": 13.5
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.270000457763672,
+        "precipitation_mm": 8.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.110000610351562,
+        "precipitation_mm": 4.5
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.260000228881836,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 21.579999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 21.81999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 21.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 22.40999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 22.020000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 24.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 25.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 24.059999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 23.93000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 23.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 22.84000015258789,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 22.079999923706055,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 21.84000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.690000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.360000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 20.8700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-07",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 20.899999618530273,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 20.6299991607666,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 20.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 20.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 20.25,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 20.639999389648438,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 20.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 21.25,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.389999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 24.8799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 26.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 27.190000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 26.8700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 26.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 27.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 26.450000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 24.8700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 24.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 23.579999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 21.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.200000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.520000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.450000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-08",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.34000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 20.719999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 20.889999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 20.56999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 20.139999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 20.559999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.329999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 21.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.0,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 22.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 22.540000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 23.850000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 24.15999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 23.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 23.489999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 23.950000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 23.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 23.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 23.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.520000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 20.56999969482422,
+        "precipitation_mm": 3.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 20.739999771118164,
+        "precipitation_mm": 3.5
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 20.489999771118164,
+        "precipitation_mm": 8.5
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 20.670000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-09",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 20.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.030000686645508,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.309999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.270000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 20.860000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 20.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 20.579999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 21.65999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.889999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 25.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 27.239999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 28.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 28.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 28.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 28.020000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 28.229999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 26.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 24.299999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 22.1200008392334,
+        "precipitation_mm": 2.5
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 21.15999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.049999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 20.809999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 20.860000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 20.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-10",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 20.389999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 19.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 19.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 19.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 19.200000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 19.1299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 20.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 21.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 21.329999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 23.0,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 25.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 24.6200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 24.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 23.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 23.3799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 22.670000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 21.690000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 21.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 20.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 21.170000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.81999969482422,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 22.899999618530273,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.079999923706055,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 23.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-11",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 23.479999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 23.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 23.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 23.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 23.450000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 23.760000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 23.850000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.979999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 24.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 24.899999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 25.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 24.959999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 25.860000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 26.200000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 27.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 26.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 25.489999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 25.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 25.0,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 24.020000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.299999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 22.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 22.149999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.760000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-12",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 20.799999237060547,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 20.56999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 19.959999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 19.690000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 19.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 19.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 19.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 19.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 19.209999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 18.6299991607666,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 18.65999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 18.18000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 18.149999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 17.84000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 18.350000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 18.049999237060547,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 17.860000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 17.360000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 17.329999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 17.5,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 17.34000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 17.280000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 17.389999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-13",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 17.479999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 17.65999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 17.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 17.81999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 17.969999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 18.270000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 18.8799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 19.68000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 20.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 21.09000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 22.260000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 22.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 23.809999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 24.5,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 25.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 25.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 24.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 24.5,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 24.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 23.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 24.239999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.149999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 23.09000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-14",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 22.6200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 23.190000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 23.049999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 22.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 22.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 22.670000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 23.200000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.579999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.790000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 24.229999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 25.290000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 25.860000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 26.450000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 26.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 27.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 26.399999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 26.270000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 25.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 24.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.760000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.040000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.200000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-15",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.280000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.09000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.579999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.309999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.59000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.489999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 21.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 23.950000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 25.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 25.270000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 25.93000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 26.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 27.229999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 26.59000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 27.059999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 27.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 25.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 24.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 23.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.190000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.010000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 22.81999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 23.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-16",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 22.540000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 22.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 22.59000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 22.719999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 22.979999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 23.059999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 23.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.329999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 24.889999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 25.84000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 26.1200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 26.8799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 27.59000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 26.059999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 27.209999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 27.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 27.190000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 25.510000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 24.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 23.8700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.139999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.229999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.309999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 23.049999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-17",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 23.510000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 23.049999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 23.1299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.290000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 22.34000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 22.5,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.229999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 24.559999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 25.809999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 27.18000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 28.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 29.8799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 31.280000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 31.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 31.270000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 29.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 26.399999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 25.25,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 24.229999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.899999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 23.600000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-18",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 23.329999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 23.25,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 22.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 22.670000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 22.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 22.209999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 23.0,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 24.760000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 27.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 29.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 30.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 30.239999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 30.59000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 32.04999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 30.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 30.719999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 27.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 25.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 24.950000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 23.989999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.200000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.139999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.09000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 22.790000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-19",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 22.520000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 22.559999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 22.3799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 22.0,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 22.479999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 22.68000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 23.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 24.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 26.93000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 30.139999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 30.790000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 31.979999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 31.280000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 30.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 30.6200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 29.010000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 28.360000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 26.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 25.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 24.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.649999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 22.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-20",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.5,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 20.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 20.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 22.25,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 24.5,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 27.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 29.56999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 30.540000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 30.889999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 30.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 30.3799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 29.56999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 29.010000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 28.239999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 25.809999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 24.68000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.579999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.649999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.309999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-21",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.229999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 20.93000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 22.170000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 25.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 26.299999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 29.81999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 31.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 32.150001525878906,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 33.09000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 31.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 30.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 29.350000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 28.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 26.520000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 25.049999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 23.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.700000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 22.5,
+        "precipitation_mm": 13.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 23.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-22",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 23.209999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 23.229999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 23.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 22.700000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 22.399999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 22.649999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 23.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 24.56999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 25.950000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 29.030000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 29.93000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 30.59000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 30.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 29.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 30.709999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 29.43000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 28.1299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 26.299999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 25.989999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 24.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 24.299999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.8799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.489999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 23.399999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-23",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 23.1200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 22.829999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 23.030000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 23.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 22.889999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 22.920000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 22.969999313354492,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.920000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 26.1299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 29.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 29.979999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 30.969999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 31.040000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 30.959999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 30.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 29.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 28.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 26.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 24.989999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 24.600000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 24.149999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 24.1200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.520000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 22.5,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-24",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.84000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.700000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.760000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.920000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 22.18000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 24.520000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 26.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 28.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 29.389999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 30.40999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 30.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 30.1200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 29.079999923706055,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 28.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 27.600000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 26.280000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 24.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 23.959999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 22.81999969482422,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 22.3799991607666,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.540000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-25",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.030000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 20.65999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 20.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 19.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 20.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.3799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.350000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 25.889999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 28.030000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 28.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 29.510000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 29.309999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 29.18000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 29.1299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 27.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 22.1200008392334,
+        "precipitation_mm": 3.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 22.309999465942383,
+        "precipitation_mm": 1.5
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 22.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 21.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 21.280000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 21.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 21.649999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-26",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 21.780000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 21.8799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 21.600000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.81999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 22.850000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.799999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 25.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 27.15999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 28.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 30.010000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 30.309999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 31.059999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 31.09000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 31.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 29.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 28.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 26.170000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 24.6299991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 24.75,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.979999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.90999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 23.06999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-27",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 22.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 22.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 22.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 21.860000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 21.75,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 21.18000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 21.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 24.110000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 26.270000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 29.559999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 30.65999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 31.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 31.389999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 32.2599983215332,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 31.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 31.040000915527344,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 27.989999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 29.260000228881836,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 25.700000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 24.309999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 22.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 22.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 22.979999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-28",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 23.649999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 23.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 23.43000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 23.219999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 23.31999969482422,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 23.670000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 24.1200008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 24.420000076293945,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 24.989999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 25.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 24.3700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 24.520000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 24.739999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 25.270000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 23.8799991607666,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 23.190000534057617,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 22.93000030517578,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 22.6299991607666,
+        "precipitation_mm": 2.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 22.010000228881836,
+        "precipitation_mm": 3.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 22.100000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 22.420000076293945,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 22.31999969482422,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 22.190000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 22.600000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-29",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 22.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 22.510000228881836,
+        "precipitation_mm": 2.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 22.520000457763672,
+        "precipitation_mm": 5.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 22.510000228881836,
+        "precipitation_mm": 3.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 22.690000534057617,
+        "precipitation_mm": 9.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 22.940000534057617,
+        "precipitation_mm": 4.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 22.860000610351562,
+        "precipitation_mm": 4.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 22.829999923706055,
+        "precipitation_mm": 1.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 22.8799991607666,
+        "precipitation_mm": 3.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 23.06999969482422,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 23.219999313354492,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 24.030000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 23.559999465942383,
+        "precipitation_mm": 2.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 23.549999237060547,
+        "precipitation_mm": 15.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 23.780000686645508,
+        "precipitation_mm": 1.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 23.979999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 23.959999084472656,
+        "precipitation_mm": 0.5
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 23.479999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 23.469999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 23.190000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 23.440000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 23.459999084472656,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 23.450000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 22.969999313354492,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-30",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 22.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 1,
+      "values": {
+        "temperature_c": 22.65999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 2,
+      "values": {
+        "temperature_c": 22.700000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 3,
+      "values": {
+        "temperature_c": 22.65999984741211,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 4,
+      "values": {
+        "temperature_c": 22.649999618530273,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 5,
+      "values": {
+        "temperature_c": 22.43000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 6,
+      "values": {
+        "temperature_c": 22.729999542236328,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 7,
+      "values": {
+        "temperature_c": 23.93000030517578,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 8,
+      "values": {
+        "temperature_c": 24.84000015258789,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 9,
+      "values": {
+        "temperature_c": 27.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 10,
+      "values": {
+        "temperature_c": 29.940000534057617,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 11,
+      "values": {
+        "temperature_c": 30.530000686645508,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 12,
+      "values": {
+        "temperature_c": 32.349998474121094,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 13,
+      "values": {
+        "temperature_c": 29.75,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 14,
+      "values": {
+        "temperature_c": 29.950000762939453,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 15,
+      "values": {
+        "temperature_c": 29.489999771118164,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 16,
+      "values": {
+        "temperature_c": 26.8700008392334,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 17,
+      "values": {
+        "temperature_c": 26.350000381469727,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 18,
+      "values": {
+        "temperature_c": 25.049999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 19,
+      "values": {
+        "temperature_c": 23.549999237060547,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 20,
+      "values": {
+        "temperature_c": 22.559999465942383,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 21,
+      "values": {
+        "temperature_c": 22.520000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 22,
+      "values": {
+        "temperature_c": 22.770000457763672,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 23,
+      "values": {
+        "temperature_c": 22.639999389648438,
+        "precipitation_mm": 0.0
+      }
+    },
+    {
+      "source_date": "2010-07-31",
+      "source_hour": 24,
+      "values": {
+        "temperature_c": 22.610000610351562,
+        "precipitation_mm": 0.0
+      }
+    }
+  ],
+  "daily_summaries": [
+    {
+      "date": "2010-07-01",
+      "temperature": {
+        "mean_c": 22.115416765213013,
+        "maximum": {
+          "value_c": 26.030000686645508,
+          "time": "13:57"
+        },
+        "minimum": {
+          "value_c": 19.020000457763672,
+          "time": "0:36"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-02",
+      "temperature": {
+        "mean_c": 22.35083333651225,
+        "maximum": {
+          "value_c": 26.149999618530273,
+          "time": "15:01"
+        },
+        "minimum": {
+          "value_c": 19.3799991607666,
+          "time": "4:30"
+        }
+      },
+      "precipitation": {
+        "total_mm": 1.0,
+        "maximum_one_hour": {
+          "value_mm": 1.0,
+          "time": "21:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-03",
+      "temperature": {
+        "mean_c": 22.572916587193806,
+        "maximum": {
+          "value_c": 25.100000381469727,
+          "time": "10:12"
+        },
+        "minimum": {
+          "value_c": 21.1200008392334,
+          "time": "0:41"
+        }
+      },
+      "precipitation": {
+        "total_mm": 1.0,
+        "maximum_one_hour": {
+          "value_mm": 0.5,
+          "time": "14:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-04",
+      "temperature": {
+        "mean_c": 23.03749982515971,
+        "maximum": {
+          "value_c": 26.719999313354492,
+          "time": "13:30"
+        },
+        "minimum": {
+          "value_c": 20.809999465942383,
+          "time": "3:36"
+        }
+      },
+      "precipitation": {
+        "total_mm": 7.5,
+        "maximum_one_hour": {
+          "value_mm": 7.0,
+          "time": "18:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-05",
+      "temperature": {
+        "mean_c": 22.053749879201252,
+        "maximum": {
+          "value_c": 24.020000457763672,
+          "time": "15:25"
+        },
+        "minimum": {
+          "value_c": 20.229999542236328,
+          "time": "20:11"
+        }
+      },
+      "precipitation": {
+        "total_mm": 2.0,
+        "maximum_one_hour": {
+          "value_mm": 1.0,
+          "time": "10:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-06",
+      "temperature": {
+        "mean_c": 22.413333415985107,
+        "maximum": {
+          "value_c": 25.799999237060547,
+          "time": "14:23"
+        },
+        "minimum": {
+          "value_c": 21.030000686645508,
+          "time": "2:30"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-07",
+      "temperature": {
+        "mean_c": 22.132500251134235,
+        "maximum": {
+          "value_c": 25.489999771118164,
+          "time": "13:03"
+        },
+        "minimum": {
+          "value_c": 20.65999984741211,
+          "time": "23:19"
+        }
+      },
+      "precipitation": {
+        "total_mm": 33.0,
+        "maximum_one_hour": {
+          "value_mm": 13.5,
+          "time": "3:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-08",
+      "temperature": {
+        "mean_c": 23.195833524068195,
+        "maximum": {
+          "value_c": 27.959999084472656,
+          "time": "13:48"
+        },
+        "minimum": {
+          "value_c": 20.139999389648438,
+          "time": "3:55"
+        }
+      },
+      "precipitation": {
+        "total_mm": 1.0,
+        "maximum_one_hour": {
+          "value_mm": 0.5,
+          "time": "1:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-09",
+      "temperature": {
+        "mean_c": 22.072916666666668,
+        "maximum": {
+          "value_c": 24.3799991607666,
+          "time": "14:46"
+        },
+        "minimum": {
+          "value_c": 20.110000610351562,
+          "time": "3:57"
+        }
+      },
+      "precipitation": {
+        "total_mm": 15.0,
+        "maximum_one_hour": {
+          "value_mm": 8.5,
+          "time": "22:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-10",
+      "temperature": {
+        "mean_c": 23.49458336830139,
+        "maximum": {
+          "value_c": 31.18000030517578,
+          "time": "13:06"
+        },
+        "minimum": {
+          "value_c": 20.31999969482422,
+          "time": "23:52"
+        }
+      },
+      "precipitation": {
+        "total_mm": 3.5,
+        "maximum_one_hour": {
+          "value_mm": 2.5,
+          "time": "18:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-11",
+      "temperature": {
+        "mean_c": 21.917083342870075,
+        "maximum": {
+          "value_c": 25.450000762939453,
+          "time": "10:10"
+        },
+        "minimum": {
+          "value_c": 18.8799991607666,
+          "time": "4:28"
+        }
+      },
+      "precipitation": {
+        "total_mm": 2.5,
+        "maximum_one_hour": {
+          "value_mm": 1.0,
+          "time": "21:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-12",
+      "temperature": {
+        "mean_c": 24.24249990781148,
+        "maximum": {
+          "value_c": 27.479999542236328,
+          "time": "14:02"
+        },
+        "minimum": {
+          "value_c": 21.440000534057617,
+          "time": "23:26"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-13",
+      "temperature": {
+        "mean_c": 18.602083206176758,
+        "maximum": {
+          "value_c": 21.530000686645508,
+          "time": "0:04"
+        },
+        "minimum": {
+          "value_c": 17.139999389648438,
+          "time": "22:10"
+        }
+      },
+      "precipitation": {
+        "total_mm": 2.0,
+        "maximum_one_hour": {
+          "value_mm": 0.5,
+          "time": "10:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-14",
+      "temperature": {
+        "mean_c": 21.99458320935567,
+        "maximum": {
+          "value_c": 26.110000610351562,
+          "time": "13:55"
+        },
+        "minimum": {
+          "value_c": 17.450000762939453,
+          "time": "0:00"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-15",
+      "temperature": {
+        "mean_c": 23.865000168482464,
+        "maximum": {
+          "value_c": 27.969999313354492,
+          "time": "13:50"
+        },
+        "minimum": {
+          "value_c": 20.8799991607666,
+          "time": "21:12"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-16",
+      "temperature": {
+        "mean_c": 23.9399999777476,
+        "maximum": {
+          "value_c": 30.059999465942383,
+          "time": "12:31"
+        },
+        "minimum": {
+          "value_c": 20.81999969482422,
+          "time": "6:08"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-17",
+      "temperature": {
+        "mean_c": 24.588749806086224,
+        "maximum": {
+          "value_c": 28.59000015258789,
+          "time": "12:05"
+        },
+        "minimum": {
+          "value_c": 22.200000762939453,
+          "time": "1:10"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-18",
+      "temperature": {
+        "mean_c": 25.44333306948344,
+        "maximum": {
+          "value_c": 32.0,
+          "time": "15:01"
+        },
+        "minimum": {
+          "value_c": 21.079999923706055,
+          "time": "4:27"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-19",
+      "temperature": {
+        "mean_c": 25.805833260218304,
+        "maximum": {
+          "value_c": 32.439998626708984,
+          "time": "12:57"
+        },
+        "minimum": {
+          "value_c": 22.1299991607666,
+          "time": "4:47"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-20",
+      "temperature": {
+        "mean_c": 25.826666673024494,
+        "maximum": {
+          "value_c": 33.38999938964844,
+          "time": "11:16"
+        },
+        "minimum": {
+          "value_c": 21.5,
+          "time": "23:57"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-21",
+      "temperature": {
+        "mean_c": 24.987083196640015,
+        "maximum": {
+          "value_c": 31.399999618530273,
+          "time": "10:43"
+        },
+        "minimum": {
+          "value_c": 20.690000534057617,
+          "time": "4:57"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-22",
+      "temperature": {
+        "mean_c": 25.743333260218304,
+        "maximum": {
+          "value_c": 33.849998474121094,
+          "time": "11:45"
+        },
+        "minimum": {
+          "value_c": 20.8700008392334,
+          "time": "1:00"
+        }
+      },
+      "precipitation": {
+        "total_mm": 13.0,
+        "maximum_one_hour": {
+          "value_mm": 13.0,
+          "time": "22:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-23",
+      "temperature": {
+        "mean_c": 25.882083257039387,
+        "maximum": {
+          "value_c": 31.290000915527344,
+          "time": "12:03"
+        },
+        "minimum": {
+          "value_c": 22.34000015258789,
+          "time": "3:24"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-24",
+      "temperature": {
+        "mean_c": 25.88041655222575,
+        "maximum": {
+          "value_c": 31.799999237060547,
+          "time": "13:33"
+        },
+        "minimum": {
+          "value_c": 21.709999084472656,
+          "time": "23:57"
+        }
+      },
+      "precipitation": {
+        "total_mm": 2.0,
+        "maximum_one_hour": {
+          "value_mm": 1.0,
+          "time": "6:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-25",
+      "temperature": {
+        "mean_c": 25.005416711171467,
+        "maximum": {
+          "value_c": 31.200000762939453,
+          "time": "11:24"
+        },
+        "minimum": {
+          "value_c": 21.34000015258789,
+          "time": "5:14"
+        }
+      },
+      "precipitation": {
+        "total_mm": 1.5,
+        "maximum_one_hour": {
+          "value_mm": 1.0,
+          "time": "21:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-26",
+      "temperature": {
+        "mean_c": 23.804583231608074,
+        "maximum": {
+          "value_c": 30.049999237060547,
+          "time": "11:45"
+        },
+        "minimum": {
+          "value_c": 19.700000762939453,
+          "time": "4:21"
+        }
+      },
+      "precipitation": {
+        "total_mm": 4.5,
+        "maximum_one_hour": {
+          "value_mm": 3.0,
+          "time": "16:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-27",
+      "temperature": {
+        "mean_c": 25.709166447321575,
+        "maximum": {
+          "value_c": 32.47999954223633,
+          "time": "13:17"
+        },
+        "minimum": {
+          "value_c": 21.049999237060547,
+          "time": "5:10"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-28",
+      "temperature": {
+        "mean_c": 25.922499974568684,
+        "maximum": {
+          "value_c": 34.11000061035156,
+          "time": "12:54"
+        },
+        "minimum": {
+          "value_c": 21.110000610351562,
+          "time": "4:56"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-29",
+      "temperature": {
+        "mean_c": 23.475416739781696,
+        "maximum": {
+          "value_c": 26.25,
+          "time": "9:15"
+        },
+        "minimum": {
+          "value_c": 21.700000762939453,
+          "time": "17:35"
+        }
+      },
+      "precipitation": {
+        "total_mm": 7.0,
+        "maximum_one_hour": {
+          "value_mm": 3.0,
+          "time": "18:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-30",
+      "temperature": {
+        "mean_c": 23.203333298365276,
+        "maximum": {
+          "value_c": 24.469999313354492,
+          "time": "15:19"
+        },
+        "minimum": {
+          "value_c": 22.420000076293945,
+          "time": "0:48"
+        }
+      },
+      "precipitation": {
+        "total_mm": 54.5,
+        "maximum_one_hour": {
+          "value_mm": 15.5,
+          "time": "13:00"
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    },
+    {
+      "date": "2010-07-31",
+      "temperature": {
+        "mean_c": 25.37833333015442,
+        "maximum": {
+          "value_c": 32.4900016784668,
+          "time": "11:59"
+        },
+        "minimum": {
+          "value_c": 22.280000686645508,
+          "time": "0:22"
+        }
+      },
+      "precipitation": {
+        "total_mm": 0.0,
+        "maximum_one_hour": {
+          "value_mm": 0.0,
+          "time": null
+        },
+        "maximum_ten_minutes": {
+          "value_mm": null,
+          "time": null
+        }
+      },
+      "flags": {
+        "precipitation.maximum_one_hour.time": "source_blank",
+        "precipitation.maximum_ten_minutes.value_mm": "source_blank",
+        "precipitation.maximum_ten_minutes.time": "source_blank"
+      }
+    }
+  ],
+  "monthly_summary": {
+    "temperature": {
+      "mean_c": 23.763131685154413,
+      "mean_daily_maximum_c": 28.620645030852288,
+      "mean_daily_minimum_c": 20.695161327239006,
+      "hourly_mean_c": {
+        "1": 21.66870960112541,
+        "2": 21.64516116726783,
+        "3": 21.43999998031124,
+        "4": 21.3480644841348,
+        "5": 21.408064442296183,
+        "6": 21.97387110802435,
+        "7": 22.949032198998236,
+        "8": 24.14064505792433,
+        "9": 25.443548264042025,
+        "10": 26.208064663794733,
+        "11": 26.80290332917244,
+        "12": 27.083548268964215,
+        "13": 27.10129011830976,
+        "14": 27.11129016260947,
+        "15": 26.696451617825417,
+        "16": 25.64677423046481,
+        "17": 24.571612819548577,
+        "18": 23.676774117254443,
+        "19": 22.883870893909084,
+        "20": 22.4303224625126,
+        "21": 22.20387089637018,
+        "22": 22.056129086402155,
+        "23": 21.952258140810073,
+        "24": 21.872903331633538
+      },
+      "class_day_counts": {
+        "mean_below_0c_days": 0,
+        "mean_at_least_25c_days": 10,
+        "minimum_below_0c_days": 0,
+        "minimum_at_least_25c_days": 0,
+        "maximum_below_0c_days": 0,
+        "maximum_at_least_25c_days": 27,
+        "maximum_at_least_30c_days": 14
+      },
+      "extremes": {
+        "maximum": {
+          "value_c": 34.11000061035156,
+          "day": 28,
+          "time": "12:54"
+        },
+        "minimum": {
+          "value_c": 17.139999389648438,
+          "day": 13,
+          "time": "22:10"
+        }
+      }
+    },
+    "precipitation": {
+      "total_mm": 151.0,
+      "hourly_total_mm": {
+        "1": 5.5,
+        "2": 10.0,
+        "3": 17.0,
+        "4": 17.5,
+        "5": 9.5,
+        "6": 5.5,
+        "7": 1.5,
+        "8": 3.5,
+        "9": 0.5,
+        "10": 2.0,
+        "11": 1.0,
+        "12": 2.0,
+        "13": 15.5,
+        "14": 1.5,
+        "15": 0.5,
+        "16": 4.5,
+        "17": 4.0,
+        "18": 13.0,
+        "19": 0.5,
+        "20": 5.0,
+        "21": 7.0,
+        "22": 22.5,
+        "23": 1.0,
+        "24": 0.5
+      },
+      "class_day_counts": {
+        "at_least_0mm_days": 31,
+        "at_least_1mm_days": 16,
+        "at_least_10mm_days": 4,
+        "at_least_30mm_days": 2
+      },
+      "extremes": {
+        "maximum_one_hour": {
+          "value_mm": 15.5,
+          "day": 30,
+          "time": 0.5416666666666666
+        },
+        "maximum_ten_minutes": {
+          "value_mm": 0.0,
+          "day": null,
+          "time": null
+        },
+        "maximum_daily_total": {
+          "value_mm": 54.5,
+          "day": 30
+        }
+      }
+    },
+    "flags": {
+      "precipitation.extremes.maximum_ten_minutes.day": "source_blank",
+      "precipitation.extremes.maximum_ten_minutes.time": "source_blank"
+    }
+  },
+  "source_structure_findings": [
+    {
+      "id": "motoyama-2010-07-duplicate-day-33d754f5ea1e",
+      "source_element": "precipitation",
+      "source_date": "2010-07-16",
+      "source_sheet": "７月",
+      "source_cell": "AD19",
+      "primary_day_cell": "A19",
+      "primary_day_raw": 16.0,
+      "duplicate_day_raw": 15.0,
+      "quality_flag": "source_duplicate_day_inconsistent",
+      "status": "suspected_source_inconsistency",
+      "reason_ja": "原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。2026-12-28 小松崎浩司のBF-07版別一括承認対象。",
+      "detected_at": "2026-12-28T18:04:47+09:00",
+      "source_sha256": "33d754f5ea1ef71e6d61e09119f3d7c24fcffc6bc5ee82a5e205d673e25c445c"
+    }
+  ],
+  "notes": [
+    "原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。",
+    "空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。",
+    "時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。",
+    "この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。",
+    "旧気温帳票の日の重複列ACと最低気温AD・時刻AEを見出しにより識別。重複日は主日付に一致するか空欄であることを検証。",
+    "日の重複欄の疑義は source_structure_findings に原セル・原表記・理由とともに保持した。",
+    "降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。"
+  ]
+}

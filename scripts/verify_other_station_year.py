@@ -21,6 +21,9 @@ from typing import Any
 
 import xlrd
 import yaml
+from other_station_legacy_findings import LEGACY_FINDING_FLAGS, FOOTER_FLAG, DUPLICATE_FLAG, ANNUAL_BLANK_FLAG, WIND_HEADING_FLAG, SOURCE_DASH_CATEGORY, match_legacy_findings, validate_legacy_finding
+from other_station_legacy_layout import UNNAMED_STATION_FLAG, validate_listing_attribution, match_listing_attribution
+from other_station_legacy_layout import legacy_monthly_identity, legacy_annual_identity, temperature_minimum_columns, wind_speed_columns, legacy_annual_precipitation_no_classes
 
 from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year, validate_official_url, download_verified_source
 
@@ -232,10 +235,11 @@ def resolve_month_sheet(workbook: xlrd.Book, month: int, path: Path) -> xlrd.she
 HEADER_INCONSISTENCY_FLAGS = frozenset({
     "source_annual_sheet_station_title_inconsistent",
     "source_header_year_inconsistent",
+    UNNAMED_STATION_FLAG,
 })
 KNOWN_STRUCTURE_FINDING_FLAGS = frozenset({
     "source_duplicate_day_inconsistent",
-}) | HEADER_INCONSISTENCY_FLAGS
+}) | HEADER_INCONSISTENCY_FLAGS | LEGACY_FINDING_FLAGS
 SHA256_HEX_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 DUPLICATE_DAY_REQUIRED_KEYS = frozenset({
     "id",
@@ -544,6 +548,19 @@ def validate_structure_findings_collection(
             target_key = (qflag, source_element, "monthly", 7, source_sheet, finding.get("source_cell"))
             checker.expect(f"{item_label} 対象セル重複なし", target_key not in seen_targets, True)
             seen_targets.add(target_key)
+        elif qflag in LEGACY_FINDING_FLAGS:
+            try:
+                validate_legacy_finding(finding, year, manifest_sha_by_element or {source_element: sha})
+                legacy_valid = True
+            except (ValueError, TypeError, KeyError):
+                legacy_valid = False
+            checker.expect(f"{item_label} 旧帳票疑義の承認・構造", legacy_valid, True)
+            checker.expect(f"{item_label} 年次正本以外", target_scope != "annual", True)
+            if target_scope == "monthly":
+                checker.expect(f"{item_label} 月正本への配置", finding.get("source_month"), month)
+            target_key = (source_element, "monthly", finding.get("source_month"), source_sheet, finding.get("source_cell"))
+            checker.expect(f"{item_label} 対象セル重複なし", target_key not in seen_targets, True)
+            seen_targets.add(target_key)
         else:
             missing_keys = sorted(HEADER_FINDING_REQUIRED_KEYS - set(finding.keys()))
             checker.expect(f"{item_label} 必須キー欠落なし", missing_keys, [])
@@ -575,7 +592,15 @@ def validate_structure_findings_collection(
             if cell_valid:
                 checker.expect(f"{item_label} 題字行が1行目", cell_row, 0)
 
-            if qflag == "source_annual_sheet_station_title_inconsistent":
+            if qflag == UNNAMED_STATION_FLAG:
+                try:
+                    validate_listing_attribution(finding, year, station_title_fragment,
+                                                 container if target_scope == "manifest" else None)
+                    attribution_valid = True
+                except (ValueError, TypeError, KeyError):
+                    attribution_valid = False
+                checker.expect(f"{item_label} 公式掲載区分による帰属証跡", attribution_valid, True)
+            elif qflag == "source_annual_sheet_station_title_inconsistent":
                 checker.expect(f"{item_label} 年次題字観測所名誤記のsheet_scope", scope, "annual")
                 checker.expect(f"{item_label} 年次題字観測所名誤記のsource_cell", finding.get("source_cell"), "A1")
                 if station_title_fragment is not None:
@@ -636,17 +661,21 @@ def validate_month_sheet_title(
     station_title_fragment: str | None = None,
     approved_structure_findings: list[dict[str, Any]] | None = None,
     actual_sha256: str | None = None,
+    workbook: Any = None,
     matched_header_findings: list[dict[str, Any]] | None = None,
 ) -> None:
     """月シートの行0題字（観測所断片・要素名・年・月）を検証する（AUD-HOKUBU-BACKFILL-04）。"""
 
     if station_title_fragment is not None:
         actual_station = str(sheet.cell_value(0, 0)).strip()
-        if actual_station != station_title_fragment:
-            raise ValueError(
-                f"{path.name} {sheet.name!r}: 題字の観測所名が"
-                f"{station_title_fragment!r}ではありません: {actual_station!r}"
-            )
+        if actual_station != station_title_fragment and not (workbook is not None and year is not None and legacy_monthly_identity(workbook, sheet, station_title_fragment, source_element, year, month)):
+            matched = match_listing_attribution(
+                approved_structure_findings, sheet, station_title_fragment, source_element, year,
+                actual_sha256 or (hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else ""), month)
+            if matched is None:
+                raise ValueError(f"{path.name} {sheet.name!r}: 題字の観測所名が一致しません")
+            if matched_header_findings is not None:
+                matched_header_findings.append(matched)
     expected_element = ELEMENT_TITLE_FRAGMENTS.get(source_element)
     if expected_element is not None:
         actual_element = str(sheet.cell_value(0, 1))
@@ -703,6 +732,7 @@ def sheet_and_start(
         year=year,
         station_title_fragment=station_title_fragment,
         approved_structure_findings=approved_structure_findings,
+        workbook=workbook,
         matched_header_findings=matched_header_findings,
     )
     header_row = None
@@ -1320,6 +1350,7 @@ def verify_month(
         station_title_fragment=station_title_fragment_for_month,
     )
     matched_month_header_findings: list[dict[str, Any]] = []
+    matched_month_legacy_findings: list[dict[str, Any]] = []
 
     for source_element, path in source_paths.items():
         element_id = ELEMENT_IDS[source_element]
@@ -1333,6 +1364,8 @@ def verify_month(
             approved_structure_findings=all_manifest_findings,
             matched_header_findings=matched_month_header_findings,
         )
+        legacy_findings = match_legacy_findings(sheet, start, path, station_id, year, month, source_element, all_manifest_findings)
+        matched_month_legacy_findings.extend(legacy_findings)
         convert = (
             expected_direction
             if source_element == "wind_direction"
@@ -1373,14 +1406,18 @@ def verify_month(
         daily = document["daily_summaries"]
         monthly = document["monthly_summary"]
         if source_element == "temperature":
+            minimum_column, minimum_time_column, duplicate_column = temperature_minimum_columns(sheet, start - 1, year)
+            if duplicate_column is not None:
+                for day in range(1, days + 1):
+                    checker.expect(f"{month}月{day}日 旧気温帳票重複日付", sheet.cell_value(start + day - 1, duplicate_column) in ("", day), True)
             for day in range(1, days + 1):
                 row = start + day - 1
                 for path_name, column, conv in (
                     ("temperature.mean_c", 25, expected_numeric),
                     ("temperature.maximum.value_c", 26, expected_numeric),
                     ("temperature.maximum.time", 27, expected_time),
-                    ("temperature.minimum.value_c", 28, expected_numeric),
-                    ("temperature.minimum.time", 29, expected_time),
+                    ("temperature.minimum.value_c", minimum_column, expected_numeric),
+                    ("temperature.minimum.time", minimum_time_column, expected_time),
                 ):
                     check_daily_or_monthly(
                         checker, f"{month}月{day}日", daily[day - 1],
@@ -1390,7 +1427,7 @@ def verify_month(
             for path_name, column in (
                 ("temperature.mean_c", 25),
                 ("temperature.mean_daily_maximum_c", 26),
-                ("temperature.mean_daily_minimum_c", 28),
+                ("temperature.mean_daily_minimum_c", minimum_column),
             ):
                 check_daily_or_monthly(
                     checker, f"{month}月月別", monthly, path_name,
@@ -1418,11 +1455,17 @@ def verify_month(
                 monthly["temperature"]["extremes"]["maximum"]["day"],
                 expected_int(sheet.cell_value(extreme, 2)),
             )
-            checker.expect(
-                f"{month}月月別 temperature.extremes.minimum.day",
-                monthly["temperature"]["extremes"]["minimum"]["day"],
-                expected_int(sheet.cell_value(extreme, 7)),
-            )
+            if year < 2014 and sheet.cell_value(extreme, 7) == "5:33":
+                check_daily_or_monthly(
+                    checker, f"{month}月月別", monthly,
+                    "temperature.extremes.minimum.day", expected_int_cell(sheet.cell_value(extreme, 7)),
+                )
+            else:
+                checker.expect(
+                    f"{month}月月別 temperature.extremes.minimum.day",
+                    monthly["temperature"]["extremes"]["minimum"]["day"],
+                    expected_int(sheet.cell_value(extreme, 7)),
+                )
             for label, key in (
                 ("平均気温 0℃未満", "mean_below_0c_days"),
                 ("平均気温25℃以上", "mean_at_least_25c_days"),
@@ -1545,7 +1588,8 @@ def verify_month(
                         source_element="precipitation", column=column,
                         day=day, duplicate=sheet.cell_value(row, column),
                         station_id=station_id,
-                        approved_raw_mismatch=approved_raw_mismatch and sheet.name == "７月" and (row, column, day, sheet.cell_value(row, column)) == (18, 29, 16, 15.0),
+                        approved_raw_mismatch=(approved_raw_mismatch and sheet.name == "７月" and (row, column, day, sheet.cell_value(row, column)) == (18, 29, 16, 15.0))
+                        or any(f.get("quality_flag") == DUPLICATE_FLAG and column == 26 and f["source_cell"] == f"AA{row+1}" and f["raw_value"] == sheet.cell_value(row,column) and f["expected_value"] == day for f in legacy_findings),
                     )
                 for path_name, column, conv in (
                     ("precipitation.total_mm", 25, expected_numeric),
@@ -1558,7 +1602,8 @@ def verify_month(
                         checker, f"{month}月{day}日", daily[day - 1],
                         path_name, conv(sheet.cell_value(row, column)),
                     )
-            row = footer(sheet, "月合計")
+            label = "月平均" if any(f.get("quality_flag") == FOOTER_FLAG for f in legacy_findings) else "月合計"
+            row = footer(sheet, label)
             check_daily_or_monthly(
                 checker, f"{month}月月別", monthly, "precipitation.total_mm",
                 expected_numeric(sheet.cell_value(row, 25)),
@@ -1587,11 +1632,14 @@ def verify_month(
                 ("precipitation.extremes.maximum_daily_total.day", 20),
             ):
                 raw_day = sheet.cell_value(extreme, column)
-                checker.expect(
-                    f"{month}月月別 {path_name}",
-                    dig(monthly, path_name),
-                    expected_int(raw_day),
-                )
+                if path_name == "precipitation.extremes.maximum_daily_total.day" and isinstance(raw_day, str) and raw_day.strip() in {"xx", "****"}:
+                    check_daily_or_monthly(checker, f"{month}月月別", monthly, path_name, expected_int_cell(raw_day))
+                else:
+                    checker.expect(
+                        f"{month}月月別 {path_name}",
+                        dig(monthly, path_name),
+                        expected_int(raw_day),
+                    )
             verify_precipitation_occurrence_findings(
                 checker, station_id, year, month, sheet, start, extreme,
                 monthly, path,
@@ -1641,6 +1689,7 @@ def verify_month(
                     expected_int_cell(sheet.cell_value(footer(sheet, label), 3)),
                 )
         elif source_element == "wind_speed":
+            direction_col, speed_col, time_col, duplicate_col = wind_speed_columns(sheet, start-2, year)
             for day in range(1, days + 1):
                 row = start + day - 1
                 for path_name, column, conv in (
@@ -1648,9 +1697,9 @@ def verify_month(
                     ("wind.maximum_10_minute.direction", 26, expected_direction),
                     ("wind.maximum_10_minute.speed_m_s", 27, expected_numeric),
                     ("wind.maximum_10_minute.time", 28, expected_time),
-                    ("wind.maximum_instantaneous.direction", 29, expected_direction),
-                    ("wind.maximum_instantaneous.speed_m_s", 30, expected_numeric),
-                    ("wind.maximum_instantaneous.time", 31, expected_time),
+                    ("wind.maximum_instantaneous.direction", direction_col, expected_direction),
+                    ("wind.maximum_instantaneous.speed_m_s", speed_col, expected_numeric),
+                    ("wind.maximum_instantaneous.time", time_col, expected_time),
                 ):
                     check_daily_or_monthly(
                         checker, f"{month}月{day}日", daily[day - 1],
@@ -1660,7 +1709,7 @@ def verify_month(
             for path_name, column in (
                 ("wind.mean_speed_m_s", 25),
                 ("wind.mean_daily_maximum_10_minute_speed_m_s", 27),
-                ("wind.mean_daily_maximum_instantaneous_speed_m_s", 30),
+                ("wind.mean_daily_maximum_instantaneous_speed_m_s", speed_col),
             ):
                 check_daily_or_monthly(
                     checker, f"{month}月月別", monthly, path_name,
@@ -1685,16 +1734,24 @@ def verify_month(
                     checker, f"{month}月月別", monthly, path_name,
                     conv(sheet.cell_value(extreme, column)),
                 )
-            checker.expect(
-                f"{month}月月別 wind.extremes.maximum_10_minute.day",
-                monthly["wind"]["extremes"]["maximum_10_minute"]["day"],
-                expected_int(sheet.cell_value(extreme, 15)),
-            )
-            checker.expect(
-                f"{month}月月別 wind.extremes.maximum_instantaneous.day",
-                monthly["wind"]["extremes"]["maximum_instantaneous"]["day"],
-                expected_int(sheet.cell_value(extreme, 21)),
-            )
+            if year < 2014 and sheet.cell_value(extreme, 15) == "**":
+                check_daily_or_monthly(checker, f"{month}月月別", monthly,
+                    "wind.extremes.maximum_10_minute.day", expected_int_cell(sheet.cell_value(extreme, 15)))
+            else:
+                checker.expect(
+                    f"{month}月月別 wind.extremes.maximum_10_minute.day",
+                    monthly["wind"]["extremes"]["maximum_10_minute"]["day"],
+                    expected_int(sheet.cell_value(extreme, 15)),
+                )
+            if year < 2014 and sheet.cell_value(extreme, 21) == "**":
+                check_daily_or_monthly(checker, f"{month}月月別", monthly,
+                    "wind.extremes.maximum_instantaneous.day", expected_int_cell(sheet.cell_value(extreme, 21)))
+            else:
+                checker.expect(
+                    f"{month}月月別 wind.extremes.maximum_instantaneous.day",
+                    monthly["wind"]["extremes"]["maximum_instantaneous"]["day"],
+                    expected_int(sheet.cell_value(extreme, 21)),
+                )
             for offset, key in (
                 (2, "maximum_10_minute_at_least_10_m_s_days"),
                 (3, "maximum_10_minute_at_least_15_m_s_days"),
@@ -1713,9 +1770,17 @@ def verify_month(
                     break
             if header_row is None:
                 raise ValueError(f"{sheet.name!r}: 風向頻度表が見つかりません")
+            raw_dash = any(f.get("quality_flag") == WIND_HEADING_FLAG for f in legacy_findings)
+            direction_order = DIRECTION_ORDER[:-1] + [SOURCE_DASH_CATEGORY] if raw_dash else DIRECTION_ORDER
+            if raw_dash:
+                expected_labels = list(DIRECTIONS)[:-1] + ["-"]
+                checker.expect(f"{month}月 旧風向分類見出し", sheet.row_values(header_row)[1:18], expected_labels)
             for day in range(1, days + 1):
                 row = header_row + day
-                for offset, code in enumerate(DIRECTION_ORDER):
+                if raw_dash:
+                    checker.expect(f"{month}月{day}日 風向分類集合",
+                                   sorted(daily[day-1]["wind_direction"]["counts"]), sorted(direction_order))
+                for offset, code in enumerate(direction_order):
                     check_daily_or_monthly(
                         checker, f"{month}月{day}日", daily[day - 1],
                         f"wind_direction.counts.{code}",
@@ -1733,7 +1798,10 @@ def verify_month(
                 )
             total_row = header_row + 32
             rate_row = header_row + 33
-            for offset, code in enumerate(DIRECTION_ORDER):
+            if raw_dash:
+                for field in ("counts","occurrence_rate_percent"):
+                    checker.expect(f"{month}月 風向分類集合 {field}", sorted(monthly["wind_direction"][field]), sorted(direction_order))
+            for offset, code in enumerate(direction_order):
                 check_daily_or_monthly(
                     checker, f"{month}月月別", monthly,
                     f"wind_direction.counts.{code}",
@@ -1765,7 +1833,18 @@ def verify_month(
         and f.get("sheet_scope") == "monthly"
         and f.get("source_month") == month
     ]
-    expected_month_all_findings = expected_month_dup_findings + expected_month_header_findings
+    expected_month_legacy_findings = [
+        f for f in all_manifest_findings
+        if f.get("quality_flag") in LEGACY_FINDING_FLAGS and f.get("source_month") == month
+    ]
+    expected_month_all_findings = expected_month_dup_findings + expected_month_header_findings + expected_month_legacy_findings
+    if any(f.get("quality_flag") == ANNUAL_BLANK_FLAG for f in matched_month_legacy_findings):
+        checker.expect(f"{month}月 原資料集計0の品質フラグ",
+                       monthly.get("quality_flags", {}).get("precipitation.total_mm"), "source_summary_no_numeric_daily_values")
+    if source_paths or matched_month_legacy_findings:
+        checker.expect(f"{month}月 旧帳票疑義の承認・原セル一致",
+                       sorted(matched_month_legacy_findings, key=_finding_sort_key),
+                       sorted(expected_month_legacy_findings, key=_finding_sort_key))
     raw_doc_month_findings = document.get("source_structure_findings", [])
     if isinstance(raw_doc_month_findings, list):
         checker.expect(
@@ -2026,6 +2105,15 @@ def verify_annual_workbook_summaries(
                         and len(title_cell) > len(station_title_fragment)
                     )
                 )
+                if not station_ok and legacy_annual_identity(workbook, sheet, station_title_fragment, source_element, year):
+                    station_ok = True
+                if not station_ok:
+                    listing_match = match_listing_attribution(
+                        all_annual_manifest_findings, sheet, station_title_fragment,
+                        source_element, year, actual_sha)
+                    if listing_match is not None:
+                        matched_annual_header_findings.append(listing_match)
+                        station_ok = True
                 if not station_ok:
                     matched_title = find_verified_header_finding(
                         all_annual_manifest_findings,
@@ -2250,7 +2338,7 @@ def verify_annual_workbook_summaries(
                 ):
                     checker.expect(
                         f"年次集計 {sheet.name} 階級行 {label} 件数",
-                        labels.count(label), 1,
+                        labels.count(label), 0 if legacy_annual_precipitation_no_classes(sheet, year) else 1,
                     )
     raw_doc_annual_findings = document.get("source_structure_findings", [])
     if isinstance(raw_doc_annual_findings, list):

@@ -1,0 +1,5960 @@
+schema_version: 0.2.0
+dataset:
+  station_id: nanbu
+  location_period_id: nanbu-branch
+  year: 2009
+  month: 7
+  timezone: Asia/Tokyo
+  source_period_id: other_stations_current_workbooks
+  source_manifest: ../../../metadata/sources/nanbu-2009.yaml
+  generator: scripts/import_other_station_year.py
+  observation_schedules:
+    temperature_c: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    precipitation_mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24]
+    wind_direction: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+  element_availability:
+    relative_humidity_percent:
+      status: not_available_for_period
+    wind_speed_m_s:
+      status: not_available_for_period
+    station_pressure_hpa:
+      status: not_available_for_period
+    sea_level_pressure_hpa:
+      status: not_available_for_period
+    global_solar_radiation_mj_m2:
+      status: not_available_for_period
+    sunshine_duration_h:
+      status: not_available_for_period
+    dew_point_temperature_c:
+      status: not_available_for_period
+    weather_code:
+      status: not_available_for_period
+observations:
+  - source_date: "2009-07-01"
+    source_hour: 1
+    values:
+      temperature_c: 20.040000915527344
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-01"
+    source_hour: 2
+    values:
+      temperature_c: 19.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-01"
+    source_hour: 3
+    values:
+      temperature_c: 19.889999389648438
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-01"
+    source_hour: 4
+    values:
+      temperature_c: 19.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-01"
+    source_hour: 5
+    values:
+      temperature_c: 19.969999313354492
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-01"
+    source_hour: 6
+    values:
+      temperature_c: 20.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-01"
+    source_hour: 7
+    values:
+      temperature_c: 20.540000915527344
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-01"
+    source_hour: 8
+    values:
+      temperature_c: 21.209999084472656
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-01"
+    source_hour: 9
+    values:
+      temperature_c: 21.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-01"
+    source_hour: 10
+    values:
+      temperature_c: 22.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-01"
+    source_hour: 11
+    values:
+      temperature_c: 24.229999542236328
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-01"
+    source_hour: 12
+    values:
+      temperature_c: 24.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-01"
+    source_hour: 13
+    values:
+      temperature_c: 21.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 14
+    values:
+      temperature_c: 20.93000030517578
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 15
+    values:
+      temperature_c: 20.190000534057617
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 16
+    values:
+      temperature_c: 19.969999313354492
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-01"
+    source_hour: 17
+    values:
+      temperature_c: 20.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 18
+    values:
+      temperature_c: 20.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 19
+    values:
+      temperature_c: 20.09000015258789
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 20
+    values:
+      temperature_c: 19.479999542236328
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 21
+    values:
+      temperature_c: 19.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 22
+    values:
+      temperature_c: 19.8799991607666
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 23
+    values:
+      temperature_c: 19.899999618530273
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-01"
+    source_hour: 24
+    values:
+      temperature_c: 20.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: NNE
+  - source_date: "2009-07-02"
+    source_hour: 1
+    values:
+      temperature_c: 19.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 2
+    values:
+      temperature_c: 19.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 3
+    values:
+      temperature_c: 19.549999237060547
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 4
+    values:
+      temperature_c: 19.540000915527344
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 5
+    values:
+      temperature_c: 19.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 6
+    values:
+      temperature_c: 20.1299991607666
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 7
+    values:
+      temperature_c: 19.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 8
+    values:
+      temperature_c: 19.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-02"
+    source_hour: 9
+    values:
+      temperature_c: 20.3700008392334
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-02"
+    source_hour: 10
+    values:
+      temperature_c: 19.709999084472656
+      precipitation_mm: 0.5
+      wind_direction: E
+  - source_date: "2009-07-02"
+    source_hour: 11
+    values:
+      temperature_c: 19.25
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-02"
+    source_hour: 12
+    values:
+      temperature_c: 18.940000534057617
+      precipitation_mm: 0.5
+      wind_direction: ENE
+  - source_date: "2009-07-02"
+    source_hour: 13
+    values:
+      temperature_c: 18.719999313354492
+      precipitation_mm: 1.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 14
+    values:
+      temperature_c: 18.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 15
+    values:
+      temperature_c: 18.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 16
+    values:
+      temperature_c: 18.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 17
+    values:
+      temperature_c: 18.209999084472656
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 18
+    values:
+      temperature_c: 18.139999389648438
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 19
+    values:
+      temperature_c: 18.309999465942383
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 20
+    values:
+      temperature_c: 18.280000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 21
+    values:
+      temperature_c: 18.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 22
+    values:
+      temperature_c: 18.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-02"
+    source_hour: 23
+    values:
+      temperature_c: 18.579999923706055
+      precipitation_mm: 0.0
+      wind_direction: NNE
+  - source_date: "2009-07-02"
+    source_hour: 24
+    values:
+      temperature_c: 18.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: NNE
+  - source_date: "2009-07-03"
+    source_hour: 1
+    values:
+      temperature_c: 18.600000381469727
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-03"
+    source_hour: 2
+    values:
+      temperature_c: 18.809999465942383
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-03"
+    source_hour: 3
+    values:
+      temperature_c: 18.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-03"
+    source_hour: 4
+    values:
+      temperature_c: 18.809999465942383
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-03"
+    source_hour: 5
+    values:
+      temperature_c: 18.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: NNE
+  - source_date: "2009-07-03"
+    source_hour: 6
+    values:
+      temperature_c: 19.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-03"
+    source_hour: 7
+    values:
+      temperature_c: 21.010000228881836
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-03"
+    source_hour: 8
+    values:
+      temperature_c: 20.729999542236328
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-03"
+    source_hour: 9
+    values:
+      temperature_c: 21.399999618530273
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-03"
+    source_hour: 10
+    values:
+      temperature_c: 19.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-03"
+    source_hour: 11
+    values:
+      temperature_c: 19.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-03"
+    source_hour: 12
+    values:
+      temperature_c: 19.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-03"
+    source_hour: 13
+    values:
+      temperature_c: 19.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-03"
+    source_hour: 14
+    values:
+      temperature_c: 20.270000457763672
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-03"
+    source_hour: 15
+    values:
+      temperature_c: 20.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-03"
+    source_hour: 16
+    values:
+      temperature_c: 20.43000030517578
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-03"
+    source_hour: 17
+    values:
+      temperature_c: 19.93000030517578
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-03"
+    source_hour: 18
+    values:
+      temperature_c: 19.75
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-03"
+    source_hour: 19
+    values:
+      temperature_c: 19.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-03"
+    source_hour: 20
+    values:
+      temperature_c: 19.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-03"
+    source_hour: 21
+    values:
+      temperature_c: 19.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-03"
+    source_hour: 22
+    values:
+      temperature_c: 19.610000610351562
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-03"
+    source_hour: 23
+    values:
+      temperature_c: 19.579999923706055
+      precipitation_mm: 0.5
+      wind_direction: ENE
+  - source_date: "2009-07-03"
+    source_hour: 24
+    values:
+      temperature_c: 19.479999542236328
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 1
+    values:
+      temperature_c: 19.219999313354492
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-04"
+    source_hour: 2
+    values:
+      temperature_c: 19.209999084472656
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 3
+    values:
+      temperature_c: 19.530000686645508
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-04"
+    source_hour: 4
+    values:
+      temperature_c: 19.219999313354492
+      precipitation_mm: 0.5
+      wind_direction: ENE
+  - source_date: "2009-07-04"
+    source_hour: 5
+    values:
+      temperature_c: 19.540000915527344
+      precipitation_mm: 2.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 6
+    values:
+      temperature_c: 19.290000915527344
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 7
+    values:
+      temperature_c: 19.540000915527344
+      precipitation_mm: 0.0
+      wind_direction: NNE
+  - source_date: "2009-07-04"
+    source_hour: 8
+    values:
+      temperature_c: 20.15999984741211
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 9
+    values:
+      temperature_c: 19.889999389648438
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 10
+    values:
+      temperature_c: 20.260000228881836
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 11
+    values:
+      temperature_c: 21.540000915527344
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 12
+    values:
+      temperature_c: 22.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 13
+    values:
+      temperature_c: 21.950000762939453
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-04"
+    source_hour: 14
+    values:
+      temperature_c: 22.450000762939453
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 15
+    values:
+      temperature_c: 21.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 16
+    values:
+      temperature_c: 21.950000762939453
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 17
+    values:
+      temperature_c: 21.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 18
+    values:
+      temperature_c: 20.040000915527344
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-04"
+    source_hour: 19
+    values:
+      temperature_c: 19.719999313354492
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-04"
+    source_hour: 20
+    values:
+      temperature_c: 19.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-04"
+    source_hour: 21
+    values:
+      temperature_c: 19.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-04"
+    source_hour: 22
+    values:
+      temperature_c: 19.170000076293945
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-04"
+    source_hour: 23
+    values:
+      temperature_c: 19.350000381469727
+      precipitation_mm: 4.0
+      wind_direction: WNW
+  - source_date: "2009-07-04"
+    source_hour: 24
+    values:
+      temperature_c: 19.0
+      precipitation_mm: 10.0
+      wind_direction: ENE
+  - source_date: "2009-07-05"
+    source_hour: 1
+    values:
+      temperature_c: 18.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-05"
+    source_hour: 2
+    values:
+      temperature_c: 18.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-05"
+    source_hour: 3
+    values:
+      temperature_c: 18.959999084472656
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-05"
+    source_hour: 4
+    values:
+      temperature_c: 18.989999771118164
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-05"
+    source_hour: 5
+    values:
+      temperature_c: 18.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-05"
+    source_hour: 6
+    values:
+      temperature_c: 18.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-05"
+    source_hour: 7
+    values:
+      temperature_c: 18.850000381469727
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-05"
+    source_hour: 8
+    values:
+      temperature_c: 18.329999923706055
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-05"
+    source_hour: 9
+    values:
+      temperature_c: 19.56999969482422
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-05"
+    source_hour: 10
+    values:
+      temperature_c: 20.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-05"
+    source_hour: 11
+    values:
+      temperature_c: 21.920000076293945
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-05"
+    source_hour: 12
+    values:
+      temperature_c: 20.860000610351562
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-05"
+    source_hour: 13
+    values:
+      temperature_c: 21.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-05"
+    source_hour: 14
+    values:
+      temperature_c: 21.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-05"
+    source_hour: 15
+    values:
+      temperature_c: 22.290000915527344
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-05"
+    source_hour: 16
+    values:
+      temperature_c: 21.559999465942383
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-05"
+    source_hour: 17
+    values:
+      temperature_c: 20.809999465942383
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-05"
+    source_hour: 18
+    values:
+      temperature_c: 21.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-05"
+    source_hour: 19
+    values:
+      temperature_c: 21.459999084472656
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-05"
+    source_hour: 20
+    values:
+      temperature_c: 21.049999237060547
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-05"
+    source_hour: 21
+    values:
+      temperature_c: 20.579999923706055
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-05"
+    source_hour: 22
+    values:
+      temperature_c: 20.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-05"
+    source_hour: 23
+    values:
+      temperature_c: 19.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-05"
+    source_hour: 24
+    values:
+      temperature_c: 20.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-06"
+    source_hour: 1
+    values:
+      temperature_c: 21.229999542236328
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-06"
+    source_hour: 2
+    values:
+      temperature_c: 19.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 3
+    values:
+      temperature_c: 19.56999969482422
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 4
+    values:
+      temperature_c: 19.25
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 5
+    values:
+      temperature_c: 19.0
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 6
+    values:
+      temperature_c: 19.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 7
+    values:
+      temperature_c: 20.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 8
+    values:
+      temperature_c: 21.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 9
+    values:
+      temperature_c: 22.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 10
+    values:
+      temperature_c: 22.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-06"
+    source_hour: 11
+    values:
+      temperature_c: 23.34000015258789
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-06"
+    source_hour: 12
+    values:
+      temperature_c: 25.09000015258789
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-06"
+    source_hour: 13
+    values:
+      temperature_c: 24.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-06"
+    source_hour: 14
+    values:
+      temperature_c: 25.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-06"
+    source_hour: 15
+    values:
+      temperature_c: 25.59000015258789
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-06"
+    source_hour: 16
+    values:
+      temperature_c: 24.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-06"
+    source_hour: 17
+    values:
+      temperature_c: 24.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-06"
+    source_hour: 18
+    values:
+      temperature_c: 23.84000015258789
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-06"
+    source_hour: 19
+    values:
+      temperature_c: 23.040000915527344
+      precipitation_mm: 0.5
+      wind_direction: WSW
+  - source_date: "2009-07-06"
+    source_hour: 20
+    values:
+      temperature_c: 23.079999923706055
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-06"
+    source_hour: 21
+    values:
+      temperature_c: 22.940000534057617
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-06"
+    source_hour: 22
+    values:
+      temperature_c: 22.959999084472656
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-06"
+    source_hour: 23
+    values:
+      temperature_c: 22.920000076293945
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-06"
+    source_hour: 24
+    values:
+      temperature_c: 22.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-07"
+    source_hour: 1
+    values:
+      temperature_c: 22.610000610351562
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 2
+    values:
+      temperature_c: 22.350000381469727
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 3
+    values:
+      temperature_c: 22.239999771118164
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 4
+    values:
+      temperature_c: 22.15999984741211
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 5
+    values:
+      temperature_c: 21.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-07"
+    source_hour: 6
+    values:
+      temperature_c: 22.399999618530273
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 7
+    values:
+      temperature_c: 23.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-07"
+    source_hour: 8
+    values:
+      temperature_c: 25.09000015258789
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 9
+    values:
+      temperature_c: 26.75
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 10
+    values:
+      temperature_c: 28.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 11
+    values:
+      temperature_c: 28.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-07"
+    source_hour: 12
+    values:
+      temperature_c: 29.489999771118164
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-07"
+    source_hour: 13
+    values:
+      temperature_c: 29.670000076293945
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-07"
+    source_hour: 14
+    values:
+      temperature_c: 29.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-07"
+    source_hour: 15
+    values:
+      temperature_c: 26.530000686645508
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-07"
+    source_hour: 16
+    values:
+      temperature_c: 30.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-07"
+    source_hour: 17
+    values:
+      temperature_c: 29.25
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-07"
+    source_hour: 18
+    values:
+      temperature_c: 28.920000076293945
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-07"
+    source_hour: 19
+    values:
+      temperature_c: 27.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-07"
+    source_hour: 20
+    values:
+      temperature_c: 26.600000381469727
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-07"
+    source_hour: 21
+    values:
+      temperature_c: 26.010000228881836
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-07"
+    source_hour: 22
+    values:
+      temperature_c: 25.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-07"
+    source_hour: 23
+    values:
+      temperature_c: 25.40999984741211
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-07"
+    source_hour: 24
+    values:
+      temperature_c: 24.84000015258789
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 1
+    values:
+      temperature_c: 24.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 2
+    values:
+      temperature_c: 24.549999237060547
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 3
+    values:
+      temperature_c: 24.510000228881836
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 4
+    values:
+      temperature_c: 24.75
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 5
+    values:
+      temperature_c: 24.899999618530273
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 6
+    values:
+      temperature_c: 25.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 7
+    values:
+      temperature_c: 25.260000228881836
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 8
+    values:
+      temperature_c: 25.75
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 9
+    values:
+      temperature_c: 24.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 10
+    values:
+      temperature_c: 25.510000228881836
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-08"
+    source_hour: 11
+    values:
+      temperature_c: 25.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 12
+    values:
+      temperature_c: 26.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 13
+    values:
+      temperature_c: 26.969999313354492
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 14
+    values:
+      temperature_c: 26.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 15
+    values:
+      temperature_c: 26.920000076293945
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 16
+    values:
+      temperature_c: 27.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 17
+    values:
+      temperature_c: 27.8799991607666
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 18
+    values:
+      temperature_c: 27.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 19
+    values:
+      temperature_c: 26.600000381469727
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-08"
+    source_hour: 20
+    values:
+      temperature_c: 26.170000076293945
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-08"
+    source_hour: 21
+    values:
+      temperature_c: 26.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-08"
+    source_hour: 22
+    values:
+      temperature_c: 25.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-08"
+    source_hour: 23
+    values:
+      temperature_c: 24.25
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-08"
+    source_hour: 24
+    values:
+      temperature_c: 22.579999923706055
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-09"
+    source_hour: 1
+    values:
+      temperature_c: 21.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-09"
+    source_hour: 2
+    values:
+      temperature_c: 23.270000457763672
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-09"
+    source_hour: 3
+    values:
+      temperature_c: 23.59000015258789
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-09"
+    source_hour: 4
+    values:
+      temperature_c: 23.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-09"
+    source_hour: 5
+    values:
+      temperature_c: 23.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-09"
+    source_hour: 6
+    values:
+      temperature_c: 23.309999465942383
+      precipitation_mm: 0.5
+      wind_direction: W
+  - source_date: "2009-07-09"
+    source_hour: 7
+    values:
+      temperature_c: 23.420000076293945
+      precipitation_mm: 1.0
+      wind_direction: W
+  - source_date: "2009-07-09"
+    source_hour: 8
+    values:
+      temperature_c: 23.049999237060547
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-09"
+    source_hour: 9
+    values:
+      temperature_c: 24.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-09"
+    source_hour: 10
+    values:
+      temperature_c: 25.190000534057617
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-09"
+    source_hour: 11
+    values:
+      temperature_c: 25.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-09"
+    source_hour: 12
+    values:
+      temperature_c: 25.809999465942383
+      precipitation_mm: 0.5
+      wind_direction: ENE
+  - source_date: "2009-07-09"
+    source_hour: 13
+    values:
+      temperature_c: 24.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-09"
+    source_hour: 14
+    values:
+      temperature_c: 25.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-09"
+    source_hour: 15
+    values:
+      temperature_c: 24.729999542236328
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-09"
+    source_hour: 16
+    values:
+      temperature_c: 24.899999618530273
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-09"
+    source_hour: 17
+    values:
+      temperature_c: 23.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-09"
+    source_hour: 18
+    values:
+      temperature_c: 22.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-09"
+    source_hour: 19
+    values:
+      temperature_c: 22.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-09"
+    source_hour: 20
+    values:
+      temperature_c: 22.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-09"
+    source_hour: 21
+    values:
+      temperature_c: 22.709999084472656
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-09"
+    source_hour: 22
+    values:
+      temperature_c: 23.299999237060547
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-09"
+    source_hour: 23
+    values:
+      temperature_c: 22.399999618530273
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-09"
+    source_hour: 24
+    values:
+      temperature_c: 23.25
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-10"
+    source_hour: 1
+    values:
+      temperature_c: 23.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-10"
+    source_hour: 2
+    values:
+      temperature_c: 23.479999542236328
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-10"
+    source_hour: 3
+    values:
+      temperature_c: 23.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-10"
+    source_hour: 4
+    values:
+      temperature_c: 23.75
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-10"
+    source_hour: 5
+    values:
+      temperature_c: 24.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-10"
+    source_hour: 6
+    values:
+      temperature_c: 25.450000762939453
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-10"
+    source_hour: 7
+    values:
+      temperature_c: 26.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-10"
+    source_hour: 8
+    values:
+      temperature_c: 27.15999984741211
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-10"
+    source_hour: 9
+    values:
+      temperature_c: 27.75
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-10"
+    source_hour: 10
+    values:
+      temperature_c: 28.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-10"
+    source_hour: 11
+    values:
+      temperature_c: 28.139999389648438
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-10"
+    source_hour: 12
+    values:
+      temperature_c: 28.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-10"
+    source_hour: 13
+    values:
+      temperature_c: 29.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-10"
+    source_hour: 14
+    values:
+      temperature_c: 30.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-10"
+    source_hour: 15
+    values:
+      temperature_c: 30.34000015258789
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-10"
+    source_hour: 16
+    values:
+      temperature_c: 30.729999542236328
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-10"
+    source_hour: 17
+    values:
+      temperature_c: 27.31999969482422
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-10"
+    source_hour: 18
+    values:
+      temperature_c: 26.399999618530273
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-10"
+    source_hour: 19
+    values:
+      temperature_c: 25.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-10"
+    source_hour: 20
+    values:
+      temperature_c: 24.549999237060547
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-10"
+    source_hour: 21
+    values:
+      temperature_c: 24.5
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-10"
+    source_hour: 22
+    values:
+      temperature_c: 21.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-10"
+    source_hour: 23
+    values:
+      temperature_c: 21.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-10"
+    source_hour: 24
+    values:
+      temperature_c: 21.229999542236328
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-11"
+    source_hour: 1
+    values:
+      temperature_c: 21.6299991607666
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-11"
+    source_hour: 2
+    values:
+      temperature_c: 20.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-11"
+    source_hour: 3
+    values:
+      temperature_c: 19.75
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-11"
+    source_hour: 4
+    values:
+      temperature_c: 19.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-11"
+    source_hour: 5
+    values:
+      temperature_c: 20.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-11"
+    source_hour: 6
+    values:
+      temperature_c: 20.559999465942383
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-11"
+    source_hour: 7
+    values:
+      temperature_c: 21.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-11"
+    source_hour: 8
+    values:
+      temperature_c: 22.860000610351562
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-11"
+    source_hour: 9
+    values:
+      temperature_c: 23.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-11"
+    source_hour: 10
+    values:
+      temperature_c: 24.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-11"
+    source_hour: 11
+    values:
+      temperature_c: 23.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-11"
+    source_hour: 12
+    values:
+      temperature_c: 23.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-11"
+    source_hour: 13
+    values:
+      temperature_c: 23.809999465942383
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-11"
+    source_hour: 14
+    values:
+      temperature_c: 24.040000915527344
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-11"
+    source_hour: 15
+    values:
+      temperature_c: 24.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-11"
+    source_hour: 16
+    values:
+      temperature_c: 23.860000610351562
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-11"
+    source_hour: 17
+    values:
+      temperature_c: 22.459999084472656
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-11"
+    source_hour: 18
+    values:
+      temperature_c: 22.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-11"
+    source_hour: 19
+    values:
+      temperature_c: 21.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-11"
+    source_hour: 20
+    values:
+      temperature_c: 21.59000015258789
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-11"
+    source_hour: 21
+    values:
+      temperature_c: 21.309999465942383
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-11"
+    source_hour: 22
+    values:
+      temperature_c: 20.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-11"
+    source_hour: 23
+    values:
+      temperature_c: 20.93000030517578
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-11"
+    source_hour: 24
+    values:
+      temperature_c: 20.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 1
+    values:
+      temperature_c: 19.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-12"
+    source_hour: 2
+    values:
+      temperature_c: 18.579999923706055
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 3
+    values:
+      temperature_c: 18.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 4
+    values:
+      temperature_c: 18.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 5
+    values:
+      temperature_c: 18.59000015258789
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 6
+    values:
+      temperature_c: 19.329999923706055
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 7
+    values:
+      temperature_c: 21.190000534057617
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 8
+    values:
+      temperature_c: 23.790000915527344
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 9
+    values:
+      temperature_c: 25.459999084472656
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 10
+    values:
+      temperature_c: 26.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-12"
+    source_hour: 11
+    values:
+      temperature_c: 26.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-12"
+    source_hour: 12
+    values:
+      temperature_c: 26.920000076293945
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-12"
+    source_hour: 13
+    values:
+      temperature_c: 23.719999313354492
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-12"
+    source_hour: 14
+    values:
+      temperature_c: 23.549999237060547
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-12"
+    source_hour: 15
+    values:
+      temperature_c: 23.239999771118164
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-12"
+    source_hour: 16
+    values:
+      temperature_c: 22.790000915527344
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-12"
+    source_hour: 17
+    values:
+      temperature_c: 22.489999771118164
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-12"
+    source_hour: 18
+    values:
+      temperature_c: 22.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-12"
+    source_hour: 19
+    values:
+      temperature_c: 21.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-12"
+    source_hour: 20
+    values:
+      temperature_c: 20.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-12"
+    source_hour: 21
+    values:
+      temperature_c: 21.139999389648438
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-12"
+    source_hour: 22
+    values:
+      temperature_c: 21.549999237060547
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-12"
+    source_hour: 23
+    values:
+      temperature_c: 21.010000228881836
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-12"
+    source_hour: 24
+    values:
+      temperature_c: 20.549999237060547
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-13"
+    source_hour: 1
+    values:
+      temperature_c: 20.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-13"
+    source_hour: 2
+    values:
+      temperature_c: 19.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-13"
+    source_hour: 3
+    values:
+      temperature_c: 19.6200008392334
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-13"
+    source_hour: 4
+    values:
+      temperature_c: 19.6299991607666
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-13"
+    source_hour: 5
+    values:
+      temperature_c: 19.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-13"
+    source_hour: 6
+    values:
+      temperature_c: 20.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-13"
+    source_hour: 7
+    values:
+      temperature_c: 22.059999465942383
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-13"
+    source_hour: 8
+    values:
+      temperature_c: 23.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-13"
+    source_hour: 9
+    values:
+      temperature_c: 23.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-13"
+    source_hour: 10
+    values:
+      temperature_c: 27.510000228881836
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-13"
+    source_hour: 11
+    values:
+      temperature_c: 29.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-13"
+    source_hour: 12
+    values:
+      temperature_c: 30.860000610351562
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-13"
+    source_hour: 13
+    values:
+      temperature_c: 32.70000076293945
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-13"
+    source_hour: 14
+    values:
+      temperature_c: 33.43000030517578
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-13"
+    source_hour: 15
+    values:
+      temperature_c: 33.15999984741211
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-13"
+    source_hour: 16
+    values:
+      temperature_c: 31.989999771118164
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-13"
+    source_hour: 17
+    values:
+      temperature_c: 31.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-13"
+    source_hour: 18
+    values:
+      temperature_c: 29.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: NNE
+  - source_date: "2009-07-13"
+    source_hour: 19
+    values:
+      temperature_c: 28.459999084472656
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-13"
+    source_hour: 20
+    values:
+      temperature_c: 27.309999465942383
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-13"
+    source_hour: 21
+    values:
+      temperature_c: 25.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-13"
+    source_hour: 22
+    values:
+      temperature_c: 24.1299991607666
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-13"
+    source_hour: 23
+    values:
+      temperature_c: 24.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: N
+  - source_date: "2009-07-13"
+    source_hour: 24
+    values:
+      temperature_c: 23.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-14"
+    source_hour: 1
+    values:
+      temperature_c: 22.350000381469727
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-14"
+    source_hour: 2
+    values:
+      temperature_c: 22.920000076293945
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-14"
+    source_hour: 3
+    values:
+      temperature_c: 21.170000076293945
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-14"
+    source_hour: 4
+    values:
+      temperature_c: 21.219999313354492
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-14"
+    source_hour: 5
+    values:
+      temperature_c: 21.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-14"
+    source_hour: 6
+    values:
+      temperature_c: 21.5
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-14"
+    source_hour: 7
+    values:
+      temperature_c: 21.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-14"
+    source_hour: 8
+    values:
+      temperature_c: 23.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-14"
+    source_hour: 9
+    values:
+      temperature_c: 26.15999984741211
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-14"
+    source_hour: 10
+    values:
+      temperature_c: 23.3700008392334
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-14"
+    source_hour: 11
+    values:
+      temperature_c: 23.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-14"
+    source_hour: 12
+    values:
+      temperature_c: 24.610000610351562
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-14"
+    source_hour: 13
+    values:
+      temperature_c: 25.010000228881836
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-14"
+    source_hour: 14
+    values:
+      temperature_c: 25.809999465942383
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-14"
+    source_hour: 15
+    values:
+      temperature_c: 25.6299991607666
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-14"
+    source_hour: 16
+    values:
+      temperature_c: 24.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-14"
+    source_hour: 17
+    values:
+      temperature_c: 24.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-14"
+    source_hour: 18
+    values:
+      temperature_c: 24.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-14"
+    source_hour: 19
+    values:
+      temperature_c: 23.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-14"
+    source_hour: 20
+    values:
+      temperature_c: 23.889999389648438
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-14"
+    source_hour: 21
+    values:
+      temperature_c: 24.31999969482422
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-14"
+    source_hour: 22
+    values:
+      temperature_c: 24.139999389648438
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-14"
+    source_hour: 23
+    values:
+      temperature_c: 23.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-14"
+    source_hour: 24
+    values:
+      temperature_c: 23.8799991607666
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-15"
+    source_hour: 1
+    values:
+      temperature_c: 23.809999465942383
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-15"
+    source_hour: 2
+    values:
+      temperature_c: 23.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-15"
+    source_hour: 3
+    values:
+      temperature_c: 24.110000610351562
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-15"
+    source_hour: 4
+    values:
+      temperature_c: 23.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 5
+    values:
+      temperature_c: 22.440000534057617
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 6
+    values:
+      temperature_c: 22.3700008392334
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 7
+    values:
+      temperature_c: 23.709999084472656
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 8
+    values:
+      temperature_c: 25.760000228881836
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-15"
+    source_hour: 9
+    values:
+      temperature_c: 27.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 10
+    values:
+      temperature_c: 29.959999084472656
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 11
+    values:
+      temperature_c: 31.049999237060547
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 12
+    values:
+      temperature_c: 32.400001525878906
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 13
+    values:
+      temperature_c: 32.83000183105469
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-15"
+    source_hour: 14
+    values:
+      temperature_c: 33.31999969482422
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-15"
+    source_hour: 15
+    values:
+      temperature_c: 32.77000045776367
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-15"
+    source_hour: 16
+    values:
+      temperature_c: 31.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-15"
+    source_hour: 17
+    values:
+      temperature_c: 31.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-15"
+    source_hour: 18
+    values:
+      temperature_c: 30.139999389648438
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-15"
+    source_hour: 19
+    values:
+      temperature_c: 28.950000762939453
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 20
+    values:
+      temperature_c: 27.989999771118164
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 21
+    values:
+      temperature_c: 27.309999465942383
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-15"
+    source_hour: 22
+    values:
+      temperature_c: 27.09000015258789
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-15"
+    source_hour: 23
+    values:
+      temperature_c: 26.530000686645508
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-15"
+    source_hour: 24
+    values:
+      temperature_c: 25.739999771118164
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-16"
+    source_hour: 1
+    values:
+      temperature_c: 24.59000015258789
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-16"
+    source_hour: 2
+    values:
+      temperature_c: 22.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-16"
+    source_hour: 3
+    values:
+      temperature_c: 23.309999465942383
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-16"
+    source_hour: 4
+    values:
+      temperature_c: 22.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-16"
+    source_hour: 5
+    values:
+      temperature_c: 23.739999771118164
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-16"
+    source_hour: 6
+    values:
+      temperature_c: 24.280000686645508
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-16"
+    source_hour: 7
+    values:
+      temperature_c: 24.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-16"
+    source_hour: 8
+    values:
+      temperature_c: 25.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-16"
+    source_hour: 9
+    values:
+      temperature_c: 26.079999923706055
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-16"
+    source_hour: 10
+    values:
+      temperature_c: 26.75
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-16"
+    source_hour: 11
+    values:
+      temperature_c: 28.440000534057617
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-16"
+    source_hour: 12
+    values:
+      temperature_c: 28.170000076293945
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-16"
+    source_hour: 13
+    values:
+      temperature_c: 28.239999771118164
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-16"
+    source_hour: 14
+    values:
+      temperature_c: 27.709999084472656
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-16"
+    source_hour: 15
+    values:
+      temperature_c: 27.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-16"
+    source_hour: 16
+    values:
+      temperature_c: 27.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-16"
+    source_hour: 17
+    values:
+      temperature_c: 27.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-16"
+    source_hour: 18
+    values:
+      temperature_c: 26.84000015258789
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-16"
+    source_hour: 19
+    values:
+      temperature_c: 25.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-16"
+    source_hour: 20
+    values:
+      temperature_c: 25.5
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-16"
+    source_hour: 21
+    values:
+      temperature_c: 25.229999542236328
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-16"
+    source_hour: 22
+    values:
+      temperature_c: 24.6299991607666
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-16"
+    source_hour: 23
+    values:
+      temperature_c: 24.239999771118164
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-16"
+    source_hour: 24
+    values:
+      temperature_c: 21.81999969482422
+      precipitation_mm: 3.5
+      wind_direction: W
+  - source_date: "2009-07-17"
+    source_hour: 1
+    values:
+      temperature_c: 20.739999771118164
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-17"
+    source_hour: 2
+    values:
+      temperature_c: 21.760000228881836
+      precipitation_mm: 1.0
+      wind_direction: ENE
+  - source_date: "2009-07-17"
+    source_hour: 3
+    values:
+      temperature_c: 21.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-17"
+    source_hour: 4
+    values:
+      temperature_c: 21.719999313354492
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-17"
+    source_hour: 5
+    values:
+      temperature_c: 21.6200008392334
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-17"
+    source_hour: 6
+    values:
+      temperature_c: 21.950000762939453
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-17"
+    source_hour: 7
+    values:
+      temperature_c: 22.299999237060547
+      precipitation_mm: 0.5
+      wind_direction: WSW
+  - source_date: "2009-07-17"
+    source_hour: 8
+    values:
+      temperature_c: 22.110000610351562
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-17"
+    source_hour: 9
+    values:
+      temperature_c: 23.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-17"
+    source_hour: 10
+    values:
+      temperature_c: 24.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-17"
+    source_hour: 11
+    values:
+      temperature_c: 24.950000762939453
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-17"
+    source_hour: 12
+    values:
+      temperature_c: 25.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-17"
+    source_hour: 13
+    values:
+      temperature_c: 27.450000762939453
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-17"
+    source_hour: 14
+    values:
+      temperature_c: 26.309999465942383
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-17"
+    source_hour: 15
+    values:
+      temperature_c: 26.610000610351562
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-17"
+    source_hour: 16
+    values:
+      temperature_c: 26.809999465942383
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-17"
+    source_hour: 17
+    values:
+      temperature_c: 24.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-17"
+    source_hour: 18
+    values:
+      temperature_c: 23.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-17"
+    source_hour: 19
+    values:
+      temperature_c: 24.56999969482422
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-17"
+    source_hour: 20
+    values:
+      temperature_c: 24.059999465942383
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-17"
+    source_hour: 21
+    values:
+      temperature_c: 23.8799991607666
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-17"
+    source_hour: 22
+    values:
+      temperature_c: 22.760000228881836
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-17"
+    source_hour: 23
+    values:
+      temperature_c: 23.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-17"
+    source_hour: 24
+    values:
+      temperature_c: 23.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-18"
+    source_hour: 1
+    values:
+      temperature_c: 23.299999237060547
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-18"
+    source_hour: 2
+    values:
+      temperature_c: 23.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-18"
+    source_hour: 3
+    values:
+      temperature_c: 23.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-18"
+    source_hour: 4
+    values:
+      temperature_c: 21.5
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-18"
+    source_hour: 5
+    values:
+      temperature_c: 22.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-18"
+    source_hour: 6
+    values:
+      temperature_c: 21.760000228881836
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-18"
+    source_hour: 7
+    values:
+      temperature_c: 21.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-18"
+    source_hour: 8
+    values:
+      temperature_c: 21.270000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-18"
+    source_hour: 9
+    values:
+      temperature_c: 22.15999984741211
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-18"
+    source_hour: 10
+    values:
+      temperature_c: 22.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-18"
+    source_hour: 11
+    values:
+      temperature_c: 25.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-18"
+    source_hour: 12
+    values:
+      temperature_c: 24.739999771118164
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-18"
+    source_hour: 13
+    values:
+      temperature_c: 23.5
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-18"
+    source_hour: 14
+    values:
+      temperature_c: 23.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-18"
+    source_hour: 15
+    values:
+      temperature_c: 23.920000076293945
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-18"
+    source_hour: 16
+    values:
+      temperature_c: 23.559999465942383
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-18"
+    source_hour: 17
+    values:
+      temperature_c: 23.1299991607666
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-18"
+    source_hour: 18
+    values:
+      temperature_c: 22.09000015258789
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-18"
+    source_hour: 19
+    values:
+      temperature_c: 23.209999084472656
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-18"
+    source_hour: 20
+    values:
+      temperature_c: 23.790000915527344
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-18"
+    source_hour: 21
+    values:
+      temperature_c: 24.110000610351562
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-18"
+    source_hour: 22
+    values:
+      temperature_c: 23.670000076293945
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-18"
+    source_hour: 23
+    values:
+      temperature_c: 23.450000762939453
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-18"
+    source_hour: 24
+    values:
+      temperature_c: 23.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-19"
+    source_hour: 1
+    values:
+      temperature_c: 23.139999389648438
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-19"
+    source_hour: 2
+    values:
+      temperature_c: 23.170000076293945
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-19"
+    source_hour: 3
+    values:
+      temperature_c: 23.209999084472656
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-19"
+    source_hour: 4
+    values:
+      temperature_c: 22.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-19"
+    source_hour: 5
+    values:
+      temperature_c: 22.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-19"
+    source_hour: 6
+    values:
+      temperature_c: 23.110000610351562
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-19"
+    source_hour: 7
+    values:
+      temperature_c: 23.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-19"
+    source_hour: 8
+    values:
+      temperature_c: 24.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-19"
+    source_hour: 9
+    values:
+      temperature_c: 25.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-19"
+    source_hour: 10
+    values:
+      temperature_c: 27.139999389648438
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-19"
+    source_hour: 11
+    values:
+      temperature_c: 30.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-19"
+    source_hour: 12
+    values:
+      temperature_c: 30.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-19"
+    source_hour: 13
+    values:
+      temperature_c: 30.809999465942383
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-19"
+    source_hour: 14
+    values:
+      temperature_c: 30.739999771118164
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-19"
+    source_hour: 15
+    values:
+      temperature_c: 30.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-19"
+    source_hour: 16
+    values:
+      temperature_c: 31.40999984741211
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-19"
+    source_hour: 17
+    values:
+      temperature_c: 30.93000030517578
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-19"
+    source_hour: 18
+    values:
+      temperature_c: 30.270000457763672
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-19"
+    source_hour: 19
+    values:
+      temperature_c: 29.1299991607666
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-19"
+    source_hour: 20
+    values:
+      temperature_c: 29.270000457763672
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-19"
+    source_hour: 21
+    values:
+      temperature_c: 27.8799991607666
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-19"
+    source_hour: 22
+    values:
+      temperature_c: 27.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-19"
+    source_hour: 23
+    values:
+      temperature_c: 26.110000610351562
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-19"
+    source_hour: 24
+    values:
+      temperature_c: 25.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-20"
+    source_hour: 1
+    values:
+      temperature_c: 24.549999237060547
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 2
+    values:
+      temperature_c: 24.219999313354492
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-20"
+    source_hour: 3
+    values:
+      temperature_c: 23.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 4
+    values:
+      temperature_c: 22.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-20"
+    source_hour: 5
+    values:
+      temperature_c: 21.729999542236328
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-20"
+    source_hour: 6
+    values:
+      temperature_c: 22.670000076293945
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-20"
+    source_hour: 7
+    values:
+      temperature_c: 24.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 8
+    values:
+      temperature_c: 23.09000015258789
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-20"
+    source_hour: 9
+    values:
+      temperature_c: 24.280000686645508
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-20"
+    source_hour: 10
+    values:
+      temperature_c: 24.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-20"
+    source_hour: 11
+    values:
+      temperature_c: 24.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-20"
+    source_hour: 12
+    values:
+      temperature_c: 24.709999084472656
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-20"
+    source_hour: 13
+    values:
+      temperature_c: 24.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-20"
+    source_hour: 14
+    values:
+      temperature_c: 24.739999771118164
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-20"
+    source_hour: 15
+    values:
+      temperature_c: 24.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 16
+    values:
+      temperature_c: 23.450000762939453
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-20"
+    source_hour: 17
+    values:
+      temperature_c: 23.610000610351562
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 18
+    values:
+      temperature_c: 22.920000076293945
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 19
+    values:
+      temperature_c: 22.5
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 20
+    values:
+      temperature_c: 22.040000915527344
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 21
+    values:
+      temperature_c: 21.600000381469727
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-20"
+    source_hour: 22
+    values:
+      temperature_c: 21.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-20"
+    source_hour: 23
+    values:
+      temperature_c: 21.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-20"
+    source_hour: 24
+    values:
+      temperature_c: 20.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 1
+    values:
+      temperature_c: 20.950000762939453
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 2
+    values:
+      temperature_c: 20.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-21"
+    source_hour: 3
+    values:
+      temperature_c: 20.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 4
+    values:
+      temperature_c: 20.610000610351562
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 5
+    values:
+      temperature_c: 20.860000610351562
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 6
+    values:
+      temperature_c: 20.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 7
+    values:
+      temperature_c: 21.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 8
+    values:
+      temperature_c: 21.329999923706055
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 9
+    values:
+      temperature_c: 21.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-21"
+    source_hour: 10
+    values:
+      temperature_c: 22.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 11
+    values:
+      temperature_c: 22.510000228881836
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-21"
+    source_hour: 12
+    values:
+      temperature_c: 22.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-21"
+    source_hour: 13
+    values:
+      temperature_c: 22.15999984741211
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 14
+    values:
+      temperature_c: 21.969999313354492
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 15
+    values:
+      temperature_c: 20.549999237060547
+      precipitation_mm: 4.0
+      wind_direction: NNE
+  - source_date: "2009-07-21"
+    source_hour: 16
+    values:
+      temperature_c: 20.600000381469727
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 17
+    values:
+      temperature_c: 20.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 18
+    values:
+      temperature_c: 20.190000534057617
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 19
+    values:
+      temperature_c: 20.56999969482422
+      precipitation_mm: 0.0
+      wind_direction: NNW
+  - source_date: "2009-07-21"
+    source_hour: 20
+    values:
+      temperature_c: 20.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: NNE
+  - source_date: "2009-07-21"
+    source_hour: 21
+    values:
+      temperature_c: 20.670000076293945
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-21"
+    source_hour: 22
+    values:
+      temperature_c: 20.84000015258789
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-21"
+    source_hour: 23
+    values:
+      temperature_c: 20.719999313354492
+      precipitation_mm: 0.0
+      wind_direction: NW
+  - source_date: "2009-07-21"
+    source_hour: 24
+    values:
+      temperature_c: 20.510000228881836
+      precipitation_mm: 0.5
+      wind_direction: ENE
+  - source_date: "2009-07-22"
+    source_hour: 1
+    values:
+      temperature_c: 20.170000076293945
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 2
+    values:
+      temperature_c: 20.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 3
+    values:
+      temperature_c: 20.010000228881836
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 4
+    values:
+      temperature_c: 19.8799991607666
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-22"
+    source_hour: 5
+    values:
+      temperature_c: 20.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 6
+    values:
+      temperature_c: 20.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 7
+    values:
+      temperature_c: 20.59000015258789
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-22"
+    source_hour: 8
+    values:
+      temperature_c: 21.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-22"
+    source_hour: 9
+    values:
+      temperature_c: 21.56999969482422
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-22"
+    source_hour: 10
+    values:
+      temperature_c: 21.309999465942383
+      precipitation_mm: 0.5
+      wind_direction: ESE
+  - source_date: "2009-07-22"
+    source_hour: 11
+    values:
+      temperature_c: 21.84000015258789
+      precipitation_mm: 2.0
+      wind_direction: WNW
+  - source_date: "2009-07-22"
+    source_hour: 12
+    values:
+      temperature_c: 23.079999923706055
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-22"
+    source_hour: 13
+    values:
+      temperature_c: 23.959999084472656
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-22"
+    source_hour: 14
+    values:
+      temperature_c: 22.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-22"
+    source_hour: 15
+    values:
+      temperature_c: 21.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-22"
+    source_hour: 16
+    values:
+      temperature_c: 21.059999465942383
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 17
+    values:
+      temperature_c: 20.3700008392334
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 18
+    values:
+      temperature_c: 20.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 19
+    values:
+      temperature_c: 20.34000015258789
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-22"
+    source_hour: 20
+    values:
+      temperature_c: 20.25
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-22"
+    source_hour: 21
+    values:
+      temperature_c: 19.940000534057617
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 22
+    values:
+      temperature_c: 20.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 23
+    values:
+      temperature_c: 20.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-22"
+    source_hour: 24
+    values:
+      temperature_c: 19.739999771118164
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 1
+    values:
+      temperature_c: 19.790000915527344
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 2
+    values:
+      temperature_c: 20.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 3
+    values:
+      temperature_c: 19.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 4
+    values:
+      temperature_c: 19.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 5
+    values:
+      temperature_c: 19.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 6
+    values:
+      temperature_c: 20.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 7
+    values:
+      temperature_c: 20.270000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 8
+    values:
+      temperature_c: 19.93000030517578
+      precipitation_mm: 1.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 9
+    values:
+      temperature_c: 20.149999618530273
+      precipitation_mm: 4.5
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 10
+    values:
+      temperature_c: 22.040000915527344
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 11
+    values:
+      temperature_c: 23.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-23"
+    source_hour: 12
+    values:
+      temperature_c: 22.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 13
+    values:
+      temperature_c: 22.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 14
+    values:
+      temperature_c: 22.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 15
+    values:
+      temperature_c: 21.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 16
+    values:
+      temperature_c: 21.43000030517578
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-23"
+    source_hour: 17
+    values:
+      temperature_c: 20.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 18
+    values:
+      temperature_c: 21.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-23"
+    source_hour: 19
+    values:
+      temperature_c: 21.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 20
+    values:
+      temperature_c: 20.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 21
+    values:
+      temperature_c: 20.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 22
+    values:
+      temperature_c: 20.510000228881836
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 23
+    values:
+      temperature_c: 21.0
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-23"
+    source_hour: 24
+    values:
+      temperature_c: 21.280000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-24"
+    source_hour: 1
+    values:
+      temperature_c: 21.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-24"
+    source_hour: 2
+    values:
+      temperature_c: 21.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-24"
+    source_hour: 3
+    values:
+      temperature_c: 21.780000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-24"
+    source_hour: 4
+    values:
+      temperature_c: 21.489999771118164
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-24"
+    source_hour: 5
+    values:
+      temperature_c: 21.309999465942383
+      precipitation_mm: 1.0
+      wind_direction: NE
+  - source_date: "2009-07-24"
+    source_hour: 6
+    values:
+      temperature_c: 22.200000762939453
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-24"
+    source_hour: 7
+    values:
+      temperature_c: 23.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-24"
+    source_hour: 8
+    values:
+      temperature_c: 23.420000076293945
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-24"
+    source_hour: 9
+    values:
+      temperature_c: 23.540000915527344
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-24"
+    source_hour: 10
+    values:
+      temperature_c: 24.969999313354492
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-24"
+    source_hour: 11
+    values:
+      temperature_c: 25.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-24"
+    source_hour: 12
+    values:
+      temperature_c: 26.350000381469727
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-24"
+    source_hour: 13
+    values:
+      temperature_c: 25.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-24"
+    source_hour: 14
+    values:
+      temperature_c: 24.329999923706055
+      precipitation_mm: 1.5
+      wind_direction: S
+  - source_date: "2009-07-24"
+    source_hour: 15
+    values:
+      temperature_c: 24.700000762939453
+      precipitation_mm: 4.0
+      wind_direction: S
+  - source_date: "2009-07-24"
+    source_hour: 16
+    values:
+      temperature_c: 24.260000228881836
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-24"
+    source_hour: 17
+    values:
+      temperature_c: 23.940000534057617
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-24"
+    source_hour: 18
+    values:
+      temperature_c: 23.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-24"
+    source_hour: 19
+    values:
+      temperature_c: 23.299999237060547
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-24"
+    source_hour: 20
+    values:
+      temperature_c: 23.31999969482422
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-24"
+    source_hour: 21
+    values:
+      temperature_c: 23.09000015258789
+      precipitation_mm: 0.5
+      wind_direction: SSE
+  - source_date: "2009-07-24"
+    source_hour: 22
+    values:
+      temperature_c: 23.280000686645508
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-24"
+    source_hour: 23
+    values:
+      temperature_c: 22.959999084472656
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-24"
+    source_hour: 24
+    values:
+      temperature_c: 23.149999618530273
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-25"
+    source_hour: 1
+    values:
+      temperature_c: 23.600000381469727
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-25"
+    source_hour: 2
+    values:
+      temperature_c: 23.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-25"
+    source_hour: 3
+    values:
+      temperature_c: 23.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-25"
+    source_hour: 4
+    values:
+      temperature_c: 23.059999465942383
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-25"
+    source_hour: 5
+    values:
+      temperature_c: 22.56999969482422
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-25"
+    source_hour: 6
+    values:
+      temperature_c: 23.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 7
+    values:
+      temperature_c: 24.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 8
+    values:
+      temperature_c: 24.709999084472656
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 9
+    values:
+      temperature_c: 25.469999313354492
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-25"
+    source_hour: 10
+    values:
+      temperature_c: 27.489999771118164
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 11
+    values:
+      temperature_c: 29.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 12
+    values:
+      temperature_c: 30.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-25"
+    source_hour: 13
+    values:
+      temperature_c: 31.6299991607666
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-25"
+    source_hour: 14
+    values:
+      temperature_c: 30.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-25"
+    source_hour: 15
+    values:
+      temperature_c: 31.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-25"
+    source_hour: 16
+    values:
+      temperature_c: 31.309999465942383
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 17
+    values:
+      temperature_c: 30.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-25"
+    source_hour: 18
+    values:
+      temperature_c: 29.790000915527344
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 19
+    values:
+      temperature_c: 28.770000457763672
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 20
+    values:
+      temperature_c: 27.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-25"
+    source_hour: 21
+    values:
+      temperature_c: 27.260000228881836
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 22
+    values:
+      temperature_c: 26.790000915527344
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-25"
+    source_hour: 23
+    values:
+      temperature_c: 26.40999984741211
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-25"
+    source_hour: 24
+    values:
+      temperature_c: 26.0
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-26"
+    source_hour: 1
+    values:
+      temperature_c: 25.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-26"
+    source_hour: 2
+    values:
+      temperature_c: 25.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-26"
+    source_hour: 3
+    values:
+      temperature_c: 25.110000610351562
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-26"
+    source_hour: 4
+    values:
+      temperature_c: 24.850000381469727
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-26"
+    source_hour: 5
+    values:
+      temperature_c: 24.209999084472656
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-26"
+    source_hour: 6
+    values:
+      temperature_c: 25.110000610351562
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-26"
+    source_hour: 7
+    values:
+      temperature_c: 26.190000534057617
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-26"
+    source_hour: 8
+    values:
+      temperature_c: 25.579999923706055
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-26"
+    source_hour: 9
+    values:
+      temperature_c: 26.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-26"
+    source_hour: 10
+    values:
+      temperature_c: 28.209999084472656
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-26"
+    source_hour: 11
+    values:
+      temperature_c: 26.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-26"
+    source_hour: 12
+    values:
+      temperature_c: 27.540000915527344
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-26"
+    source_hour: 13
+    values:
+      temperature_c: 27.540000915527344
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-26"
+    source_hour: 14
+    values:
+      temperature_c: 29.3799991607666
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-26"
+    source_hour: 15
+    values:
+      temperature_c: 32.66999816894531
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-26"
+    source_hour: 16
+    values:
+      temperature_c: 32.939998626708984
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-26"
+    source_hour: 17
+    values:
+      temperature_c: 32.4900016784668
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-26"
+    source_hour: 18
+    values:
+      temperature_c: 27.81999969482422
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-26"
+    source_hour: 19
+    values:
+      temperature_c: 25.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-26"
+    source_hour: 20
+    values:
+      temperature_c: 25.709999084472656
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-26"
+    source_hour: 21
+    values:
+      temperature_c: 25.18000030517578
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-26"
+    source_hour: 22
+    values:
+      temperature_c: 25.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-26"
+    source_hour: 23
+    values:
+      temperature_c: 24.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-26"
+    source_hour: 24
+    values:
+      temperature_c: 23.979999542236328
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-27"
+    source_hour: 1
+    values:
+      temperature_c: 23.479999542236328
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-27"
+    source_hour: 2
+    values:
+      temperature_c: 23.329999923706055
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-27"
+    source_hour: 3
+    values:
+      temperature_c: 23.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-27"
+    source_hour: 4
+    values:
+      temperature_c: 23.559999465942383
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-27"
+    source_hour: 5
+    values:
+      temperature_c: 23.260000228881836
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-27"
+    source_hour: 6
+    values:
+      temperature_c: 25.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-27"
+    source_hour: 7
+    values:
+      temperature_c: 24.709999084472656
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-27"
+    source_hour: 8
+    values:
+      temperature_c: 26.670000076293945
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-27"
+    source_hour: 9
+    values:
+      temperature_c: 28.389999389648438
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-27"
+    source_hour: 10
+    values:
+      temperature_c: 26.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-27"
+    source_hour: 11
+    values:
+      temperature_c: 27.790000915527344
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-27"
+    source_hour: 12
+    values:
+      temperature_c: 26.559999465942383
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-27"
+    source_hour: 13
+    values:
+      temperature_c: 28.020000457763672
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-27"
+    source_hour: 14
+    values:
+      temperature_c: 26.209999084472656
+      precipitation_mm: 1.5
+      wind_direction: S
+  - source_date: "2009-07-27"
+    source_hour: 15
+    values:
+      temperature_c: 26.34000015258789
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-27"
+    source_hour: 16
+    values:
+      temperature_c: 27.190000534057617
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-27"
+    source_hour: 17
+    values:
+      temperature_c: 26.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-27"
+    source_hour: 18
+    values:
+      temperature_c: 25.479999542236328
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-27"
+    source_hour: 19
+    values:
+      temperature_c: 24.729999542236328
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-27"
+    source_hour: 20
+    values:
+      temperature_c: 24.030000686645508
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-27"
+    source_hour: 21
+    values:
+      temperature_c: 23.989999771118164
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-27"
+    source_hour: 22
+    values:
+      temperature_c: 23.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-27"
+    source_hour: 23
+    values:
+      temperature_c: 23.829999923706055
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-27"
+    source_hour: 24
+    values:
+      temperature_c: 23.549999237060547
+      precipitation_mm: 0.5
+      wind_direction: S
+  - source_date: "2009-07-28"
+    source_hour: 1
+    values:
+      temperature_c: 22.709999084472656
+      precipitation_mm: 5.5
+      wind_direction: SSE
+  - source_date: "2009-07-28"
+    source_hour: 2
+    values:
+      temperature_c: 23.0
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-28"
+    source_hour: 3
+    values:
+      temperature_c: 23.170000076293945
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-28"
+    source_hour: 4
+    values:
+      temperature_c: 23.229999542236328
+      precipitation_mm: 0.0
+      wind_direction: W
+  - source_date: "2009-07-28"
+    source_hour: 5
+    values:
+      temperature_c: 23.110000610351562
+      precipitation_mm: 3.0
+      wind_direction: SW
+  - source_date: "2009-07-28"
+    source_hour: 6
+    values:
+      temperature_c: 22.34000015258789
+      precipitation_mm: 0.5
+      wind_direction: SSE
+  - source_date: "2009-07-28"
+    source_hour: 7
+    values:
+      temperature_c: 23.219999313354492
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-28"
+    source_hour: 8
+    values:
+      temperature_c: 24.860000610351562
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-28"
+    source_hour: 9
+    values:
+      temperature_c: 25.559999465942383
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-28"
+    source_hour: 10
+    values:
+      temperature_c: 26.760000228881836
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-28"
+    source_hour: 11
+    values:
+      temperature_c: 27.40999984741211
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-28"
+    source_hour: 12
+    values:
+      temperature_c: 27.889999389648438
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-28"
+    source_hour: 13
+    values:
+      temperature_c: 27.350000381469727
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-28"
+    source_hour: 14
+    values:
+      temperature_c: 26.459999084472656
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-28"
+    source_hour: 15
+    values:
+      temperature_c: 26.100000381469727
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-28"
+    source_hour: 16
+    values:
+      temperature_c: 25.940000534057617
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-28"
+    source_hour: 17
+    values:
+      temperature_c: 25.639999389648438
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-28"
+    source_hour: 18
+    values:
+      temperature_c: 25.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-28"
+    source_hour: 19
+    values:
+      temperature_c: 25.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-28"
+    source_hour: 20
+    values:
+      temperature_c: 25.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: WNW
+  - source_date: "2009-07-28"
+    source_hour: 21
+    values:
+      temperature_c: 23.6299991607666
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-28"
+    source_hour: 22
+    values:
+      temperature_c: 24.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-28"
+    source_hour: 23
+    values:
+      temperature_c: 24.329999923706055
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-28"
+    source_hour: 24
+    values:
+      temperature_c: 24.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: E
+  - source_date: "2009-07-29"
+    source_hour: 1
+    values:
+      temperature_c: 23.399999618530273
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-29"
+    source_hour: 2
+    values:
+      temperature_c: 23.049999237060547
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-29"
+    source_hour: 3
+    values:
+      temperature_c: 23.459999084472656
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-29"
+    source_hour: 4
+    values:
+      temperature_c: 23.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: ESE
+  - source_date: "2009-07-29"
+    source_hour: 5
+    values:
+      temperature_c: 24.1299991607666
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-29"
+    source_hour: 6
+    values:
+      temperature_c: 22.989999771118164
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-29"
+    source_hour: 7
+    values:
+      temperature_c: 24.5
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-29"
+    source_hour: 8
+    values:
+      temperature_c: 24.530000686645508
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-29"
+    source_hour: 9
+    values:
+      temperature_c: 25.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-29"
+    source_hour: 10
+    values:
+      temperature_c: 25.290000915527344
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-29"
+    source_hour: 11
+    values:
+      temperature_c: 26.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-29"
+    source_hour: 12
+    values:
+      temperature_c: 27.649999618530273
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-29"
+    source_hour: 13
+    values:
+      temperature_c: 26.139999389648438
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-29"
+    source_hour: 14
+    values:
+      temperature_c: 29.760000228881836
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-29"
+    source_hour: 15
+    values:
+      temperature_c: 27.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-29"
+    source_hour: 16
+    values:
+      temperature_c: 28.25
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-29"
+    source_hour: 17
+    values:
+      temperature_c: 26.65999984741211
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-29"
+    source_hour: 18
+    values:
+      temperature_c: 25.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-29"
+    source_hour: 19
+    values:
+      temperature_c: 25.079999923706055
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-29"
+    source_hour: 20
+    values:
+      temperature_c: 25.440000534057617
+      precipitation_mm: 0.0
+      wind_direction: SSW
+  - source_date: "2009-07-29"
+    source_hour: 21
+    values:
+      temperature_c: 25.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-29"
+    source_hour: 22
+    values:
+      temperature_c: 24.940000534057617
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-29"
+    source_hour: 23
+    values:
+      temperature_c: 25.690000534057617
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-29"
+    source_hour: 24
+    values:
+      temperature_c: 25.610000610351562
+      precipitation_mm: 0.0
+      wind_direction: WSW
+  - source_date: "2009-07-30"
+    source_hour: 1
+    values:
+      temperature_c: 25.530000686645508
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-30"
+    source_hour: 2
+    values:
+      temperature_c: 25.350000381469727
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-30"
+    source_hour: 3
+    values:
+      temperature_c: 24.5
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-30"
+    source_hour: 4
+    values:
+      temperature_c: 24.940000534057617
+      precipitation_mm: 0.0
+      wind_direction: SW
+  - source_date: "2009-07-30"
+    source_hour: 5
+    values:
+      temperature_c: 24.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-30"
+    source_hour: 6
+    values:
+      temperature_c: 24.010000228881836
+      precipitation_mm: 0.0
+      wind_direction: S
+  - source_date: "2009-07-30"
+    source_hour: 7
+    values:
+      temperature_c: 24.34000015258789
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-30"
+    source_hour: 8
+    values:
+      temperature_c: 25.790000915527344
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-30"
+    source_hour: 9
+    values:
+      temperature_c: 25.040000915527344
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-30"
+    source_hour: 10
+    values:
+      temperature_c: 26.079999923706055
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-30"
+    source_hour: 11
+    values:
+      temperature_c: 26.59000015258789
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-30"
+    source_hour: 12
+    values:
+      temperature_c: 28.549999237060547
+      precipitation_mm: 0.0
+      wind_direction: SSE
+  - source_date: "2009-07-30"
+    source_hour: 13
+    values:
+      temperature_c: 27.06999969482422
+      precipitation_mm: 0.0
+      wind_direction: SE
+  - source_date: "2009-07-30"
+    source_hour: 14
+    values:
+      temperature_c: 26.0
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-30"
+    source_hour: 15
+    values:
+      temperature_c: 22.610000610351562
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-30"
+    source_hour: 16
+    values:
+      temperature_c: 21.850000381469727
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-30"
+    source_hour: 17
+    values:
+      temperature_c: 21.850000381469727
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-30"
+    source_hour: 18
+    values:
+      temperature_c: 21.360000610351562
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-30"
+    source_hour: 19
+    values:
+      temperature_c: 21.030000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-30"
+    source_hour: 20
+    values:
+      temperature_c: 21.079999923706055
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-30"
+    source_hour: 21
+    values:
+      temperature_c: 20.200000762939453
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-30"
+    source_hour: 22
+    values:
+      temperature_c: 20.200000762939453
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-30"
+    source_hour: 23
+    values:
+      temperature_c: 20.190000534057617
+      precipitation_mm: 0.0
+      wind_direction: ENE
+  - source_date: "2009-07-30"
+    source_hour: 24
+    values:
+      temperature_c: 20.8700008392334
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 1
+    values:
+      temperature_c: 20.989999771118164
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 2
+    values:
+      temperature_c: 20.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 3
+    values:
+      temperature_c: 20.989999771118164
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 4
+    values:
+      temperature_c: 21.049999237060547
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 5
+    values:
+      temperature_c: 20.559999465942383
+      precipitation_mm: 0.5
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 6
+    values:
+      temperature_c: 20.280000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 7
+    values:
+      temperature_c: 20.170000076293945
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 8
+    values:
+      temperature_c: 20.43000030517578
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 9
+    values:
+      temperature_c: 20.799999237060547
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 10
+    values:
+      temperature_c: 21.280000686645508
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 11
+    values:
+      temperature_c: 22.270000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 12
+    values:
+      temperature_c: 22.559999465942383
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 13
+    values:
+      temperature_c: 22.940000534057617
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 14
+    values:
+      temperature_c: 23.010000228881836
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 15
+    values:
+      temperature_c: 22.700000762939453
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 16
+    values:
+      temperature_c: 21.860000610351562
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 17
+    values:
+      temperature_c: 22.1200008392334
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 18
+    values:
+      temperature_c: 21.399999618530273
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 19
+    values:
+      temperature_c: 20.68000030517578
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 20
+    values:
+      temperature_c: 20.950000762939453
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 21
+    values:
+      temperature_c: 20.760000228881836
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 22
+    values:
+      temperature_c: 20.90999984741211
+      precipitation_mm: 0.0
+      wind_direction: NNE
+  - source_date: "2009-07-31"
+    source_hour: 23
+    values:
+      temperature_c: 20.559999465942383
+      precipitation_mm: 0.0
+      wind_direction: NE
+  - source_date: "2009-07-31"
+    source_hour: 24
+    values:
+      temperature_c: 20.520000457763672
+      precipitation_mm: 0.0
+      wind_direction: NE
+daily_summaries:
+  - date: "2009-07-01"
+    temperature:
+      mean_c: 20.66291658083598
+      maximum:
+        value_c: 25.979999542236328
+        time: '11:39'
+      minimum:
+        value_c: 19.3700008392334
+        time: '20:58'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 10
+        ENE: 1
+        E: 1
+        ESE: 0
+        SE: 1
+        SSE: 1
+        S: 1
+        SSW: 0
+        SW: 1
+        WSW: 2
+        W: 1
+        WNW: 3
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-02"
+    temperature:
+      mean_c: 19.088749806086224
+      maximum:
+        value_c: 20.969999313354492
+        time: '9:39'
+      minimum:
+        value_c: 18.059999465942383
+        time: '18:07'
+    precipitation:
+      total_mm: 2.0
+      maximum_one_hour:
+        value_mm: 1.0
+        time: '13:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 2
+        NE: 17
+        ENE: 2
+        E: 2
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-03"
+    temperature:
+      mean_c: 19.695416847864788
+      maximum:
+        value_c: 22.110000610351562
+        time: '8:43'
+      minimum:
+        value_c: 18.290000915527344
+        time: '4:50'
+    precipitation:
+      total_mm: 1.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '22:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 6
+        ENE: 6
+        E: 5
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 2
+        WNW: 2
+        NW: 1
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-04"
+    temperature:
+      mean_c: 20.196250200271606
+      maximum:
+        value_c: 22.700000762939453
+        time: '14:04'
+      minimum:
+        value_c: 18.920000076293945
+        time: '23:14'
+    precipitation:
+      total_mm: 17.5
+      maximum_one_hour:
+        value_mm: 10.0
+        time: '24:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 13
+        ENE: 9
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 1
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-05"
+    temperature:
+      mean_c: 20.238749980926514
+      maximum:
+        value_c: 22.690000534057617
+        time: '15:32'
+      minimum:
+        value_c: 18.190000534057617
+        time: '8:01'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 3
+        ENE: 3
+        E: 3
+        ESE: 4
+        SE: 3
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 2
+        W: 0
+        WNW: 3
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: ESE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-06"
+    temperature:
+      mean_c: 22.515416781107586
+      maximum:
+        value_c: 26.15999984741211
+        time: '14:43'
+      minimum:
+        value_c: 18.969999313354492
+        time: '4:59'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '19:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 1
+        SW: 5
+        WSW: 5
+        W: 2
+        WNW: 9
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-07"
+    temperature:
+      mean_c: 26.071250120798748
+      maximum:
+        value_c: 30.860000610351562
+        time: '15:48'
+      minimum:
+        value_c: 21.899999618530273
+        time: '5:06'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 1
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 1
+        SW: 4
+        WSW: 8
+        W: 9
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-08"
+    temperature:
+      mean_c: 25.69541660944621
+      maximum:
+        value_c: 28.770000457763672
+        time: '16:39'
+      minimum:
+        value_c: 22.489999771118164
+        time: '23:58'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 2
+        SSE: 0
+        S: 0
+        SSW: 1
+        SW: 1
+        WSW: 10
+        W: 9
+        WNW: 0
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WSW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-09"
+    temperature:
+      mean_c: 23.71416648228963
+      maximum:
+        value_c: 26.3799991607666
+        time: '13:36'
+      minimum:
+        value_c: 21.459999084472656
+        time: '1:10'
+    precipitation:
+      total_mm: 2.0
+      maximum_one_hour:
+        value_mm: 1.0
+        time: '7:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 8
+        ENE: 3
+        E: 1
+        ESE: 0
+        SE: 3
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 4
+        WNW: 2
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-10"
+    temperature:
+      mean_c: 25.961666584014893
+      maximum:
+        value_c: 31.209999084472656
+        time: '14:37'
+      minimum:
+        value_c: 20.739999771118164
+        time: '23:31'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 7
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 7
+        W: 6
+        WNW: 2
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-11"
+    temperature:
+      mean_c: 21.964166800181072
+      maximum:
+        value_c: 24.690000534057617
+        time: '10:25'
+      minimum:
+        value_c: 19.540000915527344
+        time: '2:33'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 7
+        E: 6
+        ESE: 2
+        SE: 1
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 0
+        W: 1
+        WNW: 3
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: ENE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-12"
+    temperature:
+      mean_c: 22.017083247502644
+      maximum:
+        value_c: 27.43000030517578
+        time: '12:17'
+      minimum:
+        value_c: 18.270000457763672
+        time: '3:40'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 2
+        E: 1
+        ESE: 1
+        SE: 2
+        SSE: 4
+        S: 2
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 2
+        WNW: 9
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-13"
+    temperature:
+      mean_c: 25.865833282470703
+      maximum:
+        value_c: 34.15999984741211
+        time: '14:26'
+      minimum:
+        value_c: 19.450000762939453
+        time: '4:20'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 1
+        NE: 2
+        ENE: 0
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 1
+        SW: 2
+        WSW: 3
+        W: 8
+        WNW: 4
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-14"
+    temperature:
+      mean_c: 23.68708332379659
+      maximum:
+        value_c: 28.260000228881836
+        time: '9:24'
+      minimum:
+        value_c: 20.979999542236328
+        time: '3:08'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 3
+        SSE: 5
+        S: 3
+        SSW: 1
+        SW: 0
+        WSW: 4
+        W: 2
+        WNW: 5
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-15"
+    temperature:
+      mean_c: 27.78625003496806
+      maximum:
+        value_c: 34.400001525878906
+        time: '12:46'
+      minimum:
+        value_c: 22.18000030517578
+        time: '5:25'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 5
+        WSW: 2
+        W: 11
+        WNW: 3
+        NW: 2
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-16"
+    temperature:
+      mean_c: 25.5724999109904
+      maximum:
+        value_c: 30.170000076293945
+        time: '11:14'
+      minimum:
+        value_c: 21.700000762939453
+        time: '23:56'
+    precipitation:
+      total_mm: 3.5
+      maximum_one_hour:
+        value_mm: 3.5
+        time: '24:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 1
+        ESE: 1
+        SE: 2
+        SSE: 7
+        S: 5
+        SSW: 1
+        SW: 1
+        WSW: 1
+        W: 1
+        WNW: 1
+        NW: 1
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-17"
+    temperature:
+      mean_c: 23.75458335876465
+      maximum:
+        value_c: 28.0
+        time: '12:52'
+      minimum:
+        value_c: 20.540000915527344
+        time: '1:04'
+    precipitation:
+      total_mm: 1.5
+      maximum_one_hour:
+        value_mm: 1.0
+        time: '2:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 4
+        E: 0
+        ESE: 1
+        SE: 1
+        SSE: 1
+        S: 7
+        SSW: 0
+        SW: 3
+        WSW: 2
+        W: 1
+        WNW: 3
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: S
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-18"
+    temperature:
+      mean_c: 23.086250066757202
+      maximum:
+        value_c: 25.639999389648438
+        time: '10:48'
+      minimum:
+        value_c: 20.969999313354492
+        time: '7:37'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 5
+        ENE: 2
+        E: 1
+        ESE: 2
+        SE: 3
+        SSE: 2
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 2
+        W: 3
+        WNW: 3
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-19"
+    temperature:
+      mean_c: 27.105416615804035
+      maximum:
+        value_c: 32.20000076293945
+        time: '11:16'
+      minimum:
+        value_c: 22.719999313354492
+        time: '4:20'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 1
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 2
+        WSW: 5
+        W: 7
+        WNW: 6
+        NW: 3
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-20"
+    temperature:
+      mean_c: 23.259999990463257
+      maximum:
+        value_c: 25.670000076293945
+        time: '13:36'
+      minimum:
+        value_c: 20.81999969482422
+        time: '23:55'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 4
+        ENE: 9
+        E: 3
+        ESE: 2
+        SE: 3
+        SSE: 1
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: ENE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-21"
+    temperature:
+      mean_c: 21.06250007947286
+      maximum:
+        value_c: 23.18000030517578
+        time: '10:44'
+      minimum:
+        value_c: 20.079999923706055
+        time: '17:44'
+    precipitation:
+      total_mm: 5.0
+      maximum_one_hour:
+        value_mm: 4.0
+        time: '15:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 2
+        NE: 14
+        ENE: 6
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 1
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-22"
+    temperature:
+      mean_c: 20.87875000635783
+      maximum:
+        value_c: 24.790000915527344
+        time: '13:22'
+      minimum:
+        value_c: 19.729999542236328
+        time: '23:58'
+    precipitation:
+      total_mm: 2.5
+      maximum_one_hour:
+        value_mm: 2.0
+        time: '11:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 12
+        ENE: 5
+        E: 0
+        ESE: 2
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 0
+        WNW: 3
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-23"
+    temperature:
+      mean_c: 21.02916693687439
+      maximum:
+        value_c: 24.31999969482422
+        time: '11:18'
+      minimum:
+        value_c: 19.610000610351562
+        time: 0:08
+    precipitation:
+      total_mm: 5.5
+      maximum_one_hour:
+        value_mm: 4.5
+        time: '9:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 21
+        ENE: 2
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-24"
+    temperature:
+      mean_c: 23.41250006357829
+      maximum:
+        value_c: 27.1299991607666
+        time: '11:32'
+      minimum:
+        value_c: 21.170000076293945
+        time: '1:08'
+    precipitation:
+      total_mm: 7.5
+      maximum_one_hour:
+        value_mm: 4.0
+        time: '15:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 6
+        ENE: 0
+        E: 2
+        ESE: 2
+        SE: 4
+        SSE: 8
+        S: 2
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-25"
+    temperature:
+      mean_c: 27.047916650772095
+      maximum:
+        value_c: 32.099998474121094
+        time: '13:14'
+      minimum:
+        value_c: 22.420000076293945
+        time: '5:26'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 2
+        ESE: 0
+        SE: 0
+        SSE: 2
+        S: 0
+        SSW: 1
+        SW: 6
+        WSW: 10
+        W: 3
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WSW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-26"
+    temperature:
+      mean_c: 26.798750003178913
+      maximum:
+        value_c: 33.38999938964844
+        time: '15:44'
+      minimum:
+        value_c: 23.690000534057617
+        time: '5:11'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 0
+        E: 3
+        ESE: 2
+        SE: 3
+        SSE: 5
+        S: 0
+        SSW: 4
+        SW: 1
+        WSW: 1
+        W: 1
+        WNW: 3
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-27"
+    temperature:
+      mean_c: 25.31208332379659
+      maximum:
+        value_c: 29.170000076293945
+        time: '9:26'
+      minimum:
+        value_c: 23.0
+        time: '4:39'
+    precipitation:
+      total_mm: 2.5
+      maximum_one_hour:
+        value_mm: 1.5
+        time: '14:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 1
+        E: 1
+        ESE: 1
+        SE: 3
+        SSE: 4
+        S: 7
+        SSW: 1
+        SW: 2
+        WSW: 0
+        W: 2
+        WNW: 1
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: S
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-28"
+    temperature:
+      mean_c: 24.918333292007446
+      maximum:
+        value_c: 28.309999465942383
+        time: '11:50'
+      minimum:
+        value_c: 22.190000534057617
+        time: '5:50'
+    precipitation:
+      total_mm: 9.0
+      maximum_one_hour:
+        value_mm: 5.5
+        time: '1:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 2
+        ESE: 1
+        SE: 0
+        SSE: 4
+        S: 4
+        SSW: 3
+        SW: 4
+        WSW: 2
+        W: 1
+        WNW: 3
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-29"
+    temperature:
+      mean_c: 25.4079167842865
+      maximum:
+        value_c: 30.170000076293945
+        time: '13:54'
+      minimum:
+        value_c: 22.799999237060547
+        time: '5:52'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 0
+        E: 0
+        ESE: 2
+        SE: 4
+        SSE: 8
+        S: 5
+        SSW: 2
+        SW: 0
+        WSW: 2
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-30"
+    temperature:
+      mean_c: 23.717917044957478
+      maximum:
+        value_c: 29.309999465942383
+        time: '11:32'
+      minimum:
+        value_c: 19.8799991607666
+        time: '23:15'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '22:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 8
+        ENE: 3
+        E: 0
+        ESE: 0
+        SE: 3
+        SSE: 5
+        S: 1
+        SSW: 0
+        SW: 4
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-07-31"
+    temperature:
+      mean_c: 21.27458341916402
+      maximum:
+        value_c: 23.219999313354492
+        time: '12:54'
+      minimum:
+        value_c: 19.5
+        time: '7:21'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '5:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 23
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+monthly_summary:
+  temperature:
+    mean_c: 23.50966400741249
+    mean_daily_maximum_c: 27.53354835510254
+    mean_daily_minimum_c: 20.633225840906942
+    hourly_mean_c:
+      1: 21.99709676927136
+      2: 21.846451605519942
+      3: 21.75387099481398
+      4: 21.60806446690713
+      5: 21.55516138384419
+      6: 21.839032511557303
+      7: 22.54677421815934
+      8: 23.13451619302073
+      9: 23.90999997046686
+      10: 24.605806535290135
+      11: 25.35000007383285
+      12: 25.783225828601466
+      13: 25.67935494453676
+      14: 25.768064375846617
+      15: 25.37225821710402
+      16: 25.291935520787394
+      17: 24.740645131757184
+      18: 24.070322713544293
+      19: 23.581612863848285
+      20: 23.319032361430505
+      21: 22.97451597644437
+      22: 22.712903238111927
+      23: 22.529354833787487
+      24: 22.26193544941564
+    class_day_counts:
+      mean_below_0c_days: 0
+      mean_at_least_25c_days: 11
+      minimum_below_0c_days: 0
+      minimum_at_least_25c_days: 0
+      maximum_below_0c_days: 0
+      maximum_at_least_25c_days: 22
+      maximum_at_least_30c_days: 9
+    extremes:
+      maximum:
+        value_c: 34.400001525878906
+        day: 15
+        time: '12:46'
+      minimum:
+        value_c: 18.059999465942383
+        day: 2
+        time: '18:07'
+  precipitation:
+    total_mm: 61.5
+    hourly_total_mm:
+      1: 5.5
+      2: 1.5
+      3: 0.0
+      4: 0.5
+      5: 6.5
+      6: 2.0
+      7: 1.5
+      8: 1.0
+      9: 4.5
+      10: 1.0
+      11: 2.0
+      12: 1.0
+      13: 1.0
+      14: 3.0
+      15: 8.0
+      16: 0.5
+      17: 0.0
+      18: 0.0
+      19: 0.5
+      20: 0.5
+      21: 0.5
+      22: 1.0
+      23: 4.5
+      24: 15.0
+    class_day_counts:
+      at_least_0mm_days: 15
+      at_least_1mm_days: 12
+      at_least_10mm_days: 1
+      at_least_30mm_days: 0
+    extremes:
+      maximum_one_hour:
+        value_mm: 10.0
+        day: 4
+        time: 1.0
+      maximum_ten_minutes:
+        value_mm: 0.0
+        day: null
+        time: null
+      maximum_daily_total:
+        value_mm: 17.5
+        day: 4
+  wind_direction:
+    counts:
+      N: 1
+      NNE: 9
+      NE: 165
+      ENE: 67
+      E: 36
+      ESE: 25
+      SE: 41
+      SSE: 60
+      S: 41
+      SSW: 17
+      SW: 44
+      WSW: 72
+      W: 76
+      WNW: 69
+      NW: 12
+      NNW: 9
+      SOURCE_DASH: 0
+    occurrence_rate_percent:
+      N: 0.13440860215053765
+      NNE: 1.2096774193548387
+      NE: 22.177419354838708
+      ENE: 9.005376344086022
+      E: 4.838709677419355
+      ESE: 3.3602150537634405
+      SE: 5.510752688172043
+      SSE: 8.064516129032258
+      S: 5.510752688172043
+      SSW: 2.28494623655914
+      SW: 5.913978494623656
+      WSW: 9.67741935483871
+      W: 10.21505376344086
+      WNW: 9.274193548387096
+      NW: 1.6129032258064515
+      NNW: 1.2096774193548387
+      SOURCE_DASH: 0.0
+    most_frequent: NE
+    total_count: 744
+  flags:
+    precipitation.extremes.maximum_ten_minutes.day: source_blank
+    precipitation.extremes.maximum_ten_minutes.time: source_blank
+source_structure_findings:
+  - id: nanbu-2009-07-duplicate-day-045d9e18484b
+    source_element: precipitation
+    source_date: "2009-07-16"
+    source_sheet: ７月
+    source_cell: AD19
+    primary_day_cell: A19
+    primary_day_raw: 16.0
+    duplicate_day_raw: 15.0
+    quality_flag: source_duplicate_day_inconsistent
+    status: suspected_source_inconsistency
+    source_sha256: 045d9e18484b6dac41f0e1dbe514c3c3628d09d856cbda29c025697fba92d1df
+    detected_at: '2026-12-28T23:54:50+09:00'
+    reason_ja: 主日付A19=16とAD19=15の両原表記を保全。第4段階の原因別処理続行。
+  - id: nanbu-2009-07-source_legacy_wind_frequency_unknown_category-R36-2f31f8e93ab5
+    source_element: wind_direction
+    sheet_scope: monthly
+    source_month: 7
+    source_sheet: 7月
+    source_cell: R36
+    source_sha256: 2f31f8e93ab52f06c5f0591493b267cdc1d7f7db1957372ab697f542292fa72b
+    quality_flag: source_legacy_wind_frequency_unknown_category
+    raw_value: '-'
+    expected_value: SOURCE_DASH
+    status: owner_approved_source_structure_inconsistency
+    approval_status: owner_approved
+    approved_by: 小松崎浩司
+    approved_on: "2026-12-28"
+    detected_at: '2026-12-28T23:54:50+09:00'
+    reason_ja: 原見出し-の意味は未確定。静穏と区別しSOURCE_DASHとして日別・月別の原値を保持する。 原因別処理続行。
+notes:
+  - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
+  - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
+  - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
+  - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
+  - 旧気温帳票の日の重複列ACと最低気温AD・時刻AEを見出しにより識別。重複日は主日付に一致するか空欄であることを検証。
+  - 日の重複欄の疑義は source_structure_findings に原セル・原表記・理由とともに保持した。
+  - 降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。
+  - 旧帳票の原セル疑義を承認済みの版別記録として保全した。
+  - 風向頻度の原見出し「-」をSOURCE_DASHとして保存し、静穏とは同一視しない。

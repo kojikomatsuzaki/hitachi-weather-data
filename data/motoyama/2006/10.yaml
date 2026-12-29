@@ -1,0 +1,4547 @@
+schema_version: 0.2.0
+dataset:
+  station_id: motoyama
+  location_period_id: akasawa-sanso
+  year: 2006
+  month: 10
+  timezone: Asia/Tokyo
+  source_period_id: other_stations_current_workbooks
+  source_manifest: ../../../metadata/sources/motoyama-2006.yaml
+  generator: scripts/import_other_station_year.py
+  observation_schedules:
+    temperature_c: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    precipitation_mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24]
+  element_availability:
+    relative_humidity_percent:
+      status: not_available_for_period
+    wind_speed_m_s:
+      status: not_available_for_period
+    wind_direction:
+      status: not_available_for_period
+    station_pressure_hpa:
+      status: not_available_for_period
+    sea_level_pressure_hpa:
+      status: not_available_for_period
+    global_solar_radiation_mj_m2:
+      status: not_available_for_period
+    sunshine_duration_h:
+      status: not_available_for_period
+    dew_point_temperature_c:
+      status: not_available_for_period
+    weather_code:
+      status: not_available_for_period
+observations:
+  - source_date: "2006-10-01"
+    source_hour: 1
+    values:
+      temperature_c: 16.18000030517578
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 2
+    values:
+      temperature_c: 16.030000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 3
+    values:
+      temperature_c: 16.309999465942383
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 4
+    values:
+      temperature_c: 16.0
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 5
+    values:
+      temperature_c: 15.170000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 6
+    values:
+      temperature_c: 15.779999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 7
+    values:
+      temperature_c: 17.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 8
+    values:
+      temperature_c: 18.729999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 9
+    values:
+      temperature_c: 19.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 10
+    values:
+      temperature_c: 19.760000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 11
+    values:
+      temperature_c: 19.690000534057617
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 12
+    values:
+      temperature_c: 20.219999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 13
+    values:
+      temperature_c: 19.469999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 14
+    values:
+      temperature_c: 19.469999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 15
+    values:
+      temperature_c: 18.549999237060547
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 16
+    values:
+      temperature_c: 18.34000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 17
+    values:
+      temperature_c: 17.81999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 18
+    values:
+      temperature_c: 17.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 19
+    values:
+      temperature_c: 17.65999984741211
+      precipitation_mm: 1.5
+  - source_date: "2006-10-01"
+    source_hour: 20
+    values:
+      temperature_c: 17.510000228881836
+      precipitation_mm: 1.0
+  - source_date: "2006-10-01"
+    source_hour: 21
+    values:
+      temperature_c: 17.280000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 22
+    values:
+      temperature_c: 16.809999465942383
+      precipitation_mm: 0.0
+  - source_date: "2006-10-01"
+    source_hour: 23
+    values:
+      temperature_c: 16.700000762939453
+      precipitation_mm: 0.5
+  - source_date: "2006-10-01"
+    source_hour: 24
+    values:
+      temperature_c: 16.6200008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 1
+    values:
+      temperature_c: 16.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 2
+    values:
+      temperature_c: 16.200000762939453
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 3
+    values:
+      temperature_c: 15.720000267028809
+      precipitation_mm: 0.5
+  - source_date: "2006-10-02"
+    source_hour: 4
+    values:
+      temperature_c: 15.729999542236328
+      precipitation_mm: 0.5
+  - source_date: "2006-10-02"
+    source_hour: 5
+    values:
+      temperature_c: 15.779999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 6
+    values:
+      temperature_c: 15.640000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 7
+    values:
+      temperature_c: 15.140000343322754
+      precipitation_mm: 0.5
+  - source_date: "2006-10-02"
+    source_hour: 8
+    values:
+      temperature_c: 15.569999694824219
+      precipitation_mm: 2.5
+  - source_date: "2006-10-02"
+    source_hour: 9
+    values:
+      temperature_c: 15.899999618530273
+      precipitation_mm: 1.0
+  - source_date: "2006-10-02"
+    source_hour: 10
+    values:
+      temperature_c: 16.420000076293945
+      precipitation_mm: 2.5
+  - source_date: "2006-10-02"
+    source_hour: 11
+    values:
+      temperature_c: 16.93000030517578
+      precipitation_mm: 2.5
+  - source_date: "2006-10-02"
+    source_hour: 12
+    values:
+      temperature_c: 17.25
+      precipitation_mm: 0.5
+  - source_date: "2006-10-02"
+    source_hour: 13
+    values:
+      temperature_c: 17.780000686645508
+      precipitation_mm: 0.5
+  - source_date: "2006-10-02"
+    source_hour: 14
+    values:
+      temperature_c: 17.729999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 15
+    values:
+      temperature_c: 17.899999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 16
+    values:
+      temperature_c: 17.8799991607666
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 17
+    values:
+      temperature_c: 17.549999237060547
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 18
+    values:
+      temperature_c: 17.34000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 19
+    values:
+      temperature_c: 17.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 20
+    values:
+      temperature_c: 17.260000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 21
+    values:
+      temperature_c: 17.209999084472656
+      precipitation_mm: 0.0
+  - source_date: "2006-10-02"
+    source_hour: 22
+    values:
+      temperature_c: 17.049999237060547
+      precipitation_mm: 0.5
+  - source_date: "2006-10-02"
+    source_hour: 23
+    values:
+      temperature_c: 16.799999237060547
+      precipitation_mm: 1.5
+  - source_date: "2006-10-02"
+    source_hour: 24
+    values:
+      temperature_c: 16.600000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 1
+    values:
+      temperature_c: 16.56999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 2
+    values:
+      temperature_c: 16.3700008392334
+      precipitation_mm: 1.0
+  - source_date: "2006-10-03"
+    source_hour: 3
+    values:
+      temperature_c: 16.510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 4
+    values:
+      temperature_c: 16.270000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 5
+    values:
+      temperature_c: 16.18000030517578
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 6
+    values:
+      temperature_c: 16.040000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 7
+    values:
+      temperature_c: 16.8799991607666
+      precipitation_mm: 0.5
+  - source_date: "2006-10-03"
+    source_hour: 8
+    values:
+      temperature_c: 17.780000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 9
+    values:
+      temperature_c: 19.8799991607666
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 10
+    values:
+      temperature_c: 19.229999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 11
+    values:
+      temperature_c: 19.670000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 12
+    values:
+      temperature_c: 19.920000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 13
+    values:
+      temperature_c: 20.06999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 14
+    values:
+      temperature_c: 20.56999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 15
+    values:
+      temperature_c: 19.309999465942383
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 16
+    values:
+      temperature_c: 18.31999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 17
+    values:
+      temperature_c: 17.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 18
+    values:
+      temperature_c: 16.639999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 19
+    values:
+      temperature_c: 15.640000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 20
+    values:
+      temperature_c: 15.539999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 21
+    values:
+      temperature_c: 15.489999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 22
+    values:
+      temperature_c: 15.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 23
+    values:
+      temperature_c: 15.010000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-03"
+    source_hour: 24
+    values:
+      temperature_c: 14.800000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 1
+    values:
+      temperature_c: 15.390000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 2
+    values:
+      temperature_c: 15.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 3
+    values:
+      temperature_c: 16.020000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 4
+    values:
+      temperature_c: 15.319999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 5
+    values:
+      temperature_c: 15.100000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 6
+    values:
+      temperature_c: 15.069999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 7
+    values:
+      temperature_c: 17.200000762939453
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 8
+    values:
+      temperature_c: 17.709999084472656
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 9
+    values:
+      temperature_c: 17.889999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 10
+    values:
+      temperature_c: 19.06999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 11
+    values:
+      temperature_c: 19.110000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 12
+    values:
+      temperature_c: 20.030000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 13
+    values:
+      temperature_c: 19.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 14
+    values:
+      temperature_c: 18.700000762939453
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 15
+    values:
+      temperature_c: 18.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 16
+    values:
+      temperature_c: 18.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 17
+    values:
+      temperature_c: 18.110000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 18
+    values:
+      temperature_c: 17.979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 19
+    values:
+      temperature_c: 17.790000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 20
+    values:
+      temperature_c: 17.690000534057617
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 21
+    values:
+      temperature_c: 17.3799991607666
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 22
+    values:
+      temperature_c: 17.229999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 23
+    values:
+      temperature_c: 17.030000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-04"
+    source_hour: 24
+    values:
+      temperature_c: 16.81999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 1
+    values:
+      temperature_c: 16.610000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 2
+    values:
+      temperature_c: 16.219999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 3
+    values:
+      temperature_c: 16.889999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 4
+    values:
+      temperature_c: 17.139999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 5
+    values:
+      temperature_c: 17.1200008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 6
+    values:
+      temperature_c: 17.270000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 7
+    values:
+      temperature_c: 17.299999237060547
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 8
+    values:
+      temperature_c: 17.700000762939453
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 9
+    values:
+      temperature_c: 17.850000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 10
+    values:
+      temperature_c: 18.010000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 11
+    values:
+      temperature_c: 18.31999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 12
+    values:
+      temperature_c: 18.219999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 13
+    values:
+      temperature_c: 17.719999313354492
+      precipitation_mm: 0.5
+  - source_date: "2006-10-05"
+    source_hour: 14
+    values:
+      temperature_c: 17.389999389648438
+      precipitation_mm: 1.0
+  - source_date: "2006-10-05"
+    source_hour: 15
+    values:
+      temperature_c: 17.139999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-05"
+    source_hour: 16
+    values:
+      temperature_c: 17.31999969482422
+      precipitation_mm: 1.0
+  - source_date: "2006-10-05"
+    source_hour: 17
+    values:
+      temperature_c: 17.25
+      precipitation_mm: 2.5
+  - source_date: "2006-10-05"
+    source_hour: 18
+    values:
+      temperature_c: 17.420000076293945
+      precipitation_mm: 2.5
+  - source_date: "2006-10-05"
+    source_hour: 19
+    values:
+      temperature_c: 17.329999923706055
+      precipitation_mm: 4.0
+  - source_date: "2006-10-05"
+    source_hour: 20
+    values:
+      temperature_c: 17.739999771118164
+      precipitation_mm: 6.0
+  - source_date: "2006-10-05"
+    source_hour: 21
+    values:
+      temperature_c: 17.739999771118164
+      precipitation_mm: 3.0
+  - source_date: "2006-10-05"
+    source_hour: 22
+    values:
+      temperature_c: 17.549999237060547
+      precipitation_mm: 0.5
+  - source_date: "2006-10-05"
+    source_hour: 23
+    values:
+      temperature_c: 17.649999618530273
+      precipitation_mm: 6.0
+  - source_date: "2006-10-05"
+    source_hour: 24
+    values:
+      temperature_c: 17.729999542236328
+      precipitation_mm: 1.5
+  - source_date: "2006-10-06"
+    source_hour: 1
+    values:
+      temperature_c: 17.950000762939453
+      precipitation_mm: 6.0
+  - source_date: "2006-10-06"
+    source_hour: 2
+    values:
+      temperature_c: 17.760000228881836
+      precipitation_mm: 5.0
+  - source_date: "2006-10-06"
+    source_hour: 3
+    values:
+      temperature_c: 17.43000030517578
+      precipitation_mm: 6.0
+  - source_date: "2006-10-06"
+    source_hour: 4
+    values:
+      temperature_c: 17.299999237060547
+      precipitation_mm: 3.5
+  - source_date: "2006-10-06"
+    source_hour: 5
+    values:
+      temperature_c: 17.440000534057617
+      precipitation_mm: 6.5
+  - source_date: "2006-10-06"
+    source_hour: 6
+    values:
+      temperature_c: 18.1299991607666
+      precipitation_mm: 12.5
+  - source_date: "2006-10-06"
+    source_hour: 7
+    values:
+      temperature_c: 17.420000076293945
+      precipitation_mm: 15.0
+  - source_date: "2006-10-06"
+    source_hour: 8
+    values:
+      temperature_c: 16.799999237060547
+      precipitation_mm: 12.0
+  - source_date: "2006-10-06"
+    source_hour: 9
+    values:
+      temperature_c: 17.079999923706055
+      precipitation_mm: 12.5
+  - source_date: "2006-10-06"
+    source_hour: 10
+    values:
+      temperature_c: 16.90999984741211
+      precipitation_mm: 9.0
+  - source_date: "2006-10-06"
+    source_hour: 11
+    values:
+      temperature_c: 16.600000381469727
+      precipitation_mm: 6.0
+  - source_date: "2006-10-06"
+    source_hour: 12
+    values:
+      temperature_c: 16.520000457763672
+      precipitation_mm: 8.5
+  - source_date: "2006-10-06"
+    source_hour: 13
+    values:
+      temperature_c: 16.270000457763672
+      precipitation_mm: 8.5
+  - source_date: "2006-10-06"
+    source_hour: 14
+    values:
+      temperature_c: 16.09000015258789
+      precipitation_mm: 7.5
+  - source_date: "2006-10-06"
+    source_hour: 15
+    values:
+      temperature_c: 15.670000076293945
+      precipitation_mm: 2.0
+  - source_date: "2006-10-06"
+    source_hour: 16
+    values:
+      temperature_c: 15.050000190734863
+      precipitation_mm: 2.5
+  - source_date: "2006-10-06"
+    source_hour: 17
+    values:
+      temperature_c: 15.039999961853027
+      precipitation_mm: 2.5
+  - source_date: "2006-10-06"
+    source_hour: 18
+    values:
+      temperature_c: 14.970000267028809
+      precipitation_mm: 4.0
+  - source_date: "2006-10-06"
+    source_hour: 19
+    values:
+      temperature_c: 14.920000076293945
+      precipitation_mm: 1.5
+  - source_date: "2006-10-06"
+    source_hour: 20
+    values:
+      temperature_c: 14.970000267028809
+      precipitation_mm: 2.5
+  - source_date: "2006-10-06"
+    source_hour: 21
+    values:
+      temperature_c: 14.720000267028809
+      precipitation_mm: 4.0
+  - source_date: "2006-10-06"
+    source_hour: 22
+    values:
+      temperature_c: 14.739999771118164
+      precipitation_mm: 6.5
+  - source_date: "2006-10-06"
+    source_hour: 23
+    values:
+      temperature_c: 14.329999923706055
+      precipitation_mm: 7.5
+  - source_date: "2006-10-06"
+    source_hour: 24
+    values:
+      temperature_c: 14.170000076293945
+      precipitation_mm: 7.0
+  - source_date: "2006-10-07"
+    source_hour: 1
+    values:
+      temperature_c: 13.9399995803833
+      precipitation_mm: 3.5
+  - source_date: "2006-10-07"
+    source_hour: 2
+    values:
+      temperature_c: 13.970000267028809
+      precipitation_mm: 4.0
+  - source_date: "2006-10-07"
+    source_hour: 3
+    values:
+      temperature_c: 13.899999618530273
+      precipitation_mm: 4.5
+  - source_date: "2006-10-07"
+    source_hour: 4
+    values:
+      temperature_c: 13.859999656677246
+      precipitation_mm: 2.0
+  - source_date: "2006-10-07"
+    source_hour: 5
+    values:
+      temperature_c: 13.390000343322754
+      precipitation_mm: 2.5
+  - source_date: "2006-10-07"
+    source_hour: 6
+    values:
+      temperature_c: 13.09000015258789
+      precipitation_mm: 1.0
+  - source_date: "2006-10-07"
+    source_hour: 7
+    values:
+      temperature_c: 13.520000457763672
+      precipitation_mm: 0.5
+  - source_date: "2006-10-07"
+    source_hour: 8
+    values:
+      temperature_c: 13.649999618530273
+      precipitation_mm: 1.0
+  - source_date: "2006-10-07"
+    source_hour: 9
+    values:
+      temperature_c: 14.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 10
+    values:
+      temperature_c: 14.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 11
+    values:
+      temperature_c: 16.15999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 12
+    values:
+      temperature_c: 16.68000030517578
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 13
+    values:
+      temperature_c: 17.34000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 14
+    values:
+      temperature_c: 17.010000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 15
+    values:
+      temperature_c: 17.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 16
+    values:
+      temperature_c: 16.329999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 17
+    values:
+      temperature_c: 14.949999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 18
+    values:
+      temperature_c: 13.050000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 19
+    values:
+      temperature_c: 13.510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 20
+    values:
+      temperature_c: 11.460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 21
+    values:
+      temperature_c: 10.800000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 22
+    values:
+      temperature_c: 10.319999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 23
+    values:
+      temperature_c: 10.1899995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-07"
+    source_hour: 24
+    values:
+      temperature_c: 10.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 1
+    values:
+      temperature_c: 9.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 2
+    values:
+      temperature_c: 10.140000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 3
+    values:
+      temperature_c: 10.319999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 4
+    values:
+      temperature_c: 11.5
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 5
+    values:
+      temperature_c: 11.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 6
+    values:
+      temperature_c: 12.010000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 7
+    values:
+      temperature_c: 12.479999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 8
+    values:
+      temperature_c: 15.8100004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 9
+    values:
+      temperature_c: 18.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 10
+    values:
+      temperature_c: 20.360000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 11
+    values:
+      temperature_c: 20.260000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 12
+    values:
+      temperature_c: 20.420000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 13
+    values:
+      temperature_c: 20.059999465942383
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 14
+    values:
+      temperature_c: 19.31999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 15
+    values:
+      temperature_c: 18.719999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 16
+    values:
+      temperature_c: 17.459999084472656
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 17
+    values:
+      temperature_c: 16.440000534057617
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 18
+    values:
+      temperature_c: 15.300000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 19
+    values:
+      temperature_c: 11.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 20
+    values:
+      temperature_c: 13.270000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 21
+    values:
+      temperature_c: 11.0
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 22
+    values:
+      temperature_c: 10.3100004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 23
+    values:
+      temperature_c: 9.770000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-08"
+    source_hour: 24
+    values:
+      temperature_c: 10.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 1
+    values:
+      temperature_c: 10.039999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 2
+    values:
+      temperature_c: 9.710000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 3
+    values:
+      temperature_c: 9.779999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 4
+    values:
+      temperature_c: 11.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 5
+    values:
+      temperature_c: 13.550000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 6
+    values:
+      temperature_c: 12.380000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 7
+    values:
+      temperature_c: 15.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 8
+    values:
+      temperature_c: 17.540000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 9
+    values:
+      temperature_c: 18.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 10
+    values:
+      temperature_c: 20.690000534057617
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 11
+    values:
+      temperature_c: 21.06999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 12
+    values:
+      temperature_c: 22.5
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 13
+    values:
+      temperature_c: 20.610000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 14
+    values:
+      temperature_c: 20.1200008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 15
+    values:
+      temperature_c: 17.059999465942383
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 16
+    values:
+      temperature_c: 16.100000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 17
+    values:
+      temperature_c: 14.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 18
+    values:
+      temperature_c: 13.850000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 19
+    values:
+      temperature_c: 13.199999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 20
+    values:
+      temperature_c: 13.029999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 21
+    values:
+      temperature_c: 12.960000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 22
+    values:
+      temperature_c: 12.880000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 23
+    values:
+      temperature_c: 12.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-09"
+    source_hour: 24
+    values:
+      temperature_c: 12.109999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 1
+    values:
+      temperature_c: 11.979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 2
+    values:
+      temperature_c: 11.850000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 3
+    values:
+      temperature_c: 11.729999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 4
+    values:
+      temperature_c: 12.279999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 5
+    values:
+      temperature_c: 12.199999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 6
+    values:
+      temperature_c: 12.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 7
+    values:
+      temperature_c: 14.869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 8
+    values:
+      temperature_c: 19.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 9
+    values:
+      temperature_c: 20.829999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 10
+    values:
+      temperature_c: 21.239999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 11
+    values:
+      temperature_c: 21.610000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 12
+    values:
+      temperature_c: 22.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 13
+    values:
+      temperature_c: 22.559999465942383
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 14
+    values:
+      temperature_c: 20.510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 15
+    values:
+      temperature_c: 18.270000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 16
+    values:
+      temperature_c: 17.559999465942383
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 17
+    values:
+      temperature_c: 16.639999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 18
+    values:
+      temperature_c: 15.5600004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 19
+    values:
+      temperature_c: 15.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 20
+    values:
+      temperature_c: 15.619999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 21
+    values:
+      temperature_c: 15.770000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 22
+    values:
+      temperature_c: 15.149999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 23
+    values:
+      temperature_c: 16.3700008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-10"
+    source_hour: 24
+    values:
+      temperature_c: 15.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 1
+    values:
+      temperature_c: 14.84000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 2
+    values:
+      temperature_c: 14.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 3
+    values:
+      temperature_c: 14.550000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 4
+    values:
+      temperature_c: 14.710000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 5
+    values:
+      temperature_c: 14.829999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 6
+    values:
+      temperature_c: 15.420000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 7
+    values:
+      temperature_c: 17.020000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 8
+    values:
+      temperature_c: 18.75
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 9
+    values:
+      temperature_c: 21.15999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 10
+    values:
+      temperature_c: 20.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 11
+    values:
+      temperature_c: 20.3700008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 12
+    values:
+      temperature_c: 20.329999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 13
+    values:
+      temperature_c: 20.469999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 14
+    values:
+      temperature_c: 20.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 15
+    values:
+      temperature_c: 19.229999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 16
+    values:
+      temperature_c: 18.3700008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 17
+    values:
+      temperature_c: 17.68000030517578
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 18
+    values:
+      temperature_c: 18.600000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 19
+    values:
+      temperature_c: 18.530000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 20
+    values:
+      temperature_c: 17.139999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 21
+    values:
+      temperature_c: 16.8700008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 22
+    values:
+      temperature_c: 17.149999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 23
+    values:
+      temperature_c: 17.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-11"
+    source_hour: 24
+    values:
+      temperature_c: 16.899999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 1
+    values:
+      temperature_c: 16.829999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 2
+    values:
+      temperature_c: 16.540000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 3
+    values:
+      temperature_c: 16.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 4
+    values:
+      temperature_c: 14.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 5
+    values:
+      temperature_c: 15.0
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 6
+    values:
+      temperature_c: 14.880000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 7
+    values:
+      temperature_c: 16.270000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 8
+    values:
+      temperature_c: 18.989999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 9
+    values:
+      temperature_c: 21.299999237060547
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 10
+    values:
+      temperature_c: 22.510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 11
+    values:
+      temperature_c: 23.3799991607666
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 12
+    values:
+      temperature_c: 23.260000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 13
+    values:
+      temperature_c: 22.690000534057617
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 14
+    values:
+      temperature_c: 21.530000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 15
+    values:
+      temperature_c: 19.8700008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 16
+    values:
+      temperature_c: 18.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 17
+    values:
+      temperature_c: 16.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 18
+    values:
+      temperature_c: 15.289999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 19
+    values:
+      temperature_c: 14.720000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 20
+    values:
+      temperature_c: 14.9399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 21
+    values:
+      temperature_c: 14.149999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 22
+    values:
+      temperature_c: 13.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 23
+    values:
+      temperature_c: 14.680000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-12"
+    source_hour: 24
+    values:
+      temperature_c: 15.539999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 1
+    values:
+      temperature_c: 16.600000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 2
+    values:
+      temperature_c: 15.449999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 3
+    values:
+      temperature_c: 13.710000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 4
+    values:
+      temperature_c: 16.219999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 5
+    values:
+      temperature_c: 16.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 6
+    values:
+      temperature_c: 15.640000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 7
+    values:
+      temperature_c: 15.800000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 8
+    values:
+      temperature_c: 16.860000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 9
+    values:
+      temperature_c: 17.290000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 10
+    values:
+      temperature_c: 16.700000762939453
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 11
+    values:
+      temperature_c: 17.469999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 12
+    values:
+      temperature_c: 16.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 13
+    values:
+      temperature_c: 16.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 14
+    values:
+      temperature_c: 16.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 15
+    values:
+      temperature_c: 15.600000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 16
+    values:
+      temperature_c: 15.020000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 17
+    values:
+      temperature_c: 14.479999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 18
+    values:
+      temperature_c: 13.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 19
+    values:
+      temperature_c: 11.84000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 20
+    values:
+      temperature_c: 11.710000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 21
+    values:
+      temperature_c: 11.630000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 22
+    values:
+      temperature_c: 11.510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 23
+    values:
+      temperature_c: 11.739999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-13"
+    source_hour: 24
+    values:
+      temperature_c: 12.550000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 1
+    values:
+      temperature_c: 11.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 2
+    values:
+      temperature_c: 13.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 3
+    values:
+      temperature_c: 11.859999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 4
+    values:
+      temperature_c: 10.760000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 5
+    values:
+      temperature_c: 10.619999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 6
+    values:
+      temperature_c: 11.369999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 7
+    values:
+      temperature_c: 13.550000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 8
+    values:
+      temperature_c: 14.449999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 9
+    values:
+      temperature_c: 15.75
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 10
+    values:
+      temperature_c: 16.1200008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 11
+    values:
+      temperature_c: 15.25
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 12
+    values:
+      temperature_c: 13.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 13
+    values:
+      temperature_c: 14.84000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 14
+    values:
+      temperature_c: 15.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 15
+    values:
+      temperature_c: 15.300000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 16
+    values:
+      temperature_c: 13.359999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 17
+    values:
+      temperature_c: 11.789999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 18
+    values:
+      temperature_c: 10.949999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 19
+    values:
+      temperature_c: 11.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 20
+    values:
+      temperature_c: 10.75
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 21
+    values:
+      temperature_c: 10.149999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 22
+    values:
+      temperature_c: 9.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 23
+    values:
+      temperature_c: 9.199999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-14"
+    source_hour: 24
+    values:
+      temperature_c: 8.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 1
+    values:
+      temperature_c: 8.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 2
+    values:
+      temperature_c: 8.729999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 3
+    values:
+      temperature_c: 8.640000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 4
+    values:
+      temperature_c: 8.619999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 5
+    values:
+      temperature_c: 9.430000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 6
+    values:
+      temperature_c: 12.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 7
+    values:
+      temperature_c: 13.529999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 8
+    values:
+      temperature_c: 14.739999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 9
+    values:
+      temperature_c: 15.539999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 10
+    values:
+      temperature_c: 16.260000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 11
+    values:
+      temperature_c: 17.389999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 12
+    values:
+      temperature_c: 17.139999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 13
+    values:
+      temperature_c: 17.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 14
+    values:
+      temperature_c: 17.010000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 15
+    values:
+      temperature_c: 16.110000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 16
+    values:
+      temperature_c: 15.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 17
+    values:
+      temperature_c: 14.239999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 18
+    values:
+      temperature_c: 14.489999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 19
+    values:
+      temperature_c: 14.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 20
+    values:
+      temperature_c: 14.4399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 21
+    values:
+      temperature_c: 14.779999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 22
+    values:
+      temperature_c: 15.1899995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 23
+    values:
+      temperature_c: 15.5600004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-15"
+    source_hour: 24
+    values:
+      temperature_c: 15.579999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 1
+    values:
+      temperature_c: 15.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 2
+    values:
+      temperature_c: 15.3100004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 3
+    values:
+      temperature_c: 14.979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 4
+    values:
+      temperature_c: 14.34000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 5
+    values:
+      temperature_c: 14.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 6
+    values:
+      temperature_c: 14.0
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 7
+    values:
+      temperature_c: 15.100000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 8
+    values:
+      temperature_c: 16.799999237060547
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 9
+    values:
+      temperature_c: 17.75
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 10
+    values:
+      temperature_c: 18.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 11
+    values:
+      temperature_c: 19.43000030517578
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 12
+    values:
+      temperature_c: 20.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 13
+    values:
+      temperature_c: 20.639999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 14
+    values:
+      temperature_c: 16.790000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 15
+    values:
+      temperature_c: 15.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 16
+    values:
+      temperature_c: 14.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 17
+    values:
+      temperature_c: 14.270000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 18
+    values:
+      temperature_c: 13.739999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 19
+    values:
+      temperature_c: 13.829999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 20
+    values:
+      temperature_c: 13.529999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 21
+    values:
+      temperature_c: 12.199999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 22
+    values:
+      temperature_c: 11.010000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 23
+    values:
+      temperature_c: 10.779999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-16"
+    source_hour: 24
+    values:
+      temperature_c: 11.800000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 1
+    values:
+      temperature_c: 12.539999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 2
+    values:
+      temperature_c: 12.34000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 3
+    values:
+      temperature_c: 11.920000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 4
+    values:
+      temperature_c: 12.430000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 5
+    values:
+      temperature_c: 12.390000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 6
+    values:
+      temperature_c: 11.800000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 7
+    values:
+      temperature_c: 14.050000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 8
+    values:
+      temperature_c: 16.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 9
+    values:
+      temperature_c: 17.690000534057617
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 10
+    values:
+      temperature_c: 18.969999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 11
+    values:
+      temperature_c: 19.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 12
+    values:
+      temperature_c: 20.3799991607666
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 13
+    values:
+      temperature_c: 20.959999084472656
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 14
+    values:
+      temperature_c: 19.81999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 15
+    values:
+      temperature_c: 18.700000762939453
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 16
+    values:
+      temperature_c: 16.639999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 17
+    values:
+      temperature_c: 15.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 18
+    values:
+      temperature_c: 14.460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 19
+    values:
+      temperature_c: 14.329999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 20
+    values:
+      temperature_c: 13.979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 21
+    values:
+      temperature_c: 13.699999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 22
+    values:
+      temperature_c: 13.489999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 23
+    values:
+      temperature_c: 14.3100004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-17"
+    source_hour: 24
+    values:
+      temperature_c: 14.0
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 1
+    values:
+      temperature_c: 13.550000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 2
+    values:
+      temperature_c: 13.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 3
+    values:
+      temperature_c: 13.5600004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 4
+    values:
+      temperature_c: 13.390000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 5
+    values:
+      temperature_c: 13.34000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 6
+    values:
+      temperature_c: 13.579999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 7
+    values:
+      temperature_c: 15.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 8
+    values:
+      temperature_c: 16.110000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 9
+    values:
+      temperature_c: 16.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 10
+    values:
+      temperature_c: 16.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 11
+    values:
+      temperature_c: 15.949999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 12
+    values:
+      temperature_c: 16.0
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 13
+    values:
+      temperature_c: 15.670000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 14
+    values:
+      temperature_c: 15.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 15
+    values:
+      temperature_c: 15.109999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 16
+    values:
+      temperature_c: 14.850000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 17
+    values:
+      temperature_c: 14.489999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 18
+    values:
+      temperature_c: 14.279999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 19
+    values:
+      temperature_c: 14.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 20
+    values:
+      temperature_c: 13.920000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 21
+    values:
+      temperature_c: 13.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 22
+    values:
+      temperature_c: 12.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 23
+    values:
+      temperature_c: 11.859999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-18"
+    source_hour: 24
+    values:
+      temperature_c: 11.760000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 1
+    values:
+      temperature_c: 11.4399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 2
+    values:
+      temperature_c: 11.359999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 3
+    values:
+      temperature_c: 11.050000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 4
+    values:
+      temperature_c: 11.0
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 5
+    values:
+      temperature_c: 11.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 6
+    values:
+      temperature_c: 11.050000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 7
+    values:
+      temperature_c: 12.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 8
+    values:
+      temperature_c: 15.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 9
+    values:
+      temperature_c: 16.5
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 10
+    values:
+      temperature_c: 18.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 11
+    values:
+      temperature_c: 19.729999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 12
+    values:
+      temperature_c: 19.790000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 13
+    values:
+      temperature_c: 19.469999313354492
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 14
+    values:
+      temperature_c: 18.030000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 15
+    values:
+      temperature_c: 17.15999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 16
+    values:
+      temperature_c: 15.970000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 17
+    values:
+      temperature_c: 14.5600004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 18
+    values:
+      temperature_c: 13.390000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 19
+    values:
+      temperature_c: 13.0600004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 20
+    values:
+      temperature_c: 13.25
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 21
+    values:
+      temperature_c: 13.930000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 22
+    values:
+      temperature_c: 14.220000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 23
+    values:
+      temperature_c: 14.050000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-19"
+    source_hour: 24
+    values:
+      temperature_c: 14.4399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 1
+    values:
+      temperature_c: 14.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 2
+    values:
+      temperature_c: 13.970000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 3
+    values:
+      temperature_c: 14.039999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 4
+    values:
+      temperature_c: 15.100000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 5
+    values:
+      temperature_c: 14.880000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 6
+    values:
+      temperature_c: 15.970000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 7
+    values:
+      temperature_c: 16.530000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 8
+    values:
+      temperature_c: 17.239999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 9
+    values:
+      temperature_c: 18.049999237060547
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 10
+    values:
+      temperature_c: 18.940000534057617
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 11
+    values:
+      temperature_c: 21.790000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 12
+    values:
+      temperature_c: 20.530000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 13
+    values:
+      temperature_c: 21.579999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 14
+    values:
+      temperature_c: 20.899999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 15
+    values:
+      temperature_c: 18.84000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 16
+    values:
+      temperature_c: 17.829999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 17
+    values:
+      temperature_c: 17.3700008392334
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 18
+    values:
+      temperature_c: 15.579999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 19
+    values:
+      temperature_c: 14.649999618530273
+      precipitation_mm: 2.5
+  - source_date: "2006-10-20"
+    source_hour: 20
+    values:
+      temperature_c: 14.220000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 21
+    values:
+      temperature_c: 14.359999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 22
+    values:
+      temperature_c: 14.359999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 23
+    values:
+      temperature_c: 14.260000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-20"
+    source_hour: 24
+    values:
+      temperature_c: 14.130000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 1
+    values:
+      temperature_c: 13.630000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 2
+    values:
+      temperature_c: 13.0600004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 3
+    values:
+      temperature_c: 12.699999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 4
+    values:
+      temperature_c: 12.739999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 5
+    values:
+      temperature_c: 11.630000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 6
+    values:
+      temperature_c: 12.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 7
+    values:
+      temperature_c: 12.770000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 8
+    values:
+      temperature_c: 13.270000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 9
+    values:
+      temperature_c: 14.119999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 10
+    values:
+      temperature_c: 14.9399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 11
+    values:
+      temperature_c: 15.619999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 12
+    values:
+      temperature_c: 15.319999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 13
+    values:
+      temperature_c: 14.979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 14
+    values:
+      temperature_c: 14.8100004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 15
+    values:
+      temperature_c: 14.300000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 16
+    values:
+      temperature_c: 13.510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 17
+    values:
+      temperature_c: 12.289999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 18
+    values:
+      temperature_c: 11.760000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 19
+    values:
+      temperature_c: 11.789999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 20
+    values:
+      temperature_c: 12.180000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 21
+    values:
+      temperature_c: 11.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 22
+    values:
+      temperature_c: 12.359999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 23
+    values:
+      temperature_c: 12.390000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-21"
+    source_hour: 24
+    values:
+      temperature_c: 12.470000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 1
+    values:
+      temperature_c: 12.9399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 2
+    values:
+      temperature_c: 12.529999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 3
+    values:
+      temperature_c: 12.119999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 4
+    values:
+      temperature_c: 12.3100004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 5
+    values:
+      temperature_c: 11.430000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 6
+    values:
+      temperature_c: 11.220000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 7
+    values:
+      temperature_c: 12.119999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 8
+    values:
+      temperature_c: 13.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 9
+    values:
+      temperature_c: 15.069999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 10
+    values:
+      temperature_c: 16.049999237060547
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 11
+    values:
+      temperature_c: 16.809999465942383
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 12
+    values:
+      temperature_c: 18.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 13
+    values:
+      temperature_c: 18.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 14
+    values:
+      temperature_c: 18.290000915527344
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 15
+    values:
+      temperature_c: 17.739999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 16
+    values:
+      temperature_c: 16.639999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 17
+    values:
+      temperature_c: 15.75
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 18
+    values:
+      temperature_c: 15.460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 19
+    values:
+      temperature_c: 15.460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 20
+    values:
+      temperature_c: 15.6899995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 21
+    values:
+      temperature_c: 15.800000190734863
+      precipitation_mm: 2.0
+  - source_date: "2006-10-22"
+    source_hour: 22
+    values:
+      temperature_c: 16.299999237060547
+      precipitation_mm: 0.5
+  - source_date: "2006-10-22"
+    source_hour: 23
+    values:
+      temperature_c: 16.06999969482422
+      precipitation_mm: 0.0
+  - source_date: "2006-10-22"
+    source_hour: 24
+    values:
+      temperature_c: 16.149999618530273
+      precipitation_mm: 4.0
+  - source_date: "2006-10-23"
+    source_hour: 1
+    values:
+      temperature_c: 15.9399995803833
+      precipitation_mm: 11.5
+  - source_date: "2006-10-23"
+    source_hour: 2
+    values:
+      temperature_c: 15.930000305175781
+      precipitation_mm: 16.5
+  - source_date: "2006-10-23"
+    source_hour: 3
+    values:
+      temperature_c: 16.299999237060547
+      precipitation_mm: 5.5
+  - source_date: "2006-10-23"
+    source_hour: 4
+    values:
+      temperature_c: 16.239999771118164
+      precipitation_mm: 4.5
+  - source_date: "2006-10-23"
+    source_hour: 5
+    values:
+      temperature_c: 16.139999389648438
+      precipitation_mm: 0.5
+  - source_date: "2006-10-23"
+    source_hour: 6
+    values:
+      temperature_c: 15.760000228881836
+      precipitation_mm: 5.5
+  - source_date: "2006-10-23"
+    source_hour: 7
+    values:
+      temperature_c: 15.0600004196167
+      precipitation_mm: 1.5
+  - source_date: "2006-10-23"
+    source_hour: 8
+    values:
+      temperature_c: 14.5600004196167
+      precipitation_mm: 1.5
+  - source_date: "2006-10-23"
+    source_hour: 9
+    values:
+      temperature_c: 14.390000343322754
+      precipitation_mm: 0.5
+  - source_date: "2006-10-23"
+    source_hour: 10
+    values:
+      temperature_c: 14.180000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-23"
+    source_hour: 11
+    values:
+      temperature_c: 13.75
+      precipitation_mm: 0.5
+  - source_date: "2006-10-23"
+    source_hour: 12
+    values:
+      temperature_c: 13.670000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-23"
+    source_hour: 13
+    values:
+      temperature_c: 13.479999542236328
+      precipitation_mm: 1.0
+  - source_date: "2006-10-23"
+    source_hour: 14
+    values:
+      temperature_c: 13.630000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-23"
+    source_hour: 15
+    values:
+      temperature_c: 13.630000114440918
+      precipitation_mm: 0.5
+  - source_date: "2006-10-23"
+    source_hour: 16
+    values:
+      temperature_c: 13.789999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-23"
+    source_hour: 17
+    values:
+      temperature_c: 13.779999732971191
+      precipitation_mm: 0.5
+  - source_date: "2006-10-23"
+    source_hour: 18
+    values:
+      temperature_c: 13.8100004196167
+      precipitation_mm: 0.5
+  - source_date: "2006-10-23"
+    source_hour: 19
+    values:
+      temperature_c: 13.609999656677246
+      precipitation_mm: 1.0
+  - source_date: "2006-10-23"
+    source_hour: 20
+    values:
+      temperature_c: 13.279999732971191
+      precipitation_mm: 2.0
+  - source_date: "2006-10-23"
+    source_hour: 21
+    values:
+      temperature_c: 13.130000114440918
+      precipitation_mm: 2.0
+  - source_date: "2006-10-23"
+    source_hour: 22
+    values:
+      temperature_c: 12.850000381469727
+      precipitation_mm: 2.0
+  - source_date: "2006-10-23"
+    source_hour: 23
+    values:
+      temperature_c: 12.869999885559082
+      precipitation_mm: 2.0
+  - source_date: "2006-10-23"
+    source_hour: 24
+    values:
+      temperature_c: 12.850000381469727
+      precipitation_mm: 1.0
+  - source_date: "2006-10-24"
+    source_hour: 1
+    values:
+      temperature_c: 12.850000381469727
+      precipitation_mm: 1.0
+  - source_date: "2006-10-24"
+    source_hour: 2
+    values:
+      temperature_c: 12.510000228881836
+      precipitation_mm: 1.5
+  - source_date: "2006-10-24"
+    source_hour: 3
+    values:
+      temperature_c: 11.960000038146973
+      precipitation_mm: 1.0
+  - source_date: "2006-10-24"
+    source_hour: 4
+    values:
+      temperature_c: 11.630000114440918
+      precipitation_mm: 1.0
+  - source_date: "2006-10-24"
+    source_hour: 5
+    values:
+      temperature_c: 11.359999656677246
+      precipitation_mm: 3.0
+  - source_date: "2006-10-24"
+    source_hour: 6
+    values:
+      temperature_c: 11.220000267028809
+      precipitation_mm: 3.5
+  - source_date: "2006-10-24"
+    source_hour: 7
+    values:
+      temperature_c: 11.1899995803833
+      precipitation_mm: 4.5
+  - source_date: "2006-10-24"
+    source_hour: 8
+    values:
+      temperature_c: 11.420000076293945
+      precipitation_mm: 2.0
+  - source_date: "2006-10-24"
+    source_hour: 9
+    values:
+      temperature_c: 11.3100004196167
+      precipitation_mm: 1.0
+  - source_date: "2006-10-24"
+    source_hour: 10
+    values:
+      temperature_c: 11.140000343322754
+      precipitation_mm: 2.0
+  - source_date: "2006-10-24"
+    source_hour: 11
+    values:
+      temperature_c: 11.140000343322754
+      precipitation_mm: 4.5
+  - source_date: "2006-10-24"
+    source_hour: 12
+    values:
+      temperature_c: 11.140000343322754
+      precipitation_mm: 12.0
+  - source_date: "2006-10-24"
+    source_hour: 13
+    values:
+      temperature_c: 11.210000038146973
+      precipitation_mm: 1.0
+  - source_date: "2006-10-24"
+    source_hour: 14
+    values:
+      temperature_c: 10.960000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 15
+    values:
+      temperature_c: 11.1899995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 16
+    values:
+      temperature_c: 11.470000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 17
+    values:
+      temperature_c: 11.619999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 18
+    values:
+      temperature_c: 11.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 19
+    values:
+      temperature_c: 11.800000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 20
+    values:
+      temperature_c: 11.949999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 21
+    values:
+      temperature_c: 12.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 22
+    values:
+      temperature_c: 12.069999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 23
+    values:
+      temperature_c: 12.170000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-24"
+    source_hour: 24
+    values:
+      temperature_c: 12.420000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 1
+    values:
+      temperature_c: 12.5
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 2
+    values:
+      temperature_c: 12.779999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 3
+    values:
+      temperature_c: 12.479999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 4
+    values:
+      temperature_c: 12.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 5
+    values:
+      temperature_c: 12.970000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 6
+    values:
+      temperature_c: 12.479999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 7
+    values:
+      temperature_c: 13.460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 8
+    values:
+      temperature_c: 14.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 9
+    values:
+      temperature_c: 15.15999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 10
+    values:
+      temperature_c: 15.720000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 11
+    values:
+      temperature_c: 15.670000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 12
+    values:
+      temperature_c: 15.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 13
+    values:
+      temperature_c: 16.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 14
+    values:
+      temperature_c: 15.899999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 15
+    values:
+      temperature_c: 15.779999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 16
+    values:
+      temperature_c: 14.850000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 17
+    values:
+      temperature_c: 13.869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 18
+    values:
+      temperature_c: 13.180000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 19
+    values:
+      temperature_c: 13.109999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 20
+    values:
+      temperature_c: 11.9399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 21
+    values:
+      temperature_c: 11.369999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 22
+    values:
+      temperature_c: 11.40999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 23
+    values:
+      temperature_c: 10.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-25"
+    source_hour: 24
+    values:
+      temperature_c: 10.600000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 1
+    values:
+      temperature_c: 9.770000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 2
+    values:
+      temperature_c: 9.5
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 3
+    values:
+      temperature_c: 9.0600004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 4
+    values:
+      temperature_c: 8.9399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 5
+    values:
+      temperature_c: 8.770000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 6
+    values:
+      temperature_c: 8.760000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 7
+    values:
+      temperature_c: 10.539999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 8
+    values:
+      temperature_c: 12.90999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 9
+    values:
+      temperature_c: 17.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 10
+    values:
+      temperature_c: 18.43000030517578
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 11
+    values:
+      temperature_c: 19.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 12
+    values:
+      temperature_c: 20.15999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 13
+    values:
+      temperature_c: 17.389999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 14
+    values:
+      temperature_c: 16.989999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 15
+    values:
+      temperature_c: 16.110000610351562
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 16
+    values:
+      temperature_c: 15.220000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 17
+    values:
+      temperature_c: 14.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 18
+    values:
+      temperature_c: 14.140000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 19
+    values:
+      temperature_c: 13.850000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 20
+    values:
+      temperature_c: 13.84000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 21
+    values:
+      temperature_c: 13.630000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 22
+    values:
+      temperature_c: 13.4399995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 23
+    values:
+      temperature_c: 13.380000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-26"
+    source_hour: 24
+    values:
+      temperature_c: 13.149999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 1
+    values:
+      temperature_c: 13.130000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 2
+    values:
+      temperature_c: 13.050000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 3
+    values:
+      temperature_c: 12.829999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 4
+    values:
+      temperature_c: 12.720000267028809
+      precipitation_mm: 1.5
+  - source_date: "2006-10-27"
+    source_hour: 5
+    values:
+      temperature_c: 12.930000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 6
+    values:
+      temperature_c: 12.800000190734863
+      precipitation_mm: 3.0
+  - source_date: "2006-10-27"
+    source_hour: 7
+    values:
+      temperature_c: 12.9399995803833
+      precipitation_mm: 2.0
+  - source_date: "2006-10-27"
+    source_hour: 8
+    values:
+      temperature_c: 13.079999923706055
+      precipitation_mm: 0.5
+  - source_date: "2006-10-27"
+    source_hour: 9
+    values:
+      temperature_c: 13.180000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 10
+    values:
+      temperature_c: 13.920000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 11
+    values:
+      temperature_c: 14.869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 12
+    values:
+      temperature_c: 14.6899995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 13
+    values:
+      temperature_c: 14.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 14
+    values:
+      temperature_c: 15.5
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 15
+    values:
+      temperature_c: 15.239999771118164
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 16
+    values:
+      temperature_c: 14.3100004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 17
+    values:
+      temperature_c: 12.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 18
+    values:
+      temperature_c: 11.569999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 19
+    values:
+      temperature_c: 10.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 20
+    values:
+      temperature_c: 10.359999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 21
+    values:
+      temperature_c: 10.890000343322754
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 22
+    values:
+      temperature_c: 11.920000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 23
+    values:
+      temperature_c: 11.359999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-27"
+    source_hour: 24
+    values:
+      temperature_c: 10.630000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 1
+    values:
+      temperature_c: 9.84000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 2
+    values:
+      temperature_c: 9.75
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 3
+    values:
+      temperature_c: 9.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 4
+    values:
+      temperature_c: 9.300000190734863
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 5
+    values:
+      temperature_c: 9.09000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 6
+    values:
+      temperature_c: 8.829999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 7
+    values:
+      temperature_c: 9.970000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 8
+    values:
+      temperature_c: 12.819999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 9
+    values:
+      temperature_c: 15.960000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 10
+    values:
+      temperature_c: 17.170000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 11
+    values:
+      temperature_c: 17.1299991607666
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 12
+    values:
+      temperature_c: 17.600000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 13
+    values:
+      temperature_c: 17.579999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 14
+    values:
+      temperature_c: 15.449999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 15
+    values:
+      temperature_c: 14.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 16
+    values:
+      temperature_c: 13.260000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 17
+    values:
+      temperature_c: 11.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 18
+    values:
+      temperature_c: 10.770000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 19
+    values:
+      temperature_c: 10.979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 20
+    values:
+      temperature_c: 11.399999618530273
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 21
+    values:
+      temperature_c: 11.329999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 22
+    values:
+      temperature_c: 11.100000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 23
+    values:
+      temperature_c: 11.819999694824219
+      precipitation_mm: 0.0
+  - source_date: "2006-10-28"
+    source_hour: 24
+    values:
+      temperature_c: 13.0600004196167
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 1
+    values:
+      temperature_c: 13.479999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 2
+    values:
+      temperature_c: 14.220000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 3
+    values:
+      temperature_c: 14.550000190734863
+      precipitation_mm: 0.5
+  - source_date: "2006-10-29"
+    source_hour: 4
+    values:
+      temperature_c: 14.359999656677246
+      precipitation_mm: 2.0
+  - source_date: "2006-10-29"
+    source_hour: 5
+    values:
+      temperature_c: 14.260000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 6
+    values:
+      temperature_c: 14.529999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 7
+    values:
+      temperature_c: 14.770000457763672
+      precipitation_mm: 0.5
+  - source_date: "2006-10-29"
+    source_hour: 8
+    values:
+      temperature_c: 15.220000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 9
+    values:
+      temperature_c: 15.949999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 10
+    values:
+      temperature_c: 17.030000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 11
+    values:
+      temperature_c: 17.889999389648438
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 12
+    values:
+      temperature_c: 18.68000030517578
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 13
+    values:
+      temperature_c: 18.959999084472656
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 14
+    values:
+      temperature_c: 18.780000686645508
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 15
+    values:
+      temperature_c: 16.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 16
+    values:
+      temperature_c: 15.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 17
+    values:
+      temperature_c: 13.779999732971191
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 18
+    values:
+      temperature_c: 13.229999542236328
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 19
+    values:
+      temperature_c: 13.15999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 20
+    values:
+      temperature_c: 15.859999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 21
+    values:
+      temperature_c: 14.619999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 22
+    values:
+      temperature_c: 13.630000114440918
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 23
+    values:
+      temperature_c: 15.470000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-29"
+    source_hour: 24
+    values:
+      temperature_c: 13.970000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 1
+    values:
+      temperature_c: 12.430000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 2
+    values:
+      temperature_c: 12.289999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 3
+    values:
+      temperature_c: 12.329999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 4
+    values:
+      temperature_c: 12.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 5
+    values:
+      temperature_c: 11.079999923706055
+      precipitation_mm: 0.5
+  - source_date: "2006-10-30"
+    source_hour: 6
+    values:
+      temperature_c: 11.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 7
+    values:
+      temperature_c: 11.109999656677246
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 8
+    values:
+      temperature_c: 13.760000228881836
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 9
+    values:
+      temperature_c: 14.930000305175781
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 10
+    values:
+      temperature_c: 15.1899995803833
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 11
+    values:
+      temperature_c: 15.039999961853027
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 12
+    values:
+      temperature_c: 14.710000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 13
+    values:
+      temperature_c: 14.460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 14
+    values:
+      temperature_c: 14.65999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 15
+    values:
+      temperature_c: 14.15999984741211
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 16
+    values:
+      temperature_c: 13.34000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 17
+    values:
+      temperature_c: 11.520000457763672
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 18
+    values:
+      temperature_c: 10.59000015258789
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 19
+    values:
+      temperature_c: 9.949999809265137
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 20
+    values:
+      temperature_c: 9.850000381469727
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 21
+    values:
+      temperature_c: 10.470000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 22
+    values:
+      temperature_c: 11.619999885559082
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 23
+    values:
+      temperature_c: 11.170000076293945
+      precipitation_mm: 0.0
+  - source_date: "2006-10-30"
+    source_hour: 24
+    values:
+      temperature_c: 11.470000267028809
+      precipitation_mm: 0.0
+  - source_date: "2006-10-31"
+    source_hour: 1
+    values:
+      temperature_c: 10.729999542236328
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 2
+    values:
+      temperature_c: 10.319999694824219
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 3
+    values:
+      temperature_c: 9.989999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 4
+    values:
+      temperature_c: 10.609999656677246
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 5
+    values:
+      temperature_c: 10.390000343322754
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 6
+    values:
+      temperature_c: 10.9399995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 7
+    values:
+      temperature_c: 11.979999542236328
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 8
+    values:
+      temperature_c: 14.4399995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 9
+    values:
+      temperature_c: 16.350000381469727
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 10
+    values:
+      temperature_c: 16.979999542236328
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 11
+    values:
+      temperature_c: 17.290000915527344
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 12
+    values:
+      temperature_c: 17.440000534057617
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 13
+    values:
+      temperature_c: 16.899999618530273
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 14
+    values:
+      temperature_c: 16.239999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 15
+    values:
+      temperature_c: 15.859999656677246
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 16
+    values:
+      temperature_c: 15.010000228881836
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 17
+    values:
+      temperature_c: 12.9399995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 18
+    values:
+      temperature_c: 11.8100004196167
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 19
+    values:
+      temperature_c: 11.59000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 20
+    values:
+      temperature_c: 11.430000305175781
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 21
+    values:
+      temperature_c: 11.260000228881836
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 22
+    values:
+      temperature_c: 11.329999923706055
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 23
+    values:
+      temperature_c: 11.0
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2006-10-31"
+    source_hour: 24
+    values:
+      temperature_c: 10.119999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+daily_summaries:
+  - date: "2006-10-01"
+    temperature:
+      mean_c: 17.664166649182636
+      maximum:
+        value_c: 20.989999771118164
+        time: '9:53'
+      minimum:
+        value_c: 15.100000381469727
+        time: '5:08'
+    precipitation:
+      total_mm: 3.0
+      maximum_one_hour:
+        value_mm: 1.5
+        time: '19:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-02"
+    temperature:
+      mean_c: 16.72374987602234
+      maximum:
+        value_c: 18.200000762939453
+        time: '15:26'
+      minimum:
+        value_c: 15.100000381469727
+        time: '6:45'
+    precipitation:
+      total_mm: 13.0
+      maximum_one_hour:
+        value_mm: 2.5
+        time: '8:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-03"
+    temperature:
+      mean_c: 17.31208332379659
+      maximum:
+        value_c: 21.030000686645508
+        time: '14:07'
+      minimum:
+        value_c: 14.770000457763672
+        time: '23:58'
+    precipitation:
+      total_mm: 1.5
+      maximum_one_hour:
+        value_mm: 1.0
+        time: '2:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-04"
+    temperature:
+      mean_c: 17.441666801770527
+      maximum:
+        value_c: 20.459999084472656
+        time: '12:44'
+      minimum:
+        value_c: 14.640000343322754
+        time: '5:19'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-05"
+    temperature:
+      mean_c: 17.442916472752888
+      maximum:
+        value_c: 18.420000076293945
+        time: '11:00'
+      minimum:
+        value_c: 16.020000457763672
+        time: '1:53'
+    precipitation:
+      total_mm: 28.5
+      maximum_one_hour:
+        value_mm: 6.0
+        time: '20:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-06"
+    temperature:
+      mean_c: 16.178333401679993
+      maximum:
+        value_c: 18.290000915527344
+        time: '5:35'
+      minimum:
+        value_c: 14.140000343322754
+        time: '23:48'
+    precipitation:
+      total_mm: 158.5
+      maximum_one_hour:
+        value_mm: 15.0
+        time: '7:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-07"
+    temperature:
+      mean_c: 13.91041668256124
+      maximum:
+        value_c: 17.649999618530273
+        time: '14:54'
+      minimum:
+        value_c: 9.920000076293945
+        time: '23:19'
+    precipitation:
+      total_mm: 19.0
+      maximum_one_hour:
+        value_mm: 4.5
+        time: '3:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-08"
+    temperature:
+      mean_c: 14.46958339214325
+      maximum:
+        value_c: 21.799999237060547
+        time: '12:36'
+      minimum:
+        value_c: 9.630000114440918
+        time: '23:09'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-09"
+    temperature:
+      mean_c: 15.079166730244955
+      maximum:
+        value_c: 22.68000030517578
+        time: '12:16'
+      minimum:
+        value_c: 9.510000228881836
+        time: '2:23'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-10"
+    temperature:
+      mean_c: 16.568749944369
+      maximum:
+        value_c: 23.84000015258789
+        time: '13:08'
+      minimum:
+        value_c: 11.510000228881836
+        time: '2:47'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-11"
+    temperature:
+      mean_c: 17.732916752497356
+      maximum:
+        value_c: 21.5
+        time: '9:20'
+      minimum:
+        value_c: 14.270000457763672
+        time: '2:50'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-12"
+    temperature:
+      mean_c: 17.609583338101704
+      maximum:
+        value_c: 23.690000534057617
+        time: '12:29'
+      minimum:
+        value_c: 13.59000015258789
+        time: '22:02'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-13"
+    temperature:
+      mean_c: 14.882083455721537
+      maximum:
+        value_c: 17.829999923706055
+        time: '11:13'
+      minimum:
+        value_c: 11.119999885559082
+        time: '22:25'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-14"
+    temperature:
+      mean_c: 12.511666695276896
+      maximum:
+        value_c: 16.780000686645508
+        time: '9:17'
+      minimum:
+        value_c: 8.850000381469727
+        time: '23:56'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-15"
+    temperature:
+      mean_c: 14.00291657447815
+      maximum:
+        value_c: 18.18000030517578
+        time: '12:17'
+      minimum:
+        value_c: 8.479999542236328
+        time: '2:24'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-16"
+    temperature:
+      mean_c: 15.25375004609426
+      maximum:
+        value_c: 20.979999542236328
+        time: '13:06'
+      minimum:
+        value_c: 10.399999618530273
+        time: '22:46'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-17"
+    temperature:
+      mean_c: 15.427083293596903
+      maximum:
+        value_c: 21.299999237060547
+        time: '12:38'
+      minimum:
+        value_c: 11.460000038146973
+        time: '6:13'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-18"
+    temperature:
+      mean_c: 14.359166661898294
+      maximum:
+        value_c: 16.809999465942383
+        time: '9:38'
+      minimum:
+        value_c: 11.600000381469727
+        time: '23:53'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-19"
+    temperature:
+      mean_c: 14.618333419164022
+      maximum:
+        value_c: 20.290000915527344
+        time: '10:38'
+      minimum:
+        value_c: 10.850000381469727
+        time: '3:50'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-20"
+    temperature:
+      mean_c: 16.633750120798748
+      maximum:
+        value_c: 22.579999923706055
+        time: '12:34'
+      minimum:
+        value_c: 13.550000190734863
+        time: '2:38'
+    precipitation:
+      total_mm: 2.5
+      maximum_one_hour:
+        value_mm: 2.5
+        time: '19:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-21"
+    temperature:
+      mean_c: 13.206666707992554
+      maximum:
+        value_c: 16.110000610351562
+        time: '10:39'
+      minimum:
+        value_c: 11.430000305175781
+        time: '5:03'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-22"
+    temperature:
+      mean_c: 15.082083225250244
+      maximum:
+        value_c: 19.170000076293945
+        time: '11:55'
+      minimum:
+        value_c: 11.149999618530273
+        time: '5:19'
+    precipitation:
+      total_mm: 6.5
+      maximum_one_hour:
+        value_mm: 4.0
+        time: '24:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-23"
+    temperature:
+      mean_c: 14.276250004768372
+      maximum:
+        value_c: 16.440000534057617
+        time: '4:25'
+      minimum:
+        value_c: 12.75
+        time: '22:15'
+    precipitation:
+      total_mm: 60.5
+      maximum_one_hour:
+        value_mm: 16.5
+        time: '2:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-24"
+    temperature:
+      mean_c: 11.65458341439565
+      maximum:
+        value_c: 12.930000305175781
+        time: 0:54
+      minimum:
+        value_c: 10.779999732971191
+        time: '14:29'
+    precipitation:
+      total_mm: 38.0
+      maximum_one_hour:
+        value_mm: 12.0
+        time: '12:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-25"
+    temperature:
+      mean_c: 13.569999933242798
+      maximum:
+        value_c: 17.100000381469727
+        time: '13:08'
+      minimum:
+        value_c: 10.520000457763672
+        time: '23:47'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-26"
+    temperature:
+      mean_c: 13.695000052452087
+      maximum:
+        value_c: 20.3700008392334
+        time: '11:44'
+      minimum:
+        value_c: 8.5600004196167
+        time: '5:31'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-27"
+    temperature:
+      mean_c: 12.916250030199686
+      maximum:
+        value_c: 15.6899995803833
+        time: '14:10'
+      minimum:
+        value_c: 10.229999542236328
+        time: '20:30'
+    precipitation:
+      total_mm: 7.0
+      maximum_one_hour:
+        value_mm: 3.0
+        time: '6:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-28"
+    temperature:
+      mean_c: 12.50166666507721
+      maximum:
+        value_c: 18.760000228881836
+        time: '12:20'
+      minimum:
+        value_c: 8.699999809265137
+        time: '6:03'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-29"
+    temperature:
+      mean_c: 15.350416660308838
+      maximum:
+        value_c: 19.280000686645508
+        time: '13:14'
+      minimum:
+        value_c: 12.979999542236328
+        time: '18:52'
+    precipitation:
+      total_mm: 3.0
+      maximum_one_hour:
+        value_mm: 2.0
+        time: '4:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-30"
+    temperature:
+      mean_c: 12.475833376248678
+      maximum:
+        value_c: 15.710000038146973
+        time: '10:32'
+      minimum:
+        value_c: 9.729999542236328
+        time: '19:39'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '5:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2006-10-31"
+    temperature:
+      mean_c: 13.039583285649618
+      maximum:
+        value_c: 18.15999984741211
+        time: '9:37'
+      minimum:
+        value_c: 9.9399995803833
+        time: '2:55'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+monthly_summary:
+  temperature:
+    mean_c: 14.95452958024958
+    mean_daily_maximum_c: 19.12967755717616
+    mean_daily_minimum_c: 11.654193632064327
+    hourly_mean_c:
+      1: 13.491612926606209
+      2: 13.393548503998787
+      3: 13.19870961096979
+      4: 13.286451524303805
+      5: 13.23516144291047
+      6: 13.357419383141302
+      7: 14.280967804693407
+      8: 15.668709662652784
+      9: 16.816129007647113
+      10: 17.438064575195312
+      11: 17.87322582737092
+      12: 18.082903277489446
+      13: 17.917741775512695
+      14: 17.393548503998787
+      15: 16.638709652808405
+      16: 15.834193568075857
+      17: 14.878709639272381
+      18: 14.263548451085244
+      19: 13.932580732530162
+      20: 13.862903164279077
+      21: 13.621935475257136
+      22: 13.481290140459615
+      23: 13.503548437549222
+      24: 13.457096838182018
+    class_day_counts:
+      mean_below_0c_days: 0
+      mean_at_least_25c_days: 0
+      minimum_below_0c_days: 0
+      minimum_at_least_25c_days: 0
+      maximum_below_0c_days: 0
+      maximum_at_least_25c_days: 0
+      maximum_at_least_30c_days: 0
+    extremes:
+      maximum:
+        value_c: 23.84000015258789
+        day: 10
+        time: '13:08'
+      minimum:
+        value_c: 8.479999542236328
+        day: 15
+        time: '2:24'
+  precipitation:
+    total_mm: 341.5
+    hourly_total_mm:
+      1: 22.0
+      2: 28.0
+      3: 18.0
+      4: 15.0
+      5: 13.0
+      6: 25.5
+      7: 25.0
+      8: 19.5
+      9: 15.0
+      10: 13.5
+      11: 13.5
+      12: 21.0
+      13: 11.5
+      14: 8.5
+      15: 2.5
+      16: 3.5
+      17: 5.5
+      18: 7.0
+      19: 10.5
+      20: 11.5
+      21: 11.0
+      22: 10.0
+      23: 17.5
+      24: 13.5
+    class_day_counts:
+      at_least_0mm_days: 30
+      at_least_1mm_days: 12
+      at_least_10mm_days: 6
+      at_least_30mm_days: 3
+    extremes:
+      maximum_one_hour:
+        value_mm: 16.5
+        day: 23
+        time: 0.08333333333333333
+      maximum_ten_minutes:
+        value_mm: 0.0
+        day: null
+        time: null
+      maximum_daily_total:
+        value_mm: 158.5
+        day: 6
+  flags:
+    precipitation.extremes.maximum_ten_minutes.day: source_blank
+    precipitation.extremes.maximum_ten_minutes.time: source_blank
+notes:
+  - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
+  - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
+  - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
+  - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
+  - 旧気温帳票の日の重複列ACと最低気温AD・時刻AEを見出しにより識別。重複日は主日付に一致するか空欄であることを検証。
+  - 降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。
+  - precipitation_mmの時刻別欄にsource_blankが24セルある。nullとして記録した。

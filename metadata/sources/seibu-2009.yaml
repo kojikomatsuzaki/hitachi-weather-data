@@ -1,0 +1,31 @@
+schema_version: 0.2.0
+source_collection:
+  id: seibu-2009
+  station_id: seibu
+  year: 2009
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000304.xls
+  sha256: 677c3033c5e078de78bca22be1e0a95058ba735fe87b6c3c39e801e2f69e2054
+notes:
+- 公式のその他の観測所一覧の観測所節・年行・列見出しからURLを確定した。原Excelは再配布せず、公式URLとSHA-256を記録する。未掲載要素と原セルの欠測は区別する。
+source_structure_findings:
+- id: seibu-2009-07-duplicate-day-677c3033c5e0
+  source_element: precipitation
+  source_date: '2009-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  reason_ja: 原資料の主日付欄（A19=16）と重複日付欄（AD19=15）が不一致。行位置は主日付欄で識別し、双方の原表記と観測値を改変しない。2026-12-28
+    小松崎浩司のBF-07版別一括承認対象。
+  detected_at: '2026-12-28T18:04:47+09:00'
+  source_sha256: 677c3033c5e078de78bca22be1e0a95058ba735fe87b6c3c39e801e2f69e2054

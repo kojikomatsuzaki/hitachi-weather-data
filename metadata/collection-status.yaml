@@ -321,7 +321,7 @@ scope:
         name_ja: 北部消防署観測所
         status: batch_accepted
         collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
-        batch_collected_years_pending_validation: []
+        batch_collected_years_pending_validation: [2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000]
         batch_held_years: []
         trial_collected_years_pending_validation: []
         relocation_note_ja: 2026年2月17日に北部消防署から南静公園へ移転し「日高観測所」へ改称。2026年以降の年別観測資料が公開されるまで観測系列の継続性は未確認（unverified_pending_2026_annual_publication）として管理。
@@ -338,7 +338,7 @@ scope:
         name_ja: 本山観測所
         status: batch_accepted
         collected_years: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
-        batch_collected_years_pending_validation: []
+        batch_collected_years_pending_validation: [2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000]
         batch_held_years: [2022]
         batch_held_reason_ja: 公式一覧の2022年気温リンク（20230221_00000052..xls）と単一ドット候補（20230221_00000052.xls）がともに /not-found へ転送されるため、2022年全体を取得不能（source_unavailable）として保留。隣接ファイルは別観測所の資料であり代用しない。公式修正または正式提供待ち。
         site_history_note_ja: 公式一覧の期間区分を採用。旧概要資料の2011年9月10日・2014年9月5日の移転記載とは相違があり、受入記録に保全し別途確認する。
@@ -370,7 +370,7 @@ scope:
         name_ja: 西部支所観測所
         status: batch_accepted
         collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
-        batch_collected_years_pending_validation: []
+        batch_collected_years_pending_validation: [2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000]
         batch_held_years: []
         trial_collected_years_pending_validation: []
         listed_from_year: 2000
@@ -386,7 +386,7 @@ scope:
         name_ja: 諏訪スポーツ広場観測所
         status: batch_collected_pending_validation
         collected_years: []
-        batch_collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002]
         batch_held_years: [2022]
         batch_held_reason_ja: 公式一覧の2022年降水量リンク（20230221_000000.xls、download=supc2022）が HTTP/2 302 で /not-found へ転送されるため、部分年採録や推測URL補完を行わず2022年全体を取得不能（source_unavailable）として保留。公式修正または正式提供待ち。
         trial_collected_years_pending_validation: []
@@ -403,7 +403,7 @@ scope:
         name_ja: 南部支所観測所
         status: batch_collected_pending_validation
         collected_years: []
-        batch_collected_years_pending_validation: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        batch_collected_years_pending_validation: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000]
         batch_held_years: []
         trial_collected_years_pending_validation: []
         listed_from_year: 2000

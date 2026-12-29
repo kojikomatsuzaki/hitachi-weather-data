@@ -1,0 +1,30 @@
+schema_version: 0.2.0
+source_collection:
+  id: seibu-2002
+  station_id: seibu
+  year: 2002
+  publisher_ja: 日立市天気相談所
+  landing_page: https://tenki.city.hitachi.lg.jp/obs/contents/921
+  published_update_date: '2026-01-23'
+  retrieved_date: '2026-12-28'
+  format: application/vnd.ms-excel
+files:
+- element: precipitation
+  url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000297.xls
+  sha256: cd82d4eb64cebb01e86db4932650dc7e58338f312c7e5ec68812fb9e17777958
+notes:
+- 公式のその他の観測所一覧の観測所節・年行・列見出しからURLを確定した。原Excelは再配布せず、公式URLとSHA-256を記録する。未掲載要素と原セルの欠測は区別する。
+source_structure_findings:
+- id: seibu-2002-07-duplicate-day-cd82d4eb64ce
+  source_element: precipitation
+  source_date: '2002-07-16'
+  source_sheet: ７月
+  source_cell: AD19
+  primary_day_cell: A19
+  primary_day_raw: 16.0
+  duplicate_day_raw: 15.0
+  quality_flag: source_duplicate_day_inconsistent
+  status: suspected_source_inconsistency
+  source_sha256: cd82d4eb64cebb01e86db4932650dc7e58338f312c7e5ec68812fb9e17777958
+  detected_at: '2026-12-28T20:39:33+09:00'
+  reason_ja: 主日付A19=16と重複日付AD19=15を原表記保持。2026-12-28の原因別処理続行承認（西部3版）。
