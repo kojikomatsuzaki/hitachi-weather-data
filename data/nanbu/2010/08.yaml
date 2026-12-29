@@ -1,0 +1,7158 @@
+schema_version: 0.2.0
+dataset:
+  station_id: nanbu
+  location_period_id: nanbu-branch
+  year: 2010
+  month: 8
+  timezone: Asia/Tokyo
+  source_period_id: other_stations_current_workbooks
+  source_manifest: ../../../metadata/sources/nanbu-2010.yaml
+  generator: scripts/import_other_station_year.py
+  observation_schedules:
+    temperature_c: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    precipitation_mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24]
+    wind_speed_m_s: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    wind_direction: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+  element_availability:
+    relative_humidity_percent:
+      status: not_available_for_period
+    station_pressure_hpa:
+      status: not_available_for_period
+    sea_level_pressure_hpa:
+      status: not_available_for_period
+    global_solar_radiation_mj_m2:
+      status: not_available_for_period
+    sunshine_duration_h:
+      status: not_available_for_period
+    dew_point_temperature_c:
+      status: not_available_for_period
+    weather_code:
+      status: not_available_for_period
+observations:
+  - source_date: "2010-08-01"
+    source_hour: 1
+    values:
+      temperature_c: 23.8799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5850000381469727
+      wind_direction: SSE
+  - source_date: "2010-08-01"
+    source_hour: 2
+    values:
+      temperature_c: 22.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7860000133514404
+      wind_direction: NE
+  - source_date: "2010-08-01"
+    source_hour: 3
+    values:
+      temperature_c: 23.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.503999948501587
+      wind_direction: WNW
+  - source_date: "2010-08-01"
+    source_hour: 4
+    values:
+      temperature_c: 23.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3669999837875366
+      wind_direction: WNW
+  - source_date: "2010-08-01"
+    source_hour: 5
+    values:
+      temperature_c: 23.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5729999542236328
+      wind_direction: WNW
+  - source_date: "2010-08-01"
+    source_hour: 6
+    values:
+      temperature_c: 23.59000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1579999923706055
+      wind_direction: WNW
+  - source_date: "2010-08-01"
+    source_hour: 7
+    values:
+      temperature_c: 25.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9049999713897705
+      wind_direction: WNW
+  - source_date: "2010-08-01"
+    source_hour: 8
+    values:
+      temperature_c: 26.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0280001163482666
+      wind_direction: WSW
+  - source_date: "2010-08-01"
+    source_hour: 9
+    values:
+      temperature_c: 28.440000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.000999927520752
+      wind_direction: W
+  - source_date: "2010-08-01"
+    source_hour: 10
+    values:
+      temperature_c: 27.18000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3239998817443848
+      wind_direction: SSE
+  - source_date: "2010-08-01"
+    source_hour: 11
+    values:
+      temperature_c: 27.440000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7690000534057617
+      wind_direction: SSE
+  - source_date: "2010-08-01"
+    source_hour: 12
+    values:
+      temperature_c: 27.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5510001182556152
+      wind_direction: SSE
+  - source_date: "2010-08-01"
+    source_hour: 13
+    values:
+      temperature_c: 27.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.927999973297119
+      wind_direction: SSE
+  - source_date: "2010-08-01"
+    source_hour: 14
+    values:
+      temperature_c: 27.360000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4779999256134033
+      wind_direction: SE
+  - source_date: "2010-08-01"
+    source_hour: 15
+    values:
+      temperature_c: 27.030000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0429999828338623
+      wind_direction: SSE
+  - source_date: "2010-08-01"
+    source_hour: 16
+    values:
+      temperature_c: 26.040000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.009000062942505
+      wind_direction: SSE
+  - source_date: "2010-08-01"
+    source_hour: 17
+    values:
+      temperature_c: 26.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.11299991607666
+      wind_direction: SE
+  - source_date: "2010-08-01"
+    source_hour: 18
+    values:
+      temperature_c: 25.200000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0269999504089355
+      wind_direction: SE
+  - source_date: "2010-08-01"
+    source_hour: 19
+    values:
+      temperature_c: 24.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9539999961853027
+      wind_direction: E
+  - source_date: "2010-08-01"
+    source_hour: 20
+    values:
+      temperature_c: 25.1299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6820000410079956
+      wind_direction: ENE
+  - source_date: "2010-08-01"
+    source_hour: 21
+    values:
+      temperature_c: 25.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7769999504089355
+      wind_direction: ENE
+  - source_date: "2010-08-01"
+    source_hour: 22
+    values:
+      temperature_c: 24.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1440000534057617
+      wind_direction: ESE
+  - source_date: "2010-08-01"
+    source_hour: 23
+    values:
+      temperature_c: 24.93000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7410000562667847
+      wind_direction: WSW
+  - source_date: "2010-08-01"
+    source_hour: 24
+    values:
+      temperature_c: 23.260000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.746000051498413
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 1
+    values:
+      temperature_c: 25.229999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.48799991607666
+      wind_direction: SW
+  - source_date: "2010-08-02"
+    source_hour: 2
+    values:
+      temperature_c: 24.18000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7009999752044678
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 3
+    values:
+      temperature_c: 25.450000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.250999927520752
+      wind_direction: WNW
+  - source_date: "2010-08-02"
+    source_hour: 4
+    values:
+      temperature_c: 25.68000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3630000352859497
+      wind_direction: W
+  - source_date: "2010-08-02"
+    source_hour: 5
+    values:
+      temperature_c: 25.709999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8949999809265137
+      wind_direction: W
+  - source_date: "2010-08-02"
+    source_hour: 6
+    values:
+      temperature_c: 23.700000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6109999418258667
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 7
+    values:
+      temperature_c: 26.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.503999948501587
+      wind_direction: SW
+  - source_date: "2010-08-02"
+    source_hour: 8
+    values:
+      temperature_c: 26.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6660000085830688
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 9
+    values:
+      temperature_c: 27.479999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0380001068115234
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 10
+    values:
+      temperature_c: 26.40999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.933000087738037
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 11
+    values:
+      temperature_c: 27.479999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1080000400543213
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 12
+    values:
+      temperature_c: 27.030000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.4120001792907715
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 13
+    values:
+      temperature_c: 26.700000762939453
+      precipitation_mm: 0.5
+      wind_speed_m_s: 2.2829999923706055
+      wind_direction: WSW
+  - source_date: "2010-08-02"
+    source_hour: 14
+    values:
+      temperature_c: 25.389999389648438
+      precipitation_mm: 0.5
+      wind_speed_m_s: 1.694000005722046
+      wind_direction: E
+  - source_date: "2010-08-02"
+    source_hour: 15
+    values:
+      temperature_c: 25.25
+      precipitation_mm: 1.0
+      wind_speed_m_s: 1.9249999523162842
+      wind_direction: WNW
+  - source_date: "2010-08-02"
+    source_hour: 16
+    values:
+      temperature_c: 26.420000076293945
+      precipitation_mm: 4.0
+      wind_speed_m_s: 2.1419999599456787
+      wind_direction: WNW
+  - source_date: "2010-08-02"
+    source_hour: 17
+    values:
+      temperature_c: 24.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3799999952316284
+      wind_direction: ESE
+  - source_date: "2010-08-02"
+    source_hour: 18
+    values:
+      temperature_c: 25.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4630000591278076
+      wind_direction: E
+  - source_date: "2010-08-02"
+    source_hour: 19
+    values:
+      temperature_c: 25.1299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7730000019073486
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 20
+    values:
+      temperature_c: 25.479999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.490000009536743
+      wind_direction: SSE
+  - source_date: "2010-08-02"
+    source_hour: 21
+    values:
+      temperature_c: 25.959999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9910000562667847
+      wind_direction: SW
+  - source_date: "2010-08-02"
+    source_hour: 22
+    values:
+      temperature_c: 26.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4739999771118164
+      wind_direction: SSW
+  - source_date: "2010-08-02"
+    source_hour: 23
+    values:
+      temperature_c: 25.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3970000743865967
+      wind_direction: SW
+  - source_date: "2010-08-02"
+    source_hour: 24
+    values:
+      temperature_c: 25.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1029999256134033
+      wind_direction: SSW
+  - source_date: "2010-08-03"
+    source_hour: 1
+    values:
+      temperature_c: 25.469999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8040000200271606
+      wind_direction: WSW
+  - source_date: "2010-08-03"
+    source_hour: 2
+    values:
+      temperature_c: 24.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5130000114440918
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 3
+    values:
+      temperature_c: 24.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.203999996185303
+      wind_direction: SW
+  - source_date: "2010-08-03"
+    source_hour: 4
+    values:
+      temperature_c: 24.559999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7970000505447388
+      wind_direction: NNW
+  - source_date: "2010-08-03"
+    source_hour: 5
+    values:
+      temperature_c: 25.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5959999561309814
+      wind_direction: W
+  - source_date: "2010-08-03"
+    source_hour: 6
+    values:
+      temperature_c: 25.799999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3519999980926514
+      wind_direction: WSW
+  - source_date: "2010-08-03"
+    source_hour: 7
+    values:
+      temperature_c: 26.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6710000038146973
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 8
+    values:
+      temperature_c: 27.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2309999465942383
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 9
+    values:
+      temperature_c: 26.65999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0480000972747803
+      wind_direction: SE
+  - source_date: "2010-08-03"
+    source_hour: 10
+    values:
+      temperature_c: 28.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5299999713897705
+      wind_direction: SSE
+  - source_date: "2010-08-03"
+    source_hour: 11
+    values:
+      temperature_c: 27.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7890000343322754
+      wind_direction: SSE
+  - source_date: "2010-08-03"
+    source_hour: 12
+    values:
+      temperature_c: 27.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.465000152587891
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 13
+    values:
+      temperature_c: 27.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.429999828338623
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 14
+    values:
+      temperature_c: 27.139999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9630000591278076
+      wind_direction: SSE
+  - source_date: "2010-08-03"
+    source_hour: 15
+    values:
+      temperature_c: 26.6200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.9079999923706055
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 16
+    values:
+      temperature_c: 26.3700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.659999847412109
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 17
+    values:
+      temperature_c: 26.6200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.065000057220459
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 18
+    values:
+      temperature_c: 25.799999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0329999923706055
+      wind_direction: SSE
+  - source_date: "2010-08-03"
+    source_hour: 19
+    values:
+      temperature_c: 25.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0380001068115234
+      wind_direction: SSE
+  - source_date: "2010-08-03"
+    source_hour: 20
+    values:
+      temperature_c: 26.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5969998836517334
+      wind_direction: S
+  - source_date: "2010-08-03"
+    source_hour: 21
+    values:
+      temperature_c: 26.56999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8580000400543213
+      wind_direction: SW
+  - source_date: "2010-08-03"
+    source_hour: 22
+    values:
+      temperature_c: 26.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.315999984741211
+      wind_direction: WSW
+  - source_date: "2010-08-03"
+    source_hour: 23
+    values:
+      temperature_c: 26.190000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.930999994277954
+      wind_direction: WSW
+  - source_date: "2010-08-03"
+    source_hour: 24
+    values:
+      temperature_c: 25.93000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.434000015258789
+      wind_direction: SW
+  - source_date: "2010-08-04"
+    source_hour: 1
+    values:
+      temperature_c: 25.860000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9889999628067017
+      wind_direction: WNW
+  - source_date: "2010-08-04"
+    source_hour: 2
+    values:
+      temperature_c: 25.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4910000562667847
+      wind_direction: WSW
+  - source_date: "2010-08-04"
+    source_hour: 3
+    values:
+      temperature_c: 25.479999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.437000036239624
+      wind_direction: W
+  - source_date: "2010-08-04"
+    source_hour: 4
+    values:
+      temperature_c: 25.239999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.944000005722046
+      wind_direction: W
+  - source_date: "2010-08-04"
+    source_hour: 5
+    values:
+      temperature_c: 25.719999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4089999198913574
+      wind_direction: W
+  - source_date: "2010-08-04"
+    source_hour: 6
+    values:
+      temperature_c: 26.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8420000076293945
+      wind_direction: WNW
+  - source_date: "2010-08-04"
+    source_hour: 7
+    values:
+      temperature_c: 27.059999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.000999927520752
+      wind_direction: W
+  - source_date: "2010-08-04"
+    source_hour: 8
+    values:
+      temperature_c: 28.40999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7950000762939453
+      wind_direction: W
+  - source_date: "2010-08-04"
+    source_hour: 9
+    values:
+      temperature_c: 26.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.003999948501587
+      wind_direction: SSE
+  - source_date: "2010-08-04"
+    source_hour: 10
+    values:
+      temperature_c: 26.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.878000020980835
+      wind_direction: SSE
+  - source_date: "2010-08-04"
+    source_hour: 11
+    values:
+      temperature_c: 26.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.328000068664551
+      wind_direction: SE
+  - source_date: "2010-08-04"
+    source_hour: 12
+    values:
+      temperature_c: 26.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1610000133514404
+      wind_direction: SSE
+  - source_date: "2010-08-04"
+    source_hour: 13
+    values:
+      temperature_c: 26.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.8589999675750732
+      wind_direction: SSE
+  - source_date: "2010-08-04"
+    source_hour: 14
+    values:
+      temperature_c: 27.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9800000190734863
+      wind_direction: S
+  - source_date: "2010-08-04"
+    source_hour: 15
+    values:
+      temperature_c: 27.450000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.394000053405762
+      wind_direction: S
+  - source_date: "2010-08-04"
+    source_hour: 16
+    values:
+      temperature_c: 27.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.996000051498413
+      wind_direction: S
+  - source_date: "2010-08-04"
+    source_hour: 17
+    values:
+      temperature_c: 27.690000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5
+      wind_direction: S
+  - source_date: "2010-08-04"
+    source_hour: 18
+    values:
+      temperature_c: 27.6200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.811000108718872
+      wind_direction: S
+  - source_date: "2010-08-04"
+    source_hour: 19
+    values:
+      temperature_c: 26.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8650000095367432
+      wind_direction: S
+  - source_date: "2010-08-04"
+    source_hour: 20
+    values:
+      temperature_c: 26.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0239999294281006
+      wind_direction: SSW
+  - source_date: "2010-08-04"
+    source_hour: 21
+    values:
+      temperature_c: 27.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.555999994277954
+      wind_direction: WSW
+  - source_date: "2010-08-04"
+    source_hour: 22
+    values:
+      temperature_c: 27.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7829999923706055
+      wind_direction: WSW
+  - source_date: "2010-08-04"
+    source_hour: 23
+    values:
+      temperature_c: 26.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.715999960899353
+      wind_direction: WSW
+  - source_date: "2010-08-04"
+    source_hour: 24
+    values:
+      temperature_c: 26.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8930000066757202
+      wind_direction: SW
+  - source_date: "2010-08-05"
+    source_hour: 1
+    values:
+      temperature_c: 26.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6160000562667847
+      wind_direction: WSW
+  - source_date: "2010-08-05"
+    source_hour: 2
+    values:
+      temperature_c: 26.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0940001010894775
+      wind_direction: SW
+  - source_date: "2010-08-05"
+    source_hour: 3
+    values:
+      temperature_c: 26.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5110000371932983
+      wind_direction: WSW
+  - source_date: "2010-08-05"
+    source_hour: 4
+    values:
+      temperature_c: 25.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6349999904632568
+      wind_direction: W
+  - source_date: "2010-08-05"
+    source_hour: 5
+    values:
+      temperature_c: 25.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.840999960899353
+      wind_direction: WNW
+  - source_date: "2010-08-05"
+    source_hour: 6
+    values:
+      temperature_c: 26.149999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8730000257492065
+      wind_direction: W
+  - source_date: "2010-08-05"
+    source_hour: 7
+    values:
+      temperature_c: 27.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.109999895095825
+      wind_direction: W
+  - source_date: "2010-08-05"
+    source_hour: 8
+    values:
+      temperature_c: 28.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.125
+      wind_direction: W
+  - source_date: "2010-08-05"
+    source_hour: 9
+    values:
+      temperature_c: 29.690000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2769999504089355
+      wind_direction: WNW
+  - source_date: "2010-08-05"
+    source_hour: 10
+    values:
+      temperature_c: 30.610000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.63700008392334
+      wind_direction: W
+  - source_date: "2010-08-05"
+    source_hour: 11
+    values:
+      temperature_c: 29.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.138000011444092
+      wind_direction: SSE
+  - source_date: "2010-08-05"
+    source_hour: 12
+    values:
+      temperature_c: 28.65999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8569999933242798
+      wind_direction: SE
+  - source_date: "2010-08-05"
+    source_hour: 13
+    values:
+      temperature_c: 28.610000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0490000247955322
+      wind_direction: SSE
+  - source_date: "2010-08-05"
+    source_hour: 14
+    values:
+      temperature_c: 28.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.994999885559082
+      wind_direction: SSE
+  - source_date: "2010-08-05"
+    source_hour: 15
+    values:
+      temperature_c: 29.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7760000228881836
+      wind_direction: SSE
+  - source_date: "2010-08-05"
+    source_hour: 16
+    values:
+      temperature_c: 29.700000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.056000232696533
+      wind_direction: S
+  - source_date: "2010-08-05"
+    source_hour: 17
+    values:
+      temperature_c: 28.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1010000705718994
+      wind_direction: S
+  - source_date: "2010-08-05"
+    source_hour: 18
+    values:
+      temperature_c: 28.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.437000036239624
+      wind_direction: SSE
+  - source_date: "2010-08-05"
+    source_hour: 19
+    values:
+      temperature_c: 27.399999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1449999809265137
+      wind_direction: SSE
+  - source_date: "2010-08-05"
+    source_hour: 20
+    values:
+      temperature_c: 27.549999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.593000054359436
+      wind_direction: S
+  - source_date: "2010-08-05"
+    source_hour: 21
+    values:
+      temperature_c: 27.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6979999542236328
+      wind_direction: WSW
+  - source_date: "2010-08-05"
+    source_hour: 22
+    values:
+      temperature_c: 27.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8040000200271606
+      wind_direction: WSW
+  - source_date: "2010-08-05"
+    source_hour: 23
+    values:
+      temperature_c: 27.079999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.690999984741211
+      wind_direction: WSW
+  - source_date: "2010-08-05"
+    source_hour: 24
+    values:
+      temperature_c: 26.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.055000066757202
+      wind_direction: WSW
+  - source_date: "2010-08-06"
+    source_hour: 1
+    values:
+      temperature_c: 26.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7869999408721924
+      wind_direction: SW
+  - source_date: "2010-08-06"
+    source_hour: 2
+    values:
+      temperature_c: 26.049999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7330000400543213
+      wind_direction: WSW
+  - source_date: "2010-08-06"
+    source_hour: 3
+    values:
+      temperature_c: 25.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3289999961853027
+      wind_direction: W
+  - source_date: "2010-08-06"
+    source_hour: 4
+    values:
+      temperature_c: 25.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5740000009536743
+      wind_direction: W
+  - source_date: "2010-08-06"
+    source_hour: 5
+    values:
+      temperature_c: 25.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5820000171661377
+      wind_direction: W
+  - source_date: "2010-08-06"
+    source_hour: 6
+    values:
+      temperature_c: 26.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.055999994277954
+      wind_direction: W
+  - source_date: "2010-08-06"
+    source_hour: 7
+    values:
+      temperature_c: 27.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.115000009536743
+      wind_direction: WSW
+  - source_date: "2010-08-06"
+    source_hour: 8
+    values:
+      temperature_c: 25.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0920000076293945
+      wind_direction: SSE
+  - source_date: "2010-08-06"
+    source_hour: 9
+    values:
+      temperature_c: 28.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.052000045776367
+      wind_direction: S
+  - source_date: "2010-08-06"
+    source_hour: 10
+    values:
+      temperature_c: 29.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2699999809265137
+      wind_direction: SSE
+  - source_date: "2010-08-06"
+    source_hour: 11
+    values:
+      temperature_c: 27.969999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6050000190734863
+      wind_direction: SSE
+  - source_date: "2010-08-06"
+    source_hour: 12
+    values:
+      temperature_c: 30.6200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.770999908447266
+      wind_direction: S
+  - source_date: "2010-08-06"
+    source_hour: 13
+    values:
+      temperature_c: 28.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.789999961853027
+      wind_direction: S
+  - source_date: "2010-08-06"
+    source_hour: 14
+    values:
+      temperature_c: 27.549999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.1539998054504395
+      wind_direction: S
+  - source_date: "2010-08-06"
+    source_hour: 15
+    values:
+      temperature_c: 26.809999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.86299991607666
+      wind_direction: S
+  - source_date: "2010-08-06"
+    source_hour: 16
+    values:
+      temperature_c: 26.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.1620001792907715
+      wind_direction: SSE
+  - source_date: "2010-08-06"
+    source_hour: 17
+    values:
+      temperature_c: 26.709999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2279999256134033
+      wind_direction: SSE
+  - source_date: "2010-08-06"
+    source_hour: 18
+    values:
+      temperature_c: 25.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.805999994277954
+      wind_direction: SSE
+  - source_date: "2010-08-06"
+    source_hour: 19
+    values:
+      temperature_c: 27.09000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2209999561309814
+      wind_direction: SSE
+  - source_date: "2010-08-06"
+    source_hour: 20
+    values:
+      temperature_c: 26.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8839999437332153
+      wind_direction: S
+  - source_date: "2010-08-06"
+    source_hour: 21
+    values:
+      temperature_c: 26.649999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.450000047683716
+      wind_direction: SW
+  - source_date: "2010-08-06"
+    source_hour: 22
+    values:
+      temperature_c: 26.149999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6080000400543213
+      wind_direction: SW
+  - source_date: "2010-08-06"
+    source_hour: 23
+    values:
+      temperature_c: 25.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.306999921798706
+      wind_direction: WSW
+  - source_date: "2010-08-06"
+    source_hour: 24
+    values:
+      temperature_c: 25.190000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.049999952316284
+      wind_direction: WSW
+  - source_date: "2010-08-07"
+    source_hour: 1
+    values:
+      temperature_c: 24.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.76200008392334
+      wind_direction: WNW
+  - source_date: "2010-08-07"
+    source_hour: 2
+    values:
+      temperature_c: 24.68000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2950000762939453
+      wind_direction: WNW
+  - source_date: "2010-08-07"
+    source_hour: 3
+    values:
+      temperature_c: 24.059999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.571000099182129
+      wind_direction: WNW
+  - source_date: "2010-08-07"
+    source_hour: 4
+    values:
+      temperature_c: 23.3700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.121000051498413
+      wind_direction: WNW
+  - source_date: "2010-08-07"
+    source_hour: 5
+    values:
+      temperature_c: 23.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.197999954223633
+      wind_direction: WNW
+  - source_date: "2010-08-07"
+    source_hour: 6
+    values:
+      temperature_c: 23.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.306999921798706
+      wind_direction: WNW
+  - source_date: "2010-08-07"
+    source_hour: 7
+    values:
+      temperature_c: 24.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7939999103546143
+      wind_direction: W
+  - source_date: "2010-08-07"
+    source_hour: 8
+    values:
+      temperature_c: 27.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5339999198913574
+      wind_direction: W
+  - source_date: "2010-08-07"
+    source_hour: 9
+    values:
+      temperature_c: 28.56999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.091000080108643
+      wind_direction: W
+  - source_date: "2010-08-07"
+    source_hour: 10
+    values:
+      temperature_c: 30.299999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.081999778747559
+      wind_direction: W
+  - source_date: "2010-08-07"
+    source_hour: 11
+    values:
+      temperature_c: 29.969999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3949999809265137
+      wind_direction: SSW
+  - source_date: "2010-08-07"
+    source_hour: 12
+    values:
+      temperature_c: 28.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5929999351501465
+      wind_direction: SSE
+  - source_date: "2010-08-07"
+    source_hour: 13
+    values:
+      temperature_c: 27.90999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9049999713897705
+      wind_direction: SSE
+  - source_date: "2010-08-07"
+    source_hour: 14
+    values:
+      temperature_c: 28.940000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9230000972747803
+      wind_direction: SSE
+  - source_date: "2010-08-07"
+    source_hour: 15
+    values:
+      temperature_c: 28.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6589999198913574
+      wind_direction: SSE
+  - source_date: "2010-08-07"
+    source_hour: 16
+    values:
+      temperature_c: 28.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.249000072479248
+      wind_direction: SSE
+  - source_date: "2010-08-07"
+    source_hour: 17
+    values:
+      temperature_c: 28.809999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6500000953674316
+      wind_direction: SSE
+  - source_date: "2010-08-07"
+    source_hour: 18
+    values:
+      temperature_c: 28.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.687999963760376
+      wind_direction: S
+  - source_date: "2010-08-07"
+    source_hour: 19
+    values:
+      temperature_c: 28.649999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.115000009536743
+      wind_direction: SSW
+  - source_date: "2010-08-07"
+    source_hour: 20
+    values:
+      temperature_c: 28.059999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8459999561309814
+      wind_direction: WSW
+  - source_date: "2010-08-07"
+    source_hour: 21
+    values:
+      temperature_c: 27.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2260000705718994
+      wind_direction: SW
+  - source_date: "2010-08-07"
+    source_hour: 22
+    values:
+      temperature_c: 27.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9049999713897705
+      wind_direction: WNW
+  - source_date: "2010-08-07"
+    source_hour: 23
+    values:
+      temperature_c: 26.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4030001163482666
+      wind_direction: WNW
+  - source_date: "2010-08-07"
+    source_hour: 24
+    values:
+      temperature_c: 24.90999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9730000495910645
+      wind_direction: WNW
+  - source_date: "2010-08-08"
+    source_hour: 1
+    values:
+      temperature_c: 24.34000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0230000019073486
+      wind_direction: WNW
+  - source_date: "2010-08-08"
+    source_hour: 2
+    values:
+      temperature_c: 24.18000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.009999990463257
+      wind_direction: WNW
+  - source_date: "2010-08-08"
+    source_hour: 3
+    values:
+      temperature_c: 23.149999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.256999969482422
+      wind_direction: W
+  - source_date: "2010-08-08"
+    source_hour: 4
+    values:
+      temperature_c: 23.030000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2679998874664307
+      wind_direction: WNW
+  - source_date: "2010-08-08"
+    source_hour: 5
+    values:
+      temperature_c: 22.81999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9739999771118164
+      wind_direction: WNW
+  - source_date: "2010-08-08"
+    source_hour: 6
+    values:
+      temperature_c: 23.56999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.940999984741211
+      wind_direction: W
+  - source_date: "2010-08-08"
+    source_hour: 7
+    values:
+      temperature_c: 25.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.193000078201294
+      wind_direction: WNW
+  - source_date: "2010-08-08"
+    source_hour: 8
+    values:
+      temperature_c: 28.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2060000896453857
+      wind_direction: WNW
+  - source_date: "2010-08-08"
+    source_hour: 9
+    values:
+      temperature_c: 29.329999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.505000114440918
+      wind_direction: W
+  - source_date: "2010-08-08"
+    source_hour: 10
+    values:
+      temperature_c: 28.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.688999891281128
+      wind_direction: SSE
+  - source_date: "2010-08-08"
+    source_hour: 11
+    values:
+      temperature_c: 28.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3369998931884766
+      wind_direction: SE
+  - source_date: "2010-08-08"
+    source_hour: 12
+    values:
+      temperature_c: 28.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.8489999771118164
+      wind_direction: SSE
+  - source_date: "2010-08-08"
+    source_hour: 13
+    values:
+      temperature_c: 28.459999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.059999942779541
+      wind_direction: S
+  - source_date: "2010-08-08"
+    source_hour: 14
+    values:
+      temperature_c: 28.229999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1480000019073486
+      wind_direction: SSE
+  - source_date: "2010-08-08"
+    source_hour: 15
+    values:
+      temperature_c: 28.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.622000217437744
+      wind_direction: SSE
+  - source_date: "2010-08-08"
+    source_hour: 16
+    values:
+      temperature_c: 26.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.619999885559082
+      wind_direction: S
+  - source_date: "2010-08-08"
+    source_hour: 17
+    values:
+      temperature_c: 27.329999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0369999408721924
+      wind_direction: S
+  - source_date: "2010-08-08"
+    source_hour: 18
+    values:
+      temperature_c: 27.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0820000171661377
+      wind_direction: SSE
+  - source_date: "2010-08-08"
+    source_hour: 19
+    values:
+      temperature_c: 28.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0339999198913574
+      wind_direction: SSW
+  - source_date: "2010-08-08"
+    source_hour: 20
+    values:
+      temperature_c: 28.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.253999948501587
+      wind_direction: SW
+  - source_date: "2010-08-08"
+    source_hour: 21
+    values:
+      temperature_c: 27.959999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5809999704360962
+      wind_direction: W
+  - source_date: "2010-08-08"
+    source_hour: 22
+    values:
+      temperature_c: 27.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0230000019073486
+      wind_direction: SSW
+  - source_date: "2010-08-08"
+    source_hour: 23
+    values:
+      temperature_c: 27.299999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7450000047683716
+      wind_direction: SW
+  - source_date: "2010-08-08"
+    source_hour: 24
+    values:
+      temperature_c: 26.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.593999981880188
+      wind_direction: WSW
+  - source_date: "2010-08-09"
+    source_hour: 1
+    values:
+      temperature_c: 26.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.447999954223633
+      wind_direction: WNW
+  - source_date: "2010-08-09"
+    source_hour: 2
+    values:
+      temperature_c: 26.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5950000286102295
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 3
+    values:
+      temperature_c: 26.030000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.003000020980835
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 4
+    values:
+      temperature_c: 25.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.805999994277954
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 5
+    values:
+      temperature_c: 25.200000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.742000102996826
+      wind_direction: WNW
+  - source_date: "2010-08-09"
+    source_hour: 6
+    values:
+      temperature_c: 25.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.178999900817871
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 7
+    values:
+      temperature_c: 25.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0510001182556152
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 8
+    values:
+      temperature_c: 26.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.628999948501587
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 9
+    values:
+      temperature_c: 25.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.784999966621399
+      wind_direction: SSE
+  - source_date: "2010-08-09"
+    source_hour: 10
+    values:
+      temperature_c: 26.18000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.671999931335449
+      wind_direction: SW
+  - source_date: "2010-08-09"
+    source_hour: 11
+    values:
+      temperature_c: 27.540000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.565999984741211
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 12
+    values:
+      temperature_c: 27.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.946000099182129
+      wind_direction: WSW
+  - source_date: "2010-08-09"
+    source_hour: 13
+    values:
+      temperature_c: 28.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.88100004196167
+      wind_direction: WSW
+  - source_date: "2010-08-09"
+    source_hour: 14
+    values:
+      temperature_c: 28.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9860000610351562
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 15
+    values:
+      temperature_c: 29.690000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.634000062942505
+      wind_direction: WSW
+  - source_date: "2010-08-09"
+    source_hour: 16
+    values:
+      temperature_c: 29.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.437000036239624
+      wind_direction: WSW
+  - source_date: "2010-08-09"
+    source_hour: 17
+    values:
+      temperature_c: 28.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2669999599456787
+      wind_direction: WSW
+  - source_date: "2010-08-09"
+    source_hour: 18
+    values:
+      temperature_c: 27.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1540000438690186
+      wind_direction: S
+  - source_date: "2010-08-09"
+    source_hour: 19
+    values:
+      temperature_c: 27.200000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.690000057220459
+      wind_direction: S
+  - source_date: "2010-08-09"
+    source_hour: 20
+    values:
+      temperature_c: 26.649999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6679999828338623
+      wind_direction: SSW
+  - source_date: "2010-08-09"
+    source_hour: 21
+    values:
+      temperature_c: 26.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6399999856948853
+      wind_direction: SW
+  - source_date: "2010-08-09"
+    source_hour: 22
+    values:
+      temperature_c: 25.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.531999945640564
+      wind_direction: SSE
+  - source_date: "2010-08-09"
+    source_hour: 23
+    values:
+      temperature_c: 25.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8669999837875366
+      wind_direction: W
+  - source_date: "2010-08-09"
+    source_hour: 24
+    values:
+      temperature_c: 26.190000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7190001010894775
+      wind_direction: WNW
+  - source_date: "2010-08-10"
+    source_hour: 1
+    values:
+      temperature_c: 26.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.302999973297119
+      wind_direction: WNW
+  - source_date: "2010-08-10"
+    source_hour: 2
+    values:
+      temperature_c: 25.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4739999771118164
+      wind_direction: WNW
+  - source_date: "2010-08-10"
+    source_hour: 3
+    values:
+      temperature_c: 25.450000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9670000076293945
+      wind_direction: WNW
+  - source_date: "2010-08-10"
+    source_hour: 4
+    values:
+      temperature_c: 24.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1449999809265137
+      wind_direction: W
+  - source_date: "2010-08-10"
+    source_hour: 5
+    values:
+      temperature_c: 24.700000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2489999532699585
+      wind_direction: WSW
+  - source_date: "2010-08-10"
+    source_hour: 6
+    values:
+      temperature_c: 24.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.809000015258789
+      wind_direction: S
+  - source_date: "2010-08-10"
+    source_hour: 7
+    values:
+      temperature_c: 26.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7939999103546143
+      wind_direction: SW
+  - source_date: "2010-08-10"
+    source_hour: 8
+    values:
+      temperature_c: 27.770000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.190999984741211
+      wind_direction: S
+  - source_date: "2010-08-10"
+    source_hour: 9
+    values:
+      temperature_c: 27.1299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.38700008392334
+      wind_direction: SE
+  - source_date: "2010-08-10"
+    source_hour: 10
+    values:
+      temperature_c: 28.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0840001106262207
+      wind_direction: S
+  - source_date: "2010-08-10"
+    source_hour: 11
+    values:
+      temperature_c: 28.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3910000324249268
+      wind_direction: SSE
+  - source_date: "2010-08-10"
+    source_hour: 12
+    values:
+      temperature_c: 26.84000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1689999103546143
+      wind_direction: SSE
+  - source_date: "2010-08-10"
+    source_hour: 13
+    values:
+      temperature_c: 26.780000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0250000953674316
+      wind_direction: SSE
+  - source_date: "2010-08-10"
+    source_hour: 14
+    values:
+      temperature_c: 27.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.388000011444092
+      wind_direction: SSE
+  - source_date: "2010-08-10"
+    source_hour: 15
+    values:
+      temperature_c: 27.18000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.575000047683716
+      wind_direction: SSE
+  - source_date: "2010-08-10"
+    source_hour: 16
+    values:
+      temperature_c: 27.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.568000078201294
+      wind_direction: S
+  - source_date: "2010-08-10"
+    source_hour: 17
+    values:
+      temperature_c: 27.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7710000276565552
+      wind_direction: SE
+  - source_date: "2010-08-10"
+    source_hour: 18
+    values:
+      temperature_c: 26.469999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.00600004196167
+      wind_direction: S
+  - source_date: "2010-08-10"
+    source_hour: 19
+    values:
+      temperature_c: 25.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6640000343322754
+      wind_direction: S
+  - source_date: "2010-08-10"
+    source_hour: 20
+    values:
+      temperature_c: 25.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8949999809265137
+      wind_direction: SSE
+  - source_date: "2010-08-10"
+    source_hour: 21
+    values:
+      temperature_c: 25.520000457763672
+      precipitation_mm: 0.5
+      wind_speed_m_s: 1.6959999799728394
+      wind_direction: S
+  - source_date: "2010-08-10"
+    source_hour: 22
+    values:
+      temperature_c: 25.450000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5969998836517334
+      wind_direction: SE
+  - source_date: "2010-08-10"
+    source_hour: 23
+    values:
+      temperature_c: 25.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7669999599456787
+      wind_direction: SE
+  - source_date: "2010-08-10"
+    source_hour: 24
+    values:
+      temperature_c: 24.809999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.621000051498413
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 1
+    values:
+      temperature_c: 25.989999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.50600004196167
+      wind_direction: WSW
+  - source_date: "2010-08-11"
+    source_hour: 2
+    values:
+      temperature_c: 25.989999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.465999960899353
+      wind_direction: WSW
+  - source_date: "2010-08-11"
+    source_hour: 3
+    values:
+      temperature_c: 25.040000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3880000114440918
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 4
+    values:
+      temperature_c: 24.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9709999561309814
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 5
+    values:
+      temperature_c: 24.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6119999885559082
+      wind_direction: SSW
+  - source_date: "2010-08-11"
+    source_hour: 6
+    values:
+      temperature_c: 25.540000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5509999990463257
+      wind_direction: W
+  - source_date: "2010-08-11"
+    source_hour: 7
+    values:
+      temperature_c: 26.780000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.049999952316284
+      wind_direction: SW
+  - source_date: "2010-08-11"
+    source_hour: 8
+    values:
+      temperature_c: 26.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3420000076293945
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 9
+    values:
+      temperature_c: 27.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.943000078201294
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 10
+    values:
+      temperature_c: 27.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.257999897003174
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 11
+    values:
+      temperature_c: 27.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.875999927520752
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 12
+    values:
+      temperature_c: 27.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9059998989105225
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 13
+    values:
+      temperature_c: 27.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7230000495910645
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 14
+    values:
+      temperature_c: 27.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.388999938964844
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 15
+    values:
+      temperature_c: 27.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.690000057220459
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 16
+    values:
+      temperature_c: 27.770000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.052000045776367
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 17
+    values:
+      temperature_c: 27.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1410000324249268
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 18
+    values:
+      temperature_c: 27.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6740000247955322
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 19
+    values:
+      temperature_c: 27.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.181999921798706
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 20
+    values:
+      temperature_c: 26.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0390000343322754
+      wind_direction: SSE
+  - source_date: "2010-08-11"
+    source_hour: 21
+    values:
+      temperature_c: 26.360000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2699999809265137
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 22
+    values:
+      temperature_c: 26.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.975000023841858
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 23
+    values:
+      temperature_c: 25.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0139999389648438
+      wind_direction: S
+  - source_date: "2010-08-11"
+    source_hour: 24
+    values:
+      temperature_c: 25.31999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.468999981880188
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 1
+    values:
+      temperature_c: 25.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9539999961853027
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 2
+    values:
+      temperature_c: 25.549999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8639999628067017
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 3
+    values:
+      temperature_c: 25.40999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6410000324249268
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 4
+    values:
+      temperature_c: 25.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.555999994277954
+      wind_direction: S
+  - source_date: "2010-08-12"
+    source_hour: 5
+    values:
+      temperature_c: 25.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6740000247955322
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 6
+    values:
+      temperature_c: 26.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4010000228881836
+      wind_direction: WSW
+  - source_date: "2010-08-12"
+    source_hour: 7
+    values:
+      temperature_c: 27.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0959999561309814
+      wind_direction: WSW
+  - source_date: "2010-08-12"
+    source_hour: 8
+    values:
+      temperature_c: 28.90999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.6579999923706055
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 9
+    values:
+      temperature_c: 29.700000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.710000038146973
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 10
+    values:
+      temperature_c: 30.649999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.059999942779541
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 11
+    values:
+      temperature_c: 33.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 8.729999542236328
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 12
+    values:
+      temperature_c: 32.099998474121094
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.808000087738037
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 13
+    values:
+      temperature_c: 31.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.659999847412109
+      wind_direction: WSW
+  - source_date: "2010-08-12"
+    source_hour: 14
+    values:
+      temperature_c: 30.68000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.239999771118164
+      wind_direction: SW
+  - source_date: "2010-08-12"
+    source_hour: 15
+    values:
+      temperature_c: 30.260000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.0
+      wind_direction: WSW
+  - source_date: "2010-08-12"
+    source_hour: 16
+    values:
+      temperature_c: 27.84000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.61899995803833
+      wind_direction: WSW
+  - source_date: "2010-08-12"
+    source_hour: 17
+    values:
+      temperature_c: 26.690000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.618000030517578
+      wind_direction: W
+  - source_date: "2010-08-12"
+    source_hour: 18
+    values:
+      temperature_c: 26.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.559000015258789
+      wind_direction: WSW
+  - source_date: "2010-08-12"
+    source_hour: 19
+    values:
+      temperature_c: 26.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6040000915527344
+      wind_direction: WSW
+  - source_date: "2010-08-12"
+    source_hour: 20
+    values:
+      temperature_c: 26.450000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.333000183105469
+      wind_direction: W
+  - source_date: "2010-08-12"
+    source_hour: 21
+    values:
+      temperature_c: 26.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8399999141693115
+      wind_direction: W
+  - source_date: "2010-08-12"
+    source_hour: 22
+    values:
+      temperature_c: 26.139999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.197999954223633
+      wind_direction: W
+  - source_date: "2010-08-12"
+    source_hour: 23
+    values:
+      temperature_c: 24.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2019999027252197
+      wind_direction: NNW
+  - source_date: "2010-08-12"
+    source_hour: 24
+    values:
+      temperature_c: 24.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.811000108718872
+      wind_direction: E
+  - source_date: "2010-08-13"
+    source_hour: 1
+    values:
+      temperature_c: 25.360000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2690000534057617
+      wind_direction: W
+  - source_date: "2010-08-13"
+    source_hour: 2
+    values:
+      temperature_c: 25.59000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6419999599456787
+      wind_direction: NW
+  - source_date: "2010-08-13"
+    source_hour: 3
+    values:
+      temperature_c: 26.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7170000076293945
+      wind_direction: NW
+  - source_date: "2010-08-13"
+    source_hour: 4
+    values:
+      temperature_c: 26.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0139999389648438
+      wind_direction: NE
+  - source_date: "2010-08-13"
+    source_hour: 5
+    values:
+      temperature_c: 23.969999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6239999532699585
+      wind_direction: ENE
+  - source_date: "2010-08-13"
+    source_hour: 6
+    values:
+      temperature_c: 24.989999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4229999780654907
+      wind_direction: WNW
+  - source_date: "2010-08-13"
+    source_hour: 7
+    values:
+      temperature_c: 24.56999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4889999628067017
+      wind_direction: S
+  - source_date: "2010-08-13"
+    source_hour: 8
+    values:
+      temperature_c: 24.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5410000085830688
+      wind_direction: SE
+  - source_date: "2010-08-13"
+    source_hour: 9
+    values:
+      temperature_c: 27.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1480000019073486
+      wind_direction: ENE
+  - source_date: "2010-08-13"
+    source_hour: 10
+    values:
+      temperature_c: 25.8799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.200000047683716
+      wind_direction: ESE
+  - source_date: "2010-08-13"
+    source_hour: 11
+    values:
+      temperature_c: 26.040000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1659998893737793
+      wind_direction: E
+  - source_date: "2010-08-13"
+    source_hour: 12
+    values:
+      temperature_c: 26.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.200000047683716
+      wind_direction: ESE
+  - source_date: "2010-08-13"
+    source_hour: 13
+    values:
+      temperature_c: 27.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5450000762939453
+      wind_direction: SSE
+  - source_date: "2010-08-13"
+    source_hour: 14
+    values:
+      temperature_c: 27.280000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.259999990463257
+      wind_direction: SE
+  - source_date: "2010-08-13"
+    source_hour: 15
+    values:
+      temperature_c: 26.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.809999942779541
+      wind_direction: SSE
+  - source_date: "2010-08-13"
+    source_hour: 16
+    values:
+      temperature_c: 25.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7970000505447388
+      wind_direction: SSE
+  - source_date: "2010-08-13"
+    source_hour: 17
+    values:
+      temperature_c: 25.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2730000019073486
+      wind_direction: SSE
+  - source_date: "2010-08-13"
+    source_hour: 18
+    values:
+      temperature_c: 25.31999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5470000505447388
+      wind_direction: S
+  - source_date: "2010-08-13"
+    source_hour: 19
+    values:
+      temperature_c: 25.440000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.118000030517578
+      wind_direction: SSE
+  - source_date: "2010-08-13"
+    source_hour: 20
+    values:
+      temperature_c: 25.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6660000085830688
+      wind_direction: SSW
+  - source_date: "2010-08-13"
+    source_hour: 21
+    values:
+      temperature_c: 25.809999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4390000104904175
+      wind_direction: W
+  - source_date: "2010-08-13"
+    source_hour: 22
+    values:
+      temperature_c: 25.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.305000066757202
+      wind_direction: WNW
+  - source_date: "2010-08-13"
+    source_hour: 23
+    values:
+      temperature_c: 25.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7869999408721924
+      wind_direction: WNW
+  - source_date: "2010-08-13"
+    source_hour: 24
+    values:
+      temperature_c: 24.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8519999980926514
+      wind_direction: WNW
+  - source_date: "2010-08-14"
+    source_hour: 1
+    values:
+      temperature_c: 24.3700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8530000448226929
+      wind_direction: WNW
+  - source_date: "2010-08-14"
+    source_hour: 2
+    values:
+      temperature_c: 23.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6360000371932983
+      wind_direction: WNW
+  - source_date: "2010-08-14"
+    source_hour: 3
+    values:
+      temperature_c: 23.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.472000002861023
+      wind_direction: WNW
+  - source_date: "2010-08-14"
+    source_hour: 4
+    values:
+      temperature_c: 23.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4570000171661377
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 5
+    values:
+      temperature_c: 23.260000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5420000553131104
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 6
+    values:
+      temperature_c: 23.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7999999523162842
+      wind_direction: WNW
+  - source_date: "2010-08-14"
+    source_hour: 7
+    values:
+      temperature_c: 23.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8140000104904175
+      wind_direction: WNW
+  - source_date: "2010-08-14"
+    source_hour: 8
+    values:
+      temperature_c: 24.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.180999994277954
+      wind_direction: WNW
+  - source_date: "2010-08-14"
+    source_hour: 9
+    values:
+      temperature_c: 24.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2880001068115234
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 10
+    values:
+      temperature_c: 25.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.909000039100647
+      wind_direction: WNW
+  - source_date: "2010-08-14"
+    source_hour: 11
+    values:
+      temperature_c: 25.950000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.781999945640564
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 12
+    values:
+      temperature_c: 27.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0220000743865967
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 13
+    values:
+      temperature_c: 27.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0769999027252197
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 14
+    values:
+      temperature_c: 29.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.744999885559082
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 15
+    values:
+      temperature_c: 30.559999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6989998817443848
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 16
+    values:
+      temperature_c: 30.31999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.009999990463257
+      wind_direction: WSW
+  - source_date: "2010-08-14"
+    source_hour: 17
+    values:
+      temperature_c: 26.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4019999504089355
+      wind_direction: SSE
+  - source_date: "2010-08-14"
+    source_hour: 18
+    values:
+      temperature_c: 27.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4520000219345093
+      wind_direction: S
+  - source_date: "2010-08-14"
+    source_hour: 19
+    values:
+      temperature_c: 27.719999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9299999475479126
+      wind_direction: S
+  - source_date: "2010-08-14"
+    source_hour: 20
+    values:
+      temperature_c: 27.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0439999103546143
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 21
+    values:
+      temperature_c: 27.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.003000020980835
+      wind_direction: W
+  - source_date: "2010-08-14"
+    source_hour: 22
+    values:
+      temperature_c: 27.079999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.600000023841858
+      wind_direction: WSW
+  - source_date: "2010-08-14"
+    source_hour: 23
+    values:
+      temperature_c: 27.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.125999927520752
+      wind_direction: NW
+  - source_date: "2010-08-14"
+    source_hour: 24
+    values:
+      temperature_c: 27.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8489999771118164
+      wind_direction: NW
+  - source_date: "2010-08-15"
+    source_hour: 1
+    values:
+      temperature_c: 26.190000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2790000438690186
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 2
+    values:
+      temperature_c: 26.030000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5429999828338623
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 3
+    values:
+      temperature_c: 25.719999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.809999942779541
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 4
+    values:
+      temperature_c: 25.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5390000343322754
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 5
+    values:
+      temperature_c: 25.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6070001125335693
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 6
+    values:
+      temperature_c: 25.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8580000400543213
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 7
+    values:
+      temperature_c: 26.34000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.819000005722046
+      wind_direction: W
+  - source_date: "2010-08-15"
+    source_hour: 8
+    values:
+      temperature_c: 27.700000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2780001163482666
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 9
+    values:
+      temperature_c: 30.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7279999256134033
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 10
+    values:
+      temperature_c: 31.18000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2300000190734863
+      wind_direction: W
+  - source_date: "2010-08-15"
+    source_hour: 11
+    values:
+      temperature_c: 32.2599983215332
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1640000343322754
+      wind_direction: WSW
+  - source_date: "2010-08-15"
+    source_hour: 12
+    values:
+      temperature_c: 29.809999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5199999809265137
+      wind_direction: SSE
+  - source_date: "2010-08-15"
+    source_hour: 13
+    values:
+      temperature_c: 29.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.742000102996826
+      wind_direction: SE
+  - source_date: "2010-08-15"
+    source_hour: 14
+    values:
+      temperature_c: 29.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5429999828338623
+      wind_direction: SSE
+  - source_date: "2010-08-15"
+    source_hour: 15
+    values:
+      temperature_c: 30.239999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7330000400543213
+      wind_direction: SE
+  - source_date: "2010-08-15"
+    source_hour: 16
+    values:
+      temperature_c: 29.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7549999952316284
+      wind_direction: ENE
+  - source_date: "2010-08-15"
+    source_hour: 17
+    values:
+      temperature_c: 29.719999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8489999771118164
+      wind_direction: E
+  - source_date: "2010-08-15"
+    source_hour: 18
+    values:
+      temperature_c: 28.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.843999981880188
+      wind_direction: ESE
+  - source_date: "2010-08-15"
+    source_hour: 19
+    values:
+      temperature_c: 28.149999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0959999561309814
+      wind_direction: ENE
+  - source_date: "2010-08-15"
+    source_hour: 20
+    values:
+      temperature_c: 28.540000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4560000896453857
+      wind_direction: ENE
+  - source_date: "2010-08-15"
+    source_hour: 21
+    values:
+      temperature_c: 28.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.319000005722046
+      wind_direction: ENE
+  - source_date: "2010-08-15"
+    source_hour: 22
+    values:
+      temperature_c: 28.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6430000066757202
+      wind_direction: NNW
+  - source_date: "2010-08-15"
+    source_hour: 23
+    values:
+      temperature_c: 28.1200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6770000457763672
+      wind_direction: WNW
+  - source_date: "2010-08-15"
+    source_hour: 24
+    values:
+      temperature_c: 27.40999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6979999542236328
+      wind_direction: WNW
+  - source_date: "2010-08-16"
+    source_hour: 1
+    values:
+      temperature_c: 27.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2690000534057617
+      wind_direction: NW
+  - source_date: "2010-08-16"
+    source_hour: 2
+    values:
+      temperature_c: 26.260000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4520000219345093
+      wind_direction: WNW
+  - source_date: "2010-08-16"
+    source_hour: 3
+    values:
+      temperature_c: 26.079999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.305999994277954
+      wind_direction: W
+  - source_date: "2010-08-16"
+    source_hour: 4
+    values:
+      temperature_c: 25.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5260000228881836
+      wind_direction: WNW
+  - source_date: "2010-08-16"
+    source_hour: 5
+    values:
+      temperature_c: 25.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9240000247955322
+      wind_direction: NW
+  - source_date: "2010-08-16"
+    source_hour: 6
+    values:
+      temperature_c: 25.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.674999952316284
+      wind_direction: WNW
+  - source_date: "2010-08-16"
+    source_hour: 7
+    values:
+      temperature_c: 26.93000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4519999027252197
+      wind_direction: WNW
+  - source_date: "2010-08-16"
+    source_hour: 8
+    values:
+      temperature_c: 28.989999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3499999046325684
+      wind_direction: WNW
+  - source_date: "2010-08-16"
+    source_hour: 9
+    values:
+      temperature_c: 31.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.621999979019165
+      wind_direction: SW
+  - source_date: "2010-08-16"
+    source_hour: 10
+    values:
+      temperature_c: 34.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.000999927520752
+      wind_direction: SSW
+  - source_date: "2010-08-16"
+    source_hour: 11
+    values:
+      temperature_c: 32.79999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.444000005722046
+      wind_direction: SE
+  - source_date: "2010-08-16"
+    source_hour: 12
+    values:
+      temperature_c: 33.41999816894531
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.059999942779541
+      wind_direction: SSE
+  - source_date: "2010-08-16"
+    source_hour: 13
+    values:
+      temperature_c: 33.029998779296875
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.947999954223633
+      wind_direction: SSE
+  - source_date: "2010-08-16"
+    source_hour: 14
+    values:
+      temperature_c: 32.34000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.627000093460083
+      wind_direction: SSE
+  - source_date: "2010-08-16"
+    source_hour: 15
+    values:
+      temperature_c: 31.399999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.069999933242798
+      wind_direction: SE
+  - source_date: "2010-08-16"
+    source_hour: 16
+    values:
+      temperature_c: 29.860000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.052000045776367
+      wind_direction: ESE
+  - source_date: "2010-08-16"
+    source_hour: 17
+    values:
+      temperature_c: 30.190000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7100000381469727
+      wind_direction: SE
+  - source_date: "2010-08-16"
+    source_hour: 18
+    values:
+      temperature_c: 28.360000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7949999570846558
+      wind_direction: SE
+  - source_date: "2010-08-16"
+    source_hour: 19
+    values:
+      temperature_c: 29.3700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9199999570846558
+      wind_direction: ESE
+  - source_date: "2010-08-16"
+    source_hour: 20
+    values:
+      temperature_c: 29.190000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.114000082015991
+      wind_direction: SSE
+  - source_date: "2010-08-16"
+    source_hour: 21
+    values:
+      temperature_c: 29.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5740000009536743
+      wind_direction: N
+  - source_date: "2010-08-16"
+    source_hour: 22
+    values:
+      temperature_c: 30.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5809999704360962
+      wind_direction: NW
+  - source_date: "2010-08-16"
+    source_hour: 23
+    values:
+      temperature_c: 28.93000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7100000381469727
+      wind_direction: WNW
+  - source_date: "2010-08-16"
+    source_hour: 24
+    values:
+      temperature_c: 28.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.430999994277954
+      wind_direction: WNW
+  - source_date: "2010-08-17"
+    source_hour: 1
+    values:
+      temperature_c: 27.81999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5809999704360962
+      wind_direction: N
+  - source_date: "2010-08-17"
+    source_hour: 2
+    values:
+      temperature_c: 27.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7929999828338623
+      wind_direction: WNW
+  - source_date: "2010-08-17"
+    source_hour: 3
+    values:
+      temperature_c: 27.200000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2709999084472656
+      wind_direction: NW
+  - source_date: "2010-08-17"
+    source_hour: 4
+    values:
+      temperature_c: 26.65999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.316999912261963
+      wind_direction: NNW
+  - source_date: "2010-08-17"
+    source_hour: 5
+    values:
+      temperature_c: 26.6200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0339999198913574
+      wind_direction: E
+  - source_date: "2010-08-17"
+    source_hour: 6
+    values:
+      temperature_c: 27.1299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.73799991607666
+      wind_direction: ENE
+  - source_date: "2010-08-17"
+    source_hour: 7
+    values:
+      temperature_c: 28.049999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.378999948501587
+      wind_direction: S
+  - source_date: "2010-08-17"
+    source_hour: 8
+    values:
+      temperature_c: 30.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7239999771118164
+      wind_direction: SSE
+  - source_date: "2010-08-17"
+    source_hour: 9
+    values:
+      temperature_c: 31.3700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9620000123977661
+      wind_direction: ESE
+  - source_date: "2010-08-17"
+    source_hour: 10
+    values:
+      temperature_c: 30.399999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9160000085830688
+      wind_direction: SE
+  - source_date: "2010-08-17"
+    source_hour: 11
+    values:
+      temperature_c: 30.860000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5360000133514404
+      wind_direction: SE
+  - source_date: "2010-08-17"
+    source_hour: 12
+    values:
+      temperature_c: 32.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2890000343322754
+      wind_direction: SE
+  - source_date: "2010-08-17"
+    source_hour: 13
+    values:
+      temperature_c: 30.649999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.88100004196167
+      wind_direction: SE
+  - source_date: "2010-08-17"
+    source_hour: 14
+    values:
+      temperature_c: 30.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.940000057220459
+      wind_direction: SSE
+  - source_date: "2010-08-17"
+    source_hour: 15
+    values:
+      temperature_c: 30.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1689999103546143
+      wind_direction: SSE
+  - source_date: "2010-08-17"
+    source_hour: 16
+    values:
+      temperature_c: 30.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0399999618530273
+      wind_direction: SSE
+  - source_date: "2010-08-17"
+    source_hour: 17
+    values:
+      temperature_c: 29.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0829999446868896
+      wind_direction: S
+  - source_date: "2010-08-17"
+    source_hour: 18
+    values:
+      temperature_c: 28.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7410000562667847
+      wind_direction: NE
+  - source_date: "2010-08-17"
+    source_hour: 19
+    values:
+      temperature_c: 28.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.812999963760376
+      wind_direction: SSE
+  - source_date: "2010-08-17"
+    source_hour: 20
+    values:
+      temperature_c: 29.479999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.777999997138977
+      wind_direction: WNW
+  - source_date: "2010-08-17"
+    source_hour: 21
+    values:
+      temperature_c: 28.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7089999914169312
+      wind_direction: SW
+  - source_date: "2010-08-17"
+    source_hour: 22
+    values:
+      temperature_c: 27.559999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0230000019073486
+      wind_direction: NW
+  - source_date: "2010-08-17"
+    source_hour: 23
+    values:
+      temperature_c: 27.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9049999713897705
+      wind_direction: W
+  - source_date: "2010-08-17"
+    source_hour: 24
+    values:
+      temperature_c: 26.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5789999961853027
+      wind_direction: WNW
+  - source_date: "2010-08-18"
+    source_hour: 1
+    values:
+      temperature_c: 26.65999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.010999917984009
+      wind_direction: WNW
+  - source_date: "2010-08-18"
+    source_hour: 2
+    values:
+      temperature_c: 26.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3569999933242798
+      wind_direction: NW
+  - source_date: "2010-08-18"
+    source_hour: 3
+    values:
+      temperature_c: 25.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.065999984741211
+      wind_direction: WNW
+  - source_date: "2010-08-18"
+    source_hour: 4
+    values:
+      temperature_c: 25.700000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8869999647140503
+      wind_direction: WNW
+  - source_date: "2010-08-18"
+    source_hour: 5
+    values:
+      temperature_c: 26.200000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.828999996185303
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 6
+    values:
+      temperature_c: 26.3700008392334
+      precipitation_mm: 3.0
+      wind_speed_m_s: 4.1519999504089355
+      wind_direction: SE
+  - source_date: "2010-08-18"
+    source_hour: 7
+    values:
+      temperature_c: 28.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7610000371932983
+      wind_direction: ESE
+  - source_date: "2010-08-18"
+    source_hour: 8
+    values:
+      temperature_c: 28.84000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1040000915527344
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 9
+    values:
+      temperature_c: 29.030000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.117000102996826
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 10
+    values:
+      temperature_c: 28.809999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7920000553131104
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 11
+    values:
+      temperature_c: 28.799999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.634999990463257
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 12
+    values:
+      temperature_c: 28.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.14900016784668
+      wind_direction: NE
+  - source_date: "2010-08-18"
+    source_hour: 13
+    values:
+      temperature_c: 27.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.1620001792907715
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 14
+    values:
+      temperature_c: 27.969999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.677000045776367
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 15
+    values:
+      temperature_c: 27.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.224999904632568
+      wind_direction: NE
+  - source_date: "2010-08-18"
+    source_hour: 16
+    values:
+      temperature_c: 27.479999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.4019999504089355
+      wind_direction: NE
+  - source_date: "2010-08-18"
+    source_hour: 17
+    values:
+      temperature_c: 26.260000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7019999027252197
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 18
+    values:
+      temperature_c: 25.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.424999952316284
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 19
+    values:
+      temperature_c: 25.56999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.09499979019165
+      wind_direction: NE
+  - source_date: "2010-08-18"
+    source_hour: 20
+    values:
+      temperature_c: 25.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.5279998779296875
+      wind_direction: NE
+  - source_date: "2010-08-18"
+    source_hour: 21
+    values:
+      temperature_c: 25.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2799999713897705
+      wind_direction: ENE
+  - source_date: "2010-08-18"
+    source_hour: 22
+    values:
+      temperature_c: 25.3799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.138999938964844
+      wind_direction: NE
+  - source_date: "2010-08-18"
+    source_hour: 23
+    values:
+      temperature_c: 25.079999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6610000133514404
+      wind_direction: NE
+  - source_date: "2010-08-18"
+    source_hour: 24
+    values:
+      temperature_c: 25.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8540000915527344
+      wind_direction: ENE
+  - source_date: "2010-08-19"
+    source_hour: 1
+    values:
+      temperature_c: 25.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.36899995803833
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 2
+    values:
+      temperature_c: 25.190000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6640000343322754
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 3
+    values:
+      temperature_c: 25.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.88700008392334
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 4
+    values:
+      temperature_c: 25.139999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.1519999504089355
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 5
+    values:
+      temperature_c: 25.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.054999828338623
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 6
+    values:
+      temperature_c: 25.360000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4619998931884766
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 7
+    values:
+      temperature_c: 25.469999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.045000076293945
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 8
+    values:
+      temperature_c: 26.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.802000045776367
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 9
+    values:
+      temperature_c: 26.399999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.546000003814697
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 10
+    values:
+      temperature_c: 26.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.133999824523926
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 11
+    values:
+      temperature_c: 26.559999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.242000102996826
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 12
+    values:
+      temperature_c: 26.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.01800012588501
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 13
+    values:
+      temperature_c: 27.40999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.171000003814697
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 14
+    values:
+      temperature_c: 26.799999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2170000076293945
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 15
+    values:
+      temperature_c: 26.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.888000011444092
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 16
+    values:
+      temperature_c: 26.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.853000164031982
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 17
+    values:
+      temperature_c: 25.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.604000091552734
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 18
+    values:
+      temperature_c: 25.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.323999881744385
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 19
+    values:
+      temperature_c: 24.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.5289998054504395
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 20
+    values:
+      temperature_c: 24.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.854000091552734
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 21
+    values:
+      temperature_c: 24.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.383999824523926
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 22
+    values:
+      temperature_c: 24.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.007999897003174
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 23
+    values:
+      temperature_c: 24.540000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.7129998207092285
+      wind_direction: NE
+  - source_date: "2010-08-19"
+    source_hour: 24
+    values:
+      temperature_c: 24.399999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.620999813079834
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 1
+    values:
+      temperature_c: 24.3799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6579999923706055
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 2
+    values:
+      temperature_c: 24.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.121999979019165
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 3
+    values:
+      temperature_c: 24.31999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.187000036239624
+      wind_direction: NNE
+  - source_date: "2010-08-20"
+    source_hour: 4
+    values:
+      temperature_c: 24.200000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.590000033378601
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 5
+    values:
+      temperature_c: 24.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5369999408721924
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 6
+    values:
+      temperature_c: 23.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3389999866485596
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 7
+    values:
+      temperature_c: 22.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9279999732971191
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 8
+    values:
+      temperature_c: 24.81999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8990000486373901
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 9
+    values:
+      temperature_c: 24.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8259999752044678
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 10
+    values:
+      temperature_c: 25.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4119999408721924
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 11
+    values:
+      temperature_c: 25.649999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.621000051498413
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 12
+    values:
+      temperature_c: 25.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9589999914169312
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 13
+    values:
+      temperature_c: 26.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0190000534057617
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 14
+    values:
+      temperature_c: 26.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.071000099182129
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 15
+    values:
+      temperature_c: 26.059999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0769999027252197
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 16
+    values:
+      temperature_c: 25.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8980000019073486
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 17
+    values:
+      temperature_c: 25.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0829999446868896
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 18
+    values:
+      temperature_c: 24.780000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.068000078201294
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 19
+    values:
+      temperature_c: 24.59000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1989998817443848
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 20
+    values:
+      temperature_c: 24.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6490000486373901
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 21
+    values:
+      temperature_c: 24.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6050000190734863
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 22
+    values:
+      temperature_c: 24.989999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3340001106262207
+      wind_direction: ENE
+  - source_date: "2010-08-20"
+    source_hour: 23
+    values:
+      temperature_c: 24.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5980000495910645
+      wind_direction: NE
+  - source_date: "2010-08-20"
+    source_hour: 24
+    values:
+      temperature_c: 24.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.4770002365112305
+      wind_direction: ENE
+  - source_date: "2010-08-21"
+    source_hour: 1
+    values:
+      temperature_c: 24.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.38100004196167
+      wind_direction: NW
+  - source_date: "2010-08-21"
+    source_hour: 2
+    values:
+      temperature_c: 23.770000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.055000066757202
+      wind_direction: NNW
+  - source_date: "2010-08-21"
+    source_hour: 3
+    values:
+      temperature_c: 23.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2740000486373901
+      wind_direction: WNW
+  - source_date: "2010-08-21"
+    source_hour: 4
+    values:
+      temperature_c: 23.389999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2549999952316284
+      wind_direction: W
+  - source_date: "2010-08-21"
+    source_hour: 5
+    values:
+      temperature_c: 22.81999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.300000190734863
+      wind_direction: NW
+  - source_date: "2010-08-21"
+    source_hour: 6
+    values:
+      temperature_c: 23.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4790000915527344
+      wind_direction: ESE
+  - source_date: "2010-08-21"
+    source_hour: 7
+    values:
+      temperature_c: 24.59000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.76200008392334
+      wind_direction: SE
+  - source_date: "2010-08-21"
+    source_hour: 8
+    values:
+      temperature_c: 25.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4820001125335693
+      wind_direction: SSE
+  - source_date: "2010-08-21"
+    source_hour: 9
+    values:
+      temperature_c: 26.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.609999895095825
+      wind_direction: SSE
+  - source_date: "2010-08-21"
+    source_hour: 10
+    values:
+      temperature_c: 26.34000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.125999927520752
+      wind_direction: SSE
+  - source_date: "2010-08-21"
+    source_hour: 11
+    values:
+      temperature_c: 27.18000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.496000051498413
+      wind_direction: SSE
+  - source_date: "2010-08-21"
+    source_hour: 12
+    values:
+      temperature_c: 27.299999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0220000743865967
+      wind_direction: SSE
+  - source_date: "2010-08-21"
+    source_hour: 13
+    values:
+      temperature_c: 27.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.191999912261963
+      wind_direction: SSE
+  - source_date: "2010-08-21"
+    source_hour: 14
+    values:
+      temperature_c: 26.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.183000087738037
+      wind_direction: SSE
+  - source_date: "2010-08-21"
+    source_hour: 15
+    values:
+      temperature_c: 26.540000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7209999561309814
+      wind_direction: S
+  - source_date: "2010-08-21"
+    source_hour: 16
+    values:
+      temperature_c: 26.8799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8489999771118164
+      wind_direction: S
+  - source_date: "2010-08-21"
+    source_hour: 17
+    values:
+      temperature_c: 26.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.687000036239624
+      wind_direction: S
+  - source_date: "2010-08-21"
+    source_hour: 18
+    values:
+      temperature_c: 25.989999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.36899995803833
+      wind_direction: S
+  - source_date: "2010-08-21"
+    source_hour: 19
+    values:
+      temperature_c: 25.719999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.694999933242798
+      wind_direction: S
+  - source_date: "2010-08-21"
+    source_hour: 20
+    values:
+      temperature_c: 25.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9759999513626099
+      wind_direction: ENE
+  - source_date: "2010-08-21"
+    source_hour: 21
+    values:
+      temperature_c: 26.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7009999752044678
+      wind_direction: SSW
+  - source_date: "2010-08-21"
+    source_hour: 22
+    values:
+      temperature_c: 26.030000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.239000082015991
+      wind_direction: SW
+  - source_date: "2010-08-21"
+    source_hour: 23
+    values:
+      temperature_c: 25.780000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.203000068664551
+      wind_direction: W
+  - source_date: "2010-08-21"
+    source_hour: 24
+    values:
+      temperature_c: 25.049999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2950000762939453
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 1
+    values:
+      temperature_c: 24.3700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4839999675750732
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 2
+    values:
+      temperature_c: 23.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2690000534057617
+      wind_direction: W
+  - source_date: "2010-08-22"
+    source_hour: 3
+    values:
+      temperature_c: 23.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2049999237060547
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 4
+    values:
+      temperature_c: 22.969999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7780001163482666
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 5
+    values:
+      temperature_c: 22.770000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.572999954223633
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 6
+    values:
+      temperature_c: 22.969999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.578000068664551
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 7
+    values:
+      temperature_c: 24.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.377000093460083
+      wind_direction: W
+  - source_date: "2010-08-22"
+    source_hour: 8
+    values:
+      temperature_c: 27.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.531000137329102
+      wind_direction: W
+  - source_date: "2010-08-22"
+    source_hour: 9
+    values:
+      temperature_c: 29.610000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.070000171661377
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 10
+    values:
+      temperature_c: 30.260000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.999000072479248
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 11
+    values:
+      temperature_c: 32.22999954223633
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6080000400543213
+      wind_direction: W
+  - source_date: "2010-08-22"
+    source_hour: 12
+    values:
+      temperature_c: 31.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5209999084472656
+      wind_direction: SSE
+  - source_date: "2010-08-22"
+    source_hour: 13
+    values:
+      temperature_c: 29.690000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4100000858306885
+      wind_direction: SSE
+  - source_date: "2010-08-22"
+    source_hour: 14
+    values:
+      temperature_c: 29.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.033999919891357
+      wind_direction: SSE
+  - source_date: "2010-08-22"
+    source_hour: 15
+    values:
+      temperature_c: 28.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7279999256134033
+      wind_direction: SSE
+  - source_date: "2010-08-22"
+    source_hour: 16
+    values:
+      temperature_c: 28.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6029999256134033
+      wind_direction: SSE
+  - source_date: "2010-08-22"
+    source_hour: 17
+    values:
+      temperature_c: 28.469999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.48799991607666
+      wind_direction: SSE
+  - source_date: "2010-08-22"
+    source_hour: 18
+    values:
+      temperature_c: 28.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0920000076293945
+      wind_direction: SSE
+  - source_date: "2010-08-22"
+    source_hour: 19
+    values:
+      temperature_c: 28.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.447999954223633
+      wind_direction: E
+  - source_date: "2010-08-22"
+    source_hour: 20
+    values:
+      temperature_c: 28.719999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6649999618530273
+      wind_direction: WSW
+  - source_date: "2010-08-22"
+    source_hour: 21
+    values:
+      temperature_c: 28.440000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4589999914169312
+      wind_direction: W
+  - source_date: "2010-08-22"
+    source_hour: 22
+    values:
+      temperature_c: 27.6200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9129999876022339
+      wind_direction: ENE
+  - source_date: "2010-08-22"
+    source_hour: 23
+    values:
+      temperature_c: 27.6200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5049999952316284
+      wind_direction: WNW
+  - source_date: "2010-08-22"
+    source_hour: 24
+    values:
+      temperature_c: 27.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1630001068115234
+      wind_direction: W
+  - source_date: "2010-08-23"
+    source_hour: 1
+    values:
+      temperature_c: 26.989999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1579999923706055
+      wind_direction: WNW
+  - source_date: "2010-08-23"
+    source_hour: 2
+    values:
+      temperature_c: 25.8799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.203000068664551
+      wind_direction: W
+  - source_date: "2010-08-23"
+    source_hour: 3
+    values:
+      temperature_c: 25.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5820000171661377
+      wind_direction: WNW
+  - source_date: "2010-08-23"
+    source_hour: 4
+    values:
+      temperature_c: 24.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3369998931884766
+      wind_direction: W
+  - source_date: "2010-08-23"
+    source_hour: 5
+    values:
+      temperature_c: 24.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.990999937057495
+      wind_direction: WNW
+  - source_date: "2010-08-23"
+    source_hour: 6
+    values:
+      temperature_c: 25.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.799999952316284
+      wind_direction: WNW
+  - source_date: "2010-08-23"
+    source_hour: 7
+    values:
+      temperature_c: 26.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6410000324249268
+      wind_direction: W
+  - source_date: "2010-08-23"
+    source_hour: 8
+    values:
+      temperature_c: 28.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.306999921798706
+      wind_direction: W
+  - source_date: "2010-08-23"
+    source_hour: 9
+    values:
+      temperature_c: 30.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7760000228881836
+      wind_direction: ESE
+  - source_date: "2010-08-23"
+    source_hour: 10
+    values:
+      temperature_c: 30.34000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9759999513626099
+      wind_direction: E
+  - source_date: "2010-08-23"
+    source_hour: 11
+    values:
+      temperature_c: 30.440000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.249000072479248
+      wind_direction: E
+  - source_date: "2010-08-23"
+    source_hour: 12
+    values:
+      temperature_c: 29.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.368000030517578
+      wind_direction: SE
+  - source_date: "2010-08-23"
+    source_hour: 13
+    values:
+      temperature_c: 29.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7990000247955322
+      wind_direction: ESE
+  - source_date: "2010-08-23"
+    source_hour: 14
+    values:
+      temperature_c: 29.540000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6679999828338623
+      wind_direction: ESE
+  - source_date: "2010-08-23"
+    source_hour: 15
+    values:
+      temperature_c: 28.6200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.374000072479248
+      wind_direction: SE
+  - source_date: "2010-08-23"
+    source_hour: 16
+    values:
+      temperature_c: 29.040000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3559999465942383
+      wind_direction: ESE
+  - source_date: "2010-08-23"
+    source_hour: 17
+    values:
+      temperature_c: 28.540000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0369999408721924
+      wind_direction: E
+  - source_date: "2010-08-23"
+    source_hour: 18
+    values:
+      temperature_c: 27.770000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0360000133514404
+      wind_direction: ESE
+  - source_date: "2010-08-23"
+    source_hour: 19
+    values:
+      temperature_c: 28.209999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.934999942779541
+      wind_direction: ENE
+  - source_date: "2010-08-23"
+    source_hour: 20
+    values:
+      temperature_c: 28.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.006999969482422
+      wind_direction: SSW
+  - source_date: "2010-08-23"
+    source_hour: 21
+    values:
+      temperature_c: 28.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8140000104904175
+      wind_direction: WSW
+  - source_date: "2010-08-23"
+    source_hour: 22
+    values:
+      temperature_c: 27.860000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7569999694824219
+      wind_direction: W
+  - source_date: "2010-08-23"
+    source_hour: 23
+    values:
+      temperature_c: 27.31999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1500000953674316
+      wind_direction: W
+  - source_date: "2010-08-23"
+    source_hour: 24
+    values:
+      temperature_c: 27.280000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.378999948501587
+      wind_direction: WNW
+  - source_date: "2010-08-24"
+    source_hour: 1
+    values:
+      temperature_c: 26.719999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2990000247955322
+      wind_direction: W
+  - source_date: "2010-08-24"
+    source_hour: 2
+    values:
+      temperature_c: 26.459999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1059999465942383
+      wind_direction: WNW
+  - source_date: "2010-08-24"
+    source_hour: 3
+    values:
+      temperature_c: 25.780000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.055000066757202
+      wind_direction: WNW
+  - source_date: "2010-08-24"
+    source_hour: 4
+    values:
+      temperature_c: 25.190000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.117000102996826
+      wind_direction: WNW
+  - source_date: "2010-08-24"
+    source_hour: 5
+    values:
+      temperature_c: 25.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2990000247955322
+      wind_direction: WNW
+  - source_date: "2010-08-24"
+    source_hour: 6
+    values:
+      temperature_c: 24.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.884999990463257
+      wind_direction: W
+  - source_date: "2010-08-24"
+    source_hour: 7
+    values:
+      temperature_c: 25.84000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6670000553131104
+      wind_direction: W
+  - source_date: "2010-08-24"
+    source_hour: 8
+    values:
+      temperature_c: 27.8799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6519999504089355
+      wind_direction: W
+  - source_date: "2010-08-24"
+    source_hour: 9
+    values:
+      temperature_c: 29.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.624000072479248
+      wind_direction: W
+  - source_date: "2010-08-24"
+    source_hour: 10
+    values:
+      temperature_c: 32.220001220703125
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.993000030517578
+      wind_direction: W
+  - source_date: "2010-08-24"
+    source_hour: 11
+    values:
+      temperature_c: 32.29999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5510001182556152
+      wind_direction: S
+  - source_date: "2010-08-24"
+    source_hour: 12
+    values:
+      temperature_c: 30.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.201000213623047
+      wind_direction: S
+  - source_date: "2010-08-24"
+    source_hour: 13
+    values:
+      temperature_c: 29.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.0370001792907715
+      wind_direction: S
+  - source_date: "2010-08-24"
+    source_hour: 14
+    values:
+      temperature_c: 28.8799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.8429999351501465
+      wind_direction: S
+  - source_date: "2010-08-24"
+    source_hour: 15
+    values:
+      temperature_c: 28.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5889999866485596
+      wind_direction: SSE
+  - source_date: "2010-08-24"
+    source_hour: 16
+    values:
+      temperature_c: 28.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.803999900817871
+      wind_direction: SSE
+  - source_date: "2010-08-24"
+    source_hour: 17
+    values:
+      temperature_c: 28.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.74399995803833
+      wind_direction: S
+  - source_date: "2010-08-24"
+    source_hour: 18
+    values:
+      temperature_c: 27.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.631999969482422
+      wind_direction: SSE
+  - source_date: "2010-08-24"
+    source_hour: 19
+    values:
+      temperature_c: 27.540000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2860000133514404
+      wind_direction: ESE
+  - source_date: "2010-08-24"
+    source_hour: 20
+    values:
+      temperature_c: 27.31999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4179999828338623
+      wind_direction: SE
+  - source_date: "2010-08-24"
+    source_hour: 21
+    values:
+      temperature_c: 27.690000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2890000343322754
+      wind_direction: SW
+  - source_date: "2010-08-24"
+    source_hour: 22
+    values:
+      temperature_c: 27.770000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.743000030517578
+      wind_direction: W
+  - source_date: "2010-08-24"
+    source_hour: 23
+    values:
+      temperature_c: 27.59000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.269999980926514
+      wind_direction: W
+  - source_date: "2010-08-24"
+    source_hour: 24
+    values:
+      temperature_c: 26.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.746999979019165
+      wind_direction: W
+  - source_date: "2010-08-25"
+    source_hour: 1
+    values:
+      temperature_c: 26.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7100000381469727
+      wind_direction: WSW
+  - source_date: "2010-08-25"
+    source_hour: 2
+    values:
+      temperature_c: 25.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.196000099182129
+      wind_direction: W
+  - source_date: "2010-08-25"
+    source_hour: 3
+    values:
+      temperature_c: 25.459999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3550000190734863
+      wind_direction: W
+  - source_date: "2010-08-25"
+    source_hour: 4
+    values:
+      temperature_c: 25.040000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1679999828338623
+      wind_direction: W
+  - source_date: "2010-08-25"
+    source_hour: 5
+    values:
+      temperature_c: 25.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.002000093460083
+      wind_direction: WSW
+  - source_date: "2010-08-25"
+    source_hour: 6
+    values:
+      temperature_c: 24.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4089999198913574
+      wind_direction: W
+  - source_date: "2010-08-25"
+    source_hour: 7
+    values:
+      temperature_c: 26.030000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5769999027252197
+      wind_direction: W
+  - source_date: "2010-08-25"
+    source_hour: 8
+    values:
+      temperature_c: 27.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6080000400543213
+      wind_direction: WNW
+  - source_date: "2010-08-25"
+    source_hour: 9
+    values:
+      temperature_c: 29.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.177999973297119
+      wind_direction: WNW
+  - source_date: "2010-08-25"
+    source_hour: 10
+    values:
+      temperature_c: 31.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6700000762939453
+      wind_direction: W
+  - source_date: "2010-08-25"
+    source_hour: 11
+    values:
+      temperature_c: 30.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.058000087738037
+      wind_direction: SSE
+  - source_date: "2010-08-25"
+    source_hour: 12
+    values:
+      temperature_c: 30.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9739999771118164
+      wind_direction: SSE
+  - source_date: "2010-08-25"
+    source_hour: 13
+    values:
+      temperature_c: 28.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.109999895095825
+      wind_direction: SSE
+  - source_date: "2010-08-25"
+    source_hour: 14
+    values:
+      temperature_c: 28.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7720000743865967
+      wind_direction: SSE
+  - source_date: "2010-08-25"
+    source_hour: 15
+    values:
+      temperature_c: 29.31999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0969998836517334
+      wind_direction: S
+  - source_date: "2010-08-25"
+    source_hour: 16
+    values:
+      temperature_c: 29.219999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.615999937057495
+      wind_direction: SSE
+  - source_date: "2010-08-25"
+    source_hour: 17
+    values:
+      temperature_c: 28.229999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7730000019073486
+      wind_direction: SE
+  - source_date: "2010-08-25"
+    source_hour: 18
+    values:
+      temperature_c: 28.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.062999963760376
+      wind_direction: ENE
+  - source_date: "2010-08-25"
+    source_hour: 19
+    values:
+      temperature_c: 27.559999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.875
+      wind_direction: ENE
+  - source_date: "2010-08-25"
+    source_hour: 20
+    values:
+      temperature_c: 27.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.843000054359436
+      wind_direction: E
+  - source_date: "2010-08-25"
+    source_hour: 21
+    values:
+      temperature_c: 26.3799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.736999988555908
+      wind_direction: NE
+  - source_date: "2010-08-25"
+    source_hour: 22
+    values:
+      temperature_c: 26.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.687999963760376
+      wind_direction: NE
+  - source_date: "2010-08-25"
+    source_hour: 23
+    values:
+      temperature_c: 25.93000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9490000009536743
+      wind_direction: NE
+  - source_date: "2010-08-25"
+    source_hour: 24
+    values:
+      temperature_c: 26.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3250000476837158
+      wind_direction: W
+  - source_date: "2010-08-26"
+    source_hour: 1
+    values:
+      temperature_c: 25.700000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.175000190734863
+      wind_direction: NW
+  - source_date: "2010-08-26"
+    source_hour: 2
+    values:
+      temperature_c: 25.459999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.135000228881836
+      wind_direction: SSW
+  - source_date: "2010-08-26"
+    source_hour: 3
+    values:
+      temperature_c: 25.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7160000801086426
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 4
+    values:
+      temperature_c: 24.8700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3459999561309814
+      wind_direction: NE
+  - source_date: "2010-08-26"
+    source_hour: 5
+    values:
+      temperature_c: 24.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7450000047683716
+      wind_direction: NE
+  - source_date: "2010-08-26"
+    source_hour: 6
+    values:
+      temperature_c: 25.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.940000057220459
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 7
+    values:
+      temperature_c: 25.90999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7269999980926514
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 8
+    values:
+      temperature_c: 26.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.384999990463257
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 9
+    values:
+      temperature_c: 27.3700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.996999979019165
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 10
+    values:
+      temperature_c: 28.06999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5739998817443848
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 11
+    values:
+      temperature_c: 27.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.936000108718872
+      wind_direction: E
+  - source_date: "2010-08-26"
+    source_hour: 12
+    values:
+      temperature_c: 28.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.503999948501587
+      wind_direction: E
+  - source_date: "2010-08-26"
+    source_hour: 13
+    values:
+      temperature_c: 27.809999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.563999891281128
+      wind_direction: E
+  - source_date: "2010-08-26"
+    source_hour: 14
+    values:
+      temperature_c: 27.1299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6489999294281006
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 15
+    values:
+      temperature_c: 27.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9040000438690186
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 16
+    values:
+      temperature_c: 27.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6089999675750732
+      wind_direction: NE
+  - source_date: "2010-08-26"
+    source_hour: 17
+    values:
+      temperature_c: 26.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.625999927520752
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 18
+    values:
+      temperature_c: 25.65999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2070000171661377
+      wind_direction: ENE
+  - source_date: "2010-08-26"
+    source_hour: 19
+    values:
+      temperature_c: 25.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.808000087738037
+      wind_direction: NE
+  - source_date: "2010-08-26"
+    source_hour: 20
+    values:
+      temperature_c: 25.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.829999923706055
+      wind_direction: NE
+  - source_date: "2010-08-26"
+    source_hour: 21
+    values:
+      temperature_c: 25.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.133999824523926
+      wind_direction: NE
+  - source_date: "2010-08-26"
+    source_hour: 22
+    values:
+      temperature_c: 25.309999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8350000381469727
+      wind_direction: NE
+  - source_date: "2010-08-26"
+    source_hour: 23
+    values:
+      temperature_c: 24.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.436000108718872
+      wind_direction: NE
+  - source_date: "2010-08-26"
+    source_hour: 24
+    values:
+      temperature_c: 25.329999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4989999532699585
+      wind_direction: N
+  - source_date: "2010-08-27"
+    source_hour: 1
+    values:
+      temperature_c: 25.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6100000143051147
+      wind_direction: N
+  - source_date: "2010-08-27"
+    source_hour: 2
+    values:
+      temperature_c: 24.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4359999895095825
+      wind_direction: WNW
+  - source_date: "2010-08-27"
+    source_hour: 3
+    values:
+      temperature_c: 24.3799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7829999923706055
+      wind_direction: WNW
+  - source_date: "2010-08-27"
+    source_hour: 4
+    values:
+      temperature_c: 24.6299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.372999906539917
+      wind_direction: NW
+  - source_date: "2010-08-27"
+    source_hour: 5
+    values:
+      temperature_c: 24.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.781999945640564
+      wind_direction: NW
+  - source_date: "2010-08-27"
+    source_hour: 6
+    values:
+      temperature_c: 24.3700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.812999963760376
+      wind_direction: NW
+  - source_date: "2010-08-27"
+    source_hour: 7
+    values:
+      temperature_c: 25.100000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4850000143051147
+      wind_direction: WNW
+  - source_date: "2010-08-27"
+    source_hour: 8
+    values:
+      temperature_c: 25.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5339999198913574
+      wind_direction: E
+  - source_date: "2010-08-27"
+    source_hour: 9
+    values:
+      temperature_c: 25.559999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8240000009536743
+      wind_direction: E
+  - source_date: "2010-08-27"
+    source_hour: 10
+    values:
+      temperature_c: 25.450000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7380000352859497
+      wind_direction: ESE
+  - source_date: "2010-08-27"
+    source_hour: 11
+    values:
+      temperature_c: 25.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.068000078201294
+      wind_direction: SSE
+  - source_date: "2010-08-27"
+    source_hour: 12
+    values:
+      temperature_c: 26.799999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1080000400543213
+      wind_direction: ESE
+  - source_date: "2010-08-27"
+    source_hour: 13
+    values:
+      temperature_c: 27.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9059998989105225
+      wind_direction: E
+  - source_date: "2010-08-27"
+    source_hour: 14
+    values:
+      temperature_c: 27.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.677000045776367
+      wind_direction: E
+  - source_date: "2010-08-27"
+    source_hour: 15
+    values:
+      temperature_c: 27.469999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.440999984741211
+      wind_direction: E
+  - source_date: "2010-08-27"
+    source_hour: 16
+    values:
+      temperature_c: 27.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3259999752044678
+      wind_direction: E
+  - source_date: "2010-08-27"
+    source_hour: 17
+    values:
+      temperature_c: 26.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.430000066757202
+      wind_direction: ESE
+  - source_date: "2010-08-27"
+    source_hour: 18
+    values:
+      temperature_c: 25.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9869999885559082
+      wind_direction: E
+  - source_date: "2010-08-27"
+    source_hour: 19
+    values:
+      temperature_c: 25.709999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1040000915527344
+      wind_direction: NE
+  - source_date: "2010-08-27"
+    source_hour: 20
+    values:
+      temperature_c: 25.790000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7309999465942383
+      wind_direction: ENE
+  - source_date: "2010-08-27"
+    source_hour: 21
+    values:
+      temperature_c: 25.440000534057617
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.593000054359436
+      wind_direction: NE
+  - source_date: "2010-08-27"
+    source_hour: 22
+    values:
+      temperature_c: 25.280000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7280000448226929
+      wind_direction: NE
+  - source_date: "2010-08-27"
+    source_hour: 23
+    values:
+      temperature_c: 25.40999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0850000381469727
+      wind_direction: WNW
+  - source_date: "2010-08-27"
+    source_hour: 24
+    values:
+      temperature_c: 25.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.799999952316284
+      wind_direction: WNW
+  - source_date: "2010-08-28"
+    source_hour: 1
+    values:
+      temperature_c: 24.530000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.609999895095825
+      wind_direction: WNW
+  - source_date: "2010-08-28"
+    source_hour: 2
+    values:
+      temperature_c: 24.450000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8420000076293945
+      wind_direction: WNW
+  - source_date: "2010-08-28"
+    source_hour: 3
+    values:
+      temperature_c: 24.329999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.140000104904175
+      wind_direction: WNW
+  - source_date: "2010-08-28"
+    source_hour: 4
+    values:
+      temperature_c: 23.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5360000133514404
+      wind_direction: W
+  - source_date: "2010-08-28"
+    source_hour: 5
+    values:
+      temperature_c: 23.56999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2249999046325684
+      wind_direction: WNW
+  - source_date: "2010-08-28"
+    source_hour: 6
+    values:
+      temperature_c: 23.950000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3480000495910645
+      wind_direction: WNW
+  - source_date: "2010-08-28"
+    source_hour: 7
+    values:
+      temperature_c: 25.31999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8619999885559082
+      wind_direction: WNW
+  - source_date: "2010-08-28"
+    source_hour: 8
+    values:
+      temperature_c: 27.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.861999988555908
+      wind_direction: WSW
+  - source_date: "2010-08-28"
+    source_hour: 9
+    values:
+      temperature_c: 29.479999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.510999917984009
+      wind_direction: W
+  - source_date: "2010-08-28"
+    source_hour: 10
+    values:
+      temperature_c: 31.709999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.98799991607666
+      wind_direction: WSW
+  - source_date: "2010-08-28"
+    source_hour: 11
+    values:
+      temperature_c: 30.329999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5420000553131104
+      wind_direction: SSE
+  - source_date: "2010-08-28"
+    source_hour: 12
+    values:
+      temperature_c: 30.280000686645508
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2790000438690186
+      wind_direction: SSE
+  - source_date: "2010-08-28"
+    source_hour: 13
+    values:
+      temperature_c: 29.3799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.431999921798706
+      wind_direction: E
+  - source_date: "2010-08-28"
+    source_hour: 14
+    values:
+      temperature_c: 28.68000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.63100004196167
+      wind_direction: ENE
+  - source_date: "2010-08-28"
+    source_hour: 15
+    values:
+      temperature_c: 28.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.813999891281128
+      wind_direction: ENE
+  - source_date: "2010-08-28"
+    source_hour: 16
+    values:
+      temperature_c: 27.59000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.815000057220459
+      wind_direction: NE
+  - source_date: "2010-08-28"
+    source_hour: 17
+    values:
+      temperature_c: 26.889999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.811000108718872
+      wind_direction: NE
+  - source_date: "2010-08-28"
+    source_hour: 18
+    values:
+      temperature_c: 26.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7170000076293945
+      wind_direction: NE
+  - source_date: "2010-08-28"
+    source_hour: 19
+    values:
+      temperature_c: 25.989999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8919999599456787
+      wind_direction: NE
+  - source_date: "2010-08-28"
+    source_hour: 20
+    values:
+      temperature_c: 25.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.319999933242798
+      wind_direction: ENE
+  - source_date: "2010-08-28"
+    source_hour: 21
+    values:
+      temperature_c: 25.799999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.058000087738037
+      wind_direction: NE
+  - source_date: "2010-08-28"
+    source_hour: 22
+    values:
+      temperature_c: 26.139999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1649999618530273
+      wind_direction: NNW
+  - source_date: "2010-08-28"
+    source_hour: 23
+    values:
+      temperature_c: 26.040000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7389999628067017
+      wind_direction: WNW
+  - source_date: "2010-08-28"
+    source_hour: 24
+    values:
+      temperature_c: 26.059999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.319000005722046
+      wind_direction: WNW
+  - source_date: "2010-08-29"
+    source_hour: 1
+    values:
+      temperature_c: 25.559999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.756999969482422
+      wind_direction: NNW
+  - source_date: "2010-08-29"
+    source_hour: 2
+    values:
+      temperature_c: 24.950000762939453
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0789999961853027
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 3
+    values:
+      temperature_c: 24.43000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.468000054359436
+      wind_direction: E
+  - source_date: "2010-08-29"
+    source_hour: 4
+    values:
+      temperature_c: 23.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7669999599456787
+      wind_direction: NW
+  - source_date: "2010-08-29"
+    source_hour: 5
+    values:
+      temperature_c: 23.81999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7319999933242798
+      wind_direction: NW
+  - source_date: "2010-08-29"
+    source_hour: 6
+    values:
+      temperature_c: 24.459999084472656
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.88100004196167
+      wind_direction: NE
+  - source_date: "2010-08-29"
+    source_hour: 7
+    values:
+      temperature_c: 25.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5240000486373901
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 8
+    values:
+      temperature_c: 25.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.322000026702881
+      wind_direction: E
+  - source_date: "2010-08-29"
+    source_hour: 9
+    values:
+      temperature_c: 27.229999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.433000087738037
+      wind_direction: E
+  - source_date: "2010-08-29"
+    source_hour: 10
+    values:
+      temperature_c: 28.09000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.427999973297119
+      wind_direction: E
+  - source_date: "2010-08-29"
+    source_hour: 11
+    values:
+      temperature_c: 28.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5220000743865967
+      wind_direction: E
+  - source_date: "2010-08-29"
+    source_hour: 12
+    values:
+      temperature_c: 28.290000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3420000076293945
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 13
+    values:
+      temperature_c: 28.049999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5209999084472656
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 14
+    values:
+      temperature_c: 27.8799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7960000038146973
+      wind_direction: E
+  - source_date: "2010-08-29"
+    source_hour: 15
+    values:
+      temperature_c: 27.969999313354492
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.634000062942505
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 16
+    values:
+      temperature_c: 27.639999389648438
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2309999465942383
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 17
+    values:
+      temperature_c: 27.040000915527344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9670000076293945
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 18
+    values:
+      temperature_c: 26.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9780000448226929
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 19
+    values:
+      temperature_c: 26.350000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5940001010894775
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 20
+    values:
+      temperature_c: 26.139999389648438
+      precipitation_mm: 0.5
+      wind_speed_m_s: 1.5920000076293945
+      wind_direction: E
+  - source_date: "2010-08-29"
+    source_hour: 21
+    values:
+      temperature_c: 25.920000076293945
+      precipitation_mm: 0.5
+      wind_speed_m_s: 1.8769999742507935
+      wind_direction: ENE
+  - source_date: "2010-08-29"
+    source_hour: 22
+    values:
+      temperature_c: 25.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.825000047683716
+      wind_direction: NE
+  - source_date: "2010-08-29"
+    source_hour: 23
+    values:
+      temperature_c: 25.56999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5299999713897705
+      wind_direction: NNW
+  - source_date: "2010-08-29"
+    source_hour: 24
+    values:
+      temperature_c: 25.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5299999713897705
+      wind_direction: NNW
+  - source_date: "2010-08-30"
+    source_hour: 1
+    values:
+      temperature_c: 25.510000228881836
+      precipitation_mm: null
+      wind_speed_m_s: 1.4539999961853027
+      wind_direction: N
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 2
+    values:
+      temperature_c: 25.149999618530273
+      precipitation_mm: null
+      wind_speed_m_s: 3.7709999084472656
+      wind_direction: NE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 3
+    values:
+      temperature_c: 24.709999084472656
+      precipitation_mm: null
+      wind_speed_m_s: 1.559000015258789
+      wind_direction: NE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 4
+    values:
+      temperature_c: 24.600000381469727
+      precipitation_mm: null
+      wind_speed_m_s: 3.4660000801086426
+      wind_direction: ENE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 5
+    values:
+      temperature_c: 24.510000228881836
+      precipitation_mm: null
+      wind_speed_m_s: 1.4869999885559082
+      wind_direction: NNE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 6
+    values:
+      temperature_c: 24.6299991607666
+      precipitation_mm: null
+      wind_speed_m_s: 1.524999976158142
+      wind_direction: NW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 7
+    values:
+      temperature_c: 25.389999389648438
+      precipitation_mm: null
+      wind_speed_m_s: 1.75
+      wind_direction: WNW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 8
+    values:
+      temperature_c: 27.09000015258789
+      precipitation_mm: null
+      wind_speed_m_s: 1.8229999542236328
+      wind_direction: WNW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 9
+    values:
+      temperature_c: 28.1299991607666
+      precipitation_mm: null
+      wind_speed_m_s: 2.072000026702881
+      wind_direction: SW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 10
+    values:
+      temperature_c: 28.3700008392334
+      precipitation_mm: null
+      wind_speed_m_s: 2.065000057220459
+      wind_direction: SSE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 11
+    values:
+      temperature_c: 27.219999313354492
+      precipitation_mm: null
+      wind_speed_m_s: 2.878000020980835
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 12
+    values:
+      temperature_c: 28.770000457763672
+      precipitation_mm: null
+      wind_speed_m_s: 2.424999952316284
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 13
+    values:
+      temperature_c: 28.059999465942383
+      precipitation_mm: null
+      wind_speed_m_s: 2.993000030517578
+      wind_direction: ESE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 14
+    values:
+      temperature_c: 27.959999084472656
+      precipitation_mm: null
+      wind_speed_m_s: 2.684999942779541
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 15
+    values:
+      temperature_c: 27.81999969482422
+      precipitation_mm: null
+      wind_speed_m_s: 2.759999990463257
+      wind_direction: ESE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 16
+    values:
+      temperature_c: 27.5
+      precipitation_mm: null
+      wind_speed_m_s: 2.5490000247955322
+      wind_direction: ESE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 17
+    values:
+      temperature_c: 27.31999969482422
+      precipitation_mm: null
+      wind_speed_m_s: 1.965000033378601
+      wind_direction: ESE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 18
+    values:
+      temperature_c: 26.860000610351562
+      precipitation_mm: null
+      wind_speed_m_s: 1.965000033378601
+      wind_direction: E
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 19
+    values:
+      temperature_c: 26.520000457763672
+      precipitation_mm: null
+      wind_speed_m_s: 1.7170000076293945
+      wind_direction: ESE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 20
+    values:
+      temperature_c: 26.270000457763672
+      precipitation_mm: null
+      wind_speed_m_s: 1.9019999504089355
+      wind_direction: ESE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 21
+    values:
+      temperature_c: 26.139999389648438
+      precipitation_mm: null
+      wind_speed_m_s: 1.8359999656677246
+      wind_direction: SSE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 22
+    values:
+      temperature_c: 26.030000686645508
+      precipitation_mm: null
+      wind_speed_m_s: 1.871999979019165
+      wind_direction: ESE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 23
+    values:
+      temperature_c: 25.90999984741211
+      precipitation_mm: null
+      wind_speed_m_s: 2.135999917984009
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-30"
+    source_hour: 24
+    values:
+      temperature_c: 25.65999984741211
+      precipitation_mm: null
+      wind_speed_m_s: 2.4860000610351562
+      wind_direction: WNW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 1
+    values:
+      temperature_c: 25.329999923706055
+      precipitation_mm: null
+      wind_speed_m_s: 2.7760000228881836
+      wind_direction: WNW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 2
+    values:
+      temperature_c: 24.049999237060547
+      precipitation_mm: null
+      wind_speed_m_s: 1.659000039100647
+      wind_direction: NW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 3
+    values:
+      temperature_c: 24.06999969482422
+      precipitation_mm: null
+      wind_speed_m_s: 1.4859999418258667
+      wind_direction: WNW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 4
+    values:
+      temperature_c: 23.790000915527344
+      precipitation_mm: null
+      wind_speed_m_s: 3.428999900817871
+      wind_direction: W
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 5
+    values:
+      temperature_c: 23.299999237060547
+      precipitation_mm: null
+      wind_speed_m_s: 1.3489999771118164
+      wind_direction: W
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 6
+    values:
+      temperature_c: 23.1299991607666
+      precipitation_mm: null
+      wind_speed_m_s: 1.690999984741211
+      wind_direction: WNW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 7
+    values:
+      temperature_c: 24.790000915527344
+      precipitation_mm: null
+      wind_speed_m_s: 1.4259999990463257
+      wind_direction: W
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 8
+    values:
+      temperature_c: 27.479999542236328
+      precipitation_mm: null
+      wind_speed_m_s: 2.828000068664551
+      wind_direction: SW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 9
+    values:
+      temperature_c: 27.65999984741211
+      precipitation_mm: null
+      wind_speed_m_s: 2.2239999771118164
+      wind_direction: SSE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 10
+    values:
+      temperature_c: 28.559999465942383
+      precipitation_mm: null
+      wind_speed_m_s: 2.8550000190734863
+      wind_direction: SSE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 11
+    values:
+      temperature_c: 28.829999923706055
+      precipitation_mm: null
+      wind_speed_m_s: 3.1429998874664307
+      wind_direction: SSE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 12
+    values:
+      temperature_c: 28.760000228881836
+      precipitation_mm: null
+      wind_speed_m_s: 2.8510000705718994
+      wind_direction: SSE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 13
+    values:
+      temperature_c: 28.450000762939453
+      precipitation_mm: null
+      wind_speed_m_s: 3.265000104904175
+      wind_direction: SSE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 14
+    values:
+      temperature_c: 28.610000610351562
+      precipitation_mm: null
+      wind_speed_m_s: 2.75600004196167
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 15
+    values:
+      temperature_c: 28.15999984741211
+      precipitation_mm: null
+      wind_speed_m_s: 2.7239999771118164
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 16
+    values:
+      temperature_c: 27.739999771118164
+      precipitation_mm: null
+      wind_speed_m_s: 3.614000082015991
+      wind_direction: SSE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 17
+    values:
+      temperature_c: 27.850000381469727
+      precipitation_mm: null
+      wind_speed_m_s: 2.380000114440918
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 18
+    values:
+      temperature_c: 27.43000030517578
+      precipitation_mm: null
+      wind_speed_m_s: 1.9429999589920044
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 19
+    values:
+      temperature_c: 27.149999618530273
+      precipitation_mm: null
+      wind_speed_m_s: 1.7929999828338623
+      wind_direction: ESE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 20
+    values:
+      temperature_c: 26.899999618530273
+      precipitation_mm: null
+      wind_speed_m_s: 1.6829999685287476
+      wind_direction: E
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 21
+    values:
+      temperature_c: 26.920000076293945
+      precipitation_mm: null
+      wind_speed_m_s: 1.621000051498413
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 22
+    values:
+      temperature_c: 26.75
+      precipitation_mm: null
+      wind_speed_m_s: 3.7190001010894775
+      wind_direction: SE
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 23
+    values:
+      temperature_c: 26.889999389648438
+      precipitation_mm: null
+      wind_speed_m_s: 2.7990000247955322
+      wind_direction: SSW
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-08-31"
+    source_hour: 24
+    values:
+      temperature_c: 26.739999771118164
+      precipitation_mm: null
+      wind_speed_m_s: 1.3320000171661377
+      wind_direction: W
+    flags:
+      precipitation_mm: source_blank
+daily_summaries:
+  - date: "2010-08-01"
+    temperature:
+      mean_c: 25.394166787465412
+      maximum:
+        value_c: 29.18000030517578
+        time: '9:37'
+      minimum:
+        value_c: 22.329999923706055
+        time: '1:33'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.258041664958
+      maximum_10_minute:
+        direction: SW
+        speed_m_s: 5.364999771118164
+        time: '23:43'
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 7.349999904632568
+        time: '17:12'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 2
+        E: 1
+        ESE: 1
+        SE: 3
+        SSE: 8
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 1
+        WNW: 5
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-02"
+    temperature:
+      mean_c: 25.745000044504803
+      maximum:
+        value_c: 28.610000610351562
+        time: '11:46'
+      minimum:
+        value_c: 22.90999984741211
+        time: 0:08
+    precipitation:
+      total_mm: 6.0
+      maximum_one_hour:
+        value_mm: 4.0
+        time: '16:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.336875006556511
+      maximum_10_minute:
+        direction: ENE
+        speed_m_s: 5.2220001220703125
+        time: 0:38
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 9.109999656677246
+        time: '11:51'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 2
+        ESE: 1
+        SE: 0
+        SSE: 9
+        S: 0
+        SSW: 2
+        SW: 4
+        WSW: 1
+        W: 2
+        WNW: 3
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-03"
+    temperature:
+      mean_c: 26.305833339691162
+      maximum:
+        value_c: 28.68000030517578
+        time: '11:56'
+      minimum:
+        value_c: 23.81999969482422
+        time: '3:47'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.80137500166893
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 5.671000003814697
+        time: '15:27'
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 11.5600004196167
+        time: '15:22'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 1
+        SSE: 5
+        S: 9
+        SSW: 0
+        SW: 3
+        WSW: 4
+        W: 1
+        WNW: 0
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: S
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-04"
+    temperature:
+      mean_c: 26.720833381017048
+      maximum:
+        value_c: 28.989999771118164
+        time: '8:27'
+      minimum:
+        value_c: 25.190000534057617
+        time: '3:58'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.6106666723887124
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 5.0370001792907715
+        time: '12:49'
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 9.600000381469727
+        time: '14:58'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 1
+        SSE: 4
+        S: 6
+        SSW: 1
+        SW: 1
+        WSW: 4
+        W: 5
+        WNW: 2
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: S
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-05"
+    temperature:
+      mean_c: 27.793750127156574
+      maximum:
+        value_c: 32.36000061035156
+        time: '10:15'
+      minimum:
+        value_c: 25.31999969482422
+        time: '4:30'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.3797500183184943
+      maximum_10_minute:
+        direction: SSE
+        speed_m_s: 5.375999927520752
+        time: '14:29'
+      maximum_instantaneous:
+        direction: SSW
+        speed_m_s: 9.020000457763672
+        time: '14:25'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 1
+        SSE: 6
+        S: 3
+        SSW: 0
+        SW: 1
+        WSW: 6
+        W: 5
+        WNW: 2
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-06"
+    temperature:
+      mean_c: 26.865416526794434
+      maximum:
+        value_c: 30.850000381469727
+        time: '11:59'
+      minimum:
+        value_c: 25.149999618530273
+        time: '23:59'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.8537083168824515
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 6.23799991607666
+        time: '14:20'
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 10.680000305175781
+        time: '13:50'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 7
+        S: 6
+        SSW: 0
+        SW: 3
+        WSW: 4
+        W: 4
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-07"
+    temperature:
+      mean_c: 26.960833311080933
+      maximum:
+        value_c: 32.279998779296875
+        time: '10:48'
+      minimum:
+        value_c: 23.0
+        time: '4:38'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.7618750035762787
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 5.353000164031982
+        time: '13:51'
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 9.020000457763672
+        time: '13:07'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 6
+        S: 1
+        SSW: 2
+        SW: 1
+        WSW: 1
+        W: 4
+        WNW: 9
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-08"
+    temperature:
+      mean_c: 26.760416507720947
+      maximum:
+        value_c: 30.15999984741211
+        time: '9:09'
+      minimum:
+        value_c: 22.68000030517578
+        time: '4:34'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.543833320339521
+      maximum_10_minute:
+        direction: SSW
+        speed_m_s: 5.438000202178955
+        time: '15:32'
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 9.210000038146973
+        time: '14:57'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 1
+        SSE: 5
+        S: 3
+        SSW: 2
+        SW: 2
+        WSW: 1
+        W: 4
+        WNW: 6
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-09"
+    temperature:
+      mean_c: 26.869583527247112
+      maximum:
+        value_c: 29.829999923706055
+        time: '14:54'
+      minimum:
+        value_c: 24.889999389648438
+        time: '22:08'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.579041679700216
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 4.723999977111816
+        time: '13:28'
+      maximum_instantaneous:
+        direction: SSW
+        speed_m_s: 7.550000190734863
+        time: '14:41'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 2
+        S: 2
+        SSW: 1
+        SW: 2
+        WSW: 5
+        W: 9
+        WNW: 3
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-10"
+    temperature:
+      mean_c: 26.28125023841858
+      maximum:
+        value_c: 28.950000762939453
+        time: '9:57'
+      minimum:
+        value_c: 24.18000030517578
+        time: '6:01'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '21:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.4390000055233636
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 4.2870001792907715
+        time: '11:12'
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 8.039999961853027
+        time: '14:17'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 4
+        SSE: 7
+        S: 7
+        SSW: 0
+        SW: 1
+        WSW: 1
+        W: 1
+        WNW: 3
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-11"
+    temperature:
+      mean_c: 26.58500011761983
+      maximum:
+        value_c: 29.510000228881836
+        time: '9:30'
+      minimum:
+        value_c: 24.020000457763672
+        time: '4:06'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.6036249895890555
+      maximum_10_minute:
+        direction: SW
+        speed_m_s: 5.89300012588501
+        time: '15:27'
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 10.489999771118164
+        time: '14:53'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 9
+        S: 9
+        SSW: 1
+        SW: 2
+        WSW: 2
+        W: 1
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-12"
+    temperature:
+      mean_c: 27.59499994913737
+      maximum:
+        value_c: 33.5
+        time: '11:10'
+      minimum:
+        value_c: 23.280000686645508
+        time: '23:16'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 4.45149997373422
+      maximum_10_minute:
+        direction: WSW
+        speed_m_s: 9.220000267028809
+        time: '11:43'
+      maximum_instantaneous:
+        direction: SW
+        speed_m_s: 17.84000015258789
+        time: '12:41'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 1
+        SSW: 0
+        SW: 10
+        WSW: 7
+        W: 4
+        WNW: 0
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-13"
+    temperature:
+      mean_c: 25.74541672070821
+      maximum:
+        value_c: 27.790000915527344
+        time: '14:02'
+      minimum:
+        value_c: 23.520000457763672
+        time: '7:21'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.9930000007152557
+      maximum_10_minute:
+        direction: SSW
+        speed_m_s: 4.736999988555908
+        time: '19:05'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 6.271999835968018
+        time: '18:25'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 2
+        E: 1
+        ESE: 2
+        SE: 2
+        SSE: 5
+        S: 2
+        SSW: 1
+        SW: 0
+        WSW: 0
+        W: 2
+        WNW: 4
+        NW: 2
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-14"
+    temperature:
+      mean_c: 26.30958350499471
+      maximum:
+        value_c: 31.260000228881836
+        time: '15:15'
+      minimum:
+        value_c: 23.040000915527344
+        time: '3:06'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.153874988357226
+      maximum_10_minute:
+        direction: SE
+        speed_m_s: 5.223999977111816
+        time: '19:17'
+      maximum_instantaneous:
+        direction: W
+        speed_m_s: 7.25
+        time: '15:28'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 2
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 10
+        WNW: 7
+        NW: 2
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-15"
+    temperature:
+      mean_c: 28.25000007947286
+      maximum:
+        value_c: 32.720001220703125
+        time: '11:02'
+      minimum:
+        value_c: 25.360000610351562
+        time: '5:02'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.36375001569589
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 3.8320000171661377
+        time: '8:55'
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 6.076000213623047
+        time: '22:35'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 4
+        E: 1
+        ESE: 1
+        SE: 2
+        SSE: 2
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 2
+        WNW: 10
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-16"
+    temperature:
+      mean_c: 29.36958320935567
+      maximum:
+        value_c: 34.970001220703125
+        time: '10:09'
+      minimum:
+        value_c: 25.530000686645508
+        time: '4:38'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.192208324869474
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 4.85699987411499
+        time: '2:49'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 6.76200008392334
+        time: '23:33'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 2
+        SE: 4
+        SSE: 4
+        S: 0
+        SSW: 1
+        SW: 1
+        WSW: 0
+        W: 1
+        WNW: 7
+        NW: 3
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-17"
+    temperature:
+      mean_c: 28.91041660308838
+      maximum:
+        value_c: 33.31999969482422
+        time: '12:09'
+      minimum:
+        value_c: 26.200000762939453
+        time: '23:33'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.3000416457653046
+      maximum_10_minute:
+        direction: NNW
+        speed_m_s: 5.201000213623047
+        time: '4:18'
+      maximum_instantaneous:
+        direction: WSW
+        speed_m_s: 7.840000152587891
+        time: '18:44'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 1
+        ENE: 1
+        E: 1
+        ESE: 1
+        SE: 4
+        SSE: 5
+        S: 2
+        SSW: 0
+        SW: 1
+        WSW: 0
+        W: 1
+        WNW: 3
+        NW: 2
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-18"
+    temperature:
+      mean_c: 26.888333400090534
+      maximum:
+        value_c: 29.68000030517578
+        time: '10:19'
+      minimum:
+        value_c: 24.8799991607666
+        time: '22:45'
+    precipitation:
+      total_mm: 3.0
+      maximum_one_hour:
+        value_mm: 3.0
+        time: '6:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 3.4170833279689155
+      maximum_10_minute:
+        direction: NE
+        speed_m_s: 5.941999912261963
+        time: '13:52'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 12.149999618530273
+        time: '14:07'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 7
+        ENE: 11
+        E: 0
+        ESE: 1
+        SE: 1
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 3
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: ENE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-19"
+    temperature:
+      mean_c: 25.59291656812032
+      maximum:
+        value_c: 28.0
+        time: '12:55'
+      minimum:
+        value_c: 24.3799991607666
+        time: '23:58'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 4.314249972502391
+      maximum_10_minute:
+        direction: ENE
+        speed_m_s: 6.4629998207092285
+        time: '15:49'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 11.470000267028809
+        time: '15:53'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 24
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-20"
+    temperature:
+      mean_c: 24.87124991416931
+      maximum:
+        value_c: 26.860000610351562
+        time: '13:53'
+      minimum:
+        value_c: 21.799999237060547
+        time: '6:15'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.17316668232282
+      maximum_10_minute:
+        direction: NNE
+        speed_m_s: 4.9120001792907715
+        time: '23:47'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 8.329999923706055
+        time: 0:06
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 13
+        ENE: 10
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-21"
+    temperature:
+      mean_c: 25.549166599909466
+      maximum:
+        value_c: 28.950000762939453
+        time: '12:32'
+      minimum:
+        value_c: 22.799999237060547
+        time: '5:02'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.681333358089129
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 5.317999839782715
+        time: '5:09'
+      maximum_instantaneous:
+        direction: SE
+        speed_m_s: 7.449999809265137
+        time: '14:57'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 0
+        ESE: 1
+        SE: 1
+        SSE: 7
+        S: 5
+        SSW: 1
+        SW: 1
+        WSW: 0
+        W: 2
+        WNW: 2
+        NW: 2
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SSE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-22"
+    temperature:
+      mean_c: 27.38125006357829
+      maximum:
+        value_c: 34.11000061035156
+        time: '11:44'
+      minimum:
+        value_c: 22.59000015258789
+        time: '5:21'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 3.1042083452145257
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 5.206999778747559
+        time: '9:45'
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 8.619999885559082
+        time: '16:21'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 7
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 6
+        WNW: 8
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-23"
+    temperature:
+      mean_c: 27.947916825612385
+      maximum:
+        value_c: 31.559999465942383
+        time: '9:30'
+      minimum:
+        value_c: 24.350000381469727
+        time: '5:29'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.279166658719381
+      maximum_10_minute:
+        direction: N
+        speed_m_s: 4.580999851226807
+        time: '19:48'
+      maximum_instantaneous:
+        direction: SSW
+        speed_m_s: 7.349999904632568
+        time: '21:21'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 3
+        ESE: 5
+        SE: 2
+        SSE: 0
+        S: 0
+        SSW: 1
+        SW: 0
+        WSW: 1
+        W: 6
+        WNW: 5
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-24"
+    temperature:
+      mean_c: 27.851250012715656
+      maximum:
+        value_c: 34.630001068115234
+        time: '10:51'
+      minimum:
+        value_c: 24.610000610351562
+        time: '5:21'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 3.160458356142044
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 6.386000156402588
+        time: '13:38'
+      maximum_instantaneous:
+        direction: S
+        speed_m_s: 10.979999542236328
+        time: '13:34'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 1
+        SE: 1
+        SSE: 3
+        S: 5
+        SSW: 0
+        SW: 1
+        WSW: 0
+        W: 9
+        WNW: 4
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-25"
+    temperature:
+      mean_c: 27.52749999364217
+      maximum:
+        value_c: 33.060001373291016
+        time: '10:31'
+      minimum:
+        value_c: 24.799999237060547
+        time: '5:13'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.6563750008742013
+      maximum_10_minute:
+        direction: NNW
+        speed_m_s: 5.2870001792907715
+        time: '23:34'
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 8.529999732971191
+        time: '13:45'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 3
+        ENE: 2
+        E: 1
+        ESE: 0
+        SE: 1
+        SSE: 5
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 7
+        WNW: 2
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-26"
+    temperature:
+      mean_c: 26.162916739781696
+      maximum:
+        value_c: 29.100000381469727
+        time: '12:16'
+      minimum:
+        value_c: 24.389999389648438
+        time: '5:13'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.803375005722046
+      maximum_10_minute:
+        direction: NNE
+        speed_m_s: 5.258999824523926
+        time: '19:49'
+      maximum_instantaneous:
+        direction: ENE
+        speed_m_s: 9.40999984741211
+        time: '15:32'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 8
+        ENE: 10
+        E: 3
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 1
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: ENE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-27"
+    temperature:
+      mean_c: 25.71583326657613
+      maximum:
+        value_c: 28.139999389648438
+        time: '12:27'
+      minimum:
+        value_c: 24.239999771118164
+        time: '5:39'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.056749999523163
+      maximum_10_minute:
+        direction: NNE
+        speed_m_s: 5.218999862670898
+        time: '1:43'
+      maximum_instantaneous:
+        direction: E
+        speed_m_s: 5.880000114440918
+        time: '14:30'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 3
+        ENE: 1
+        E: 7
+        ESE: 3
+        SE: 0
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 5
+        NW: 3
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: E
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-28"
+    temperature:
+      mean_c: 26.765833298365276
+      maximum:
+        value_c: 33.119998931884766
+        time: '10:29'
+      minimum:
+        value_c: 23.450000762939453
+        time: '5:14'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.7274166593949
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 5.0
+        time: '22:20'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 7.449999809265137
+        time: '14:36'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 5
+        ENE: 3
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 2
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 2
+        W: 2
+        WNW: 8
+        NW: 0
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-29"
+    temperature:
+      mean_c: 26.30499990781148
+      maximum:
+        value_c: 29.959999084472656
+        time: '10:46'
+      minimum:
+        value_c: 23.739999771118164
+        time: '4:32'
+    precipitation:
+      total_mm: 1.0
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '20:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.22208334505558
+      maximum_10_minute:
+        direction: NE
+        speed_m_s: 4.785999774932861
+        time: '1:00'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 7.349999904632568
+        time: '14:39'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 2
+        ENE: 10
+        E: 7
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 2
+        NNW: 3
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: ENE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-08-30"
+    temperature:
+      mean_c: 26.50541655222575
+      maximum:
+        value_c: 29.56999969482422
+        time: '9:31'
+      minimum:
+        value_c: 23.950000762939453
+        time: '5:36'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.214208329717318
+      maximum_10_minute:
+        direction: ENE
+        speed_m_s: 4.234000205993652
+        time: '3:55'
+      maximum_instantaneous:
+        direction: SE
+        speed_m_s: 6.173999786376953
+        time: '11:24'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 1
+        NE: 2
+        ENE: 1
+        E: 1
+        ESE: 7
+        SE: 4
+        SSE: 2
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 0
+        W: 0
+        WNW: 3
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: ESE
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-08-31"
+    temperature:
+      mean_c: 26.639166593551636
+      maximum:
+        value_c: 30.18000030517578
+        time: '12:11'
+      minimum:
+        value_c: 22.969999313354492
+        time: '5:24'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.389416679739952
+      maximum_10_minute:
+        direction: N
+        speed_m_s: 5.252999782562256
+        time: '2:45'
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 7.150000095367432
+        time: '15:50'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 1
+        ESE: 1
+        SE: 6
+        SSE: 6
+        S: 0
+        SSW: 1
+        SW: 1
+        WSW: 0
+        W: 4
+        WNW: 3
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: SE
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+monthly_summary:
+  temperature:
+    mean_c: 26.779543022955618
+    mean_daily_maximum_c: 30.6412905416181
+    mean_daily_minimum_c: 23.979677446426884
+    hourly_mean_c:
+      1: 25.615161342005575
+      2: 25.203548308341734
+      3: 25.001613001669607
+      4: 24.708064663794733
+      5: 24.600322661861295
+      6: 24.829354809176536
+      7: 25.843548436318674
+      8: 27.14612905440792
+      9: 28.113548401863344
+      10: 28.69516126571163
+      11: 28.711290174914943
+      12: 28.798709623275265
+      13: 28.35258065500567
+      14: 28.32387081269295
+      15: 28.10774194040606
+      16: 27.79096794128418
+      17: 27.34096779361848
+      18: 26.79903239588584
+      19: 26.737741839501165
+      20: 26.795483927572928
+      21: 26.689032154698527
+      22: 26.473548458468528
+      23: 26.191612981980846
+      24: 25.83999990647839
+    class_day_counts:
+      mean_below_0c_days: 0
+      mean_at_least_25c_days: 30
+      minimum_below_0c_days: 0
+      minimum_at_least_25c_days: 6
+      maximum_below_0c_days: 0
+      maximum_at_least_25c_days: 31
+      maximum_at_least_30c_days: 15
+    extremes:
+      maximum:
+        value_c: 34.970001220703125
+        day: 16
+        time: '10:09'
+      minimum:
+        value_c: 21.799999237060547
+        day: 20
+        time: '6:15'
+  precipitation:
+    total_mm: 10.5
+    hourly_total_mm:
+      1: 0.0
+      2: 0.0
+      3: 0.0
+      4: 0.0
+      5: 0.0
+      6: 3.0
+      7: 0.0
+      8: 0.0
+      9: 0.0
+      10: 0.0
+      11: 0.0
+      12: 0.0
+      13: 0.5
+      14: 0.5
+      15: 1.0
+      16: 4.0
+      17: 0.0
+      18: 0.0
+      19: 0.0
+      20: 0.5
+      21: 1.0
+      22: 0.0
+      23: 0.0
+      24: 0.0
+    class_day_counts:
+      at_least_0mm_days: 4
+      at_least_1mm_days: 3
+      at_least_10mm_days: 0
+      at_least_30mm_days: 0
+    extremes:
+      maximum_one_hour:
+        value_mm: 4.0
+        day: 2
+        time: 0.6666666666666666
+      maximum_ten_minutes:
+        value_mm: 0.0
+        day: null
+        time: null
+      maximum_daily_total:
+        value_mm: 6.0
+        day: 2
+  wind:
+    mean_speed_m_s: 2.639401882245977
+    mean_daily_maximum_10_minute_speed_m_s: 5.3394193572382775
+    mean_daily_maximum_instantaneous_speed_m_s: 8.773032265324746
+    hourly_mean_speed_m_s:
+      1: 2.4505806507602816
+      2: 2.3220000190119587
+      3: 2.142000009936671
+      4: 2.212935474611098
+      5: 2.3865161172805296
+      6: 2.286322566770738
+      7: 2.315129026289909
+      8: 2.861612915992737
+      9: 2.8515161506591307
+      10: 2.916870947807066
+      11: 2.989451619886583
+      12: 3.203225835677116
+      13: 3.398935479502524
+      14: 3.3907096693592687
+      15: 3.501483855708953
+      16: 3.088677429383801
+      17: 2.7253225811066164
+      18: 2.4169354900237052
+      19: 2.488129015891783
+      20: 2.3342257968841063
+      21: 2.16177418539601
+      22: 2.434709679695868
+      23: 2.1858064474598056
+      24: 2.280774208807176
+    class_day_counts:
+      maximum_10_minute_at_least_10_m_s_days: 0
+      maximum_10_minute_at_least_15_m_s_days: 0
+      maximum_10_minute_at_least_30_m_s_days: 0
+    extremes:
+      maximum_10_minute:
+        speed_m_s: 9.220000267028809
+        direction: WSW
+        day: 12
+        time: '11:43'
+      maximum_instantaneous:
+        speed_m_s: 17.84000015258789
+        direction: SW
+        day: 12
+        time: '12:41'
+  wind_direction:
+    counts:
+      N: 5
+      NNE: 2
+      NE: 70
+      ENE: 60
+      E: 32
+      ESE: 27
+      SE: 39
+      SSE: 118
+      S: 64
+      SSW: 15
+      SW: 36
+      WSW: 47
+      W: 93
+      WNW: 107
+      NW: 20
+      NNW: 9
+      SOURCE_DASH: 0
+    occurrence_rate_percent:
+      N: 0.6720430107526881
+      NNE: 0.2688172043010753
+      NE: 9.408602150537634
+      ENE: 8.064516129032258
+      E: 4.301075268817205
+      ESE: 3.6290322580645165
+      SE: 5.241935483870968
+      SSE: 15.86021505376344
+      S: 8.60215053763441
+      SSW: 2.0161290322580645
+      SW: 4.838709677419355
+      WSW: 6.317204301075269
+      W: 12.5
+      WNW: 14.381720430107528
+      NW: 2.6881720430107525
+      NNW: 1.2096774193548387
+      SOURCE_DASH: 0.0
+    most_frequent: SSE
+    total_count: 744
+  flags:
+    precipitation.extremes.maximum_ten_minutes.day: source_blank
+    precipitation.extremes.maximum_ten_minutes.time: source_blank
+source_structure_findings:
+  - id: nanbu-2010-08-source_legacy_wind_frequency_unknown_category-R36-0813e9633a2a
+    source_element: wind_direction
+    sheet_scope: monthly
+    source_month: 8
+    source_sheet: 8月
+    source_cell: R36
+    source_sha256: 0813e9633a2a6ba2c296d294f90166a6023964954ffc6b5e7a0bbb0faefd1aec
+    quality_flag: source_legacy_wind_frequency_unknown_category
+    raw_value: '-'
+    expected_value: SOURCE_DASH
+    status: owner_approved_source_structure_inconsistency
+    approval_status: owner_approved
+    approved_by: 小松崎浩司
+    approved_on: "2026-12-28"
+    detected_at: '2026-12-28T23:54:50+09:00'
+    reason_ja: 原見出し-の意味は未確定。静穏と区別しSOURCE_DASHとして日別・月別の原値を保持する。 原因別処理続行。
+notes:
+  - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
+  - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
+  - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
+  - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
+  - 旧気温帳票の日の重複列ACと最低気温AD・時刻AEを見出しにより識別。重複日は主日付に一致するか空欄であることを検証。
+  - 降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。
+  - precipitation_mmの時刻別欄にsource_blankが48セルある。nullとして記録した。
+  - 旧帳票の原セル疑義を承認済みの版別記録として保全した。
+  - 風向頻度の原見出し「-」をSOURCE_DASHとして保存し、静穏とは同一視しない。

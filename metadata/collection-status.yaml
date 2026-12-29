@@ -236,14 +236,15 @@ scope:
         through_year: 2014
         year_order: descending
         elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
-        status: batch_collected_pending_validation
+        status: batch_accepted
         automatic_validation: passed
-        independent_validation: pending
-        evidence_audit: pending
-        owner_acceptance: pending
+        independent_validation: passed
+        evidence_audit: conditional_pass
+        owner_acceptance: accepted
+        accepted_on: "2026-12-28"
         base_commit: 03481af4398f2f428fd9ef947200dc1f6736a7e0
         evidence_report: reports/validation-suwa-2025-2014.md
-        collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        collected_years_pending_validation: []
         held_years: [2022]
         held_reason_ja: >-
           公式一覧ページ（/obs/contents/921#suwa）上の2022年降水量ファイルリンクが
@@ -266,14 +267,15 @@ scope:
         through_year: 2014
         year_order: descending
         elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
-        status: batch_collected_pending_validation
+        status: batch_accepted
         automatic_validation: passed
-        independent_validation: pending
-        evidence_audit: pending
-        owner_acceptance: pending
+        independent_validation: passed
+        evidence_audit: conditional_pass
+        owner_acceptance: accepted
+        accepted_on: "2026-12-28"
         base_commit: 459e5eb9a7a78526dd90c4fce1e33d9286d5cb22
         evidence_report: reports/validation-nanbu-2025-2014.md
-        collected_years_pending_validation: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        collected_years_pending_validation: []
         held_years: []
         responsibilities:
           implementation: 中島ふたば
@@ -281,6 +283,29 @@ scope:
           evidence_audit: ごまちゃん
           acceptance: project_owner
         out_of_scope: [years_before_2014, other_stations, changes_to_accepted_data]
+        merge: requires_independent_validation_and_owner_acceptance
+      historical_backfill_2013_2000:
+        stations: [hokubu, motoyama, seibu, suwa, nanbu]
+        from_year: 2013
+        through_year: 2000
+        station_years: 68
+        source_workbooks: 117
+        status: batch_accepted
+        automatic_validation: passed
+        independent_validation: passed
+        evidence_audit: conditional_pass
+        owner_acceptance: accepted
+        accepted_on: "2026-12-29"
+        base_commit: 8595b208c50e614f106488f228fcb4f2ad645b71
+        reviewed_commit: 1261438783cf34f13006171065aa6365bbcb39b7
+        release_version: v.26
+        validation_note_ja: 5観測所・68観測所年・816か月・117原Excel・原セル照合3,203,001件（不一致0）・正本派生884組一致。独立検収（さやか・中島ふたば）・独立証跡監査（ごまちゃん・結城つむぎ）・オーナー最終受入および正式CI完走後に受入ステータスへ昇格。本山・諏訪の2022年保留を維持。
+        responsibilities:
+          implementation: ごまちゃん・さやか
+          independent_validation: 中島ふたば
+          evidence_audit: 結城つむぎ
+          acceptance: project_owner
+        out_of_scope: [motoyama_2022, suwa_2022, changes_to_accepted_data]
         merge: requires_independent_validation_and_owner_acceptance
       require_independent_validation_before_expansion: true
       preserve_existing_city_hall_data: true
@@ -320,7 +345,7 @@ scope:
         id_status: provisional
         name_ja: 北部消防署観測所
         status: batch_accepted
-        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000]
         batch_collected_years_pending_validation: []
         batch_held_years: []
         trial_collected_years_pending_validation: []
@@ -337,7 +362,7 @@ scope:
       - id: motoyama
         name_ja: 本山観測所
         status: batch_accepted
-        collected_years: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        collected_years: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000]
         batch_collected_years_pending_validation: []
         batch_held_years: [2022]
         batch_held_reason_ja: 公式一覧の2022年気温リンク（20230221_00000052..xls）と単一ドット候補（20230221_00000052.xls）がともに /not-found へ転送されるため、2022年全体を取得不能（source_unavailable）として保留。隣接ファイルは別観測所の資料であり代用しない。公式修正または正式提供待ち。
@@ -369,7 +394,7 @@ scope:
       - id: seibu
         name_ja: 西部支所観測所
         status: batch_accepted
-        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000]
         batch_collected_years_pending_validation: []
         batch_held_years: []
         trial_collected_years_pending_validation: []
@@ -384,9 +409,9 @@ scope:
             elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
       - id: suwa
         name_ja: 諏訪スポーツ広場観測所
-        status: batch_collected_pending_validation
-        collected_years: []
-        batch_collected_years_pending_validation: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        status: batch_accepted
+        collected_years: [2025, 2024, 2023, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002]
+        batch_collected_years_pending_validation: []
         batch_held_years: [2022]
         batch_held_reason_ja: 公式一覧の2022年降水量リンク（20230221_000000.xls、download=supc2022）が HTTP/2 302 で /not-found へ転送されるため、部分年採録や推測URL補完を行わず2022年全体を取得不能（source_unavailable）として保留。公式修正または正式提供待ち。
         trial_collected_years_pending_validation: []
@@ -401,9 +426,9 @@ scope:
             elements: [temperature_c, relative_humidity_percent, precipitation_mm, wind_speed_m_s, wind_direction]
       - id: nanbu
         name_ja: 南部支所観測所
-        status: batch_collected_pending_validation
-        collected_years: []
-        batch_collected_years_pending_validation: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014]
+        status: batch_accepted
+        collected_years: [2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000]
+        batch_collected_years_pending_validation: []
         batch_held_years: []
         trial_collected_years_pending_validation: []
         listed_from_year: 2000

@@ -630,6 +630,3976 @@ findings:
     sha256: 1aa3701211af258ebc6074c3ce13f4ec05f0bd442745c282623536c8cdd630e9
     retrieved_date: '2026-12-27'
   canonical_path: data/juo-community-center/2013/12.yaml
+- id: motoyama-2013-01-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    value_mm: 32.0
+  recalculated:
+    value_mm: 32.0
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+    reported_date_value_mm: 13.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/01.yaml
+- id: motoyama-2013-01-maximum_one_hour-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-21'
+    source_day: 21
+    source_time_raw: 1.0
+    value_mm: 4.0
+  recalculated:
+    value_mm: 4.0
+    candidate_occurrences:
+    - source_date: '2013-01-22'
+      source_hour: 11
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/01.yaml
+- id: motoyama-2013-02-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    value_mm: 9.0
+  recalculated:
+    value_mm: 9.0
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/02.yaml
+- id: motoyama-2013-02-maximum_one_hour-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    source_time_raw: 0.375
+    value_mm: 4.5
+  recalculated:
+    value_mm: 4.5
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+      source_hour: 4
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/02.yaml
+- id: motoyama-2013-03-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-17'
+    source_day: 17
+    value_mm: 17.0
+  recalculated:
+    value_mm: 17.0
+    candidate_occurrences:
+    - source_date: '2013-03-18'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/03.yaml
+- id: motoyama-2013-04-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    value_mm: 48.5
+  recalculated:
+    value_mm: 48.5
+    candidate_occurrences:
+    - source_date: '2013-04-03'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/04.yaml
+- id: motoyama-2013-04-maximum_one_hour-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    source_time_raw: 0.3333333333333333
+    value_mm: 15.0
+  recalculated:
+    value_mm: 15.0
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+      source_hour: 22
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/04.yaml
+- id: motoyama-2013-05-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-03'
+    source_day: 3
+    value_mm: 52.0
+  recalculated:
+    value_mm: 52.0
+    candidate_occurrences:
+    - source_date: '2013-05-30'
+    reported_date_value_mm: 3.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/05.yaml
+- id: motoyama-2013-06-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-19'
+    source_day: 19
+    value_mm: 53.5
+  recalculated:
+    value_mm: 53.5
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+    reported_date_value_mm: 6.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/06.yaml
+- id: motoyama-2013-07-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-07'
+    source_day: 7
+    value_mm: 29.0
+  recalculated:
+    value_mm: 29.0
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+    reported_date_value_mm: 15.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/07.yaml
+- id: motoyama-2013-07-maximum_one_hour-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-17'
+    source_day: 17
+    source_time_raw: 0.6666666666666666
+    value_mm: 21.0
+  recalculated:
+    value_mm: 21.0
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+      source_hour: 21
+    reported_date_value_mm: 2.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/07.yaml
+- id: motoyama-2013-09-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-21'
+    source_day: 21
+    value_mm: 51.5
+  recalculated:
+    value_mm: 51.5
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/09.yaml
+- id: motoyama-2013-09-maximum_one_hour-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-21'
+    source_day: 21
+    source_time_raw: 0.6666666666666666
+    value_mm: 13.0
+  recalculated:
+    value_mm: 13.0
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+      source_hour: 12
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/09.yaml
+- id: motoyama-2013-10-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-23'
+    source_day: 23
+    value_mm: 99.5
+  recalculated:
+    value_mm: 99.5
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+    reported_date_value_mm: 1.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/10.yaml
+- id: motoyama-2013-11-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    value_mm: 10.5
+  recalculated:
+    value_mm: 10.5
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/11.yaml
+- id: motoyama-2013-11-maximum_one_hour-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-12'
+    source_day: 12
+    source_time_raw: 0.16666666666666666
+    value_mm: 4.0
+  recalculated:
+    value_mm: 4.0
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+      source_hour: 9
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/11.yaml
+- id: motoyama-2013-12-maximum_daily_total-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    value_mm: 27.0
+  recalculated:
+    value_mm: 27.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/12.yaml
+- id: motoyama-2013-12-maximum_one_hour-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    source_time_raw: 0.7916666666666666
+    value_mm: 5.0
+  recalculated:
+    value_mm: 5.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+      source_hour: 7
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2013/12.yaml
+- id: motoyama-2012-09-maximum_daily_total-e4173003004a
+  station_id: motoyama
+  year: 2012
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2012-09-21'
+    source_day: 21
+    value_mm: 43.5
+  recalculated:
+    value_mm: 43.5
+    candidate_occurrences:
+    - source_date: '2012-09-23'
+    reported_date_value_mm: 1.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000139.xls
+    sha256: e4173003004ae334c298287539ec7109c60672bf45e15163f8bd98a13f75b7e2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2012/09.yaml
+- id: motoyama-2012-09-maximum_one_hour-e4173003004a
+  station_id: motoyama
+  year: 2012
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2012-09-21'
+    source_day: 21
+    source_time_raw: 0.6666666666666666
+    value_mm: 15.5
+  recalculated:
+    value_mm: 15.5
+    candidate_occurrences:
+    - source_date: '2012-09-30'
+      source_hour: 22
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000139.xls
+    sha256: e4173003004ae334c298287539ec7109c60672bf45e15163f8bd98a13f75b7e2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2012/09.yaml
+- id: hokubu-2013-01-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    value_mm: 35.5
+  recalculated:
+    value_mm: 35.5
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+    reported_date_value_mm: 14.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/01.yaml
+- id: hokubu-2013-01-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    source_time_raw: 0.041666666666666664
+    value_mm: 5.5
+  recalculated:
+    value_mm: 5.5
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+      source_hour: 14
+    reported_date_value_mm: 4.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/01.yaml
+- id: hokubu-2013-02-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    value_mm: 6.0
+  recalculated:
+    value_mm: 6.0
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/02.yaml
+- id: hokubu-2013-02-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    source_time_raw: 0.375
+    value_mm: 3.0
+  recalculated:
+    value_mm: 3.0
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+      source_hour: 4
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/02.yaml
+- id: hokubu-2013-03-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-31'
+    source_day: 31
+    value_mm: 14.5
+  recalculated:
+    value_mm: 14.5
+    candidate_occurrences:
+    - source_date: '2013-03-13'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/03.yaml
+- id: hokubu-2013-03-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-31'
+    source_day: 31
+    source_time_raw: 0.6666666666666666
+    value_mm: 11.5
+  recalculated:
+    value_mm: 11.5
+    candidate_occurrences:
+    - source_date: '2013-03-18'
+      source_hour: 24
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/03.yaml
+- id: hokubu-2013-04-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    value_mm: 52.0
+  recalculated:
+    value_mm: 52.0
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/04.yaml
+- id: hokubu-2013-04-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    source_time_raw: 0.3333333333333333
+    value_mm: 25.5
+  recalculated:
+    value_mm: 25.5
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+      source_hour: 24
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/04.yaml
+- id: hokubu-2013-05-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-29'
+    source_day: 29
+    value_mm: 26.0
+  recalculated:
+    value_mm: 26.0
+    candidate_occurrences:
+    - source_date: '2013-05-11'
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/05.yaml
+- id: hokubu-2013-05-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-29'
+    source_day: 29
+    source_time_raw: 0.7916666666666666
+    value_mm: 8.5
+  recalculated:
+    value_mm: 8.5
+    candidate_occurrences:
+    - source_date: '2013-05-30'
+      source_hour: 23
+    - source_date: '2013-05-31'
+      source_hour: 2
+    reported_date_value_mm: 0.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/05.yaml
+- id: hokubu-2013-06-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-09'
+    source_day: 9
+    value_mm: 40.5
+  recalculated:
+    value_mm: 40.5
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/06.yaml
+- id: hokubu-2013-06-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-20'
+    source_day: 20
+    source_time_raw: 0.041666666666666664
+    value_mm: 10.0
+  recalculated:
+    value_mm: 10.0
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+      source_hour: 2
+    reported_date_value_mm: 3.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/06.yaml
+- id: hokubu-2013-07-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-07'
+    source_day: 7
+    value_mm: 21.0
+  recalculated:
+    value_mm: 21.0
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+    reported_date_value_mm: 7.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/07.yaml
+- id: hokubu-2013-07-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-14'
+    source_day: 14
+    source_time_raw: 0.25
+    value_mm: 12.5
+  recalculated:
+    value_mm: 12.5
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+      source_hour: 21
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/07.yaml
+- id: hokubu-2013-08-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    value_mm: 41.5
+  recalculated:
+    value_mm: 41.5
+    candidate_occurrences:
+    - source_date: '2013-08-21'
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/08.yaml
+- id: hokubu-2013-08-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    source_time_raw: 0.7916666666666666
+    value_mm: 21.5
+  recalculated:
+    value_mm: 21.5
+    candidate_occurrences:
+    - source_date: '2013-08-21'
+      source_hour: 16
+    reported_date_value_mm: 0.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/08.yaml
+- id: hokubu-2013-09-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-23'
+    source_day: 23
+    value_mm: 59.5
+  recalculated:
+    value_mm: 59.5
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/09.yaml
+- id: hokubu-2013-09-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-23'
+    source_day: 23
+    source_time_raw: 10:0]
+    value_mm: 20.0
+  recalculated:
+    value_mm: 20.0
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+      source_hour: 12
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/09.yaml
+- id: hokubu-2013-10-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-04'
+    source_day: 4
+    value_mm: 97.0
+  recalculated:
+    value_mm: 97.0
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/10.yaml
+- id: hokubu-2013-10-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-11'
+    source_day: 11
+    source_time_raw: 0.20833333333333334
+    value_mm: 17.0
+  recalculated:
+    value_mm: 17.0
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+      source_hour: 6
+    reported_date_value_mm: 1.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/10.yaml
+- id: hokubu-2013-11-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    value_mm: 5.5
+  recalculated:
+    value_mm: 5.5
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/11.yaml
+- id: hokubu-2013-11-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    source_time_raw: 0.875
+    value_mm: 2.5
+  recalculated:
+    value_mm: 2.5
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+      source_hour: 10
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/11.yaml
+- id: hokubu-2013-12-maximum_daily_total-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    value_mm: 19.0
+  recalculated:
+    value_mm: 19.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/12.yaml
+- id: hokubu-2013-12-maximum_one_hour-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    source_time_raw: 0.8333333333333334
+    value_mm: 4.0
+  recalculated:
+    value_mm: 4.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+      source_hour: 7
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2013/12.yaml
+- id: hokubu-2006-01-maximum_daily_total-b3351fe5f0b3
+  station_id: hokubu
+  year: 2006
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2006-01-16'
+    source_day: 16
+    value_mm: 51.5
+  recalculated:
+    value_mm: 51.5
+    candidate_occurrences:
+    - source_date: '2006-01-14'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2006.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000017.xls
+    sha256: b3351fe5f0b3780ae531adf79d07977f7301302379cbaee321d01ab169da2e4d
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2006/01.yaml
+- id: hokubu-2005-02-maximum_daily_total-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-02-07'
+    source_day: 7
+    value_mm: 12.5
+  recalculated:
+    value_mm: 12.5
+    candidate_occurrences:
+    - source_date: '2005-02-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2005/02.yaml
+- id: hokubu-2005-03-maximum_daily_total-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-03-27'
+    source_day: 27
+    value_mm: 22.0
+  recalculated:
+    value_mm: 22.0
+    candidate_occurrences:
+    - source_date: '2005-03-04'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2005/03.yaml
+- id: hokubu-2005-05-maximum_daily_total-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-05-07'
+    source_day: 7
+    value_mm: 19.5
+  recalculated:
+    value_mm: 19.5
+    candidate_occurrences:
+    - source_date: '2005-05-23'
+    reported_date_value_mm: 10.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2005/05.yaml
+- id: hokubu-2005-07-maximum_daily_total-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-07-10'
+    source_day: 10
+    value_mm: 123.0
+  recalculated:
+    value_mm: 123.0
+    candidate_occurrences:
+    - source_date: '2005-07-26'
+    reported_date_value_mm: 54.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2005/07.yaml
+- id: hokubu-2005-08-maximum_daily_total-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-08-19'
+    source_day: 19
+    value_mm: 70.5
+  recalculated:
+    value_mm: 70.5
+    candidate_occurrences:
+    - source_date: '2005-08-25'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2005/08.yaml
+- id: hokubu-2005-09-maximum_daily_total-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-09-28'
+    source_day: 28
+    value_mm: 33.5
+  recalculated:
+    value_mm: 33.5
+    candidate_occurrences:
+    - source_date: '2005-09-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2005/09.yaml
+- id: hokubu-2005-10-maximum_daily_total-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-10-01'
+    source_day: 1
+    value_mm: 27.5
+  recalculated:
+    value_mm: 27.5
+    candidate_occurrences:
+    - source_date: '2005-10-17'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2005/10.yaml
+- id: hokubu-2005-11-maximum_daily_total-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-11-25'
+    source_day: 25
+    value_mm: 29.5
+  recalculated:
+    value_mm: 29.5
+    candidate_occurrences:
+    - source_date: '2005-11-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2005/11.yaml
+- id: hokubu-2003-01-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-01-13'
+    source_day: 13
+    value_mm: 44.0
+  recalculated:
+    value_mm: 44.0
+    candidate_occurrences:
+    - source_date: '2003-01-27'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/01.yaml
+- id: hokubu-2003-02-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-02-07'
+    source_day: 7
+    value_mm: 12.0
+  recalculated:
+    value_mm: 12.0
+    candidate_occurrences:
+    - source_date: '2003-02-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/02.yaml
+- id: hokubu-2003-03-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-03-27'
+    source_day: 27
+    value_mm: 71.5
+  recalculated:
+    value_mm: 71.5
+    candidate_occurrences:
+    - source_date: '2003-03-07'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/03.yaml
+- id: hokubu-2003-04-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-04-21'
+    source_day: 21
+    value_mm: 60.5
+  recalculated:
+    value_mm: 60.5
+    candidate_occurrences:
+    - source_date: '2003-04-05'
+    reported_date_value_mm: 0.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/04.yaml
+- id: hokubu-2003-05-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-05-07'
+    source_day: 7
+    value_mm: 67.5
+  recalculated:
+    value_mm: 67.5
+    candidate_occurrences:
+    - source_date: '2003-05-31'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/05.yaml
+- id: hokubu-2003-06-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-06-18'
+    source_day: 18
+    value_mm: 68.5
+  recalculated:
+    value_mm: 68.5
+    candidate_occurrences:
+    - source_date: '2003-06-25'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/06.yaml
+- id: hokubu-2003-07-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-07-10'
+    source_day: 10
+    value_mm: 56.5
+  recalculated:
+    value_mm: 56.5
+    candidate_occurrences:
+    - source_date: '2003-07-07'
+    reported_date_value_mm: 6.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/07.yaml
+- id: hokubu-2003-08-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-08-19'
+    source_day: 19
+    value_mm: 68.5
+  recalculated:
+    value_mm: 68.5
+    candidate_occurrences:
+    - source_date: '2003-08-15'
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/08.yaml
+- id: hokubu-2003-09-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-09-28'
+    source_day: 28
+    value_mm: 56.5
+  recalculated:
+    value_mm: 56.5
+    candidate_occurrences:
+    - source_date: '2003-09-21'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/09.yaml
+- id: hokubu-2003-10-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-10-01'
+    source_day: 1
+    value_mm: 24.0
+  recalculated:
+    value_mm: 24.0
+    candidate_occurrences:
+    - source_date: '2003-10-22'
+    - source_date: '2003-10-28'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/10.yaml
+- id: hokubu-2003-11-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-11-25'
+    source_day: 25
+    value_mm: 48.0
+  recalculated:
+    value_mm: 48.0
+    candidate_occurrences:
+    - source_date: '2003-11-30'
+    reported_date_value_mm: 37.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/11.yaml
+- id: hokubu-2003-12-maximum_daily_total-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2003-12-04'
+    source_day: 4
+    value_mm: 15.5
+  recalculated:
+    value_mm: 15.5
+    candidate_occurrences:
+    - source_date: '2003-12-11'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  canonical_path: data/hokubu/2003/12.yaml
+- id: seibu-2013-01-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    value_mm: 40.0
+  recalculated:
+    value_mm: 40.0
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+    reported_date_value_mm: 11.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/01.yaml
+- id: seibu-2013-01-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-21'
+    source_day: 21
+    source_time_raw: 1.0
+    value_mm: 7.5
+  recalculated:
+    value_mm: 7.5
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+      source_hour: 14
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/01.yaml
+- id: seibu-2013-02-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    value_mm: 9.0
+  recalculated:
+    value_mm: 9.0
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/02.yaml
+- id: seibu-2013-02-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    source_time_raw: 0.375
+    value_mm: 4.5
+  recalculated:
+    value_mm: 4.5
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+      source_hour: 5
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/02.yaml
+- id: seibu-2013-04-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    value_mm: 62.0
+  recalculated:
+    value_mm: 62.0
+    candidate_occurrences:
+    - source_date: '2013-04-03'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/04.yaml
+- id: seibu-2013-04-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    source_time_raw: 0.3333333333333333
+    value_mm: 16.5
+  recalculated:
+    value_mm: 16.5
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+      source_hour: 24
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/04.yaml
+- id: seibu-2013-05-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-03'
+    source_day: 3
+    value_mm: 43.5
+  recalculated:
+    value_mm: 43.5
+    candidate_occurrences:
+    - source_date: '2013-05-30'
+    reported_date_value_mm: 4.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/05.yaml
+- id: seibu-2013-05-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-29'
+    source_day: 29
+    source_time_raw: 0.75
+    value_mm: 13.5
+  recalculated:
+    value_mm: 13.5
+    candidate_occurrences:
+    - source_date: '2013-05-04'
+      source_hour: 21
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/05.yaml
+- id: seibu-2013-06-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-19'
+    source_day: 19
+    value_mm: 36.5
+  recalculated:
+    value_mm: 36.5
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+    reported_date_value_mm: 6.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/06.yaml
+- id: seibu-2013-06-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-19'
+    source_day: 19
+    source_time_raw: 0.9583333333333334
+    value_mm: 17.5
+  recalculated:
+    value_mm: 17.5
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+      source_hour: 1
+    reported_date_value_mm: 2.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/06.yaml
+- id: seibu-2013-07-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-07'
+    source_day: 7
+    value_mm: 25.5
+  recalculated:
+    value_mm: 25.5
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+    reported_date_value_mm: 13.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/07.yaml
+- id: seibu-2013-07-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-17'
+    source_day: 17
+    source_time_raw: 0.6666666666666666
+    value_mm: 12.5
+  recalculated:
+    value_mm: 12.5
+    candidate_occurrences:
+    - source_date: '2013-07-07'
+      source_hour: 18
+    reported_date_value_mm: 2.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/07.yaml
+- id: seibu-2013-08-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    value_mm: 34.0
+  recalculated:
+    value_mm: 34.0
+    candidate_occurrences:
+    - source_date: '2013-08-20'
+    reported_date_value_mm: 15.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/08.yaml
+- id: seibu-2013-08-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    source_time_raw: 0.7916666666666666
+    value_mm: 32.5
+  recalculated:
+    value_mm: 32.5
+    candidate_occurrences:
+    - source_date: '2013-08-20'
+      source_hour: 19
+    reported_date_value_mm: 8.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/08.yaml
+- id: seibu-2013-09-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-23'
+    source_day: 23
+    value_mm: 37.5
+  recalculated:
+    value_mm: 37.5
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/09.yaml
+- id: seibu-2013-09-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-01'
+    source_day: 1
+    source_time_raw: 0.4583333333333333
+    value_mm: 11.5
+  recalculated:
+    value_mm: 11.5
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+      source_hour: 12
+    reported_date_value_mm: 4.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/09.yaml
+- id: seibu-2013-10-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-23'
+    source_day: 23
+    value_mm: 73.5
+  recalculated:
+    value_mm: 73.5
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/10.yaml
+- id: seibu-2013-10-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-23'
+    source_day: 23
+    source_time_raw: 0.625
+    value_mm: 16.0
+  recalculated:
+    value_mm: 16.0
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+      source_hour: 7
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/10.yaml
+- id: seibu-2013-11-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    value_mm: 9.0
+  recalculated:
+    value_mm: 9.0
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/11.yaml
+- id: seibu-2013-11-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    source_time_raw: 0.8333333333333334
+    value_mm: 5.0
+  recalculated:
+    value_mm: 5.0
+    candidate_occurrences:
+    - source_date: '2013-11-25'
+      source_hour: 24
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/11.yaml
+- id: seibu-2013-12-maximum_daily_total-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    value_mm: 28.0
+  recalculated:
+    value_mm: 28.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/12.yaml
+- id: seibu-2013-12-maximum_one_hour-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    source_time_raw: 0.8333333333333334
+    value_mm: 5.5
+  recalculated:
+    value_mm: 5.5
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+      source_hour: 3
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2013/12.yaml
+- id: seibu-2005-02-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-02-07'
+    source_day: 7
+    value_mm: 10.0
+  recalculated:
+    value_mm: 10.0
+    candidate_occurrences:
+    - source_date: '2005-02-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/02.yaml
+- id: seibu-2005-03-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-03-27'
+    source_day: 27
+    value_mm: 15.0
+  recalculated:
+    value_mm: 15.0
+    candidate_occurrences:
+    - source_date: '2005-03-22'
+    - source_date: '2005-03-23'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/03.yaml
+- id: seibu-2005-05-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-05-07'
+    source_day: 7
+    value_mm: 23.0
+  recalculated:
+    value_mm: 23.0
+    candidate_occurrences:
+    - source_date: '2005-05-23'
+    reported_date_value_mm: 3.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/05.yaml
+- id: seibu-2005-06-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-06-18'
+    source_day: 18
+    value_mm: 9.0
+  recalculated:
+    value_mm: 9.0
+    candidate_occurrences:
+    - source_date: '2005-06-22'
+    reported_date_value_mm: 0.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/06.yaml
+- id: seibu-2005-07-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-07-10'
+    source_day: 10
+    value_mm: 98.0
+  recalculated:
+    value_mm: 98.0
+    candidate_occurrences:
+    - source_date: '2005-07-26'
+    reported_date_value_mm: 23.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/07.yaml
+- id: seibu-2005-08-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-08-19'
+    source_day: 19
+    value_mm: 89.5
+  recalculated:
+    value_mm: 89.5
+    candidate_occurrences:
+    - source_date: '2005-08-25'
+    reported_date_value_mm: 4.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/08.yaml
+- id: seibu-2005-09-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-09-28'
+    source_day: 28
+    value_mm: 84.5
+  recalculated:
+    value_mm: 84.5
+    candidate_occurrences:
+    - source_date: '2005-09-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/09.yaml
+- id: seibu-2005-10-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-10-01'
+    source_day: 1
+    value_mm: 20.0
+  recalculated:
+    value_mm: 20.0
+    candidate_occurrences:
+    - source_date: '2005-10-17'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/10.yaml
+- id: seibu-2005-11-maximum_daily_total-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-11-25'
+    source_day: 25
+    value_mm: 31.5
+  recalculated:
+    value_mm: 31.5
+    candidate_occurrences:
+    - source_date: '2005-11-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2005/11.yaml
+- id: suwa-2013-01-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    value_mm: 40.0
+  recalculated:
+    value_mm: 40.0
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+    reported_date_value_mm: 16.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/01.yaml
+- id: suwa-2013-01-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    source_time_raw: 0.041666666666666664
+    value_mm: 6.5
+  recalculated:
+    value_mm: 6.5
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+      source_hour: 14
+    reported_date_value_mm: 4.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/01.yaml
+- id: suwa-2013-02-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-23'
+    source_day: 23
+    value_mm: 9.0
+  recalculated:
+    value_mm: 9.0
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/02.yaml
+- id: suwa-2013-02-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-07'
+    source_day: 7
+    source_time_raw: 0.375
+    value_mm: 4.0
+  recalculated:
+    value_mm: 4.0
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+      source_hour: 4
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/02.yaml
+- id: suwa-2013-03-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-05'
+    source_day: 5
+    value_mm: 30.5
+  recalculated:
+    value_mm: 30.5
+    candidate_occurrences:
+    - source_date: '2013-03-19'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/03.yaml
+- id: suwa-2013-03-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-31'
+    source_day: 31
+    source_time_raw: 0.6666666666666666
+    value_mm: 22.5
+  recalculated:
+    value_mm: 22.5
+    candidate_occurrences:
+    - source_date: '2013-03-19'
+      source_hour: 1
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/03.yaml
+- id: suwa-2013-04-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    value_mm: 56.5
+  recalculated:
+    value_mm: 56.5
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/04.yaml
+- id: suwa-2013-04-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    source_time_raw: 0.3333333333333333
+    value_mm: 24.5
+  recalculated:
+    value_mm: 24.5
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+      source_hour: 24
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/04.yaml
+- id: suwa-2013-05-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-03'
+    source_day: 3
+    value_mm: 39.0
+  recalculated:
+    value_mm: 39.0
+    candidate_occurrences:
+    - source_date: '2013-05-30'
+    reported_date_value_mm: 3.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/05.yaml
+- id: suwa-2013-05-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-29'
+    source_day: 29
+    source_time_raw: 0.7916666666666666
+    value_mm: 11.0
+  recalculated:
+    value_mm: 11.0
+    candidate_occurrences:
+    - source_date: '2013-05-30'
+      source_hour: 23
+    reported_date_value_mm: 0.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/05.yaml
+- id: suwa-2013-06-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-19'
+    source_day: 19
+    value_mm: 43.5
+  recalculated:
+    value_mm: 43.5
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+    reported_date_value_mm: 4.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/06.yaml
+- id: suwa-2013-06-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-19'
+    source_day: 19
+    source_time_raw: 0.9583333333333334
+    value_mm: 12.0
+  recalculated:
+    value_mm: 12.0
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+      source_hour: 3
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/06.yaml
+- id: suwa-2013-07-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-07'
+    source_day: 7
+    value_mm: 34.5
+  recalculated:
+    value_mm: 34.5
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+    reported_date_value_mm: 26.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/07.yaml
+- id: suwa-2013-07-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-07-07'
+    source_day: 7
+    source_time_raw: 0.7083333333333334
+    value_mm: 28.0
+  recalculated:
+    value_mm: 28.0
+    candidate_occurrences:
+    - source_date: '2013-07-27'
+      source_hour: 21
+    reported_date_value_mm: 25.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/07.yaml
+- id: suwa-2013-08-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    value_mm: 29.5
+  recalculated:
+    value_mm: 29.5
+    candidate_occurrences:
+    - source_date: '2013-08-20'
+    reported_date_value_mm: 2.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/08.yaml
+- id: suwa-2013-08-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    source_time_raw: 0.7916666666666666
+    value_mm: 19.5
+  recalculated:
+    value_mm: 19.5
+    candidate_occurrences:
+    - source_date: '2013-08-01'
+      source_hour: 4
+    reported_date_value_mm: 1.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/08.yaml
+- id: suwa-2013-09-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-23'
+    source_day: 23
+    value_mm: 43.0
+  recalculated:
+    value_mm: 43.0
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/09.yaml
+- id: suwa-2013-09-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-01'
+    source_day: 1
+    source_time_raw: 1.0
+    value_mm: 12.5
+  recalculated:
+    value_mm: 12.5
+    candidate_occurrences:
+    - source_date: '2013-09-08'
+      source_hour: 18
+    reported_date_value_mm: 9.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/09.yaml
+- id: suwa-2013-10-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-28'
+    source_day: 28
+    value_mm: 92.0
+  recalculated:
+    value_mm: 92.0
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/10.yaml
+- id: suwa-2013-10-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-11'
+    source_day: 11
+    source_time_raw: 0.20833333333333334
+    value_mm: 18.0
+  recalculated:
+    value_mm: 18.0
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+      source_hour: 6
+    reported_date_value_mm: 1.5
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/10.yaml
+- id: suwa-2013-11-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    value_mm: 8.5
+  recalculated:
+    value_mm: 8.5
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/11.yaml
+- id: suwa-2013-11-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    source_time_raw: 0.875
+    value_mm: 3.0
+  recalculated:
+    value_mm: 3.0
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+      source_hour: 9
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/11.yaml
+- id: suwa-2013-12-maximum_daily_total-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    value_mm: 21.0
+  recalculated:
+    value_mm: 21.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/12.yaml
+- id: suwa-2013-12-maximum_one_hour-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    source_time_raw: 0.7916666666666666
+    value_mm: 5.0
+  recalculated:
+    value_mm: 5.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+      source_hour: 3
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2013/12.yaml
+- id: suwa-2009-07-maximum_daily_total-15cee64b4f1a
+  station_id: suwa
+  year: 2009
+  month: 7
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2009-07-23'
+    source_day: 23
+    value_mm: 23.0
+  recalculated:
+    value_mm: 23.0
+    candidate_occurrences:
+    - source_date: '2009-07-16'
+    reported_date_value_mm: 13.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2009.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000418.xls
+    sha256: 15cee64b4f1a841626d3848e4e71d536bbf6e7928bc300ed8278808a7048db96
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2009/07.yaml
+- id: suwa-2006-01-maximum_daily_total-33df84ab9bdc
+  station_id: suwa
+  year: 2006
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2006-01-16'
+    source_day: 16
+    value_mm: 48.0
+  recalculated:
+    value_mm: 48.0
+    candidate_occurrences:
+    - source_date: '2006-01-14'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2006.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000415.xls
+    sha256: 33df84ab9bdcb22cf20e92bc6dbf27c5be5a48f8d188da93a95f976c2e9069cd
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2006/01.yaml
+- id: suwa-2005-02-maximum_daily_total-505aa96b9fe3
+  station_id: suwa
+  year: 2005
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-02-07'
+    source_day: 7
+    value_mm: 7.5
+  recalculated:
+    value_mm: 7.5
+    candidate_occurrences:
+    - source_date: '2005-02-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000414.xls
+    sha256: 505aa96b9fe3ecf6cabe20eb8d497a913d6974ed2045d266bd8672b4740a0717
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2005/02.yaml
+- id: suwa-2005-03-maximum_daily_total-505aa96b9fe3
+  station_id: suwa
+  year: 2005
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-03-27'
+    source_day: 27
+    value_mm: 14.0
+  recalculated:
+    value_mm: 14.0
+    candidate_occurrences:
+    - source_date: '2005-03-23'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000414.xls
+    sha256: 505aa96b9fe3ecf6cabe20eb8d497a913d6974ed2045d266bd8672b4740a0717
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2005/03.yaml
+- id: suwa-2005-09-maximum_daily_total-505aa96b9fe3
+  station_id: suwa
+  year: 2005
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-09-28'
+    source_day: 28
+    value_mm: 53.5
+  recalculated:
+    value_mm: 53.5
+    candidate_occurrences:
+    - source_date: '2005-09-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000414.xls
+    sha256: 505aa96b9fe3ecf6cabe20eb8d497a913d6974ed2045d266bd8672b4740a0717
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2005/09.yaml
+- id: suwa-2005-10-maximum_daily_total-505aa96b9fe3
+  station_id: suwa
+  year: 2005
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-10-01'
+    source_day: 1
+    value_mm: 36.5
+  recalculated:
+    value_mm: 36.5
+    candidate_occurrences:
+    - source_date: '2005-10-17'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000414.xls
+    sha256: 505aa96b9fe3ecf6cabe20eb8d497a913d6974ed2045d266bd8672b4740a0717
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2005/10.yaml
+- id: suwa-2004-02-maximum_one_hour-18a1dce8a4f7
+  station_id: suwa
+  year: 2004
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2004-02-02'
+    source_day: 2
+    source_time_raw: 0.08333333333333333
+    value_mm: 3.0
+  recalculated:
+    value_mm: 3.0
+    candidate_occurrences:
+    - source_date: '2004-02-23'
+      source_hour: 2
+    reported_date_value_mm: 2.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2004.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000413.xls
+    sha256: 18a1dce8a4f7f630d0352b575336fb84d0622e5fef85be91ef1c6cee8766907c
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2004/02.yaml
+- id: suwa-2004-11-maximum_daily_total-18a1dce8a4f7
+  station_id: suwa
+  year: 2004
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2004-11-18'
+    source_day: 18
+    value_mm: 24.5
+  recalculated:
+    value_mm: 24.5
+    candidate_occurrences:
+    - source_date: '2004-11-15'
+    reported_date_value_mm: 12.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/suwa-2004.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000413.xls
+    sha256: 18a1dce8a4f7f630d0352b575336fb84d0622e5fef85be91ef1c6cee8766907c
+    retrieved_date: '2026-12-28'
+  canonical_path: data/suwa/2004/11.yaml
+- id: motoyama-2009-05-maximum_one_hour-493840cdc5a2
+  station_id: motoyama
+  year: 2009
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2009-05-21'
+    source_day: 21
+    source_time_raw: 0.875
+    value_mm: 6.5
+  recalculated:
+    value_mm: 6.5
+    candidate_occurrences:
+    - source_date: '2009-05-31'
+      source_hour: 21
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2009.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000136.xls
+    sha256: 493840cdc5a2415d1c1c7743293787a803c28f6a7d4622ca0c49e5d8582d3d79
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2009/05.yaml
+- id: motoyama-2005-11-maximum_daily_total-234b5bb0e6e5
+  station_id: motoyama
+  year: 2005
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2005-11-25'
+    source_day: 25
+    value_mm: 39.5
+  recalculated:
+    value_mm: 39.5
+    candidate_occurrences:
+    - source_date: '2005-11-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T19:33:31+09:00'
+  source_revision:
+    manifest: metadata/sources/motoyama-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000132.xls
+    sha256: 234b5bb0e6e5239a2b24f5b122679d86e8a0f948d38a4b4bdc8d5e1f4b209d8e
+    retrieved_date: '2026-12-28'
+  canonical_path: data/motoyama/2005/11.yaml
+- id: seibu-2004-01-maximum_daily_total-f9b909b00179
+  station_id: seibu
+  year: 2004
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2004-01-19'
+    source_day: 19
+    value_mm: 6.5
+  recalculated:
+    value_mm: 6.5
+    candidate_occurrences:
+    - source_date: '2004-01-13'
+    reported_date_value_mm: 3.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-28T20:42:14+09:00'
+  source_revision:
+    manifest: metadata/sources/seibu-2004.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000299.xls
+    sha256: f9b909b0017969fc3fb967c219de258845082c7775fd14af877c4110a45ce6ae
+    retrieved_date: '2026-12-28'
+  canonical_path: data/seibu/2004/01.yaml
+- id: nanbu-2012-08-maximum_one_hour-55d0b3e58267
+  station_id: nanbu
+  year: 2012
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2012-08-11'
+    source_day: 11
+    source_time_raw: 0.8333333333333334
+    value_mm: 8.5
+  recalculated:
+    value_mm: 8.5
+    candidate_occurrences:
+    - source_date: '2012-08-07'
+      source_hour: 21
+    reported_date_value_mm: 4.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000202.xls
+    sha256: 55d0b3e58267028b790bf0832b807447c3be1208c95fbda8171e8b64c7832c47
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2012/08.yaml
+- id: nanbu-2013-01-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-22'
+    source_day: 22
+    value_mm: 27.0
+  recalculated:
+    value_mm: 27.0
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+    reported_date_value_mm: 16.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/01.yaml
+- id: nanbu-2013-01-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 1
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-01-21'
+    source_day: 21
+    source_time_raw: 1.0
+    value_mm: 5.0
+  recalculated:
+    value_mm: 5.0
+    candidate_occurrences:
+    - source_date: '2013-01-14'
+      source_hour: 14
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/01.yaml
+- id: nanbu-2013-02-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-23'
+    source_day: 23
+    value_mm: 7.5
+  recalculated:
+    value_mm: 7.5
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/02.yaml
+- id: nanbu-2013-02-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 2
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-02-23'
+    source_day: 23
+    source_time_raw: 0.5
+    value_mm: 3.0
+  recalculated:
+    value_mm: 3.0
+    candidate_occurrences:
+    - source_date: '2013-02-13'
+      source_hour: 4
+    - source_date: '2013-02-13'
+      source_hour: 5
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/02.yaml
+- id: nanbu-2013-03-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-05'
+    source_day: 5
+    value_mm: 46.0
+  recalculated:
+    value_mm: 46.0
+    candidate_occurrences:
+    - source_date: '2013-03-19'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/03.yaml
+- id: nanbu-2013-03-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 3
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-03-31'
+    source_day: 31
+    source_time_raw: 0.6666666666666666
+    value_mm: 29.0
+  recalculated:
+    value_mm: 29.0
+    candidate_occurrences:
+    - source_date: '2013-03-19'
+      source_hour: 2
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/03.yaml
+- id: nanbu-2013-04-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-27'
+    source_day: 27
+    value_mm: 23.5
+  recalculated:
+    value_mm: 23.5
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/04.yaml
+- id: nanbu-2013-04-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 4
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-04-03'
+    source_day: 3
+    source_time_raw: 0.875
+    value_mm: 10.0
+  recalculated:
+    value_mm: 10.0
+    candidate_occurrences:
+    - source_date: '2013-04-06'
+      source_hour: 24
+    reported_date_value_mm: 4.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/04.yaml
+- id: nanbu-2013-05-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-29'
+    source_day: 29
+    value_mm: 24.5
+  recalculated:
+    value_mm: 24.5
+    candidate_occurrences:
+    - source_date: '2013-05-30'
+    reported_date_value_mm: 3.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/05.yaml
+- id: nanbu-2013-05-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 5
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-05-29'
+    source_day: 29
+    source_time_raw: 0.7916666666666666
+    value_mm: 6.5
+  recalculated:
+    value_mm: 6.5
+    candidate_occurrences:
+    - source_date: '2013-05-04'
+      source_hour: 21
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/05.yaml
+- id: nanbu-2013-06-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-09'
+    source_day: 9
+    value_mm: 32.0
+  recalculated:
+    value_mm: 32.0
+    candidate_occurrences:
+    - source_date: '2013-06-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/06.yaml
+- id: nanbu-2013-06-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 6
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-06-19'
+    source_day: 19
+    source_time_raw: 0.9583333333333334
+    value_mm: 24.0
+  recalculated:
+    value_mm: 24.0
+    candidate_occurrences:
+    - source_date: '2013-06-21'
+      source_hour: 17
+    reported_date_value_mm: 1.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/06.yaml
+- id: nanbu-2013-08-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-07'
+    source_day: 7
+    value_mm: 42.5
+  recalculated:
+    value_mm: 42.5
+    candidate_occurrences:
+    - source_date: '2013-08-21'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/08.yaml
+- id: nanbu-2013-08-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 8
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-08-11'
+    source_day: 11
+    source_time_raw: 0.8333333333333334
+    value_mm: 21.5
+  recalculated:
+    value_mm: 21.5
+    candidate_occurrences:
+    - source_date: '2013-08-20'
+      source_hour: 20
+    reported_date_value_mm: 5.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/08.yaml
+- id: nanbu-2013-09-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-23'
+    source_day: 23
+    value_mm: 39.5
+  recalculated:
+    value_mm: 39.5
+    candidate_occurrences:
+    - source_date: '2013-09-15'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/09.yaml
+- id: nanbu-2013-09-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 9
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-09-12'
+    source_day: 12
+    source_time_raw: 0.08333333333333333
+    value_mm: 16.0
+  recalculated:
+    value_mm: 16.0
+    candidate_occurrences:
+    - source_date: '2013-09-01'
+      source_hour: 19
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/09.yaml
+- id: nanbu-2013-10-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-07'
+    source_day: 7
+    value_mm: 65.0
+  recalculated:
+    value_mm: 65.0
+    candidate_occurrences:
+    - source_date: '2013-10-16'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/10.yaml
+- id: nanbu-2013-10-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 10
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-10-17'
+    source_day: 17
+    source_time_raw: 0.9166666666666666
+    value_mm: 14.5
+  recalculated:
+    value_mm: 14.5
+    candidate_occurrences:
+    - source_date: '2013-10-01'
+      source_hour: 7
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/10.yaml
+- id: nanbu-2013-11-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    value_mm: 8.0
+  recalculated:
+    value_mm: 8.0
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/11.yaml
+- id: nanbu-2013-11-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 11
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-11-17'
+    source_day: 17
+    source_time_raw: 0.875
+    value_mm: 3.0
+  recalculated:
+    value_mm: 3.0
+    candidate_occurrences:
+    - source_date: '2013-11-07'
+      source_hour: 9
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/11.yaml
+- id: nanbu-2013-12-maximum_daily_total-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_daily_total.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    value_mm: 19.5
+  recalculated:
+    value_mm: 19.5
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/12.yaml
+- id: nanbu-2013-12-maximum_one_hour-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  month: 12
+  element_id: precipitation_mm
+  field: monthly_summary.precipitation.extremes.maximum_one_hour.day
+  quality_flag: suspected_source_extreme_occurrence_inconsistent
+  status: suspected_source_inconsistency
+  reported_occurrence:
+    source_date: '2013-12-30'
+    source_day: 30
+    source_time_raw: 0.7916666666666666
+    value_mm: 5.0
+  recalculated:
+    value_mm: 5.0
+    candidate_occurrences:
+    - source_date: '2013-12-20'
+      source_hour: 3
+    reported_date_value_mm: 0.0
+  reason_ja: 月別極値の値は再計算値と一致するが、原資料の発生日は同じ極値を記録した日付のいずれとも一致しない。原資料の発生日・時刻・数値は変更しない。
+  detected_at: '2026-12-29T00:42:24+09:00'
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  canonical_path: data/nanbu/2013/12.yaml
 scans:
 - id: juo-community-center-2013-1aa3701211af
   station_id: juo-community-center
@@ -2190,4 +6160,1790 @@ scans:
   - 11
   - 12
   finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2000-8eea4cd9ecdb
+  station_id: nanbu
+  year: 2000
+  source_revision:
+    manifest: metadata/sources/nanbu-2000.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000190.xls
+    sha256: 8eea4cd9ecdb5721cad1c3f1bb473db23ed2f738b78d2ac19f0628cd86253205
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2012-8419f4b78228
+  station_id: hokubu
+  year: 2012
+  source_revision:
+    manifest: metadata/sources/hokubu-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000023.xls
+    sha256: 8419f4b78228a78d354735aeb617cf71025e053bd674cba76d1c674cc2f23851
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2011-37f00dd59b6b
+  station_id: hokubu
+  year: 2011
+  source_revision:
+    manifest: metadata/sources/hokubu-2011.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000022.xls
+    sha256: 37f00dd59b6bcac18213ae88879cd600e18f9c40b1cd735f8ac4bb937d683a5e
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2010-e6f71a88af9e
+  station_id: hokubu
+  year: 2010
+  source_revision:
+    manifest: metadata/sources/hokubu-2010.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000021.xls
+    sha256: e6f71a88af9edb4619b1654a036439f9d0df3f64cdf72e4a835a9c4941fdb521
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2009-4f942c3d0c36
+  station_id: hokubu
+  year: 2009
+  source_revision:
+    manifest: metadata/sources/hokubu-2009.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000020.xls
+    sha256: 4f942c3d0c3673ccbe6f6d65a7e2bf558384b9f134bda36b4d6d075b4de71486
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2008-29141da566bb
+  station_id: hokubu
+  year: 2008
+  source_revision:
+    manifest: metadata/sources/hokubu-2008.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000019.xls
+    sha256: 29141da566bb7c3311992b2a9b6e87224eeea93f4e91f646f8b041684cd6dbf0
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2007-2baeb7d8a73c
+  station_id: hokubu
+  year: 2007
+  source_revision:
+    manifest: metadata/sources/hokubu-2007.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000018.xls
+    sha256: 2baeb7d8a73c295f5c620a0d2278d930803a9a334ac8593ef8c9a0cae64abcb1
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2004-9162b4ea1eaf
+  station_id: hokubu
+  year: 2004
+  source_revision:
+    manifest: metadata/sources/hokubu-2004.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000015.xls
+    sha256: 9162b4ea1eaf84ee73f76542bd51c4765e1753a0334f2185bef6954a0c32ae9f
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2012-7d63313f62b2
+  station_id: seibu
+  year: 2012
+  source_revision:
+    manifest: metadata/sources/seibu-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000307.xls
+    sha256: 7d63313f62b2a25187ba3f934e13769aa8a99b98d181406b4c0bc43d1aafbabb
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2011-4226f7c70cd2
+  station_id: seibu
+  year: 2011
+  source_revision:
+    manifest: metadata/sources/seibu-2011.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000306.xls
+    sha256: 4226f7c70cd2129e19b6aeb827850a63a29ffe694ddc1b90fc6813bd03bb8936
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2010-77e90c32325c
+  station_id: seibu
+  year: 2010
+  source_revision:
+    manifest: metadata/sources/seibu-2010.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000305.xls
+    sha256: 77e90c32325c2c0cbfd3da59498a5abf7af3f927c32c07918c352553397843a1
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2009-677c3033c5e0
+  station_id: seibu
+  year: 2009
+  source_revision:
+    manifest: metadata/sources/seibu-2009.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000304.xls
+    sha256: 677c3033c5e078de78bca22be1e0a95058ba735fe87b6c3c39e801e2f69e2054
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2008-bd644de64582
+  station_id: seibu
+  year: 2008
+  source_revision:
+    manifest: metadata/sources/seibu-2008.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000303.xls
+    sha256: bd644de64582377c771dfac58961443b86150f80ad8f94a5a9914631b2fac553
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2007-9b2a4ef2cc38
+  station_id: seibu
+  year: 2007
+  source_revision:
+    manifest: metadata/sources/seibu-2007.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000302.xls
+    sha256: 9b2a4ef2cc38532526aeedcd14c19159d3ba67b412afd8986289bb482dd28d03
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2006-cfa3d67afdbc
+  station_id: seibu
+  year: 2006
+  source_revision:
+    manifest: metadata/sources/seibu-2006.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000301.xls
+    sha256: cfa3d67afdbc84cc3302a290b29454883617f2ab1b79245d2dee7c7285023b27
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2012-fc63b96a8988
+  station_id: suwa
+  year: 2012
+  source_revision:
+    manifest: metadata/sources/suwa-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000421.xls
+    sha256: fc63b96a8988685bd0f9d28c51fffcbd6bcdcd10f2776a741ca0f972bf699275
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2011-e2f6c863b3d9
+  station_id: suwa
+  year: 2011
+  source_revision:
+    manifest: metadata/sources/suwa-2011.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000420.xls
+    sha256: e2f6c863b3d9fac5831ea0e62db27ed46f75ef2b5ca52a25c9064937c1e8f25e
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2010-278ab19e0f6f
+  station_id: suwa
+  year: 2010
+  source_revision:
+    manifest: metadata/sources/suwa-2010.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000419.xls
+    sha256: 278ab19e0f6f2b4d54ba2575e01f28c94db6d626ad96875f5b9068e7d9fec4b0
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2007-6c49b1afaf7c
+  station_id: suwa
+  year: 2007
+  source_revision:
+    manifest: metadata/sources/suwa-2007.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000416.xls
+    sha256: 6c49b1afaf7ca3bfc65ce44da9f3c6cf5b337f1ea22a22ebc2340d3e283264f6
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2003-2f4156fba33f
+  station_id: suwa
+  year: 2003
+  source_revision:
+    manifest: metadata/sources/suwa-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000412.xls
+    sha256: 2f4156fba33f8554bc6efbd88788c93d824f9c568b7137f7b390b7ec5312047c
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2002-f43d05a0a8da
+  station_id: suwa
+  year: 2002
+  source_revision:
+    manifest: metadata/sources/suwa-2002.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000411.xls
+    sha256: f43d05a0a8da49c999bdbf56da851fb24a26c8c2cae6d5b1bd687d59f82deda1
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T18:08:05+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2013-7f95e4770713
+  station_id: motoyama
+  year: 2013
+  source_revision:
+    manifest: metadata/sources/motoyama-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000140.xls
+    sha256: 7f95e4770713118a6c712337c5bac2e0750fe73999daf47e1d27ffe18a2c5c58
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - motoyama-2013-01-maximum_daily_total-7f95e4770713
+  - motoyama-2013-01-maximum_one_hour-7f95e4770713
+  - motoyama-2013-02-maximum_daily_total-7f95e4770713
+  - motoyama-2013-02-maximum_one_hour-7f95e4770713
+  - motoyama-2013-03-maximum_daily_total-7f95e4770713
+  - motoyama-2013-04-maximum_daily_total-7f95e4770713
+  - motoyama-2013-04-maximum_one_hour-7f95e4770713
+  - motoyama-2013-05-maximum_daily_total-7f95e4770713
+  - motoyama-2013-06-maximum_daily_total-7f95e4770713
+  - motoyama-2013-07-maximum_daily_total-7f95e4770713
+  - motoyama-2013-07-maximum_one_hour-7f95e4770713
+  - motoyama-2013-09-maximum_daily_total-7f95e4770713
+  - motoyama-2013-09-maximum_one_hour-7f95e4770713
+  - motoyama-2013-10-maximum_daily_total-7f95e4770713
+  - motoyama-2013-11-maximum_daily_total-7f95e4770713
+  - motoyama-2013-11-maximum_one_hour-7f95e4770713
+  - motoyama-2013-12-maximum_daily_total-7f95e4770713
+  - motoyama-2013-12-maximum_one_hour-7f95e4770713
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2012-e4173003004a
+  station_id: motoyama
+  year: 2012
+  source_revision:
+    manifest: metadata/sources/motoyama-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000139.xls
+    sha256: e4173003004ae334c298287539ec7109c60672bf45e15163f8bd98a13f75b7e2
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - motoyama-2012-09-maximum_daily_total-e4173003004a
+  - motoyama-2012-09-maximum_one_hour-e4173003004a
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2013-04fc11a33c91
+  station_id: hokubu
+  year: 2013
+  source_revision:
+    manifest: metadata/sources/hokubu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000024.xls
+    sha256: 04fc11a33c915ec5d57acb51545e20b36b6019cc183c271a8921cab27f12e662
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - hokubu-2013-01-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-01-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-02-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-02-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-03-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-03-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-04-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-04-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-05-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-05-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-06-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-06-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-07-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-07-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-08-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-08-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-09-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-09-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-10-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-10-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-11-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-11-maximum_one_hour-04fc11a33c91
+  - hokubu-2013-12-maximum_daily_total-04fc11a33c91
+  - hokubu-2013-12-maximum_one_hour-04fc11a33c91
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2006-b3351fe5f0b3
+  station_id: hokubu
+  year: 2006
+  source_revision:
+    manifest: metadata/sources/hokubu-2006.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000017.xls
+    sha256: b3351fe5f0b3780ae531adf79d07977f7301302379cbaee321d01ab169da2e4d
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - hokubu-2006-01-maximum_daily_total-b3351fe5f0b3
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2005-e61155b472d6
+  station_id: hokubu
+  year: 2005
+  source_revision:
+    manifest: metadata/sources/hokubu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000016.xls
+    sha256: e61155b472d6b9d63520ee27198858b20dcf1a172523a1923efebc4548d9da74
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - hokubu-2005-02-maximum_daily_total-e61155b472d6
+  - hokubu-2005-03-maximum_daily_total-e61155b472d6
+  - hokubu-2005-05-maximum_daily_total-e61155b472d6
+  - hokubu-2005-07-maximum_daily_total-e61155b472d6
+  - hokubu-2005-08-maximum_daily_total-e61155b472d6
+  - hokubu-2005-09-maximum_daily_total-e61155b472d6
+  - hokubu-2005-10-maximum_daily_total-e61155b472d6
+  - hokubu-2005-11-maximum_daily_total-e61155b472d6
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2003-924bbc1c0ca2
+  station_id: hokubu
+  year: 2003
+  source_revision:
+    manifest: metadata/sources/hokubu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000014.xls
+    sha256: 924bbc1c0ca2e048427efe039f8d17da579042ba0ba4985e299218eddf59f1d5
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - hokubu-2003-01-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-02-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-03-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-04-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-05-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-06-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-07-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-08-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-09-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-10-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-11-maximum_daily_total-924bbc1c0ca2
+  - hokubu-2003-12-maximum_daily_total-924bbc1c0ca2
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2013-aaa5c1d6196c
+  station_id: seibu
+  year: 2013
+  source_revision:
+    manifest: metadata/sources/seibu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000308.xls
+    sha256: aaa5c1d6196ce90fb23e8b1bea568289866aca1b03d52f5925ba5c12123756dc
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - seibu-2013-01-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-01-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-02-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-02-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-04-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-04-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-05-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-05-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-06-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-06-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-07-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-07-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-08-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-08-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-09-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-09-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-10-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-10-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-11-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-11-maximum_one_hour-aaa5c1d6196c
+  - seibu-2013-12-maximum_daily_total-aaa5c1d6196c
+  - seibu-2013-12-maximum_one_hour-aaa5c1d6196c
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2005-15139f2c64eb
+  station_id: seibu
+  year: 2005
+  source_revision:
+    manifest: metadata/sources/seibu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000300.xls
+    sha256: 15139f2c64eb8c6ac1e56cf888fcfa5f5f9bea6a41049dcc704a3c171aa2179b
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - seibu-2005-02-maximum_daily_total-15139f2c64eb
+  - seibu-2005-03-maximum_daily_total-15139f2c64eb
+  - seibu-2005-05-maximum_daily_total-15139f2c64eb
+  - seibu-2005-06-maximum_daily_total-15139f2c64eb
+  - seibu-2005-07-maximum_daily_total-15139f2c64eb
+  - seibu-2005-08-maximum_daily_total-15139f2c64eb
+  - seibu-2005-09-maximum_daily_total-15139f2c64eb
+  - seibu-2005-10-maximum_daily_total-15139f2c64eb
+  - seibu-2005-11-maximum_daily_total-15139f2c64eb
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2013-e7b98c0f80e9
+  station_id: suwa
+  year: 2013
+  source_revision:
+    manifest: metadata/sources/suwa-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000422.xls
+    sha256: e7b98c0f80e9280cbc6caa566d1a5373e958b9d2158f57c123f03723c90790d2
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - suwa-2013-01-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-01-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-02-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-02-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-03-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-03-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-04-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-04-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-05-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-05-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-06-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-06-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-07-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-07-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-08-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-08-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-09-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-09-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-10-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-10-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-11-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-11-maximum_one_hour-e7b98c0f80e9
+  - suwa-2013-12-maximum_daily_total-e7b98c0f80e9
+  - suwa-2013-12-maximum_one_hour-e7b98c0f80e9
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2009-15cee64b4f1a
+  station_id: suwa
+  year: 2009
+  source_revision:
+    manifest: metadata/sources/suwa-2009.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000418.xls
+    sha256: 15cee64b4f1a841626d3848e4e71d536bbf6e7928bc300ed8278808a7048db96
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - suwa-2009-07-maximum_daily_total-15cee64b4f1a
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2006-33df84ab9bdc
+  station_id: suwa
+  year: 2006
+  source_revision:
+    manifest: metadata/sources/suwa-2006.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000415.xls
+    sha256: 33df84ab9bdcb22cf20e92bc6dbf27c5be5a48f8d188da93a95f976c2e9069cd
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - suwa-2006-01-maximum_daily_total-33df84ab9bdc
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2005-505aa96b9fe3
+  station_id: suwa
+  year: 2005
+  source_revision:
+    manifest: metadata/sources/suwa-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000414.xls
+    sha256: 505aa96b9fe3ecf6cabe20eb8d497a913d6974ed2045d266bd8672b4740a0717
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - suwa-2005-02-maximum_daily_total-505aa96b9fe3
+  - suwa-2005-03-maximum_daily_total-505aa96b9fe3
+  - suwa-2005-09-maximum_daily_total-505aa96b9fe3
+  - suwa-2005-10-maximum_daily_total-505aa96b9fe3
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2004-18a1dce8a4f7
+  station_id: suwa
+  year: 2004
+  source_revision:
+    manifest: metadata/sources/suwa-2004.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000413.xls
+    sha256: 18a1dce8a4f7f630d0352b575336fb84d0622e5fef85be91ef1c6cee8766907c
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - suwa-2004-02-maximum_one_hour-18a1dce8a4f7
+  - suwa-2004-11-maximum_daily_total-18a1dce8a4f7
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2011-03b722742e02
+  station_id: motoyama
+  year: 2011
+  source_revision:
+    manifest: metadata/sources/motoyama-2011.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000138.xls
+    sha256: 03b722742e028adad844b95d0fe31545ee9efdc630e715c2b6aa27785fa7694e
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2010-33d754f5ea1e
+  station_id: motoyama
+  year: 2010
+  source_revision:
+    manifest: metadata/sources/motoyama-2010.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000137.xls
+    sha256: 33d754f5ea1ef71e6d61e09119f3d7c24fcffc6bc5ee82a5e205d673e25c445c
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2009-493840cdc5a2
+  station_id: motoyama
+  year: 2009
+  source_revision:
+    manifest: metadata/sources/motoyama-2009.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000136.xls
+    sha256: 493840cdc5a2415d1c1c7743293787a803c28f6a7d4622ca0c49e5d8582d3d79
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - motoyama-2009-05-maximum_one_hour-493840cdc5a2
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2008-254d973b2ed3
+  station_id: motoyama
+  year: 2008
+  source_revision:
+    manifest: metadata/sources/motoyama-2008.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000135.xls
+    sha256: 254d973b2ed315e7995c00e46ff2b04de615a92bf34ba5dacfd1bafb169e015b
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2007-a66cd12679bf
+  station_id: motoyama
+  year: 2007
+  source_revision:
+    manifest: metadata/sources/motoyama-2007.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000134.xls
+    sha256: a66cd12679bfb66b567832fd08f9ad9a1335a28d2628f75c953c8b5de0c39180
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2006-b60db28820e0
+  station_id: motoyama
+  year: 2006
+  source_revision:
+    manifest: metadata/sources/motoyama-2006.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000133.xls
+    sha256: b60db28820e08668f0b92c10bb921201f5b80f96e4cbdbdbf60ef2d8a1822e53
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2005-234b5bb0e6e5
+  station_id: motoyama
+  year: 2005
+  source_revision:
+    manifest: metadata/sources/motoyama-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000132.xls
+    sha256: 234b5bb0e6e5239a2b24f5b122679d86e8a0f948d38a4b4bdc8d5e1f4b209d8e
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - motoyama-2005-11-maximum_daily_total-234b5bb0e6e5
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2004-1e834c75b565
+  station_id: motoyama
+  year: 2004
+  source_revision:
+    manifest: metadata/sources/motoyama-2004.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000131.xls
+    sha256: 1e834c75b565e2075a294eb5adc9cf77b034b26e8cab3709983bd31230547a6f
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2003-4359fa9e32e2
+  station_id: motoyama
+  year: 2003
+  source_revision:
+    manifest: metadata/sources/motoyama-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000130.xls
+    sha256: 4359fa9e32e2a02c833c84c8038c78f52fa9dd10d895929303c4ca38108d84ce
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T19:33:31+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2002-cd82d4eb64ce
+  station_id: seibu
+  year: 2002
+  source_revision:
+    manifest: metadata/sources/seibu-2002.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000297.xls
+    sha256: cd82d4eb64cebb01e86db4932650dc7e58338f312c7e5ec68812fb9e17777958
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T20:42:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2003-8427c5d8ef9b
+  station_id: seibu
+  year: 2003
+  source_revision:
+    manifest: metadata/sources/seibu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000298.xls
+    sha256: 8427c5d8ef9b1a647531c6d6c5c11c166cfb99912692f622036f9a0b4ff2a53d
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T20:42:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2004-f9b909b00179
+  station_id: seibu
+  year: 2004
+  source_revision:
+    manifest: metadata/sources/seibu-2004.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000299.xls
+    sha256: f9b909b0017969fc3fb967c219de258845082c7775fd14af877c4110a45ce6ae
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T20:42:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - seibu-2004-01-maximum_daily_total-f9b909b00179
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2000-fa49a528b4f9
+  station_id: motoyama
+  year: 2000
+  source_revision:
+    manifest: metadata/sources/motoyama-2000.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000127.xls
+    sha256: fa49a528b4f9941ac5fe5a64bc898183d82fdaf870aed3230ff8c12c44033068
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T20:42:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2002-29571b1f7fd2
+  station_id: motoyama
+  year: 2002
+  source_revision:
+    manifest: metadata/sources/motoyama-2002.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000129.xls
+    sha256: 29571b1f7fd254a88a1b21b9bfb9756720460151ba1de4e308dea54902b85143
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T20:42:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2000-31a1a9393ce0
+  station_id: seibu
+  year: 2000
+  source_revision:
+    manifest: metadata/sources/seibu-2000.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000295.xls
+    sha256: 31a1a9393ce0b835671ef6786640a69fbab23e1e096685eaa50aa162c76b91be
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T20:42:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: seibu-2001-bf4854de0a19
+  station_id: seibu
+  year: 2001
+  source_revision:
+    manifest: metadata/sources/seibu-2001.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000296.xls
+    sha256: bf4854de0a1980fbb512509d8ff322d3f069143cb3372ae0ea518e1d3059b9c4
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T20:42:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: motoyama-2001-197674f93fcb
+  station_id: motoyama
+  year: 2001
+  source_revision:
+    manifest: metadata/sources/motoyama-2001.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000128.xls
+    sha256: 197674f93fcb8a7f8d97e3b32858b2feed69107eb937abc5a2d7639aca8ba623
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T20:42:14+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2001-b5e4e278c527
+  station_id: hokubu
+  year: 2001
+  source_revision:
+    manifest: metadata/sources/hokubu-2001.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000012.xls
+    sha256: b5e4e278c52749787ec98d9809a293355c5247c2a677c54ca0436564024e2820
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2002-d5eab29d1d44
+  station_id: hokubu
+  year: 2002
+  source_revision:
+    manifest: metadata/sources/hokubu-2002.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000013.xls
+    sha256: d5eab29d1d445643421dce0edee1860f8f9e599fc2dfc9bd1645f54e9882445a
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: suwa-2008-47d52c291fd8
+  station_id: suwa
+  year: 2008
+  source_revision:
+    manifest: metadata/sources/suwa-2008.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000417.xls
+    sha256: 47d52c291fd87933354c4509f62f5b44587be62cac3c47056c3b8ab0c73461b5
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2001-ff5d010861f3
+  station_id: nanbu
+  year: 2001
+  source_revision:
+    manifest: metadata/sources/nanbu-2001.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000191.xls
+    sha256: ff5d010861f3bde8df0b152c0bbb28ce4fb92e16eff3c94e599c335f53610adb
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2002-f82843c5cb08
+  station_id: nanbu
+  year: 2002
+  source_revision:
+    manifest: metadata/sources/nanbu-2002.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000192.xls
+    sha256: f82843c5cb08c4a1b513cf06c8f4c043e073817d54242e70e9adeef5cae87d3f
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2003-9702f250beaa
+  station_id: nanbu
+  year: 2003
+  source_revision:
+    manifest: metadata/sources/nanbu-2003.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000193.xls
+    sha256: 9702f250beaaee5cfce99b08f1a7bfe66f5b8298a0173c4280cd60e09d7f1017
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2004-a33a1f4838dd
+  station_id: nanbu
+  year: 2004
+  source_revision:
+    manifest: metadata/sources/nanbu-2004.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000194.xls
+    sha256: a33a1f4838dd5b6a6609c7ca6efae580c2344a08ecb3e8a84ab2da0dbc4a0feb
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2005-813fdd7f6fe9
+  station_id: nanbu
+  year: 2005
+  source_revision:
+    manifest: metadata/sources/nanbu-2005.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000195.xls
+    sha256: 813fdd7f6fe908543f4bf00087a9f055ac56951d9f4631c595ae3ca6ed67e109
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2006-1c74dc0903b6
+  station_id: nanbu
+  year: 2006
+  source_revision:
+    manifest: metadata/sources/nanbu-2006.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000196.xls
+    sha256: 1c74dc0903b6fb417fb3bce2cfa29f731e0b1ed4cf57aad14aff7a257c7395f7
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2007-75257bd34e0f
+  station_id: nanbu
+  year: 2007
+  source_revision:
+    manifest: metadata/sources/nanbu-2007.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000197.xls
+    sha256: 75257bd34e0f020027b73b20e7e060f48cd08152c7f5db5ef87f22b675135196
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2008-b90b370638a1
+  station_id: nanbu
+  year: 2008
+  source_revision:
+    manifest: metadata/sources/nanbu-2008.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000198.xls
+    sha256: b90b370638a10b0514be7ad4b1c1cf601d2014f4e9a66eb8f71dc18a2ea9b550
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2009-045d9e18484b
+  station_id: nanbu
+  year: 2009
+  source_revision:
+    manifest: metadata/sources/nanbu-2009.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000199.xls
+    sha256: 045d9e18484b6dac41f0e1dbe514c3c3628d09d856cbda29c025697fba92d1df
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2010-28425b6141a1
+  station_id: nanbu
+  year: 2010
+  source_revision:
+    manifest: metadata/sources/nanbu-2010.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000200.xls
+    sha256: 28425b6141a13dead98618431dc5ac449360ff90d5261c75e74d439021f7b422
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: hokubu-2000-fdf7812a2240
+  station_id: hokubu
+  year: 2000
+  source_revision:
+    manifest: metadata/sources/hokubu-2000.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000011.xls
+    sha256: fdf7812a22403f63217726a8be0346a1349c1a4329a17582b78ebe3e557c5602
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2011-626dea2b540e
+  station_id: nanbu
+  year: 2011
+  source_revision:
+    manifest: metadata/sources/nanbu-2011.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000201.xls
+    sha256: 626dea2b540e69a8bd802659d8cda30b2b46bb667479906315f4381ce2f642fb
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-28T23:56:59+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids: []
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2012-55d0b3e58267
+  station_id: nanbu
+  year: 2012
+  source_revision:
+    manifest: metadata/sources/nanbu-2012.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000202.xls
+    sha256: 55d0b3e58267028b790bf0832b807447c3be1208c95fbda8171e8b64c7832c47
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-29T00:42:24+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - nanbu-2012-08-maximum_one_hour-55d0b3e58267
+  scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。
+- id: nanbu-2013-b2fad79669c3
+  station_id: nanbu
+  year: 2013
+  source_revision:
+    manifest: metadata/sources/nanbu-2013.yaml
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000203.xls
+    sha256: b2fad79669c3ee7d4ec4a8b84af282bf0cf9b462b010891220e7c950cb38f2ec
+    retrieved_date: '2026-12-28'
+  detected_at: '2026-12-29T00:42:24+09:00'
+  months_inspected:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  finding_ids:
+  - nanbu-2013-01-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-01-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-02-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-02-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-03-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-03-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-04-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-04-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-05-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-05-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-06-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-06-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-08-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-08-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-09-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-09-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-10-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-10-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-11-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-11-maximum_one_hour-b2fad79669c3
+  - nanbu-2013-12-maximum_daily_total-b2fad79669c3
+  - nanbu-2013-12-maximum_one_hour-b2fad79669c3
   scope_ja: 全月を検査。比較条件を満たさない月・項目は検出対象外。

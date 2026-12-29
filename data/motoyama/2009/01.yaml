@@ -1,0 +1,4498 @@
+schema_version: 0.2.0
+dataset:
+  station_id: motoyama
+  location_period_id: akasawa-sanso
+  year: 2009
+  month: 1
+  timezone: Asia/Tokyo
+  source_period_id: other_stations_current_workbooks
+  source_manifest: ../../../metadata/sources/motoyama-2009.yaml
+  generator: scripts/import_other_station_year.py
+  observation_schedules:
+    temperature_c: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    precipitation_mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24]
+  element_availability:
+    relative_humidity_percent:
+      status: not_available_for_period
+    wind_speed_m_s:
+      status: not_available_for_period
+    wind_direction:
+      status: not_available_for_period
+    station_pressure_hpa:
+      status: not_available_for_period
+    sea_level_pressure_hpa:
+      status: not_available_for_period
+    global_solar_radiation_mj_m2:
+      status: not_available_for_period
+    sunshine_duration_h:
+      status: not_available_for_period
+    dew_point_temperature_c:
+      status: not_available_for_period
+    weather_code:
+      status: not_available_for_period
+observations:
+  - source_date: "2009-01-01"
+    source_hour: 1
+    values:
+      temperature_c: -2.8459999561309814
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 2
+    values:
+      temperature_c: -2.940000057220459
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 3
+    values:
+      temperature_c: -2.1110000610351562
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 4
+    values:
+      temperature_c: -0.020999999716877937
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 5
+    values:
+      temperature_c: -1.6490000486373901
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 6
+    values:
+      temperature_c: -2.00600004196167
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 7
+    values:
+      temperature_c: -2.499000072479248
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 8
+    values:
+      temperature_c: -1.281000018119812
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 9
+    values:
+      temperature_c: 3.312000036239624
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 10
+    values:
+      temperature_c: 4.394999980926514
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 11
+    values:
+      temperature_c: 4.636000156402588
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 12
+    values:
+      temperature_c: 6.329999923706055
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 13
+    values:
+      temperature_c: 5.507999897003174
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 14
+    values:
+      temperature_c: 5.718999862670898
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 15
+    values:
+      temperature_c: 4.993000030517578
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 16
+    values:
+      temperature_c: 4.1519999504089355
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 17
+    values:
+      temperature_c: 2.490999937057495
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 18
+    values:
+      temperature_c: -0.7350000143051147
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 19
+    values:
+      temperature_c: -0.8820000290870667
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 20
+    values:
+      temperature_c: -1.1239999532699585
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 21
+    values:
+      temperature_c: -0.11599999666213989
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 22
+    values:
+      temperature_c: -0.2840000092983246
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 23
+    values:
+      temperature_c: -0.20999999344348907
+      precipitation_mm: 0.0
+  - source_date: "2009-01-01"
+    source_hour: 24
+    values:
+      temperature_c: 0.0
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 1
+    values:
+      temperature_c: 0.49399998784065247
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 2
+    values:
+      temperature_c: 0.777999997138977
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 3
+    values:
+      temperature_c: 0.34700000286102295
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 4
+    values:
+      temperature_c: -1.8279999494552612
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 5
+    values:
+      temperature_c: -2.069000005722046
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 6
+    values:
+      temperature_c: -2.0160000324249268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 7
+    values:
+      temperature_c: -0.7559999823570251
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 8
+    values:
+      temperature_c: 2.007999897003174
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 9
+    values:
+      temperature_c: 2.6700000762939453
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 10
+    values:
+      temperature_c: 2.9860000610351562
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 11
+    values:
+      temperature_c: 4.574999809265137
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 12
+    values:
+      temperature_c: 6.385000228881836
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 13
+    values:
+      temperature_c: 6.552000045776367
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 14
+    values:
+      temperature_c: 5.961999893188477
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 15
+    values:
+      temperature_c: 4.99399995803833
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 16
+    values:
+      temperature_c: 4.510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 17
+    values:
+      temperature_c: 1.8389999866485596
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 18
+    values:
+      temperature_c: -0.4729999899864197
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 19
+    values:
+      temperature_c: 1.5240000486373901
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 20
+    values:
+      temperature_c: 0.8930000066757202
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 21
+    values:
+      temperature_c: -0.8610000014305115
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 22
+    values:
+      temperature_c: -1.7960000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 23
+    values:
+      temperature_c: -2.1110000610351562
+      precipitation_mm: 0.0
+  - source_date: "2009-01-02"
+    source_hour: 24
+    values:
+      temperature_c: -2.4679999351501465
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 1
+    values:
+      temperature_c: 0.0949999988079071
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 2
+    values:
+      temperature_c: -1.8489999771118164
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 3
+    values:
+      temperature_c: 0.9039999842643738
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 4
+    values:
+      temperature_c: 1.3559999465942383
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 5
+    values:
+      temperature_c: 1.2089999914169312
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 6
+    values:
+      temperature_c: 1.8079999685287476
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 7
+    values:
+      temperature_c: 1.5449999570846558
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 8
+    values:
+      temperature_c: 2.061000108718872
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 9
+    values:
+      temperature_c: 3.7219998836517334
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 10
+    values:
+      temperature_c: 5.553999900817871
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 11
+    values:
+      temperature_c: 5.900000095367432
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 12
+    values:
+      temperature_c: 6.3520002365112305
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 13
+    values:
+      temperature_c: 6.160999774932861
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 14
+    values:
+      temperature_c: 5.793000221252441
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 15
+    values:
+      temperature_c: 5.382999897003174
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 16
+    values:
+      temperature_c: 4.426000118255615
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 17
+    values:
+      temperature_c: 3.3320000171661377
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 18
+    values:
+      temperature_c: 1.8179999589920044
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 19
+    values:
+      temperature_c: 0.23100000619888306
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 20
+    values:
+      temperature_c: -1.3339999914169312
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 21
+    values:
+      temperature_c: -1.3229999542236328
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 22
+    values:
+      temperature_c: -1.565000057220459
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 23
+    values:
+      temperature_c: -2.069000005722046
+      precipitation_mm: 0.0
+  - source_date: "2009-01-03"
+    source_hour: 24
+    values:
+      temperature_c: -2.194999933242798
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 1
+    values:
+      temperature_c: -2.3940000534057617
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 2
+    values:
+      temperature_c: -2.5940001010894775
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 3
+    values:
+      temperature_c: -2.437000036239624
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 4
+    values:
+      temperature_c: -2.447000026702881
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 5
+    values:
+      temperature_c: -2.6989998817443848
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 6
+    values:
+      temperature_c: -2.5209999084472656
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 7
+    values:
+      temperature_c: -2.5209999084472656
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 8
+    values:
+      temperature_c: -0.020999999716877937
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 9
+    values:
+      temperature_c: 4.816999912261963
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 10
+    values:
+      temperature_c: 6.111999988555908
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 11
+    values:
+      temperature_c: 6.974999904632568
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 12
+    values:
+      temperature_c: 6.920000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 13
+    values:
+      temperature_c: 6.876999855041504
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 14
+    values:
+      temperature_c: 6.4670000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 15
+    values:
+      temperature_c: 6.057000160217285
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 16
+    values:
+      temperature_c: 2.3429999351501465
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 17
+    values:
+      temperature_c: 1.3980000019073486
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 18
+    values:
+      temperature_c: -0.15800000727176666
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 19
+    values:
+      temperature_c: 0.009999999776482582
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 20
+    values:
+      temperature_c: -0.5669999718666077
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 21
+    values:
+      temperature_c: -0.7459999918937683
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 22
+    values:
+      temperature_c: -1.1970000267028809
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 23
+    values:
+      temperature_c: -1.1239999532699585
+      precipitation_mm: 0.0
+  - source_date: "2009-01-04"
+    source_hour: 24
+    values:
+      temperature_c: -1.4290000200271606
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 1
+    values:
+      temperature_c: -1.6490000486373901
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 2
+    values:
+      temperature_c: -1.8589999675750732
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 3
+    values:
+      temperature_c: -2.0269999504089355
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 4
+    values:
+      temperature_c: -2.0169999599456787
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 5
+    values:
+      temperature_c: -2.0380001068115234
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 6
+    values:
+      temperature_c: -2.311000108718872
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 7
+    values:
+      temperature_c: -2.1530001163482666
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 8
+    values:
+      temperature_c: -0.11599999666213989
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 9
+    values:
+      temperature_c: 4.627999782562256
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 10
+    values:
+      temperature_c: 6.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 11
+    values:
+      temperature_c: 6.796000003814697
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 12
+    values:
+      temperature_c: 7.190000057220459
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 13
+    values:
+      temperature_c: 6.6570000648498535
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 14
+    values:
+      temperature_c: 5.4039998054504395
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 15
+    values:
+      temperature_c: 4.247000217437744
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 16
+    values:
+      temperature_c: 3.5209999084472656
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 17
+    values:
+      temperature_c: 2.5329999923706055
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 18
+    values:
+      temperature_c: 1.281999945640564
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 19
+    values:
+      temperature_c: 0.925000011920929
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 20
+    values:
+      temperature_c: -0.13699999451637268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 21
+    values:
+      temperature_c: -0.3889999985694885
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 22
+    values:
+      temperature_c: -0.32600000500679016
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 23
+    values:
+      temperature_c: -0.5040000081062317
+      precipitation_mm: 0.0
+  - source_date: "2009-01-05"
+    source_hour: 24
+    values:
+      temperature_c: 0.6620000004768372
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 1
+    values:
+      temperature_c: 1.3240000009536743
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 2
+    values:
+      temperature_c: -0.4410000145435333
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 3
+    values:
+      temperature_c: -0.9980000257492065
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 4
+    values:
+      temperature_c: -1.1449999809265137
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 5
+    values:
+      temperature_c: -1.0609999895095825
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 6
+    values:
+      temperature_c: -1.9539999961853027
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 7
+    values:
+      temperature_c: -1.9429999589920044
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 8
+    values:
+      temperature_c: 0.6309999823570251
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 9
+    values:
+      temperature_c: 3.196000099182129
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 10
+    values:
+      temperature_c: 7.03000020980835
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 11
+    values:
+      temperature_c: 7.710000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 12
+    values:
+      temperature_c: 7.28000020980835
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 13
+    values:
+      temperature_c: 7.940000057220459
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 14
+    values:
+      temperature_c: 7.46999979019165
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 15
+    values:
+      temperature_c: 6.0879998207092285
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 16
+    values:
+      temperature_c: 4.163000106811523
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 17
+    values:
+      temperature_c: 2.8269999027252197
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 18
+    values:
+      temperature_c: 0.8930000066757202
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 19
+    values:
+      temperature_c: -0.34700000286102295
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 20
+    values:
+      temperature_c: -0.3149999976158142
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 21
+    values:
+      temperature_c: 0.5249999761581421
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 22
+    values:
+      temperature_c: 0.9879999756813049
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 23
+    values:
+      temperature_c: 0.4830000102519989
+      precipitation_mm: 0.0
+  - source_date: "2009-01-06"
+    source_hour: 24
+    values:
+      temperature_c: 0.5360000133514404
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 1
+    values:
+      temperature_c: 0.08399999886751175
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 2
+    values:
+      temperature_c: 0.578000009059906
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 3
+    values:
+      temperature_c: 0.10499999672174454
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 4
+    values:
+      temperature_c: -0.5669999718666077
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 5
+    values:
+      temperature_c: -0.671999990940094
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 6
+    values:
+      temperature_c: -0.7039999961853027
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 7
+    values:
+      temperature_c: -0.4309999942779541
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 8
+    values:
+      temperature_c: 2.007999897003174
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 9
+    values:
+      temperature_c: 3.4800000190734863
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 10
+    values:
+      temperature_c: 4.933000087738037
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 11
+    values:
+      temperature_c: 5.710999965667725
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 12
+    values:
+      temperature_c: 6.099999904632568
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 13
+    values:
+      temperature_c: 5.216000080108643
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 14
+    values:
+      temperature_c: 5.046999931335449
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 15
+    values:
+      temperature_c: 3.4159998893737793
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 16
+    values:
+      temperature_c: 2.3540000915527344
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 17
+    values:
+      temperature_c: 0.5989999771118164
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 18
+    values:
+      temperature_c: -0.36800000071525574
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 19
+    values:
+      temperature_c: -0.6510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 20
+    values:
+      temperature_c: -0.9869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 21
+    values:
+      temperature_c: -1.0609999895095825
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 22
+    values:
+      temperature_c: -1.1660000085830688
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 23
+    values:
+      temperature_c: -1.2920000553131104
+      precipitation_mm: 0.0
+  - source_date: "2009-01-07"
+    source_hour: 24
+    values:
+      temperature_c: -0.6620000004768372
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 1
+    values:
+      temperature_c: -0.9139999747276306
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 2
+    values:
+      temperature_c: -1.3660000562667847
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 3
+    values:
+      temperature_c: -0.5879999995231628
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 4
+    values:
+      temperature_c: -1.628000020980835
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 5
+    values:
+      temperature_c: -1.6490000486373901
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 6
+    values:
+      temperature_c: -2.1429998874664307
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 7
+    values:
+      temperature_c: -1.8170000314712524
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 8
+    values:
+      temperature_c: 0.03099999949336052
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 9
+    values:
+      temperature_c: 3.4600000381469727
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 10
+    values:
+      temperature_c: 4.617000102996826
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 11
+    values:
+      temperature_c: 4.806000232696533
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 12
+    values:
+      temperature_c: 4.730999946594238
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 13
+    values:
+      temperature_c: 4.426000118255615
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 14
+    values:
+      temperature_c: 4.1519999504089355
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 15
+    values:
+      temperature_c: 3.3529999256134033
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 16
+    values:
+      temperature_c: 1.8600000143051147
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 17
+    values:
+      temperature_c: 0.22100000083446503
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 18
+    values:
+      temperature_c: -0.578000009059906
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 19
+    values:
+      temperature_c: -0.640999972820282
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 20
+    values:
+      temperature_c: -0.8190000057220459
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 21
+    values:
+      temperature_c: -1.3550000190734863
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 22
+    values:
+      temperature_c: -1.3550000190734863
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 23
+    values:
+      temperature_c: -1.281999945640564
+      precipitation_mm: 0.0
+  - source_date: "2009-01-08"
+    source_hour: 24
+    values:
+      temperature_c: -0.6930000185966492
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 1
+    values:
+      temperature_c: -0.9879999756813049
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 2
+    values:
+      temperature_c: -1.218999981880188
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 3
+    values:
+      temperature_c: -0.9980000257492065
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 4
+    values:
+      temperature_c: -0.08399999886751175
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 5
+    values:
+      temperature_c: 0.5149999856948853
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 6
+    values:
+      temperature_c: 1.4509999752044678
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 7
+    values:
+      temperature_c: 1.281999945640564
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 8
+    values:
+      temperature_c: 2.9019999504089355
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 9
+    values:
+      temperature_c: 3.1649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 10
+    values:
+      temperature_c: 3.618000030517578
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 11
+    values:
+      temperature_c: 4.1020002365112305
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 12
+    values:
+      temperature_c: 4.0279998779296875
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 13
+    values:
+      temperature_c: 4.11299991607666
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 14
+    values:
+      temperature_c: 2.8289999961853027
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 15
+    values:
+      temperature_c: 2.4709999561309814
+      precipitation_mm: 0.5
+  - source_date: "2009-01-09"
+    source_hour: 16
+    values:
+      temperature_c: 2.365999937057495
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 17
+    values:
+      temperature_c: 2.5450000762939453
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 18
+    values:
+      temperature_c: 2.5969998836517334
+      precipitation_mm: 0.5
+  - source_date: "2009-01-09"
+    source_hour: 19
+    values:
+      temperature_c: 3.365000009536743
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 20
+    values:
+      temperature_c: 4.01800012588501
+      precipitation_mm: 0.0
+  - source_date: "2009-01-09"
+    source_hour: 21
+    values:
+      temperature_c: 4.585999965667725
+      precipitation_mm: 1.5
+  - source_date: "2009-01-09"
+    source_hour: 22
+    values:
+      temperature_c: 5.123000144958496
+      precipitation_mm: 2.0
+  - source_date: "2009-01-09"
+    source_hour: 23
+    values:
+      temperature_c: 3.7230000495910645
+      precipitation_mm: 4.5
+  - source_date: "2009-01-09"
+    source_hour: 24
+    values:
+      temperature_c: 5.554999828338623
+      precipitation_mm: 5.0
+  - source_date: "2009-01-10"
+    source_hour: 1
+    values:
+      temperature_c: 4.080999851226807
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 2
+    values:
+      temperature_c: 2.2920000553131104
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 3
+    values:
+      temperature_c: 1.2719999551773071
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 4
+    values:
+      temperature_c: 0.7879999876022339
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 5
+    values:
+      temperature_c: 0.6200000047683716
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 6
+    values:
+      temperature_c: 0.7149999737739563
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 7
+    values:
+      temperature_c: 0.925000011920929
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 8
+    values:
+      temperature_c: 2.0290000438690186
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 9
+    values:
+      temperature_c: 2.996999979019165
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 10
+    values:
+      temperature_c: 3.312999963760376
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 11
+    values:
+      temperature_c: 5.576000213623047
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 12
+    values:
+      temperature_c: 5.997000217437744
+      precipitation_mm: 0.5
+  - source_date: "2009-01-10"
+    source_hour: 13
+    values:
+      temperature_c: 5.816999912261963
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 14
+    values:
+      temperature_c: 5.28000020980835
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 15
+    values:
+      temperature_c: 4.491000175476074
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 16
+    values:
+      temperature_c: 3.069999933242798
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 17
+    values:
+      temperature_c: 1.7979999780654907
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 18
+    values:
+      temperature_c: 0.8410000205039978
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 19
+    values:
+      temperature_c: 0.0949999988079071
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 20
+    values:
+      temperature_c: 0.020999999716877937
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 21
+    values:
+      temperature_c: -0.5460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 22
+    values:
+      temperature_c: -0.7670000195503235
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 23
+    values:
+      temperature_c: -0.7459999918937683
+      precipitation_mm: 0.0
+  - source_date: "2009-01-10"
+    source_hour: 24
+    values:
+      temperature_c: -0.7149999737739563
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 1
+    values:
+      temperature_c: -1.2610000371932983
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 2
+    values:
+      temperature_c: -1.6490000486373901
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 3
+    values:
+      temperature_c: -1.8910000324249268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 4
+    values:
+      temperature_c: -3.056999921798706
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 5
+    values:
+      temperature_c: -2.2269999980926514
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 6
+    values:
+      temperature_c: -3.3399999141693115
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 7
+    values:
+      temperature_c: -3.5290000438690186
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 8
+    values:
+      temperature_c: -1.156000018119812
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 9
+    values:
+      temperature_c: 0.3779999911785126
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 10
+    values:
+      temperature_c: 1.5870000123977661
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 11
+    values:
+      temperature_c: 2.5759999752044678
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 12
+    values:
+      temperature_c: 3.312000036239624
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 13
+    values:
+      temperature_c: 2.563999891281128
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 14
+    values:
+      temperature_c: 2.743000030517578
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 15
+    values:
+      temperature_c: 1.2289999723434448
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 16
+    values:
+      temperature_c: -0.4830000102519989
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 17
+    values:
+      temperature_c: -1.628000020980835
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 18
+    values:
+      temperature_c: -2.069000005722046
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 19
+    values:
+      temperature_c: -2.299999952316284
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 20
+    values:
+      temperature_c: -2.687999963760376
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 21
+    values:
+      temperature_c: -3.0980000495910645
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 22
+    values:
+      temperature_c: -3.4240000247955322
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 23
+    values:
+      temperature_c: -3.61299991607666
+      precipitation_mm: 0.0
+  - source_date: "2009-01-11"
+    source_hour: 24
+    values:
+      temperature_c: -3.5810000896453857
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 1
+    values:
+      temperature_c: -3.6019999980926514
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 2
+    values:
+      temperature_c: -3.4240000247955322
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 3
+    values:
+      temperature_c: -3.2880001068115234
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 4
+    values:
+      temperature_c: -1.88100004196167
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 5
+    values:
+      temperature_c: -1.0509999990463257
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 6
+    values:
+      temperature_c: -0.335999995470047
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 7
+    values:
+      temperature_c: -0.0949999988079071
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 8
+    values:
+      temperature_c: 0.23100000619888306
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 9
+    values:
+      temperature_c: 2.744999885559082
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 10
+    values:
+      temperature_c: 4.870999813079834
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 11
+    values:
+      temperature_c: 5.922999858856201
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 12
+    values:
+      temperature_c: 4.617000102996826
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 13
+    values:
+      temperature_c: 4.626999855041504
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 14
+    values:
+      temperature_c: 5.0370001792907715
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 15
+    values:
+      temperature_c: 3.5850000381469727
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 16
+    values:
+      temperature_c: 1.5770000219345093
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 17
+    values:
+      temperature_c: 0.640999972820282
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 18
+    values:
+      temperature_c: 0.3569999933242798
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 19
+    values:
+      temperature_c: -0.9350000023841858
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 20
+    values:
+      temperature_c: -0.7879999876022339
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 21
+    values:
+      temperature_c: -2.2690000534057617
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 22
+    values:
+      temperature_c: -2.5309998989105225
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 23
+    values:
+      temperature_c: -2.509999990463257
+      precipitation_mm: 0.0
+  - source_date: "2009-01-12"
+    source_hour: 24
+    values:
+      temperature_c: -2.8989999294281006
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 1
+    values:
+      temperature_c: -3.2660000324249268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 2
+    values:
+      temperature_c: -3.181999921798706
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 3
+    values:
+      temperature_c: -3.2039999961853027
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 4
+    values:
+      temperature_c: -2.184999942779541
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 5
+    values:
+      temperature_c: -1.9229999780654907
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 6
+    values:
+      temperature_c: -3.2669999599456787
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 7
+    values:
+      temperature_c: -3.4560000896453857
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 8
+    values:
+      temperature_c: 0.7889999747276306
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 9
+    values:
+      temperature_c: 2.377000093460083
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 10
+    values:
+      temperature_c: 3.74399995803833
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 11
+    values:
+      temperature_c: 4.386000156402588
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 12
+    values:
+      temperature_c: 5.23799991607666
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 13
+    values:
+      temperature_c: 4.678999900817871
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 14
+    values:
+      temperature_c: 4.406000137329102
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 15
+    values:
+      temperature_c: 4.447999954223633
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 16
+    values:
+      temperature_c: 3.3329999446868896
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 17
+    values:
+      temperature_c: 0.777999997138977
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 18
+    values:
+      temperature_c: 0.1469999998807907
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 19
+    values:
+      temperature_c: 0.20000000298023224
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 20
+    values:
+      temperature_c: 0.4620000123977661
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 21
+    values:
+      temperature_c: 0.20000000298023224
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 22
+    values:
+      temperature_c: -1.4600000381469727
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 23
+    values:
+      temperature_c: -1.4500000476837158
+      precipitation_mm: 0.0
+  - source_date: "2009-01-13"
+    source_hour: 24
+    values:
+      temperature_c: -1.1979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 1
+    values:
+      temperature_c: -0.1679999977350235
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 2
+    values:
+      temperature_c: -1.1349999904632568
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 3
+    values:
+      temperature_c: -1.3550000190734863
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 4
+    values:
+      temperature_c: -2.0910000801086426
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 5
+    values:
+      temperature_c: -1.0299999713897705
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 6
+    values:
+      temperature_c: -0.5989999771118164
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 7
+    values:
+      temperature_c: -1.565999984741211
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 8
+    values:
+      temperature_c: 1.5460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 9
+    values:
+      temperature_c: 3.134000062942505
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 10
+    values:
+      temperature_c: 4.565000057220459
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 11
+    values:
+      temperature_c: 5.817999839782715
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 12
+    values:
+      temperature_c: 5.889999866485596
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 13
+    values:
+      temperature_c: 5.035999774932861
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 14
+    values:
+      temperature_c: 5.330999851226807
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 15
+    values:
+      temperature_c: 2.943000078201294
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 16
+    values:
+      temperature_c: 1.0089999437332153
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 17
+    values:
+      temperature_c: 0.41999998688697815
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 18
+    values:
+      temperature_c: -0.1889999955892563
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 19
+    values:
+      temperature_c: 0.12600000202655792
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 20
+    values:
+      temperature_c: -0.49399998784065247
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 21
+    values:
+      temperature_c: 0.36800000071525574
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 22
+    values:
+      temperature_c: -0.2630000114440918
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 23
+    values:
+      temperature_c: -0.5040000081062317
+      precipitation_mm: 0.0
+  - source_date: "2009-01-14"
+    source_hour: 24
+    values:
+      temperature_c: -0.3050000071525574
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 1
+    values:
+      temperature_c: -1.4390000104904175
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 2
+    values:
+      temperature_c: 0.03200000151991844
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 3
+    values:
+      temperature_c: -0.5040000081062317
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 4
+    values:
+      temperature_c: -0.4729999899864197
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 5
+    values:
+      temperature_c: -0.7670000195503235
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 6
+    values:
+      temperature_c: -1.2079999446868896
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 7
+    values:
+      temperature_c: -2.5739998817443848
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 8
+    values:
+      temperature_c: 0.3149999976158142
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 9
+    values:
+      temperature_c: 1.9140000343322754
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 10
+    values:
+      temperature_c: 2.375999927520752
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 11
+    values:
+      temperature_c: 3.069999933242798
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 12
+    values:
+      temperature_c: 3.743000030517578
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 13
+    values:
+      temperature_c: 2.7960000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 14
+    values:
+      temperature_c: 2.006999969482422
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 15
+    values:
+      temperature_c: 1.9759999513626099
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 16
+    values:
+      temperature_c: 1.0299999713897705
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 17
+    values:
+      temperature_c: -0.7559999823570251
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 18
+    values:
+      temperature_c: -1.3339999914169312
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 19
+    values:
+      temperature_c: -1.3760000467300415
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 20
+    values:
+      temperature_c: -2.8459999561309814
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 21
+    values:
+      temperature_c: -3.0769999027252197
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 22
+    values:
+      temperature_c: -3.611999988555908
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 23
+    values:
+      temperature_c: -3.1610000133514404
+      precipitation_mm: 0.0
+  - source_date: "2009-01-15"
+    source_hour: 24
+    values:
+      temperature_c: -3.686000108718872
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 1
+    values:
+      temperature_c: -2.131999969482422
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 2
+    values:
+      temperature_c: -3.0980000495910645
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 3
+    values:
+      temperature_c: -2.7939999103546143
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 4
+    values:
+      temperature_c: -3.622999906539917
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 5
+    values:
+      temperature_c: -4.610000133514404
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 6
+    values:
+      temperature_c: -4.946000099182129
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 7
+    values:
+      temperature_c: -4.736000061035156
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 8
+    values:
+      temperature_c: -0.39899998903274536
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 9
+    values:
+      temperature_c: 3.2809998989105225
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 10
+    values:
+      temperature_c: 4.0920000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 11
+    values:
+      temperature_c: 4.74399995803833
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 12
+    values:
+      temperature_c: 5.406000137329102
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 13
+    values:
+      temperature_c: 4.835999965667725
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 14
+    values:
+      temperature_c: 3.941999912261963
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 15
+    values:
+      temperature_c: 2.5859999656677246
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 16
+    values:
+      temperature_c: 1.5449999570846558
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 17
+    values:
+      temperature_c: -0.39899998903274536
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 18
+    values:
+      temperature_c: -0.9139999747276306
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 19
+    values:
+      temperature_c: -1.312999963760376
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 20
+    values:
+      temperature_c: -1.2079999446868896
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 21
+    values:
+      temperature_c: -1.1979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 22
+    values:
+      temperature_c: 0.32600000500679016
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 23
+    values:
+      temperature_c: -0.10499999672174454
+      precipitation_mm: 0.0
+  - source_date: "2009-01-16"
+    source_hour: 24
+    values:
+      temperature_c: -0.9670000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 1
+    values:
+      temperature_c: -1.7020000219345093
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 2
+    values:
+      temperature_c: -1.7649999856948853
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 3
+    values:
+      temperature_c: -2.0910000801086426
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 4
+    values:
+      temperature_c: -1.8389999866485596
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 5
+    values:
+      temperature_c: -2.3429999351501465
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 6
+    values:
+      temperature_c: -2.5420000553131104
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 7
+    values:
+      temperature_c: -2.3529999256134033
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 8
+    values:
+      temperature_c: 0.1889999955892563
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 9
+    values:
+      temperature_c: 3.986999988555908
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 10
+    values:
+      temperature_c: 5.123000144958496
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 11
+    values:
+      temperature_c: 5.544000148773193
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 12
+    values:
+      temperature_c: 6.196000099182129
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 13
+    values:
+      temperature_c: 5.26800012588501
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 14
+    values:
+      temperature_c: 6.015999794006348
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 15
+    values:
+      temperature_c: 4.353000164031982
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 16
+    values:
+      temperature_c: 2.239000082015991
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 17
+    values:
+      temperature_c: 0.578000009059906
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 18
+    values:
+      temperature_c: -0.13699999451637268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 19
+    values:
+      temperature_c: 0.20000000298023224
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 20
+    values:
+      temperature_c: 0.4729999899864197
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 21
+    values:
+      temperature_c: 1.8079999685287476
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 22
+    values:
+      temperature_c: -0.17900000512599945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 23
+    values:
+      temperature_c: -0.335999995470047
+      precipitation_mm: 0.0
+  - source_date: "2009-01-17"
+    source_hour: 24
+    values:
+      temperature_c: -0.25200000405311584
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 1
+    values:
+      temperature_c: -0.6620000004768372
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 2
+    values:
+      temperature_c: -1.5230000019073486
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 3
+    values:
+      temperature_c: -0.7570000290870667
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 4
+    values:
+      temperature_c: -0.13699999451637268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 5
+    values:
+      temperature_c: -0.041999999433755875
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 6
+    values:
+      temperature_c: -0.3050000071525574
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 7
+    values:
+      temperature_c: -0.07400000095367432
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 8
+    values:
+      temperature_c: 0.8619999885559082
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 9
+    values:
+      temperature_c: 1.9869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 10
+    values:
+      temperature_c: 4.186999797821045
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 11
+    values:
+      temperature_c: 4.650000095367432
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 12
+    values:
+      temperature_c: 4.533999919891357
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 13
+    values:
+      temperature_c: 5.38700008392334
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 14
+    values:
+      temperature_c: 5.735000133514404
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 15
+    values:
+      temperature_c: 5.229000091552734
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 16
+    values:
+      temperature_c: 4.576000213623047
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 17
+    values:
+      temperature_c: 3.187000036239624
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 18
+    values:
+      temperature_c: 3.0179998874664307
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 19
+    values:
+      temperature_c: 2.808000087738037
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 20
+    values:
+      temperature_c: 4.545000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 21
+    values:
+      temperature_c: 4.11299991607666
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 22
+    values:
+      temperature_c: 5.060999870300293
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 23
+    values:
+      temperature_c: 4.659999847412109
+      precipitation_mm: 0.0
+  - source_date: "2009-01-18"
+    source_hour: 24
+    values:
+      temperature_c: 4.765999794006348
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 1
+    values:
+      temperature_c: 4.840000152587891
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 2
+    values:
+      temperature_c: 3.680999994277954
+      precipitation_mm: 1.0
+  - source_date: "2009-01-19"
+    source_hour: 3
+    values:
+      temperature_c: 4.208000183105469
+      precipitation_mm: 0.5
+  - source_date: "2009-01-19"
+    source_hour: 4
+    values:
+      temperature_c: 4.629000186920166
+      precipitation_mm: 1.5
+  - source_date: "2009-01-19"
+    source_hour: 5
+    values:
+      temperature_c: 6.051000118255615
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 6
+    values:
+      temperature_c: 5.208000183105469
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 7
+    values:
+      temperature_c: 4.945000171661377
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 8
+    values:
+      temperature_c: 5.302999973297119
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 9
+    values:
+      temperature_c: 6.534999847412109
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 10
+    values:
+      temperature_c: 8.960000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 11
+    values:
+      temperature_c: 10.109999656677246
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 12
+    values:
+      temperature_c: 10.5600004196167
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 13
+    values:
+      temperature_c: 10.420000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 14
+    values:
+      temperature_c: 10.350000381469727
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 15
+    values:
+      temperature_c: 8.869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 16
+    values:
+      temperature_c: 8.029999732971191
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 17
+    values:
+      temperature_c: 6.521999835968018
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 18
+    values:
+      temperature_c: 5.14300012588501
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 19
+    values:
+      temperature_c: 4.552999973297119
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 20
+    values:
+      temperature_c: 3.3429999351501465
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 21
+    values:
+      temperature_c: 2.2179999351501465
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 22
+    values:
+      temperature_c: 1.7970000505447388
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 23
+    values:
+      temperature_c: 1.4930000305175781
+      precipitation_mm: 0.0
+  - source_date: "2009-01-19"
+    source_hour: 24
+    values:
+      temperature_c: -0.6620000004768372
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 1
+    values:
+      temperature_c: 2.059999942779541
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 2
+    values:
+      temperature_c: -0.5149999856948853
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 3
+    values:
+      temperature_c: 0.7670000195503235
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 4
+    values:
+      temperature_c: -1.8070000410079956
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 5
+    values:
+      temperature_c: -2.2790000438690186
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 6
+    values:
+      temperature_c: -1.74399995803833
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 7
+    values:
+      temperature_c: -1.3969999551773071
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 8
+    values:
+      temperature_c: 0.5040000081062317
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 9
+    values:
+      temperature_c: 4.544000148773193
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 10
+    values:
+      temperature_c: 5.460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 11
+    values:
+      temperature_c: 4.670000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 12
+    values:
+      temperature_c: 5.091000080108643
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 13
+    values:
+      temperature_c: 5.048999786376953
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 14
+    values:
+      temperature_c: 5.406000137329102
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 15
+    values:
+      temperature_c: 5.23799991607666
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 16
+    values:
+      temperature_c: 4.605999946594238
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 17
+    values:
+      temperature_c: 2.5339999198913574
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 18
+    values:
+      temperature_c: 1.3240000009536743
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 19
+    values:
+      temperature_c: 0.4830000102519989
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 20
+    values:
+      temperature_c: 0.5149999856948853
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 21
+    values:
+      temperature_c: -0.49399998784065247
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 22
+    values:
+      temperature_c: -0.32600000500679016
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 23
+    values:
+      temperature_c: 0.4099999964237213
+      precipitation_mm: 0.0
+  - source_date: "2009-01-20"
+    source_hour: 24
+    values:
+      temperature_c: -0.3149999976158142
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 1
+    values:
+      temperature_c: -0.41999998688697815
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 2
+    values:
+      temperature_c: 0.6100000143051147
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 3
+    values:
+      temperature_c: 1.1039999723434448
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 4
+    values:
+      temperature_c: 1.472000002861023
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 5
+    values:
+      temperature_c: 1.4609999656677246
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 6
+    values:
+      temperature_c: 1.6089999675750732
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 7
+    values:
+      temperature_c: 1.6510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 8
+    values:
+      temperature_c: 2.450000047683716
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 9
+    values:
+      temperature_c: 4.0289998054504395
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 10
+    values:
+      temperature_c: 4.355000019073486
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 11
+    values:
+      temperature_c: 4.966000080108643
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 12
+    values:
+      temperature_c: 5.059999942779541
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 13
+    values:
+      temperature_c: 5.449999809265137
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 14
+    values:
+      temperature_c: 4.796999931335449
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 15
+    values:
+      temperature_c: 4.629000186920166
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 16
+    values:
+      temperature_c: 4.428999900817871
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 17
+    values:
+      temperature_c: 3.7230000495910645
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 18
+    values:
+      temperature_c: 3.428999900817871
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 19
+    values:
+      temperature_c: 3.2079999446868896
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 20
+    values:
+      temperature_c: 2.7660000324249268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 21
+    values:
+      temperature_c: 2.8289999961853027
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 22
+    values:
+      temperature_c: 2.9760000705718994
+      precipitation_mm: 0.0
+  - source_date: "2009-01-21"
+    source_hour: 23
+    values:
+      temperature_c: 3.0810000896453857
+      precipitation_mm: 1.0
+  - source_date: "2009-01-21"
+    source_hour: 24
+    values:
+      temperature_c: 2.996999979019165
+      precipitation_mm: 1.5
+  - source_date: "2009-01-22"
+    source_hour: 1
+    values:
+      temperature_c: 2.3550000190734863
+      precipitation_mm: 1.5
+  - source_date: "2009-01-22"
+    source_hour: 2
+    values:
+      temperature_c: 2.0920000076293945
+      precipitation_mm: 1.0
+  - source_date: "2009-01-22"
+    source_hour: 3
+    values:
+      temperature_c: 2.2290000915527344
+      precipitation_mm: 0.5
+  - source_date: "2009-01-22"
+    source_hour: 4
+    values:
+      temperature_c: 2.8289999961853027
+      precipitation_mm: 0.5
+  - source_date: "2009-01-22"
+    source_hour: 5
+    values:
+      temperature_c: 2.9760000705718994
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 6
+    values:
+      temperature_c: 3.312999963760376
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 7
+    values:
+      temperature_c: 3.691999912261963
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 8
+    values:
+      temperature_c: 3.8919999599456787
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 9
+    values:
+      temperature_c: 4.4070000648498535
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 10
+    values:
+      temperature_c: 4.966000080108643
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 11
+    values:
+      temperature_c: 5.15500020980835
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 12
+    values:
+      temperature_c: 5.4079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 13
+    values:
+      temperature_c: 5.734000205993652
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 14
+    values:
+      temperature_c: 5.681000232696533
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 15
+    values:
+      temperature_c: 5.281000137329102
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 16
+    values:
+      temperature_c: 5.25
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 17
+    values:
+      temperature_c: 5.176000118255615
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 18
+    values:
+      temperature_c: 5.659999847412109
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 19
+    values:
+      temperature_c: 5.860000133514404
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 20
+    values:
+      temperature_c: 6.050000190734863
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 21
+    values:
+      temperature_c: 6.366000175476074
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 22
+    values:
+      temperature_c: 6.124000072479248
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 23
+    values:
+      temperature_c: 5.892000198364258
+      precipitation_mm: 0.0
+  - source_date: "2009-01-22"
+    source_hour: 24
+    values:
+      temperature_c: 6.208000183105469
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 1
+    values:
+      temperature_c: 5.849999904632568
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 2
+    values:
+      temperature_c: 6.460999965667725
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 3
+    values:
+      temperature_c: 6.355000019073486
+      precipitation_mm: 1.0
+  - source_date: "2009-01-23"
+    source_hour: 4
+    values:
+      temperature_c: 6.660999774932861
+      precipitation_mm: 0.5
+  - source_date: "2009-01-23"
+    source_hour: 5
+    values:
+      temperature_c: 7.289999961853027
+      precipitation_mm: 2.0
+  - source_date: "2009-01-23"
+    source_hour: 6
+    values:
+      temperature_c: 8.100000381469727
+      precipitation_mm: 2.5
+  - source_date: "2009-01-23"
+    source_hour: 7
+    values:
+      temperature_c: 8.930000305175781
+      precipitation_mm: 3.5
+  - source_date: "2009-01-23"
+    source_hour: 8
+    values:
+      temperature_c: 9.010000228881836
+      precipitation_mm: 2.0
+  - source_date: "2009-01-23"
+    source_hour: 9
+    values:
+      temperature_c: 9.550000190734863
+      precipitation_mm: 1.0
+  - source_date: "2009-01-23"
+    source_hour: 10
+    values:
+      temperature_c: 9.609999656677246
+      precipitation_mm: 0.5
+  - source_date: "2009-01-23"
+    source_hour: 11
+    values:
+      temperature_c: 10.039999961853027
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 12
+    values:
+      temperature_c: 10.819999694824219
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 13
+    values:
+      temperature_c: 11.15999984741211
+      precipitation_mm: 0.5
+  - source_date: "2009-01-23"
+    source_hour: 14
+    values:
+      temperature_c: 11.920000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 15
+    values:
+      temperature_c: 11.470000267028809
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 16
+    values:
+      temperature_c: 10.279999732971191
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 17
+    values:
+      temperature_c: 9.680000305175781
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 18
+    values:
+      temperature_c: 9.100000381469727
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 19
+    values:
+      temperature_c: 8.670000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 20
+    values:
+      temperature_c: 8.380000114440918
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 21
+    values:
+      temperature_c: 9.199999809265137
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 22
+    values:
+      temperature_c: 8.84000015258789
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 23
+    values:
+      temperature_c: 8.279999732971191
+      precipitation_mm: 0.0
+  - source_date: "2009-01-23"
+    source_hour: 24
+    values:
+      temperature_c: 8.0600004196167
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 1
+    values:
+      temperature_c: 6.869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 2
+    values:
+      temperature_c: 6.269999980926514
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 3
+    values:
+      temperature_c: 4.5329999923706055
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 4
+    values:
+      temperature_c: 1.5770000219345093
+      precipitation_mm: 1.0
+  - source_date: "2009-01-24"
+    source_hour: 5
+    values:
+      temperature_c: 1.2400000095367432
+      precipitation_mm: 1.0
+  - source_date: "2009-01-24"
+    source_hour: 6
+    values:
+      temperature_c: 1.187999963760376
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 7
+    values:
+      temperature_c: 0.8510000109672546
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 8
+    values:
+      temperature_c: 0.5989999771118164
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 9
+    values:
+      temperature_c: 0.39899998903274536
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 10
+    values:
+      temperature_c: -0.4620000123977661
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 11
+    values:
+      temperature_c: -0.4309999942779541
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 12
+    values:
+      temperature_c: -0.6830000281333923
+      precipitation_mm: 0.5
+  - source_date: "2009-01-24"
+    source_hour: 13
+    values:
+      temperature_c: -0.3050000071525574
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 14
+    values:
+      temperature_c: -0.2939999997615814
+      precipitation_mm: 0.5
+  - source_date: "2009-01-24"
+    source_hour: 15
+    values:
+      temperature_c: -0.49399998784065247
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 16
+    values:
+      temperature_c: -0.2939999997615814
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 17
+    values:
+      temperature_c: -0.7360000014305115
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 18
+    values:
+      temperature_c: -1.1239999532699585
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 19
+    values:
+      temperature_c: -1.8910000324249268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 20
+    values:
+      temperature_c: -2.2690000534057617
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 21
+    values:
+      temperature_c: -2.509999990463257
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 22
+    values:
+      temperature_c: -2.4159998893737793
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 23
+    values:
+      temperature_c: -3.055999994277954
+      precipitation_mm: 0.0
+  - source_date: "2009-01-24"
+    source_hour: 24
+    values:
+      temperature_c: -3.3610000610351562
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 1
+    values:
+      temperature_c: -2.23799991607666
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 2
+    values:
+      temperature_c: -2.5840001106262207
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 3
+    values:
+      temperature_c: -2.184999942779541
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 4
+    values:
+      temperature_c: -1.74399995803833
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 5
+    values:
+      temperature_c: -2.006999969482422
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 6
+    values:
+      temperature_c: -2.6679999828338623
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 7
+    values:
+      temperature_c: -2.742000102996826
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 8
+    values:
+      temperature_c: -0.5149999856948853
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 9
+    values:
+      temperature_c: 1.1349999904632568
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 10
+    values:
+      temperature_c: 2.428999900817871
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 11
+    values:
+      temperature_c: 3.322999954223633
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 12
+    values:
+      temperature_c: 4.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 13
+    values:
+      temperature_c: 4.742000102996826
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 14
+    values:
+      temperature_c: 4.646999835968018
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 15
+    values:
+      temperature_c: 1.565999984741211
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 16
+    values:
+      temperature_c: 0.6930000185966492
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 17
+    values:
+      temperature_c: -0.4099999964237213
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 18
+    values:
+      temperature_c: -1.1660000085830688
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 19
+    values:
+      temperature_c: -1.4179999828338623
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 20
+    values:
+      temperature_c: -1.534000039100647
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 21
+    values:
+      temperature_c: -1.774999976158142
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 22
+    values:
+      temperature_c: -1.8910000324249268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 23
+    values:
+      temperature_c: -1.9850000143051147
+      precipitation_mm: 0.0
+  - source_date: "2009-01-25"
+    source_hour: 24
+    values:
+      temperature_c: -2.184999942779541
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 1
+    values:
+      temperature_c: -1.8279999494552612
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 2
+    values:
+      temperature_c: -2.447000026702881
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 3
+    values:
+      temperature_c: -2.572999954223633
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 4
+    values:
+      temperature_c: -2.9089999198913574
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 5
+    values:
+      temperature_c: -2.8359999656677246
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 6
+    values:
+      temperature_c: -3.0250000953674316
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 7
+    values:
+      temperature_c: -2.9830000400543213
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 8
+    values:
+      temperature_c: -0.1679999977350235
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 9
+    values:
+      temperature_c: 3.9230000972747803
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 10
+    values:
+      temperature_c: 5.01800012588501
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 11
+    values:
+      temperature_c: 5.565000057220459
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 12
+    values:
+      temperature_c: 6.521999835968018
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 13
+    values:
+      temperature_c: 6.468999862670898
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 14
+    values:
+      temperature_c: 5.85699987411499
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 15
+    values:
+      temperature_c: 4.216000080108643
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 16
+    values:
+      temperature_c: 2.943000078201294
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 17
+    values:
+      temperature_c: 1.4190000295639038
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 18
+    values:
+      temperature_c: 0.0
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 19
+    values:
+      temperature_c: -0.4309999942779541
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 20
+    values:
+      temperature_c: -0.1679999977350235
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 21
+    values:
+      temperature_c: 0.6200000047683716
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 22
+    values:
+      temperature_c: 0.25200000405311584
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 23
+    values:
+      temperature_c: 0.13699999451637268
+      precipitation_mm: 0.0
+  - source_date: "2009-01-26"
+    source_hour: 24
+    values:
+      temperature_c: 0.27300000190734863
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 1
+    values:
+      temperature_c: 0.2939999997615814
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 2
+    values:
+      temperature_c: 0.4830000102519989
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 3
+    values:
+      temperature_c: 0.8199999928474426
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 4
+    values:
+      temperature_c: 0.7570000290870667
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 5
+    values:
+      temperature_c: -0.17900000512599945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 6
+    values:
+      temperature_c: -0.25200000405311584
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 7
+    values:
+      temperature_c: -0.5460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 8
+    values:
+      temperature_c: 3.450000047683716
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 9
+    values:
+      temperature_c: 6.818999767303467
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 10
+    values:
+      temperature_c: 7.800000190734863
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 11
+    values:
+      temperature_c: 8.539999961853027
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 12
+    values:
+      temperature_c: 7.980000019073486
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 13
+    values:
+      temperature_c: 7.53000020980835
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 14
+    values:
+      temperature_c: 6.888999938964844
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 15
+    values:
+      temperature_c: 6.098999977111816
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 16
+    values:
+      temperature_c: 5.563000202178955
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 17
+    values:
+      temperature_c: 3.2799999713897705
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 18
+    values:
+      temperature_c: 2.385999917984009
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 19
+    values:
+      temperature_c: 3.1010000705718994
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 20
+    values:
+      temperature_c: 2.322999954223633
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 21
+    values:
+      temperature_c: 0.9769999980926514
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 22
+    values:
+      temperature_c: 0.25200000405311584
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 23
+    values:
+      temperature_c: 0.5889999866485596
+      precipitation_mm: 0.0
+  - source_date: "2009-01-27"
+    source_hour: 24
+    values:
+      temperature_c: -0.20999999344348907
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 1
+    values:
+      temperature_c: 0.9459999799728394
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 2
+    values:
+      temperature_c: 1.0299999713897705
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 3
+    values:
+      temperature_c: 0.3889999985694885
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 4
+    values:
+      temperature_c: 0.9139999747276306
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 5
+    values:
+      temperature_c: 0.0949999988079071
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 6
+    values:
+      temperature_c: 0.34700000286102295
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 7
+    values:
+      temperature_c: 0.5249999761581421
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 8
+    values:
+      temperature_c: 1.7450000047683716
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 9
+    values:
+      temperature_c: 2.7130000591278076
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 10
+    values:
+      temperature_c: 3.7960000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 11
+    values:
+      temperature_c: 4.658999919891357
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 12
+    values:
+      temperature_c: 4.520999908447266
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 13
+    values:
+      temperature_c: 4.6570000648498535
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 14
+    values:
+      temperature_c: 4.488999843597412
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 15
+    values:
+      temperature_c: 3.8889999389648438
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 16
+    values:
+      temperature_c: 3.753000020980835
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 17
+    values:
+      temperature_c: 2.2170000076293945
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 18
+    values:
+      temperature_c: 1.1979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 19
+    values:
+      temperature_c: 1.1979999542236328
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 20
+    values:
+      temperature_c: 1.4290000200271606
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 21
+    values:
+      temperature_c: 2.2809998989105225
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 22
+    values:
+      temperature_c: 2.1440000534057617
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 23
+    values:
+      temperature_c: 1.4819999933242798
+      precipitation_mm: 0.0
+  - source_date: "2009-01-28"
+    source_hour: 24
+    values:
+      temperature_c: 1.9869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 1
+    values:
+      temperature_c: 2.7330000400543213
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 2
+    values:
+      temperature_c: 2.4700000286102295
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 3
+    values:
+      temperature_c: 3.3429999351501465
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 4
+    values:
+      temperature_c: 3.5429999828338623
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 5
+    values:
+      temperature_c: 3.7330000400543213
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 6
+    values:
+      temperature_c: 3.9119999408721924
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 7
+    values:
+      temperature_c: 3.7119998931884766
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 8
+    values:
+      temperature_c: 4.553999900817871
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 9
+    values:
+      temperature_c: 5.068999767303467
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 10
+    values:
+      temperature_c: 5.754000186920166
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 11
+    values:
+      temperature_c: 5.995999813079834
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 12
+    values:
+      temperature_c: 7.019999980926514
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 13
+    values:
+      temperature_c: 7.210000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 14
+    values:
+      temperature_c: 7.230000019073486
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 15
+    values:
+      temperature_c: 7.150000095367432
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 16
+    values:
+      temperature_c: 7.099999904632568
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 17
+    values:
+      temperature_c: 7.079999923706055
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 18
+    values:
+      temperature_c: 6.74399995803833
+      precipitation_mm: 0.5
+  - source_date: "2009-01-29"
+    source_hour: 19
+    values:
+      temperature_c: 7.820000171661377
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 20
+    values:
+      temperature_c: 8.289999961853027
+      precipitation_mm: 0.5
+  - source_date: "2009-01-29"
+    source_hour: 21
+    values:
+      temperature_c: 8.6899995803833
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 22
+    values:
+      temperature_c: 8.649999618530273
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 23
+    values:
+      temperature_c: 7.659999847412109
+      precipitation_mm: 0.0
+  - source_date: "2009-01-29"
+    source_hour: 24
+    values:
+      temperature_c: 7.329999923706055
+      precipitation_mm: 0.5
+  - source_date: "2009-01-30"
+    source_hour: 1
+    values:
+      temperature_c: 7.510000228881836
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 2
+    values:
+      temperature_c: 8.039999961853027
+      precipitation_mm: 0.5
+  - source_date: "2009-01-30"
+    source_hour: 3
+    values:
+      temperature_c: 7.820000171661377
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 4
+    values:
+      temperature_c: 7.869999885559082
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 5
+    values:
+      temperature_c: 8.109999656677246
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 6
+    values:
+      temperature_c: 8.460000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 7
+    values:
+      temperature_c: 8.75
+      precipitation_mm: 0.5
+  - source_date: "2009-01-30"
+    source_hour: 8
+    values:
+      temperature_c: 8.300000190734863
+      precipitation_mm: 0.5
+  - source_date: "2009-01-30"
+    source_hour: 9
+    values:
+      temperature_c: 8.930000305175781
+      precipitation_mm: 1.5
+  - source_date: "2009-01-30"
+    source_hour: 10
+    values:
+      temperature_c: 9.210000038146973
+      precipitation_mm: 2.0
+  - source_date: "2009-01-30"
+    source_hour: 11
+    values:
+      temperature_c: 8.970000267028809
+      precipitation_mm: 3.0
+  - source_date: "2009-01-30"
+    source_hour: 12
+    values:
+      temperature_c: 8.5600004196167
+      precipitation_mm: 1.0
+  - source_date: "2009-01-30"
+    source_hour: 13
+    values:
+      temperature_c: 8.100000381469727
+      precipitation_mm: 2.5
+  - source_date: "2009-01-30"
+    source_hour: 14
+    values:
+      temperature_c: 7.420000076293945
+      precipitation_mm: 2.0
+  - source_date: "2009-01-30"
+    source_hour: 15
+    values:
+      temperature_c: 6.921999931335449
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 16
+    values:
+      temperature_c: 6.775000095367432
+      precipitation_mm: 3.0
+  - source_date: "2009-01-30"
+    source_hour: 17
+    values:
+      temperature_c: 6.8480000495910645
+      precipitation_mm: 1.5
+  - source_date: "2009-01-30"
+    source_hour: 18
+    values:
+      temperature_c: 7.190000057220459
+      precipitation_mm: 3.0
+  - source_date: "2009-01-30"
+    source_hour: 19
+    values:
+      temperature_c: 7.130000114440918
+      precipitation_mm: 1.0
+  - source_date: "2009-01-30"
+    source_hour: 20
+    values:
+      temperature_c: 7.349999904632568
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 21
+    values:
+      temperature_c: 7.489999771118164
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 22
+    values:
+      temperature_c: 7.71999979019165
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 23
+    values:
+      temperature_c: 7.46999979019165
+      precipitation_mm: 0.0
+  - source_date: "2009-01-30"
+    source_hour: 24
+    values:
+      temperature_c: 7.230000019073486
+      precipitation_mm: 3.5
+  - source_date: "2009-01-31"
+    source_hour: 1
+    values:
+      temperature_c: 7.019999980926514
+      precipitation_mm: 2.5
+  - source_date: "2009-01-31"
+    source_hour: 2
+    values:
+      temperature_c: 6.827000141143799
+      precipitation_mm: 1.5
+  - source_date: "2009-01-31"
+    source_hour: 3
+    values:
+      temperature_c: 6.10099983215332
+      precipitation_mm: 1.5
+  - source_date: "2009-01-31"
+    source_hour: 4
+    values:
+      temperature_c: 5.964000225067139
+      precipitation_mm: 1.0
+  - source_date: "2009-01-31"
+    source_hour: 5
+    values:
+      temperature_c: 5.248000144958496
+      precipitation_mm: 1.5
+  - source_date: "2009-01-31"
+    source_hour: 6
+    values:
+      temperature_c: 5.406000137329102
+      precipitation_mm: 2.5
+  - source_date: "2009-01-31"
+    source_hour: 7
+    values:
+      temperature_c: 4.995999813079834
+      precipitation_mm: 3.0
+  - source_date: "2009-01-31"
+    source_hour: 8
+    values:
+      temperature_c: 4.690000057220459
+      precipitation_mm: 7.0
+  - source_date: "2009-01-31"
+    source_hour: 9
+    values:
+      temperature_c: 4.511000156402588
+      precipitation_mm: 6.5
+  - source_date: "2009-01-31"
+    source_hour: 10
+    values:
+      temperature_c: 4.511000156402588
+      precipitation_mm: 2.0
+  - source_date: "2009-01-31"
+    source_hour: 11
+    values:
+      temperature_c: 4.710999965667725
+      precipitation_mm: 2.5
+  - source_date: "2009-01-31"
+    source_hour: 12
+    values:
+      temperature_c: 4.500999927520752
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 13
+    values:
+      temperature_c: 3.7960000038146973
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 14
+    values:
+      temperature_c: 3.2279999256134033
+      precipitation_mm: 0.5
+  - source_date: "2009-01-31"
+    source_hour: 15
+    values:
+      temperature_c: 3.627000093460083
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 16
+    values:
+      temperature_c: 3.1440000534057617
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 17
+    values:
+      temperature_c: 2.8489999771118164
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 18
+    values:
+      temperature_c: 3.186000108718872
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 19
+    values:
+      temperature_c: 3.3010001182556152
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 20
+    values:
+      temperature_c: 3.6700000762939453
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 21
+    values:
+      temperature_c: 3.9749999046325684
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 22
+    values:
+      temperature_c: 3.2909998893737793
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 23
+    values:
+      temperature_c: 2.9230000972747803
+      precipitation_mm: 0.0
+  - source_date: "2009-01-31"
+    source_hour: 24
+    values:
+      temperature_c: 3.1019999980926514
+      precipitation_mm: 0.0
+daily_summaries:
+  - date: "2009-01-01"
+    temperature:
+      mean_c: 0.9513333134818822
+      maximum:
+        value_c: 6.5929999351501465
+        time: '12:04'
+      minimum:
+        value_c: -3.306999921798706
+        time: '2:50'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-02"
+    temperature:
+      mean_c: 1.3391250111162663
+      maximum:
+        value_c: 6.86899995803833
+        time: '12:11'
+      minimum:
+        value_c: -2.6040000915527344
+        time: '23:53'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-03"
+    temperature:
+      mean_c: 1.9714583394428093
+      maximum:
+        value_c: 6.584000110626221
+        time: '11:44'
+      minimum:
+        value_c: -2.489000082015991
+        time: 0:06
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-04"
+    temperature:
+      mean_c: 1.0467083314433694
+      maximum:
+        value_c: 7.75
+        time: '11:26'
+      minimum:
+        value_c: -2.867000102996826
+        time: '4:49'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-05"
+    temperature:
+      mean_c: 1.433291643857956
+      maximum:
+        value_c: 7.539999961853027
+        time: '11:29'
+      minimum:
+        value_c: -2.489000082015991
+        time: '6:20'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-06"
+    temperature:
+      mean_c: 2.1200000097354255
+      maximum:
+        value_c: 8.670000076293945
+        time: '11:42'
+      minimum:
+        value_c: -2.059000015258789
+        time: '6:37'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-07"
+    temperature:
+      mean_c: 1.2945833262056112
+      maximum:
+        value_c: 6.964000225067139
+        time: '11:57'
+      minimum:
+        value_c: -1.690999984741211
+        time: '22:39'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-08"
+    temperature:
+      mean_c: 0.6178750133452316
+      maximum:
+        value_c: 5.3429999351501465
+        time: '11:23'
+      minimum:
+        value_c: -2.3529999256134033
+        time: '6:01'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-09"
+    temperature:
+      mean_c: 2.544374994623164
+      maximum:
+        value_c: 6.144999980926514
+        time: '23:49'
+      minimum:
+        value_c: -1.5859999656677246
+        time: '2:32'
+    precipitation:
+      total_mm: 14.0
+      maximum_one_hour:
+        value_mm: 5.0
+        time: '24:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-10"
+    temperature:
+      mean_c: 2.0518333540142826
+      maximum:
+        value_c: 6.270999908447266
+        time: '11:09'
+      minimum:
+        value_c: -1.0609999895095825
+        time: '19:04'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '12:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-11"
+    temperature:
+      mean_c: -1.108541672428449
+      maximum:
+        value_c: 3.996000051498413
+        time: '11:25'
+      minimum:
+        value_c: -3.937999963760376
+        time: '7:05'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-12"
+    temperature:
+      mean_c: 0.3584166541695595
+      maximum:
+        value_c: 6.46999979019165
+        time: '11:38'
+      minimum:
+        value_c: -3.749000072479248
+        time: '1:31'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-13"
+    temperature:
+      mean_c: 0.44150000376005966
+      maximum:
+        value_c: 5.690999984741211
+        time: '11:44'
+      minimum:
+        value_c: -3.622999906539917
+        time: '6:30'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-14"
+    temperature:
+      mean_c: 1.1036249765505393
+      maximum:
+        value_c: 6.258999824523926
+        time: '11:18'
+      minimum:
+        value_c: -2.384999990463257
+        time: '4:10'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-15"
+    temperature:
+      mean_c: -0.3147500009896855
+      maximum:
+        value_c: 4.090000152587891
+        time: '11:58'
+      minimum:
+        value_c: -3.7909998893737793
+        time: '23:46'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-16"
+    temperature:
+      mean_c: -0.07016667257994413
+      maximum:
+        value_c: 5.5320000648498535
+        time: '12:11'
+      minimum:
+        value_c: -5.039999961853027
+        time: '5:56'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-17"
+    temperature:
+      mean_c: 1.1014583551635344
+      maximum:
+        value_c: 6.796000003814697
+        time: '12:17'
+      minimum:
+        value_c: -2.6579999923706055
+        time: '5:33'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-18"
+    temperature:
+      mean_c: 2.7418749914504588
+      maximum:
+        value_c: 5.765999794006348
+        time: '13:39'
+      minimum:
+        value_c: -1.6180000305175781
+        time: '1:54'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-19"
+    temperature:
+      mean_c: 5.712791703641415
+      maximum:
+        value_c: 10.9399995803833
+        time: '11:34'
+      minimum:
+        value_c: -0.671999990940094
+        time: '23:59'
+    precipitation:
+      total_mm: 3.0
+      maximum_one_hour:
+        value_mm: 1.5
+        time: '4:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-20"
+    temperature:
+      mean_c: 1.6576666682958603
+      maximum:
+        value_c: 5.796000003814697
+        time: '14:18'
+      minimum:
+        value_c: -2.3320000171661377
+        time: '5:00'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-21"
+    temperature:
+      mean_c: 3.027541656047106
+      maximum:
+        value_c: 5.577000141143799
+        time: '12:49'
+      minimum:
+        value_c: -0.6299999952316284
+        time: '1:09'
+    precipitation:
+      total_mm: 2.5
+      maximum_one_hour:
+        value_mm: 1.5
+        time: '24:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-22"
+    temperature:
+      mean_c: 4.691500077644984
+      maximum:
+        value_c: 6.607999801635742
+        time: '21:20'
+      minimum:
+        value_c: 1.934999942779541
+        time: '1:55'
+    precipitation:
+      total_mm: 3.5
+      maximum_one_hour:
+        value_mm: 1.0
+        time: '2:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-23"
+    temperature:
+      mean_c: 8.904875040054321
+      maximum:
+        value_c: 12.260000228881836
+        time: '13:27'
+      minimum:
+        value_c: 5.681000232696533
+        time: 0:04
+    precipitation:
+      total_mm: 13.5
+      maximum_one_hour:
+        value_mm: 3.5
+        time: '7:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-24"
+    temperature:
+      mean_c: 0.13337499275803566
+      maximum:
+        value_c: 8.09000015258789
+        time: 0:00
+      minimum:
+        value_c: -3.4660000801086426
+        time: '23:51'
+    precipitation:
+      total_mm: 3.0
+      maximum_one_hour:
+        value_mm: 1.0
+        time: '4:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-25"
+    temperature:
+      mean_c: -0.2680000104010105
+      maximum:
+        value_c: 5.195000171661377
+        time: '12:54'
+      minimum:
+        value_c: -3.371000051498413
+        time: 0:00
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-26"
+    temperature:
+      mean_c: 0.9935833377142748
+      maximum:
+        value_c: 7.300000190734863
+        time: '12:23'
+      minimum:
+        value_c: -3.25600004196167
+        time: '6:39'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-27"
+    temperature:
+      mean_c: 3.1143750101327896
+      maximum:
+        value_c: 9.260000228881836
+        time: '11:20'
+      minimum:
+        value_c: -0.7459999918937683
+        time: '6:39'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-28"
+    temperature:
+      mean_c: 2.1834999807178974
+      maximum:
+        value_c: 5.573999881744385
+        time: '12:05'
+      minimum:
+        value_c: -0.4620000123977661
+        time: 0:07
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-29"
+    temperature:
+      mean_c: 5.9497082730134325
+      maximum:
+        value_c: 9.029999732971191
+        time: '22:04'
+      minimum:
+        value_c: 1.9550000429153442
+        time: 0:00
+    precipitation:
+      total_mm: 1.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '18:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-30"
+    temperature:
+      mean_c: 7.840625047683716
+      maximum:
+        value_c: 9.279999732971191
+        time: '9:33'
+      minimum:
+        value_c: 6.679999828338623
+        time: '15:51'
+    precipitation:
+      total_mm: 25.5
+      maximum_one_hour:
+        value_mm: 3.5
+        time: '24:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2009-01-31"
+    temperature:
+      mean_c: 4.357416699330012
+      maximum:
+        value_c: 7.25
+        time: 0:06
+      minimum:
+        value_c: 2.680999994277954
+        time: '22:32'
+    precipitation:
+      total_mm: 32.0
+      maximum_one_hour:
+        value_mm: 7.0
+        time: '8:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+monthly_summary:
+  temperature:
+    mean_c: 2.1910631757740293
+    mean_daily_maximum_c: 6.951258051779963
+    mean_daily_minimum_c: -1.461645164797383
+    hourly_mean_c:
+      1: 0.6144193562288438
+      2: 0.2598064463705786
+      3: 0.33858064417877504
+      4: 0.221838720082756
+      5: 0.17474193089912016
+      6: 0.11709679134430424
+      7: 0.11719354410325328
+      8: 1.8207419431137462
+      9: 3.8004516103575305
+      10: 4.857741948096983
+      11: 5.47651614681367
+      12: 5.796419384018067
+      13: 5.628129022736704
+      14: 5.385806449959355
+      15: 4.525967766200343
+      16: 3.54396774307374
+      17: 2.3414838732250276
+      18: 1.5183225807643705
+      19: 1.374935507594097
+      20: 1.2016129210711486
+      21: 1.1428386785330311
+      22: 0.9350322470549615
+      23: 0.7169354733440184
+      24: 0.674935489412277
+    class_day_counts:
+      mean_below_0c_days: 4
+      mean_at_least_25c_days: 0
+      minimum_below_0c_days: 26
+      minimum_at_least_25c_days: 0
+      maximum_below_0c_days: 0
+      maximum_at_least_25c_days: 0
+      maximum_at_least_30c_days: 0
+    extremes:
+      maximum:
+        value_c: 12.260000228881836
+        day: 23
+        time: '13:27'
+      minimum:
+        value_c: -5.039999961853027
+        day: 16
+        time: '5:56'
+  precipitation:
+    total_mm: 99.0
+    hourly_total_mm:
+      1: 4.0
+      2: 4.0
+      3: 3.5
+      4: 4.5
+      5: 4.5
+      6: 5.0
+      7: 7.0
+      8: 9.5
+      9: 9.0
+      10: 4.5
+      11: 5.5
+      12: 2.0
+      13: 3.0
+      14: 3.0
+      15: 0.5
+      16: 3.0
+      17: 1.5
+      18: 4.0
+      19: 1.0
+      20: 0.5
+      21: 1.5
+      22: 2.0
+      23: 5.5
+      24: 10.5
+    class_day_counts:
+      at_least_0mm_days: 31
+      at_least_1mm_days: 9
+      at_least_10mm_days: 4
+      at_least_30mm_days: 1
+    extremes:
+      maximum_one_hour:
+        value_mm: 7.0
+        day: 31
+        time: 0.3333333333333333
+      maximum_ten_minutes:
+        value_mm: 0.0
+        day: null
+        time: null
+      maximum_daily_total:
+        value_mm: 32.0
+        day: 31
+  flags:
+    precipitation.extremes.maximum_ten_minutes.day: source_blank
+    precipitation.extremes.maximum_ten_minutes.time: source_blank
+notes:
+  - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
+  - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
+  - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
+  - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
+  - 旧気温帳票の日の重複列ACと最低気温AD・時刻AEを見出しにより識別。重複日は主日付に一致するか空欄であることを検証。
+  - 降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。

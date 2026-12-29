@@ -37,6 +37,9 @@ import xlrd
 import yaml
 
 from verify_cross_station import annotate_registered_findings
+from other_station_legacy_findings import LEGACY_FINDING_FLAGS, FOOTER_FLAG, DUPLICATE_FLAG, ANNUAL_BLANK_FLAG, WIND_HEADING_FLAG, SOURCE_DASH_CATEGORY, match_legacy_findings, validate_legacy_finding
+from other_station_legacy_layout import legacy_monthly_identity, legacy_annual_identity, temperature_minimum_columns, wind_speed_columns, legacy_annual_precipitation_no_classes
+from other_station_legacy_layout import UNNAMED_STATION_FLAG, validate_listing_attribution, match_listing_attribution
 from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year, validate_official_url, download_verified_source
 
 
@@ -48,6 +51,7 @@ HOURS = list(range(1, 25))
 HEADER_INCONSISTENCY_FLAGS = frozenset({
     "source_annual_sheet_station_title_inconsistent",
     "source_header_year_inconsistent",
+    UNNAMED_STATION_FLAG,
 })
 A1_CELL_PATTERN = re.compile(r"^([A-Z]+)([1-9][0-9]*)$")
 
@@ -385,6 +389,13 @@ def numeric_cell(value: Any) -> SourceCell:
     return SourceCell(None, "unrecognized_source_value", raw_value, True)
 
 
+def legacy_integer_summary_cell(value: Any) -> SourceCell:
+    """Integer summary values with explicit unknown legacy tokens."""
+    if isinstance(value, str) and value.strip() in {"xx", "****"}:
+        return SourceCell(None, "unrecognized_source_value", value, True)
+    return source_cell(value, integer=True)
+
+
 def direction_cell(value: Any) -> SourceCell:
     cell = source_cell(value)
     if cell.value is None:
@@ -508,11 +519,14 @@ def open_month_sheet(
     sheet = resolve_month_sheet(workbook, month, path)
     spec = ELEMENT_SPECS[source_element]
 
-    if str(sheet.cell_value(0, 0)).strip() != station_title_fragment:
-        raise ValueError(
-            f"{path.name} {sheet.name!r}: 題字の観測所名が"
-            f"{station_title_fragment!r}ではありません: {sheet.cell_value(0, 0)!r}"
-        )
+    if str(sheet.cell_value(0, 0)).strip() != station_title_fragment and not legacy_monthly_identity(workbook, sheet, station_title_fragment, source_element, year, month):
+        matched = match_listing_attribution(
+            approved_structure_findings, sheet, station_title_fragment, source_element,
+            year, hashlib.sha256(path.read_bytes()).hexdigest(), month)
+        if matched is None:
+            raise ValueError(f"{path.name} {sheet.name!r}: 題字の観測所名が一致しません")
+        if matched_header_findings is not None:
+            matched_header_findings.append(matched)
     if spec["title_fragment"] not in str(sheet.cell_value(0, 1)):
         raise ValueError(
             f"{path.name} {sheet.name!r}: 題字に要素名"
@@ -554,7 +568,12 @@ def open_month_sheet(
             f"{path.name} {sheet.name!r}: 1時から24時の見出し行が見つかりません。"
         )
 
-    for column, expected in spec["daily_headers"].items():
+    daily_headers = spec["daily_headers"]
+    if source_element == "temperature" and temperature_minimum_columns(sheet, header_row, year)[2] is not None:
+        daily_headers = {25:"日平均",26:"最高",27:"時刻1",28:"日",29:"最低",30:"時刻2"}
+    if source_element == "wind_speed" and wind_speed_columns(sheet, header_row, year)[3] is not None:
+        daily_headers = {25:"日平均",26:"最大十分間風速",30:"最大瞬間風速"}
+    for column, expected in daily_headers.items():
         actual = str(sheet.cell_value(header_row, column)).strip()
         if actual != expected:
             raise ValueError(
@@ -660,6 +679,14 @@ def check_duplicate_day(
 
     if duplicate == day:
         return
+    if source_sheet is not None and any(
+        f.get("quality_flag") == DUPLICATE_FLAG and f["source_element"] == source_element
+        and f["source_cell"] == f"AA{source_row+1}" and column == 26
+        and f["raw_value"] == source_sheet.cell_value(source_row,column)
+        and f["expected_value"] == day
+        for f in extraction.source_structure_findings
+    ):
+        return
     if duplicate is None and source_element == "precipitation":
         # 降水量の日の重複欄は、対応する極値がない日などに空欄になる
         # 通常形であり、不一致とは扱わない。
@@ -752,6 +779,13 @@ def extract_temperature(
     extraction: MonthExtraction,
 ) -> None:
     days = calendar.monthrange(year, month)[1]
+    minimum_column, minimum_time_column, duplicate_column = temperature_minimum_columns(sheet, start_row - 1, year)
+    if duplicate_column is not None:
+        extraction.notes.append("旧気温帳票の日の重複列ACと最低気温AD・時刻AEを見出しにより識別。重複日は主日付に一致するか空欄であることを検証。")
+        for day in range(1, days + 1):
+            raw_day = sheet.cell_value(start_row + day - 1, duplicate_column)
+            if raw_day != "" and raw_day != day:
+                raise ValueError(f"旧気温帳票の重複日付不一致: {year}-{month:02}-{day:02} {raw_day!r}")
     for day in range(1, days + 1):
         row = start_row + day - 1
         daily: dict[str, Any] = {}
@@ -760,8 +794,8 @@ def extract_temperature(
         put(daily, flags, raw, "temperature.mean_c", numeric_cell(sheet.cell_value(row, 25)))
         put(daily, flags, raw, "temperature.maximum.value_c", numeric_cell(sheet.cell_value(row, 26)))
         put(daily, flags, raw, "temperature.maximum.time", time_cell(sheet.cell_value(row, 27)))
-        put(daily, flags, raw, "temperature.minimum.value_c", numeric_cell(sheet.cell_value(row, 28)))
-        put(daily, flags, raw, "temperature.minimum.time", time_cell(sheet.cell_value(row, 29)))
+        put(daily, flags, raw, "temperature.minimum.value_c", numeric_cell(sheet.cell_value(row, minimum_column)))
+        put(daily, flags, raw, "temperature.minimum.time", time_cell(sheet.cell_value(row, minimum_time_column)))
         extraction.daily.append(daily)
         extraction.daily_flags.append(flags)
         extraction.daily_raw.append(raw)
@@ -784,7 +818,7 @@ def extract_temperature(
     monthly, flags, raw = extraction.monthly, extraction.monthly_flags, extraction.monthly_raw
     put(monthly, flags, raw, "temperature.mean_c", numeric_cell(sheet.cell_value(row, 25)))
     put(monthly, flags, raw, "temperature.mean_daily_maximum_c", numeric_cell(sheet.cell_value(row, 26)))
-    put(monthly, flags, raw, "temperature.mean_daily_minimum_c", numeric_cell(sheet.cell_value(row, 28)))
+    put(monthly, flags, raw, "temperature.mean_daily_minimum_c", numeric_cell(sheet.cell_value(row, minimum_column)))
     for hour in HOURS:
         put_hourly_aggregate(
             monthly, flags, raw, "temperature.hourly_mean_c", hour,
@@ -811,7 +845,14 @@ def extract_temperature(
     put(monthly, flags, raw, "temperature.extremes.maximum.day", source_cell(sheet.cell_value(extreme_row, 2), integer=True))
     put(monthly, flags, raw, "temperature.extremes.maximum.time", time_cell(sheet.cell_value(extreme_row, 3)))
     put(monthly, flags, raw, "temperature.extremes.minimum.value_c", numeric_cell(sheet.cell_value(extreme_row, 6)))
-    put(monthly, flags, raw, "temperature.extremes.minimum.day", source_cell(sheet.cell_value(extreme_row, 7), integer=True))
+    minimum_day_raw = sheet.cell_value(extreme_row, 7)
+    # A time-shaped token in this old date field cannot establish a date.
+    minimum_day = (
+        SourceCell(None, "unrecognized_source_value", minimum_day_raw, True)
+        if year < 2014 and minimum_day_raw == "5:33"
+        else source_cell(minimum_day_raw, integer=True)
+    )
+    put(monthly, flags, raw, "temperature.extremes.minimum.day", minimum_day)
     put(monthly, flags, raw, "temperature.extremes.minimum.time", time_cell(sheet.cell_value(extreme_row, 8)))
     # 極値の次行に追加の発生日・時刻がある場合は、同値の再出現として保持する。
     if extreme_row + 1 < sheet.nrows:
@@ -1000,7 +1041,8 @@ def extract_precipitation(
             "集計区間の違いかどうか確定できないため、原資料どおり記録した。"
         )
 
-    row = footer_row(sheet, "月合計")
+    label = "月平均" if any(f.get("quality_flag") == FOOTER_FLAG for f in extraction.source_structure_findings) else "月合計"
+    row = footer_row(sheet, label)
     monthly, flags, raw = extraction.monthly, extraction.monthly_flags, extraction.monthly_raw
     put(monthly, flags, raw, "precipitation.total_mm", numeric_cell(sheet.cell_value(row, 25)))
     hourly_total: dict[int, Any] = {}
@@ -1029,7 +1071,7 @@ def extract_precipitation(
         put(
             monthly, flags, raw,
             f"precipitation.class_day_counts.{key}",
-            source_cell(sheet.cell_value(class_row, 3), integer=True),
+            legacy_integer_summary_cell(sheet.cell_value(class_row, 3)),
         )
     extreme_row = footer_row(sheet, "日降水量1.0mm以上")
     put(monthly, flags, raw, "precipitation.extremes.maximum_one_hour.value_mm", numeric_cell(sheet.cell_value(extreme_row, 7)))
@@ -1039,7 +1081,7 @@ def extract_precipitation(
     put(monthly, flags, raw, "precipitation.extremes.maximum_ten_minutes.day", source_cell(sheet.cell_value(extreme_row, 14), integer=True))
     put(monthly, flags, raw, "precipitation.extremes.maximum_ten_minutes.time", time_cell(sheet.cell_value(extreme_row, 15)))
     put(monthly, flags, raw, "precipitation.extremes.maximum_daily_total.value_mm", numeric_cell(sheet.cell_value(extreme_row, 19)))
-    put(monthly, flags, raw, "precipitation.extremes.maximum_daily_total.day", source_cell(sheet.cell_value(extreme_row, 20), integer=True))
+    put(monthly, flags, raw, "precipitation.extremes.maximum_daily_total.day", legacy_integer_summary_cell(sheet.cell_value(extreme_row, 20)))
 
     if all(
         d["precipitation"]["total_mm"] is None for d in extraction.daily
@@ -1083,6 +1125,7 @@ def extract_wind_speed(
     sheet: xlrd.sheet.Sheet, start_row: int, year: int, month: int,
     extraction: MonthExtraction,
 ) -> None:
+    direction_col, speed_col, time_col, duplicate_col = wind_speed_columns(sheet, start_row-2, year)
     days = calendar.monthrange(year, month)[1]
     for day in range(1, days + 1):
         row = start_row + day - 1
@@ -1093,9 +1136,9 @@ def extract_wind_speed(
         put(daily, flags, raw, "wind.maximum_10_minute.direction", direction_cell(sheet.cell_value(row, 26)))
         put(daily, flags, raw, "wind.maximum_10_minute.speed_m_s", numeric_cell(sheet.cell_value(row, 27)))
         put(daily, flags, raw, "wind.maximum_10_minute.time", time_cell(sheet.cell_value(row, 28)))
-        put(daily, flags, raw, "wind.maximum_instantaneous.direction", direction_cell(sheet.cell_value(row, 29)))
-        put(daily, flags, raw, "wind.maximum_instantaneous.speed_m_s", numeric_cell(sheet.cell_value(row, 30)))
-        put(daily, flags, raw, "wind.maximum_instantaneous.time", time_cell(sheet.cell_value(row, 31)))
+        put(daily, flags, raw, "wind.maximum_instantaneous.direction", direction_cell(sheet.cell_value(row, direction_col)))
+        put(daily, flags, raw, "wind.maximum_instantaneous.speed_m_s", numeric_cell(sheet.cell_value(row, speed_col)))
+        put(daily, flags, raw, "wind.maximum_instantaneous.time", time_cell(sheet.cell_value(row, time_col)))
         extraction.daily.append(daily)
         extraction.daily_flags.append(flags)
         extraction.daily_raw.append(raw)
@@ -1118,7 +1161,7 @@ def extract_wind_speed(
     monthly, flags, raw = extraction.monthly, extraction.monthly_flags, extraction.monthly_raw
     put(monthly, flags, raw, "wind.mean_speed_m_s", numeric_cell(sheet.cell_value(row, 25)))
     put(monthly, flags, raw, "wind.mean_daily_maximum_10_minute_speed_m_s", numeric_cell(sheet.cell_value(row, 27)))
-    put(monthly, flags, raw, "wind.mean_daily_maximum_instantaneous_speed_m_s", numeric_cell(sheet.cell_value(row, 30)))
+    put(monthly, flags, raw, "wind.mean_daily_maximum_instantaneous_speed_m_s", numeric_cell(sheet.cell_value(row, speed_col)))
     for hour in HOURS:
         put_hourly_aggregate(
             monthly, flags, raw, "wind.hourly_mean_speed_m_s", hour,
@@ -1138,11 +1181,15 @@ def extract_wind_speed(
     extreme_row = row + 3
     put(monthly, flags, raw, "wind.extremes.maximum_10_minute.speed_m_s", numeric_cell(sheet.cell_value(extreme_row, 13)))
     put(monthly, flags, raw, "wind.extremes.maximum_10_minute.direction", direction_cell(sheet.cell_value(extreme_row, 14)))
-    put(monthly, flags, raw, "wind.extremes.maximum_10_minute.day", source_cell(sheet.cell_value(extreme_row, 15), integer=True))
+    raw_15 = sheet.cell_value(extreme_row, 15)
+    day_15 = SourceCell(None, "unrecognized_source_value", raw_15, True) if year < 2014 and raw_15 == "**" else source_cell(raw_15, integer=True)
+    put(monthly, flags, raw, "wind.extremes.maximum_10_minute.day", day_15)
     put(monthly, flags, raw, "wind.extremes.maximum_10_minute.time", time_cell(sheet.cell_value(extreme_row, 16)))
     put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.speed_m_s", numeric_cell(sheet.cell_value(extreme_row, 19)))
     put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.direction", direction_cell(sheet.cell_value(extreme_row, 20)))
-    put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.day", source_cell(sheet.cell_value(extreme_row, 21), integer=True))
+    raw_21 = sheet.cell_value(extreme_row, 21)
+    day_21 = SourceCell(None, "unrecognized_source_value", raw_21, True) if year < 2014 and raw_21 == "**" else source_cell(raw_21, integer=True)
+    put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.day", day_21)
     put(monthly, flags, raw, "wind.extremes.maximum_instantaneous.time", time_cell(sheet.cell_value(extreme_row, 22)))
 
     pooled = [
@@ -1173,7 +1220,15 @@ def extract_wind_direction(
             break
     if header_row is None:
         raise ValueError(f"{sheet.name!r}: 風向別出現頻度表が見つかりません。")
-    for offset, japanese in enumerate(WIND_DIRECTION_CODES):
+    # A source category labelled "-" has no established meaning of calm.
+    # Keep its numeric fields under a distinct code, never under CALM.
+    raw_dash = any(f.get("quality_flag") == WIND_HEADING_FLAG for f in extraction.source_structure_findings)
+    direction_order = WIND_DIRECTION_ORDER[:-1] + [SOURCE_DASH_CATEGORY] if raw_dash else WIND_DIRECTION_ORDER
+    source_headers = list(WIND_DIRECTION_CODES)
+    if raw_dash:
+        source_headers[-1] = "-"
+        extraction.notes.append("風向頻度の原見出し「-」をSOURCE_DASHとして保存し、静穏とは同一視しない。")
+    for offset, japanese in enumerate(source_headers):
         actual = str(sheet.cell_value(header_row, 1 + offset)).strip()
         if actual != japanese:
             raise ValueError(
@@ -1190,8 +1245,11 @@ def extract_wind_direction(
         flags: dict[str, str] = {}
         raw: dict[str, Any] = {}
         counts: dict[str, Any] = {}
-        for offset, code in enumerate(WIND_DIRECTION_ORDER):
-            cell = source_cell(sheet.cell_value(row, 1 + offset), integer=True)
+        for offset, code in enumerate(direction_order):
+            raw_count = sheet.cell_value(row, 1 + offset)
+            cell = (SourceCell(None, "unrecognized_source_value", raw_count, True)
+                    if year < 2014 and raw_dash and raw_count == "X"
+                    else source_cell(raw_count, integer=True))
             counts[code] = cell.value
             put(
                 daily, flags, raw,
@@ -1211,12 +1269,15 @@ def extract_wind_direction(
         )
         # 出現回数の最大（静穏を含む、同数は表の順で先のもの）と
         # 最多風向欄が異なる日を記録する。どちらも変更しない。
-        top_count = max(counts.values())
-        first_argmax = next(
-            code for code in WIND_DIRECTION_ORDER if counts[code] == top_count
-        )
-        if most_frequent_cell.value != first_argmax:
-            differing_days.append(day)
+        # A missing count is not zero. On incomplete days, the source's
+        # most-frequent direction is retained without an argmax comparison.
+        if all(isinstance(value, (int, float)) for value in counts.values()):
+            top_count = max(counts.values())
+            first_argmax = next(
+                code for code in direction_order if counts[code] == top_count
+            )
+            if most_frequent_cell.value != first_argmax:
+                differing_days.append(day)
         extraction.daily.append(daily)
         extraction.daily_flags.append(flags)
         extraction.daily_raw.append(raw)
@@ -1226,10 +1287,11 @@ def extract_wind_direction(
             value = extraction.hourly[(day, hour)].value
             if value is not None:
                 expected[value] = expected.get(value, 0) + 1
-        if counts != {code: expected.get(code, 0) for code in WIND_DIRECTION_ORDER}:
+        comparable_codes = direction_order[:-1] if raw_dash else direction_order
+        if any(counts[code] != expected.get(code, 0) for code in comparable_codes):
             mismatched_days += 1
     extraction.recompute_checks.append(
-        ("風向の日別出現回数（時刻値からの集計）", days, mismatched_days)
+        ("風向の日別出現回数（時刻値からの集計；未知分類を除く）" if raw_dash else "風向の日別出現回数（時刻値からの集計）", days, mismatched_days)
     )
     if differing_days:
         extraction.notes.append(
@@ -1244,7 +1306,7 @@ def extract_wind_direction(
     monthly = extraction.monthly
     monthly_flags = extraction.monthly_flags
     monthly_raw = extraction.monthly_raw
-    for offset, code in enumerate(WIND_DIRECTION_ORDER):
+    for offset, code in enumerate(direction_order):
         put(
             monthly, monthly_flags, monthly_raw,
             f"wind_direction.counts.{code}",
@@ -1313,14 +1375,19 @@ def extract_month(
             approved_structure_findings=approved_structure_findings,
             matched_header_findings=matched_header_findings,
         )
+        legacy_findings = match_legacy_findings(sheet, start_row, source_paths[source_element], station["station"]["id"], year, month, source_element, approved_structure_findings or [])
         extraction = MonthExtraction(
             source_element=source_element,
             element_id=ELEMENT_SPECS[source_element]["element_id"],
             station_id=station["station"]["id"],
             approved_structure_findings=approved_structure_findings or [],
-            source_structure_findings=list(matched_header_findings),
+            source_structure_findings=list(matched_header_findings) + legacy_findings,
         )
-        if matched_header_findings:
+        if legacy_findings:
+            extraction.notes.append("旧帳票の原セル疑義を承認済みの版別記録として保全した。")
+        if any(f["quality_flag"] == UNNAMED_STATION_FLAG for f in matched_header_findings):
+            extraction.notes.append("観測所名のない原資料を公式掲載区分のリンクにより帰属判定し、原題字と承認来歴を保持した。")
+        if any(f["quality_flag"] != UNNAMED_STATION_FLAG for f in matched_header_findings):
             extraction.notes.append(
                 "承認済み原資料題字誤記を source_structure_findings に原セル・原表記・承認来歴とともに保持した。"
             )
@@ -1400,6 +1467,7 @@ def extract_annual_sheet(
     *,
     approved_structure_findings: list[dict[str, Any]] | None = None,
     source_sha256: str | None = None,
+    workbook: Any = None,
     matched_header_findings: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """要素別帳票の年次集計シート1枚を全項目そのまま抽出する。
@@ -1422,6 +1490,14 @@ def extract_annual_sheet(
         sheet_title_ja = title_cell[len(station_title_fragment) :].strip(
             " \u3000"
         )
+    elif workbook is not None and legacy_annual_identity(workbook, sheet, station_title_fragment, source_element, year):
+        sheet_title_ja = title_cell
+    elif source_sha256 is not None and (listing_match := match_listing_attribution(
+        approved_structure_findings, sheet, station_title_fragment, source_element, year, source_sha256
+    )) is not None:
+        sheet_title_ja = title_cell
+        if matched_header_findings is not None:
+            matched_header_findings.append(listing_match)
     else:
         matched_title = (
             match_approved_header_finding(
@@ -1661,7 +1737,7 @@ def extract_annual_sheet(
             for label in ANNUAL_PRECIPITATION_CLASS_LABELS
             if labels.count(label) != 1
         ]
-        if missing:
+        if missing and not legacy_annual_precipitation_no_classes(sheet, year):
             raise ValueError(
                 f"{sheet.name!r}: 降水量階級別日数の行が欠落または重複"
                 f"しています: {missing}。取り込みを保留します。"
@@ -2110,6 +2186,7 @@ def assemble_annual_document(
                     station["source"]["workbook_title_fragment_ja"],
                     approved_structure_findings=approved_structure_findings,
                     source_sha256=source_sha256,
+                    workbook=workbook,
                     matched_header_findings=matched_annual_findings,
                 )
             )
@@ -2320,6 +2397,8 @@ def assemble_month_document(
         monthly_summary["flags"] = monthly_flags
     if monthly_raw:
         monthly_summary["raw_values"] = monthly_raw
+    if any(f.get("quality_flag") == ANNUAL_BLANK_FLAG for e in extractions for f in e.source_structure_findings):
+        monthly_summary.setdefault("quality_flags", {})["precipitation.total_mm"] = "source_summary_no_numeric_daily_values"
 
     event = observation_start_event(station, year)
     if event is not None:
@@ -2636,6 +2715,8 @@ def validate_approved_structure_findings(
                     raise ValueError(
                         f"出典版別の構造疑義 {key} が一致しません: {finding.get(key)!r} != {expected!r}"
                     )
+        elif qflag in LEGACY_FINDING_FLAGS:
+            validate_legacy_finding(finding, year, sha_by_element)
         elif qflag in HEADER_INCONSISTENCY_FLAGS:
             source_element = finding.get("source_element")
             if source_element not in ELEMENT_SPECS:
@@ -2669,7 +2750,9 @@ def validate_approved_structure_findings(
             scope = finding.get("sheet_scope")
             if scope not in ("monthly", "annual"):
                 raise ValueError(f"題字誤記の sheet_scope が不正です: {scope!r}")
-            if qflag == "source_annual_sheet_station_title_inconsistent":
+            if qflag == UNNAMED_STATION_FLAG:
+                validate_listing_attribution(finding, year, station_title_fragment, manifest)
+            elif qflag == "source_annual_sheet_station_title_inconsistent":
                 if scope != "annual" or finding.get("source_cell") != "A1":
                     raise ValueError("年次シート観測所名誤記は sheet_scope='annual' かつ source_cell='A1' である必要があります")
                 if not isinstance(finding.get("raw_value"), str) or not finding["raw_value"].strip():

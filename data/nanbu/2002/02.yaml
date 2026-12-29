@@ -1,0 +1,6396 @@
+schema_version: 0.2.0
+dataset:
+  station_id: nanbu
+  location_period_id: nanbu-branch
+  year: 2002
+  month: 2
+  timezone: Asia/Tokyo
+  source_period_id: other_stations_current_workbooks
+  source_manifest: ../../../metadata/sources/nanbu-2002.yaml
+  generator: scripts/import_other_station_year.py
+  observation_schedules:
+    temperature_c: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    precipitation_mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24]
+    wind_speed_m_s: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    wind_direction: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+  element_availability:
+    relative_humidity_percent:
+      status: not_available_for_period
+    station_pressure_hpa:
+      status: not_available_for_period
+    sea_level_pressure_hpa:
+      status: not_available_for_period
+    global_solar_radiation_mj_m2:
+      status: not_available_for_period
+    sunshine_duration_h:
+      status: not_available_for_period
+    dew_point_temperature_c:
+      status: not_available_for_period
+    weather_code:
+      status: not_available_for_period
+observations:
+  - source_date: "2002-02-01"
+    source_hour: 1
+    values:
+      temperature_c: -1.3480000495910645
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7970000505447388
+      wind_direction: NW
+  - source_date: "2002-02-01"
+    source_hour: 2
+    values:
+      temperature_c: -1.718000054359436
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9149999618530273
+      wind_direction: NW
+  - source_date: "2002-02-01"
+    source_hour: 3
+    values:
+      temperature_c: -1.5709999799728394
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0290000438690186
+      wind_direction: WNW
+  - source_date: "2002-02-01"
+    source_hour: 4
+    values:
+      temperature_c: -2.309000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.88700008392334
+      wind_direction: NW
+  - source_date: "2002-02-01"
+    source_hour: 5
+    values:
+      temperature_c: -2.319999933242798
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.260999917984009
+      wind_direction: NW
+  - source_date: "2002-02-01"
+    source_hour: 6
+    values:
+      temperature_c: -2.361999988555908
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3239998817443848
+      wind_direction: WNW
+  - source_date: "2002-02-01"
+    source_hour: 7
+    values:
+      temperature_c: -2.382999897003174
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.63100004196167
+      wind_direction: NW
+  - source_date: "2002-02-01"
+    source_hour: 8
+    values:
+      temperature_c: -0.4009999930858612
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.739000082015991
+      wind_direction: WNW
+  - source_date: "2002-02-01"
+    source_hour: 9
+    values:
+      temperature_c: 1.5399999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7160000801086426
+      wind_direction: WNW
+  - source_date: "2002-02-01"
+    source_hour: 10
+    values:
+      temperature_c: 4.979000091552734
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.191999912261963
+      wind_direction: WNW
+  - source_date: "2002-02-01"
+    source_hour: 11
+    values:
+      temperature_c: 6.151000022888184
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9579999446868896
+      wind_direction: WNW
+  - source_date: "2002-02-01"
+    source_hour: 12
+    values:
+      temperature_c: 8.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7290000915527344
+      wind_direction: W
+  - source_date: "2002-02-01"
+    source_hour: 13
+    values:
+      temperature_c: 7.650000095367432
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.680999994277954
+      wind_direction: WSW
+  - source_date: "2002-02-01"
+    source_hour: 14
+    values:
+      temperature_c: 7.840000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.055999994277954
+      wind_direction: SW
+  - source_date: "2002-02-01"
+    source_hour: 15
+    values:
+      temperature_c: 7.239999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3930000066757202
+      wind_direction: S
+  - source_date: "2002-02-01"
+    source_hour: 16
+    values:
+      temperature_c: 7.409999847412109
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5490000247955322
+      wind_direction: S
+  - source_date: "2002-02-01"
+    source_hour: 17
+    values:
+      temperature_c: 6.9679999351501465
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.930999994277954
+      wind_direction: SSE
+  - source_date: "2002-02-01"
+    source_hour: 18
+    values:
+      temperature_c: 6.508999824523926
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1239999532699585
+      wind_direction: SSE
+  - source_date: "2002-02-01"
+    source_hour: 19
+    values:
+      temperature_c: 4.23799991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9190000295639038
+      wind_direction: WNW
+  - source_date: "2002-02-01"
+    source_hour: 20
+    values:
+      temperature_c: 3.9760000705718994
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7740000486373901
+      wind_direction: NW
+  - source_date: "2002-02-01"
+    source_hour: 21
+    values:
+      temperature_c: 2.1610000133514404
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8049999475479126
+      wind_direction: NW
+  - source_date: "2002-02-01"
+    source_hour: 22
+    values:
+      temperature_c: 0.875
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.438999891281128
+      wind_direction: NW
+  - source_date: "2002-02-01"
+    source_hour: 23
+    values:
+      temperature_c: 1.4550000429153442
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.186000108718872
+      wind_direction: WNW
+  - source_date: "2002-02-01"
+    source_hour: 24
+    values:
+      temperature_c: 2.8580000400543213
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8289999961853027
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 1
+    values:
+      temperature_c: 0.3160000145435333
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4760000705718994
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 2
+    values:
+      temperature_c: 2.815999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2709999084472656
+      wind_direction: NNW
+  - source_date: "2002-02-02"
+    source_hour: 3
+    values:
+      temperature_c: 0.010999999940395355
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.559999942779541
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 4
+    values:
+      temperature_c: -0.3370000123977661
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6540000438690186
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 5
+    values:
+      temperature_c: -0.675000011920929
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.736999988555908
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 6
+    values:
+      temperature_c: -1.0429999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7009999752044678
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 7
+    values:
+      temperature_c: -1.0329999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.799999952316284
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 8
+    values:
+      temperature_c: 1.1180000305175781
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3440001010894775
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 9
+    values:
+      temperature_c: 4.324999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3480000495910645
+      wind_direction: WNW
+  - source_date: "2002-02-02"
+    source_hour: 10
+    values:
+      temperature_c: 7.710000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6579999923706055
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 11
+    values:
+      temperature_c: 10.1899995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.427000045776367
+      wind_direction: WNW
+  - source_date: "2002-02-02"
+    source_hour: 12
+    values:
+      temperature_c: 10.630000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.968000054359436
+      wind_direction: W
+  - source_date: "2002-02-02"
+    source_hour: 13
+    values:
+      temperature_c: 10.220000267028809
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5460000038146973
+      wind_direction: SE
+  - source_date: "2002-02-02"
+    source_hour: 14
+    values:
+      temperature_c: 10.5600004196167
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9539999961853027
+      wind_direction: SSE
+  - source_date: "2002-02-02"
+    source_hour: 15
+    values:
+      temperature_c: 10.550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.296999931335449
+      wind_direction: SSE
+  - source_date: "2002-02-02"
+    source_hour: 16
+    values:
+      temperature_c: 10.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.740999937057495
+      wind_direction: SSE
+  - source_date: "2002-02-02"
+    source_hour: 17
+    values:
+      temperature_c: 9.6899995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.975000023841858
+      wind_direction: S
+  - source_date: "2002-02-02"
+    source_hour: 18
+    values:
+      temperature_c: 9.529999732971191
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3839999437332153
+      wind_direction: SSW
+  - source_date: "2002-02-02"
+    source_hour: 19
+    values:
+      temperature_c: 8.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2050000429153442
+      wind_direction: WNW
+  - source_date: "2002-02-02"
+    source_hour: 20
+    values:
+      temperature_c: 8.569999694824219
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4570000171661377
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 21
+    values:
+      temperature_c: 7.610000133514404
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5750000476837158
+      wind_direction: WNW
+  - source_date: "2002-02-02"
+    source_hour: 22
+    values:
+      temperature_c: 6.554999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7879999876022339
+      wind_direction: NNW
+  - source_date: "2002-02-02"
+    source_hour: 23
+    values:
+      temperature_c: 5.984000205993652
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.340000033378601
+      wind_direction: NW
+  - source_date: "2002-02-02"
+    source_hour: 24
+    values:
+      temperature_c: 5.928999900817871
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1059999465942383
+      wind_direction: NW
+  - source_date: "2002-02-03"
+    source_hour: 1
+    values:
+      temperature_c: 5.123000144958496
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6180000305175781
+      wind_direction: NW
+  - source_date: "2002-02-03"
+    source_hour: 2
+    values:
+      temperature_c: 4.4710001945495605
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3680000305175781
+      wind_direction: NNW
+  - source_date: "2002-02-03"
+    source_hour: 3
+    values:
+      temperature_c: 4.144999980926514
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.180999994277954
+      wind_direction: WNW
+  - source_date: "2002-02-03"
+    source_hour: 4
+    values:
+      temperature_c: 4.271999835968018
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7410000562667847
+      wind_direction: NW
+  - source_date: "2002-02-03"
+    source_hour: 5
+    values:
+      temperature_c: 4.567999839782715
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.949999988079071
+      wind_direction: NNW
+  - source_date: "2002-02-03"
+    source_hour: 6
+    values:
+      temperature_c: 6.840000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.388000011444092
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 7
+    values:
+      temperature_c: 6.978000164031982
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5789999961853027
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 8
+    values:
+      temperature_c: 7.429999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9549999237060547
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 9
+    values:
+      temperature_c: 7.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.60699987411499
+      wind_direction: NNE
+  - source_date: "2002-02-03"
+    source_hour: 10
+    values:
+      temperature_c: 6.224999904632568
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.23799991607666
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 11
+    values:
+      temperature_c: 5.168000221252441
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.61899995803833
+      wind_direction: NNE
+  - source_date: "2002-02-03"
+    source_hour: 12
+    values:
+      temperature_c: 4.89300012588501
+      precipitation_mm: 1.0
+      wind_speed_m_s: 4.173999786376953
+      wind_direction: NNE
+  - source_date: "2002-02-03"
+    source_hour: 13
+    values:
+      temperature_c: 4.513000011444092
+      precipitation_mm: 0.5
+      wind_speed_m_s: 4.4670000076293945
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 14
+    values:
+      temperature_c: 4.229000091552734
+      precipitation_mm: 1.0
+      wind_speed_m_s: 4.989999771118164
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 15
+    values:
+      temperature_c: 3.7009999752044678
+      precipitation_mm: 0.5
+      wind_speed_m_s: 6.203999996185303
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 16
+    values:
+      temperature_c: 3.828000068664551
+      precipitation_mm: 0.5
+      wind_speed_m_s: 6.296999931335449
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 17
+    values:
+      temperature_c: 4.250999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.043000221252441
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 18
+    values:
+      temperature_c: 4.440999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.357999801635742
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 19
+    values:
+      temperature_c: 4.589000225067139
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.566999912261963
+      wind_direction: NE
+  - source_date: "2002-02-03"
+    source_hour: 20
+    values:
+      temperature_c: 4.9679999351501465
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.8499999046325684
+      wind_direction: NNE
+  - source_date: "2002-02-03"
+    source_hour: 21
+    values:
+      temperature_c: 5.041999816894531
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.866000175476074
+      wind_direction: NNE
+  - source_date: "2002-02-03"
+    source_hour: 22
+    values:
+      temperature_c: 5.177999973297119
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.750999927520752
+      wind_direction: NNE
+  - source_date: "2002-02-03"
+    source_hour: 23
+    values:
+      temperature_c: 5.27400016784668
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.565999984741211
+      wind_direction: NNE
+  - source_date: "2002-02-03"
+    source_hour: 24
+    values:
+      temperature_c: 5.3480000495910645
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.193000078201294
+      wind_direction: N
+  - source_date: "2002-02-04"
+    source_hour: 1
+    values:
+      temperature_c: 5.063000202178955
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8489999771118164
+      wind_direction: NNE
+  - source_date: "2002-02-04"
+    source_hour: 2
+    values:
+      temperature_c: 5.052000045776367
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8299999237060547
+      wind_direction: NNE
+  - source_date: "2002-02-04"
+    source_hour: 3
+    values:
+      temperature_c: 4.724999904632568
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.336999893188477
+      wind_direction: NNE
+  - source_date: "2002-02-04"
+    source_hour: 4
+    values:
+      temperature_c: 4.724999904632568
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.309999942779541
+      wind_direction: NNE
+  - source_date: "2002-02-04"
+    source_hour: 5
+    values:
+      temperature_c: 4.609000205993652
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9560000896453857
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 6
+    values:
+      temperature_c: 4.715000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.646999835968018
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 7
+    values:
+      temperature_c: 4.821000099182129
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.752000093460083
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 8
+    values:
+      temperature_c: 5.179999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5230000019073486
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 9
+    values:
+      temperature_c: 5.855999946594238
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.056999921798706
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 10
+    values:
+      temperature_c: 6.6620001792907715
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.429999828338623
+      wind_direction: NNE
+  - source_date: "2002-02-04"
+    source_hour: 11
+    values:
+      temperature_c: 7.239999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3919999599456787
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 12
+    values:
+      temperature_c: 8.630000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.740999937057495
+      wind_direction: ENE
+  - source_date: "2002-02-04"
+    source_hour: 13
+    values:
+      temperature_c: 8.300000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2790000438690186
+      wind_direction: ENE
+  - source_date: "2002-02-04"
+    source_hour: 14
+    values:
+      temperature_c: 8.369999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.115999937057495
+      wind_direction: ENE
+  - source_date: "2002-02-04"
+    source_hour: 15
+    values:
+      temperature_c: 8.109999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7090001106262207
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 16
+    values:
+      temperature_c: 7.179999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.375999927520752
+      wind_direction: ENE
+  - source_date: "2002-02-04"
+    source_hour: 17
+    values:
+      temperature_c: 6.480999946594238
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.562999963760376
+      wind_direction: ENE
+  - source_date: "2002-02-04"
+    source_hour: 18
+    values:
+      temperature_c: 6.179999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1630001068115234
+      wind_direction: ENE
+  - source_date: "2002-02-04"
+    source_hour: 19
+    values:
+      temperature_c: 5.052000045776367
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3369998931884766
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 20
+    values:
+      temperature_c: 4.979000091552734
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9489998817443848
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 21
+    values:
+      temperature_c: 4.703000068664551
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6519999504089355
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 22
+    values:
+      temperature_c: 4.429999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1730000972747803
+      wind_direction: NE
+  - source_date: "2002-02-04"
+    source_hour: 23
+    values:
+      temperature_c: 4.209000110626221
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4529999494552612
+      wind_direction: NW
+  - source_date: "2002-02-04"
+    source_hour: 24
+    values:
+      temperature_c: 3.703000068664551
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3250000476837158
+      wind_direction: WNW
+  - source_date: "2002-02-05"
+    source_hour: 1
+    values:
+      temperature_c: 5.001999855041504
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2799999713897705
+      wind_direction: NNE
+  - source_date: "2002-02-05"
+    source_hour: 2
+    values:
+      temperature_c: 4.864999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.684000015258789
+      wind_direction: NE
+  - source_date: "2002-02-05"
+    source_hour: 3
+    values:
+      temperature_c: 4.939000129699707
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.194000005722046
+      wind_direction: NE
+  - source_date: "2002-02-05"
+    source_hour: 4
+    values:
+      temperature_c: 2.321000099182129
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.38700008392334
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 5
+    values:
+      temperature_c: 2.015000104904175
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7480000257492065
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 6
+    values:
+      temperature_c: 1.180999994277954
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5870000123977661
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 7
+    values:
+      temperature_c: 1.625
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8450000286102295
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 8
+    values:
+      temperature_c: 2.690999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7079999446868896
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 9
+    values:
+      temperature_c: 6.415999889373779
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.284999966621399
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 10
+    values:
+      temperature_c: 8.109999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8240000009536743
+      wind_direction: NE
+  - source_date: "2002-02-05"
+    source_hour: 11
+    values:
+      temperature_c: 8.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9610000252723694
+      wind_direction: ENE
+  - source_date: "2002-02-05"
+    source_hour: 12
+    values:
+      temperature_c: 8.979999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8350000381469727
+      wind_direction: W
+  - source_date: "2002-02-05"
+    source_hour: 13
+    values:
+      temperature_c: 8.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.996999979019165
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 14
+    values:
+      temperature_c: 8.84000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7429999709129333
+      wind_direction: NNW
+  - source_date: "2002-02-05"
+    source_hour: 15
+    values:
+      temperature_c: 8.890000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4249999523162842
+      wind_direction: WNW
+  - source_date: "2002-02-05"
+    source_hour: 16
+    values:
+      temperature_c: 8.539999961853027
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3869999647140503
+      wind_direction: NNW
+  - source_date: "2002-02-05"
+    source_hour: 17
+    values:
+      temperature_c: 8.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9629999995231628
+      wind_direction: NNE
+  - source_date: "2002-02-05"
+    source_hour: 18
+    values:
+      temperature_c: 8.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4490000009536743
+      wind_direction: SW
+  - source_date: "2002-02-05"
+    source_hour: 19
+    values:
+      temperature_c: 7.550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.246999979019165
+      wind_direction: NNW
+  - source_date: "2002-02-05"
+    source_hour: 20
+    values:
+      temperature_c: 7.690000057220459
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8820000290870667
+      wind_direction: NE
+  - source_date: "2002-02-05"
+    source_hour: 21
+    values:
+      temperature_c: 7.409999847412109
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6410000324249268
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 22
+    values:
+      temperature_c: 6.169000148773193
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6200000047683716
+      wind_direction: NW
+  - source_date: "2002-02-05"
+    source_hour: 23
+    values:
+      temperature_c: 6.3480000495910645
+      precipitation_mm: 1.0
+      wind_speed_m_s: 1.13100004196167
+      wind_direction: NNW
+  - source_date: "2002-02-05"
+    source_hour: 24
+    values:
+      temperature_c: 6.495999813079834
+      precipitation_mm: 1.5
+      wind_speed_m_s: 0.765999972820282
+      wind_direction: NW
+  - source_date: "2002-02-06"
+    source_hour: 1
+    values:
+      temperature_c: 6.728000164031982
+      precipitation_mm: 1.5
+      wind_speed_m_s: 2.26200008392334
+      wind_direction: NNE
+  - source_date: "2002-02-06"
+    source_hour: 2
+    values:
+      temperature_c: 6.243000030517578
+      precipitation_mm: 2.0
+      wind_speed_m_s: 3.0969998836517334
+      wind_direction: NNE
+  - source_date: "2002-02-06"
+    source_hour: 3
+    values:
+      temperature_c: 5.293000221252441
+      precipitation_mm: 2.0
+      wind_speed_m_s: 4.493000030517578
+      wind_direction: NNE
+  - source_date: "2002-02-06"
+    source_hour: 4
+    values:
+      temperature_c: 4.9770002365112305
+      precipitation_mm: 3.0
+      wind_speed_m_s: 2.372999906539917
+      wind_direction: NNE
+  - source_date: "2002-02-06"
+    source_hour: 5
+    values:
+      temperature_c: 4.9670000076293945
+      precipitation_mm: 2.0
+      wind_speed_m_s: 1.184999942779541
+      wind_direction: NW
+  - source_date: "2002-02-06"
+    source_hour: 6
+    values:
+      temperature_c: 5.072999954223633
+      precipitation_mm: 1.5
+      wind_speed_m_s: 1.6160000562667847
+      wind_direction: NNW
+  - source_date: "2002-02-06"
+    source_hour: 7
+    values:
+      temperature_c: 4.75600004196167
+      precipitation_mm: 1.5
+      wind_speed_m_s: 2.2339999675750732
+      wind_direction: NE
+  - source_date: "2002-02-06"
+    source_hour: 8
+    values:
+      temperature_c: 4.788000106811523
+      precipitation_mm: 0.5
+      wind_speed_m_s: 3.4730000495910645
+      wind_direction: NE
+  - source_date: "2002-02-06"
+    source_hour: 9
+    values:
+      temperature_c: 5.693999767303467
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1080000400543213
+      wind_direction: NNE
+  - source_date: "2002-02-06"
+    source_hour: 10
+    values:
+      temperature_c: 8.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7790000438690186
+      wind_direction: NE
+  - source_date: "2002-02-06"
+    source_hour: 11
+    values:
+      temperature_c: 9.640000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1089999675750732
+      wind_direction: ENE
+  - source_date: "2002-02-06"
+    source_hour: 12
+    values:
+      temperature_c: 10.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.194999933242798
+      wind_direction: E
+  - source_date: "2002-02-06"
+    source_hour: 13
+    values:
+      temperature_c: 9.789999961853027
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5460000038146973
+      wind_direction: E
+  - source_date: "2002-02-06"
+    source_hour: 14
+    values:
+      temperature_c: 9.829999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.26200008392334
+      wind_direction: ESE
+  - source_date: "2002-02-06"
+    source_hour: 15
+    values:
+      temperature_c: 9.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1039999723434448
+      wind_direction: ENE
+  - source_date: "2002-02-06"
+    source_hour: 16
+    values:
+      temperature_c: 10.229999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7680000066757202
+      wind_direction: E
+  - source_date: "2002-02-06"
+    source_hour: 17
+    values:
+      temperature_c: 9.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.222000002861023
+      wind_direction: E
+  - source_date: "2002-02-06"
+    source_hour: 18
+    values:
+      temperature_c: 8.449999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1469999551773071
+      wind_direction: ENE
+  - source_date: "2002-02-06"
+    source_hour: 19
+    values:
+      temperature_c: 8.149999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5390000343322754
+      wind_direction: NE
+  - source_date: "2002-02-06"
+    source_hour: 20
+    values:
+      temperature_c: 7.389999866485596
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6790000200271606
+      wind_direction: N
+  - source_date: "2002-02-06"
+    source_hour: 21
+    values:
+      temperature_c: 6.480999946594238
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2719999551773071
+      wind_direction: NW
+  - source_date: "2002-02-06"
+    source_hour: 22
+    values:
+      temperature_c: 5.164000034332275
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.015000104904175
+      wind_direction: NW
+  - source_date: "2002-02-06"
+    source_hour: 23
+    values:
+      temperature_c: 5.478000164031982
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7380000352859497
+      wind_direction: NW
+  - source_date: "2002-02-06"
+    source_hour: 24
+    values:
+      temperature_c: 4.269000053405762
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.122999906539917
+      wind_direction: NW
+  - source_date: "2002-02-07"
+    source_hour: 1
+    values:
+      temperature_c: 5.083000183105469
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.619999885559082
+      wind_direction: NW
+  - source_date: "2002-02-07"
+    source_hour: 2
+    values:
+      temperature_c: 4.545000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.244999885559082
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 3
+    values:
+      temperature_c: 2.941999912261963
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3310000896453857
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 4
+    values:
+      temperature_c: 4.050000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.447000026702881
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 5
+    values:
+      temperature_c: 3.4590001106262207
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4679999351501465
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 6
+    values:
+      temperature_c: 3.2060000896453857
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0380001068115234
+      wind_direction: NW
+  - source_date: "2002-02-07"
+    source_hour: 7
+    values:
+      temperature_c: 4.590000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2929999828338623
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 8
+    values:
+      temperature_c: 5.7210001945495605
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.369999885559082
+      wind_direction: NW
+  - source_date: "2002-02-07"
+    source_hour: 9
+    values:
+      temperature_c: 6.51200008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2799999713897705
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 10
+    values:
+      temperature_c: 8.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0390000343322754
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 11
+    values:
+      temperature_c: 9.369999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4030001163482666
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 12
+    values:
+      temperature_c: 9.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7309999465942383
+      wind_direction: NW
+  - source_date: "2002-02-07"
+    source_hour: 13
+    values:
+      temperature_c: 10.270000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8589999675750732
+      wind_direction: W
+  - source_date: "2002-02-07"
+    source_hour: 14
+    values:
+      temperature_c: 10.550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.809000015258789
+      wind_direction: W
+  - source_date: "2002-02-07"
+    source_hour: 15
+    values:
+      temperature_c: 10.930000305175781
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5369999408721924
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 16
+    values:
+      temperature_c: 10.609999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.127000093460083
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 17
+    values:
+      temperature_c: 9.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9589999914169312
+      wind_direction: NNW
+  - source_date: "2002-02-07"
+    source_hour: 18
+    values:
+      temperature_c: 8.869999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.034999847412109
+      wind_direction: NW
+  - source_date: "2002-02-07"
+    source_hour: 19
+    values:
+      temperature_c: 7.46999979019165
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5779999494552612
+      wind_direction: NW
+  - source_date: "2002-02-07"
+    source_hour: 20
+    values:
+      temperature_c: 5.863999843597412
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7289999723434448
+      wind_direction: NE
+  - source_date: "2002-02-07"
+    source_hour: 21
+    values:
+      temperature_c: 6.750999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.192999839782715
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 22
+    values:
+      temperature_c: 5.165999889373779
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.691999912261963
+      wind_direction: WNW
+  - source_date: "2002-02-07"
+    source_hour: 23
+    values:
+      temperature_c: 6.302000045776367
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.7820000648498535
+      wind_direction: NW
+  - source_date: "2002-02-07"
+    source_hour: 24
+    values:
+      temperature_c: 4.395999908447266
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7680000066757202
+      wind_direction: E
+  - source_date: "2002-02-08"
+    source_hour: 1
+    values:
+      temperature_c: 3.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1339999437332153
+      wind_direction: WSW
+  - source_date: "2002-02-08"
+    source_hour: 2
+    values:
+      temperature_c: 4.322999954223633
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6180000305175781
+      wind_direction: SSW
+  - source_date: "2002-02-08"
+    source_hour: 3
+    values:
+      temperature_c: 2.99399995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5260000228881836
+      wind_direction: S
+  - source_date: "2002-02-08"
+    source_hour: 4
+    values:
+      temperature_c: 2.9730000495910645
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7649999856948853
+      wind_direction: SSW
+  - source_date: "2002-02-08"
+    source_hour: 5
+    values:
+      temperature_c: 2.446000099182129
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8569999933242798
+      wind_direction: NNW
+  - source_date: "2002-02-08"
+    source_hour: 6
+    values:
+      temperature_c: 2.635999917984009
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1640000343322754
+      wind_direction: NNW
+  - source_date: "2002-02-08"
+    source_hour: 7
+    values:
+      temperature_c: 3.184999942779541
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9110000133514404
+      wind_direction: NNW
+  - source_date: "2002-02-08"
+    source_hour: 8
+    values:
+      temperature_c: 4.671999931335449
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6740000247955322
+      wind_direction: NW
+  - source_date: "2002-02-08"
+    source_hour: 9
+    values:
+      temperature_c: 5.401000022888184
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0789999961853027
+      wind_direction: NW
+  - source_date: "2002-02-08"
+    source_hour: 10
+    values:
+      temperature_c: 7.53000020980835
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3480000495910645
+      wind_direction: W
+  - source_date: "2002-02-08"
+    source_hour: 11
+    values:
+      temperature_c: 9.6899995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.005000114440918
+      wind_direction: WNW
+  - source_date: "2002-02-08"
+    source_hour: 12
+    values:
+      temperature_c: 10.850000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3269999027252197
+      wind_direction: W
+  - source_date: "2002-02-08"
+    source_hour: 13
+    values:
+      temperature_c: 10.279999732971191
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7009999752044678
+      wind_direction: W
+  - source_date: "2002-02-08"
+    source_hour: 14
+    values:
+      temperature_c: 11.430000305175781
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8940000534057617
+      wind_direction: WNW
+  - source_date: "2002-02-08"
+    source_hour: 15
+    values:
+      temperature_c: 11.729999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4129999876022339
+      wind_direction: SW
+  - source_date: "2002-02-08"
+    source_hour: 16
+    values:
+      temperature_c: 10.869999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.628999948501587
+      wind_direction: SSE
+  - source_date: "2002-02-08"
+    source_hour: 17
+    values:
+      temperature_c: 10.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.468999981880188
+      wind_direction: SSW
+  - source_date: "2002-02-08"
+    source_hour: 18
+    values:
+      temperature_c: 8.630000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5130000114440918
+      wind_direction: SW
+  - source_date: "2002-02-08"
+    source_hour: 19
+    values:
+      temperature_c: 8.1899995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.000999927520752
+      wind_direction: WNW
+  - source_date: "2002-02-08"
+    source_hour: 20
+    values:
+      temperature_c: 6.7210001945495605
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1740000247955322
+      wind_direction: WNW
+  - source_date: "2002-02-08"
+    source_hour: 21
+    values:
+      temperature_c: 4.9679999351501465
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.444000005722046
+      wind_direction: NW
+  - source_date: "2002-02-08"
+    source_hour: 22
+    values:
+      temperature_c: 4.258999824523926
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.76200008392334
+      wind_direction: WNW
+  - source_date: "2002-02-08"
+    source_hour: 23
+    values:
+      temperature_c: 4.129000186920166
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8499999046325684
+      wind_direction: WNW
+  - source_date: "2002-02-08"
+    source_hour: 24
+    values:
+      temperature_c: 3.736999988555908
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.561000108718872
+      wind_direction: WNW
+  - source_date: "2002-02-09"
+    source_hour: 1
+    values:
+      temperature_c: 3.6410000324249268
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.009999990463257
+      wind_direction: WNW
+  - source_date: "2002-02-09"
+    source_hour: 2
+    values:
+      temperature_c: 3.61299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1050000190734863
+      wind_direction: WSW
+  - source_date: "2002-02-09"
+    source_hour: 3
+    values:
+      temperature_c: 3.3519999980926514
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8910000324249268
+      wind_direction: WNW
+  - source_date: "2002-02-09"
+    source_hour: 4
+    values:
+      temperature_c: 1.9609999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.493000030517578
+      wind_direction: WNW
+  - source_date: "2002-02-09"
+    source_hour: 5
+    values:
+      temperature_c: 1.3070000410079956
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2209999561309814
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 6
+    values:
+      temperature_c: 0.8960000276565552
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.180999994277954
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 7
+    values:
+      temperature_c: 1.0759999752044678
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7109999656677246
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 8
+    values:
+      temperature_c: 2.7960000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8289999961853027
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 9
+    values:
+      temperature_c: 7.670000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5449999570846558
+      wind_direction: NNW
+  - source_date: "2002-02-09"
+    source_hour: 10
+    values:
+      temperature_c: 10.050000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.294000148773193
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 11
+    values:
+      temperature_c: 10.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7139999866485596
+      wind_direction: NNW
+  - source_date: "2002-02-09"
+    source_hour: 12
+    values:
+      temperature_c: 12.0600004196167
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.683000087738037
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 13
+    values:
+      temperature_c: 10.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.007999897003174
+      wind_direction: NNW
+  - source_date: "2002-02-09"
+    source_hour: 14
+    values:
+      temperature_c: 9.399999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.315000057220459
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 15
+    values:
+      temperature_c: 8.550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.498000144958496
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 16
+    values:
+      temperature_c: 6.797999858856201
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.63100004196167
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 17
+    values:
+      temperature_c: 4.796999931335449
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.216000080108643
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 18
+    values:
+      temperature_c: 3.5759999752044678
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.079999923706055
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 19
+    values:
+      temperature_c: 3.1010000705718994
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.156000137329102
+      wind_direction: NNW
+  - source_date: "2002-02-09"
+    source_hour: 20
+    values:
+      temperature_c: 2.805000066757202
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.010000228881836
+      wind_direction: NNW
+  - source_date: "2002-02-09"
+    source_hour: 21
+    values:
+      temperature_c: 2.234999895095825
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.4679999351501465
+      wind_direction: NNW
+  - source_date: "2002-02-09"
+    source_hour: 22
+    values:
+      temperature_c: 1.559999942779541
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.88100004196167
+      wind_direction: NNW
+  - source_date: "2002-02-09"
+    source_hour: 23
+    values:
+      temperature_c: 1.4550000429153442
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.980000019073486
+      wind_direction: NW
+  - source_date: "2002-02-09"
+    source_hour: 24
+    values:
+      temperature_c: 1.972000002861023
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.098999977111816
+      wind_direction: NW
+  - source_date: "2002-02-10"
+    source_hour: 1
+    values:
+      temperature_c: 2.2249999046325684
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.4039998054504395
+      wind_direction: NW
+  - source_date: "2002-02-10"
+    source_hour: 2
+    values:
+      temperature_c: 2.0460000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.941999912261963
+      wind_direction: NNW
+  - source_date: "2002-02-10"
+    source_hour: 3
+    values:
+      temperature_c: 0.9490000009536743
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.246000051498413
+      wind_direction: WSW
+  - source_date: "2002-02-10"
+    source_hour: 4
+    values:
+      temperature_c: 0.675000011920929
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3179999589920044
+      wind_direction: W
+  - source_date: "2002-02-10"
+    source_hour: 5
+    values:
+      temperature_c: 0.7279999852180481
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6460000276565552
+      wind_direction: W
+  - source_date: "2002-02-10"
+    source_hour: 6
+    values:
+      temperature_c: 0.5799999833106995
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6349999904632568
+      wind_direction: WNW
+  - source_date: "2002-02-10"
+    source_hour: 7
+    values:
+      temperature_c: 0.5379999876022339
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.180999994277954
+      wind_direction: NW
+  - source_date: "2002-02-10"
+    source_hour: 8
+    values:
+      temperature_c: 0.8330000042915344
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4690001010894775
+      wind_direction: NNW
+  - source_date: "2002-02-10"
+    source_hour: 9
+    values:
+      temperature_c: 1.718999981880188
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5110000371932983
+      wind_direction: WNW
+  - source_date: "2002-02-10"
+    source_hour: 10
+    values:
+      temperature_c: 2.3420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5429999828338623
+      wind_direction: WNW
+  - source_date: "2002-02-10"
+    source_hour: 11
+    values:
+      temperature_c: 2.4679999351501465
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7669999599456787
+      wind_direction: NW
+  - source_date: "2002-02-10"
+    source_hour: 12
+    values:
+      temperature_c: 3.4600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9869999885559082
+      wind_direction: W
+  - source_date: "2002-02-10"
+    source_hour: 13
+    values:
+      temperature_c: 4.080999851226807
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2269999980926514
+      wind_direction: WSW
+  - source_date: "2002-02-10"
+    source_hour: 14
+    values:
+      temperature_c: 4.229000091552734
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0220000743865967
+      wind_direction: WSW
+  - source_date: "2002-02-10"
+    source_hour: 15
+    values:
+      temperature_c: 4.250999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4630000591278076
+      wind_direction: W
+  - source_date: "2002-02-10"
+    source_hour: 16
+    values:
+      temperature_c: 4.452000141143799
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9320000410079956
+      wind_direction: W
+  - source_date: "2002-02-10"
+    source_hour: 17
+    values:
+      temperature_c: 3.365000009536743
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.5770000219345093
+      wind_direction: N
+  - source_date: "2002-02-10"
+    source_hour: 18
+    values:
+      temperature_c: 2.319999933242798
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5390000343322754
+      wind_direction: W
+  - source_date: "2002-02-10"
+    source_hour: 19
+    values:
+      temperature_c: 1.4129999876022339
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.774999976158142
+      wind_direction: NW
+  - source_date: "2002-02-10"
+    source_hour: 20
+    values:
+      temperature_c: 0.41100001335144043
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0369999408721924
+      wind_direction: NNE
+  - source_date: "2002-02-10"
+    source_hour: 21
+    values:
+      temperature_c: 0.9070000052452087
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.350000023841858
+      wind_direction: NNE
+  - source_date: "2002-02-10"
+    source_hour: 22
+    values:
+      temperature_c: -0.7059999704360962
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9929999709129333
+      wind_direction: WNW
+  - source_date: "2002-02-10"
+    source_hour: 23
+    values:
+      temperature_c: -0.7590000033378601
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3270000219345093
+      wind_direction: NW
+  - source_date: "2002-02-10"
+    source_hour: 24
+    values:
+      temperature_c: -1.6449999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1770000457763672
+      wind_direction: NNW
+  - source_date: "2002-02-11"
+    source_hour: 1
+    values:
+      temperature_c: -1.0019999742507935
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5870000123977661
+      wind_direction: WNW
+  - source_date: "2002-02-11"
+    source_hour: 2
+    values:
+      temperature_c: -1.5809999704360962
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2320001125335693
+      wind_direction: NW
+  - source_date: "2002-02-11"
+    source_hour: 3
+    values:
+      temperature_c: -1.4229999780654907
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9989999532699585
+      wind_direction: NW
+  - source_date: "2002-02-11"
+    source_hour: 4
+    values:
+      temperature_c: -2.2139999866485596
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.468999981880188
+      wind_direction: NW
+  - source_date: "2002-02-11"
+    source_hour: 5
+    values:
+      temperature_c: -2.2139999866485596
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2760000228881836
+      wind_direction: NW
+  - source_date: "2002-02-11"
+    source_hour: 6
+    values:
+      temperature_c: -1.9190000295639038
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2660000324249268
+      wind_direction: WNW
+  - source_date: "2002-02-11"
+    source_hour: 7
+    values:
+      temperature_c: -1.9299999475479126
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.431999921798706
+      wind_direction: NW
+  - source_date: "2002-02-11"
+    source_hour: 8
+    values:
+      temperature_c: -0.6119999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2890000343322754
+      wind_direction: WNW
+  - source_date: "2002-02-11"
+    source_hour: 9
+    values:
+      temperature_c: 1.562000036239624
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0439999103546143
+      wind_direction: WNW
+  - source_date: "2002-02-11"
+    source_hour: 10
+    values:
+      temperature_c: 5.171000003814697
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5
+      wind_direction: W
+  - source_date: "2002-02-11"
+    source_hour: 11
+    values:
+      temperature_c: 6.122000217437744
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1730000972747803
+      wind_direction: WNW
+  - source_date: "2002-02-11"
+    source_hour: 12
+    values:
+      temperature_c: 7.789999961853027
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.931999921798706
+      wind_direction: WNW
+  - source_date: "2002-02-11"
+    source_hour: 13
+    values:
+      temperature_c: 7.199999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.254000186920166
+      wind_direction: W
+  - source_date: "2002-02-11"
+    source_hour: 14
+    values:
+      temperature_c: 7.590000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.708000183105469
+      wind_direction: W
+  - source_date: "2002-02-11"
+    source_hour: 15
+    values:
+      temperature_c: 6.247000217437744
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9830000400543213
+      wind_direction: NNW
+  - source_date: "2002-02-11"
+    source_hour: 16
+    values:
+      temperature_c: 6.004000186920166
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5940001010894775
+      wind_direction: NNE
+  - source_date: "2002-02-11"
+    source_hour: 17
+    values:
+      temperature_c: 4.789000034332275
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0250000953674316
+      wind_direction: NNE
+  - source_date: "2002-02-11"
+    source_hour: 18
+    values:
+      temperature_c: 4.294000148773193
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.440999984741211
+      wind_direction: NE
+  - source_date: "2002-02-11"
+    source_hour: 19
+    values:
+      temperature_c: 2.625999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4570000171661377
+      wind_direction: NE
+  - source_date: "2002-02-11"
+    source_hour: 20
+    values:
+      temperature_c: 1.8140000104904175
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5809999704360962
+      wind_direction: NW
+  - source_date: "2002-02-11"
+    source_hour: 21
+    values:
+      temperature_c: 0.6639999747276306
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2309999465942383
+      wind_direction: W
+  - source_date: "2002-02-11"
+    source_hour: 22
+    values:
+      temperature_c: -0.15800000727176666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7799999713897705
+      wind_direction: NW
+  - source_date: "2002-02-11"
+    source_hour: 23
+    values:
+      temperature_c: -0.15800000727176666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5829999446868896
+      wind_direction: NW
+  - source_date: "2002-02-11"
+    source_hour: 24
+    values:
+      temperature_c: -1.190999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3489999771118164
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 1
+    values:
+      temperature_c: -1.0119999647140503
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.503000020980835
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 2
+    values:
+      temperature_c: -1.0750000476837158
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5339999198913574
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 3
+    values:
+      temperature_c: -1.0750000476837158
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7300000190734863
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 4
+    values:
+      temperature_c: -1.0119999647140503
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5850000381469727
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 5
+    values:
+      temperature_c: -1.8550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2699999809265137
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 6
+    values:
+      temperature_c: -2.140000104904175
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1700000762939453
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 7
+    values:
+      temperature_c: -1.4869999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9019999504089355
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 8
+    values:
+      temperature_c: -0.15800000727176666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1689999103546143
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 9
+    values:
+      temperature_c: 2.7119998931884766
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0850000381469727
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 10
+    values:
+      temperature_c: 5.109000205993652
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9830000400543213
+      wind_direction: W
+  - source_date: "2002-02-12"
+    source_hour: 11
+    values:
+      temperature_c: 7.269999980926514
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0969998836517334
+      wind_direction: W
+  - source_date: "2002-02-12"
+    source_hour: 12
+    values:
+      temperature_c: 6.525000095367432
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.033999919891357
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 13
+    values:
+      temperature_c: 6.375999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.938999891281128
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 14
+    values:
+      temperature_c: 6.460000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.738999843597412
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 15
+    values:
+      temperature_c: 6.418000221252441
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.196000099182129
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 16
+    values:
+      temperature_c: 6.861000061035156
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2090001106262207
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 17
+    values:
+      temperature_c: 6.068999767303467
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6059999465942383
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 18
+    values:
+      temperature_c: 4.061999797821045
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.88100004196167
+      wind_direction: NNW
+  - source_date: "2002-02-12"
+    source_hour: 19
+    values:
+      temperature_c: 2.688999891281128
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6679999828338623
+      wind_direction: NW
+  - source_date: "2002-02-12"
+    source_hour: 20
+    values:
+      temperature_c: 1.7289999723434448
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6269999742507935
+      wind_direction: SSW
+  - source_date: "2002-02-12"
+    source_hour: 21
+    values:
+      temperature_c: 0.9380000233650208
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5110000371932983
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 22
+    values:
+      temperature_c: -0.13699999451637268
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3370000123977661
+      wind_direction: WNW
+  - source_date: "2002-02-12"
+    source_hour: 23
+    values:
+      temperature_c: -0.03200000151991844
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.309999942779541
+      wind_direction: N
+  - source_date: "2002-02-12"
+    source_hour: 24
+    values:
+      temperature_c: -0.46299999952316284
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1040000915527344
+      wind_direction: WNW
+  - source_date: "2002-02-13"
+    source_hour: 1
+    values:
+      temperature_c: -0.875
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.384000062942505
+      wind_direction: NW
+  - source_date: "2002-02-13"
+    source_hour: 2
+    values:
+      temperature_c: -1.2970000505447388
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6169999837875366
+      wind_direction: WNW
+  - source_date: "2002-02-13"
+    source_hour: 3
+    values:
+      temperature_c: -1.097000002861023
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.181999921798706
+      wind_direction: NW
+  - source_date: "2002-02-13"
+    source_hour: 4
+    values:
+      temperature_c: -1.24399995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1649999618530273
+      wind_direction: WNW
+  - source_date: "2002-02-13"
+    source_hour: 5
+    values:
+      temperature_c: -1.1710000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2730000019073486
+      wind_direction: NW
+  - source_date: "2002-02-13"
+    source_hour: 6
+    values:
+      temperature_c: -1.2869999408721924
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5769999027252197
+      wind_direction: NW
+  - source_date: "2002-02-13"
+    source_hour: 7
+    values:
+      temperature_c: -0.8550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.284999966621399
+      wind_direction: NNW
+  - source_date: "2002-02-13"
+    source_hour: 8
+    values:
+      temperature_c: 1.5829999446868896
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0230000019073486
+      wind_direction: NNE
+  - source_date: "2002-02-13"
+    source_hour: 9
+    values:
+      temperature_c: 3.558000087738037
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.76200008392334
+      wind_direction: NNE
+  - source_date: "2002-02-13"
+    source_hour: 10
+    values:
+      temperature_c: 4.328000068664551
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0260000228881836
+      wind_direction: NE
+  - source_date: "2002-02-13"
+    source_hour: 11
+    values:
+      temperature_c: 4.791999816894531
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.312000036239624
+      wind_direction: ESE
+  - source_date: "2002-02-13"
+    source_hour: 12
+    values:
+      temperature_c: 5.770999908447266
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2059999704360962
+      wind_direction: SSE
+  - source_date: "2002-02-13"
+    source_hour: 13
+    values:
+      temperature_c: 5.675000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2839999198913574
+      wind_direction: ESE
+  - source_date: "2002-02-13"
+    source_hour: 14
+    values:
+      temperature_c: 6.144000053405762
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.625
+      wind_direction: E
+  - source_date: "2002-02-13"
+    source_hour: 15
+    values:
+      temperature_c: 4.946000099182129
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4670000076293945
+      wind_direction: ENE
+  - source_date: "2002-02-13"
+    source_hour: 16
+    values:
+      temperature_c: 2.499000072479248
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9830000400543213
+      wind_direction: ENE
+  - source_date: "2002-02-13"
+    source_hour: 17
+    values:
+      temperature_c: 3.2679998874664307
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.750999927520752
+      wind_direction: NE
+  - source_date: "2002-02-13"
+    source_hour: 18
+    values:
+      temperature_c: 3.069000005722046
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5420000553131104
+      wind_direction: ENE
+  - source_date: "2002-02-13"
+    source_hour: 19
+    values:
+      temperature_c: 2.361999988555908
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4119999408721924
+      wind_direction: NE
+  - source_date: "2002-02-13"
+    source_hour: 20
+    values:
+      temperature_c: 1.940000057220459
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1440000534057617
+      wind_direction: NE
+  - source_date: "2002-02-13"
+    source_hour: 21
+    values:
+      temperature_c: 1.8320000171661377
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8989999294281006
+      wind_direction: NE
+  - source_date: "2002-02-13"
+    source_hour: 22
+    values:
+      temperature_c: 1.6749999523162842
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.687000036239624
+      wind_direction: NNE
+  - source_date: "2002-02-13"
+    source_hour: 23
+    values:
+      temperature_c: 1.2319999933242798
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.22599983215332
+      wind_direction: NNE
+  - source_date: "2002-02-13"
+    source_hour: 24
+    values:
+      temperature_c: 0.9589999914169312
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3930000066757202
+      wind_direction: NE
+  - source_date: "2002-02-14"
+    source_hour: 1
+    values:
+      temperature_c: -0.10499999672174454
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6670000553131104
+      wind_direction: NW
+  - source_date: "2002-02-14"
+    source_hour: 2
+    values:
+      temperature_c: -0.7480000257492065
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5839999914169312
+      wind_direction: WNW
+  - source_date: "2002-02-14"
+    source_hour: 3
+    values:
+      temperature_c: -1.444000005722046
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6330000162124634
+      wind_direction: NW
+  - source_date: "2002-02-14"
+    source_hour: 4
+    values:
+      temperature_c: -0.8539999723434448
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8220000267028809
+      wind_direction: NW
+  - source_date: "2002-02-14"
+    source_hour: 5
+    values:
+      temperature_c: -1.0859999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2160000801086426
+      wind_direction: NW
+  - source_date: "2002-02-14"
+    source_hour: 6
+    values:
+      temperature_c: -1.2120000123977661
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1200000047683716
+      wind_direction: NW
+  - source_date: "2002-02-14"
+    source_hour: 7
+    values:
+      temperature_c: -0.29499998688697815
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2070000171661377
+      wind_direction: N
+  - source_date: "2002-02-14"
+    source_hour: 8
+    values:
+      temperature_c: 2.0980000495910645
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4390000104904175
+      wind_direction: SW
+  - source_date: "2002-02-14"
+    source_hour: 9
+    values:
+      temperature_c: 3.796999931335449
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9779999852180481
+      wind_direction: NE
+  - source_date: "2002-02-14"
+    source_hour: 10
+    values:
+      temperature_c: 5.203999996185303
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.944999933242798
+      wind_direction: NNW
+  - source_date: "2002-02-14"
+    source_hour: 11
+    values:
+      temperature_c: 5.997000217437744
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.355000019073486
+      wind_direction: NW
+  - source_date: "2002-02-14"
+    source_hour: 12
+    values:
+      temperature_c: 6.96999979019165
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.386000156402588
+      wind_direction: NNW
+  - source_date: "2002-02-14"
+    source_hour: 13
+    values:
+      temperature_c: 6.669000148773193
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6040000915527344
+      wind_direction: NW
+  - source_date: "2002-02-14"
+    source_hour: 14
+    values:
+      temperature_c: 6.754000186920166
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.440999984741211
+      wind_direction: WNW
+  - source_date: "2002-02-14"
+    source_hour: 15
+    values:
+      temperature_c: 6.368000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4660000801086426
+      wind_direction: NNW
+  - source_date: "2002-02-14"
+    source_hour: 16
+    values:
+      temperature_c: 6.314000129699707
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.306999921798706
+      wind_direction: WNW
+  - source_date: "2002-02-14"
+    source_hour: 17
+    values:
+      temperature_c: 5.744999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7880001068115234
+      wind_direction: WNW
+  - source_date: "2002-02-14"
+    source_hour: 18
+    values:
+      temperature_c: 4.375999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1070001125335693
+      wind_direction: N
+  - source_date: "2002-02-14"
+    source_hour: 19
+    values:
+      temperature_c: 3.617000102996826
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9809999465942383
+      wind_direction: NNE
+  - source_date: "2002-02-14"
+    source_hour: 20
+    values:
+      temperature_c: 2.743000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9550000429153442
+      wind_direction: NNE
+  - source_date: "2002-02-14"
+    source_hour: 21
+    values:
+      temperature_c: 1.065000057220459
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0910000801086426
+      wind_direction: SW
+  - source_date: "2002-02-14"
+    source_hour: 22
+    values:
+      temperature_c: 0.5379999876022339
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.875
+      wind_direction: NW
+  - source_date: "2002-02-14"
+    source_hour: 23
+    values:
+      temperature_c: -0.23199999332427979
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.371000051498413
+      wind_direction: WNW
+  - source_date: "2002-02-14"
+    source_hour: 24
+    values:
+      temperature_c: -0.4000000059604645
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.559000015258789
+      wind_direction: WNW
+  - source_date: "2002-02-15"
+    source_hour: 1
+    values:
+      temperature_c: -0.27399998903274536
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6559998989105225
+      wind_direction: WNW
+  - source_date: "2002-02-15"
+    source_hour: 2
+    values:
+      temperature_c: -1.3700000047683716
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7219998836517334
+      wind_direction: WNW
+  - source_date: "2002-02-15"
+    source_hour: 3
+    values:
+      temperature_c: -0.8859999775886536
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.940999984741211
+      wind_direction: NW
+  - source_date: "2002-02-15"
+    source_hour: 4
+    values:
+      temperature_c: -1.3919999599456787
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.365999937057495
+      wind_direction: NW
+  - source_date: "2002-02-15"
+    source_hour: 5
+    values:
+      temperature_c: -1.8559999465942383
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.059999942779541
+      wind_direction: NW
+  - source_date: "2002-02-15"
+    source_hour: 6
+    values:
+      temperature_c: -2.256999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0959999561309814
+      wind_direction: NW
+  - source_date: "2002-02-15"
+    source_hour: 7
+    values:
+      temperature_c: -2.1519999504089355
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.621999979019165
+      wind_direction: NW
+  - source_date: "2002-02-15"
+    source_hour: 8
+    values:
+      temperature_c: 1.8049999475479126
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4079999923706055
+      wind_direction: N
+  - source_date: "2002-02-15"
+    source_hour: 9
+    values:
+      temperature_c: 2.9660000801086426
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5740000009536743
+      wind_direction: NW
+  - source_date: "2002-02-15"
+    source_hour: 10
+    values:
+      temperature_c: 5.2270002365112305
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.069999933242798
+      wind_direction: WNW
+  - source_date: "2002-02-15"
+    source_hour: 11
+    values:
+      temperature_c: 6.853000164031982
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.871999979019165
+      wind_direction: NNW
+  - source_date: "2002-02-15"
+    source_hour: 12
+    values:
+      temperature_c: 5.826000213623047
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7690000534057617
+      wind_direction: NE
+  - source_date: "2002-02-15"
+    source_hour: 13
+    values:
+      temperature_c: 5.47599983215332
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9420000314712524
+      wind_direction: ENE
+  - source_date: "2002-02-15"
+    source_hour: 14
+    values:
+      temperature_c: 5.590000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5829999446868896
+      wind_direction: SE
+  - source_date: "2002-02-15"
+    source_hour: 15
+    values:
+      temperature_c: 5.374000072479248
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.355999946594238
+      wind_direction: SE
+  - source_date: "2002-02-15"
+    source_hour: 16
+    values:
+      temperature_c: 4.932000160217285
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.750999927520752
+      wind_direction: SE
+  - source_date: "2002-02-15"
+    source_hour: 17
+    values:
+      temperature_c: 4.881999969482422
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.484999895095825
+      wind_direction: SE
+  - source_date: "2002-02-15"
+    source_hour: 18
+    values:
+      temperature_c: 4.502999782562256
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8579999804496765
+      wind_direction: NNE
+  - source_date: "2002-02-15"
+    source_hour: 19
+    values:
+      temperature_c: 4.261000156402588
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6410000324249268
+      wind_direction: N
+  - source_date: "2002-02-15"
+    source_hour: 20
+    values:
+      temperature_c: 2.9210000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.675000011920929
+      wind_direction: N
+  - source_date: "2002-02-15"
+    source_hour: 21
+    values:
+      temperature_c: 1.3389999866485596
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4690000116825104
+      wind_direction: NW
+  - source_date: "2002-02-15"
+    source_hour: 22
+    values:
+      temperature_c: 1.0750000476837158
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3730000257492065
+      wind_direction: WNW
+  - source_date: "2002-02-15"
+    source_hour: 23
+    values:
+      temperature_c: 0.515999972820282
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7269999980926514
+      wind_direction: NW
+  - source_date: "2002-02-15"
+    source_hour: 24
+    values:
+      temperature_c: 0.5690000057220459
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.381999969482422
+      wind_direction: N
+  - source_date: "2002-02-16"
+    source_hour: 1
+    values:
+      temperature_c: 0.675000011920929
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5190000534057617
+      wind_direction: NNW
+  - source_date: "2002-02-16"
+    source_hour: 2
+    values:
+      temperature_c: 1.4019999504089355
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5160000324249268
+      wind_direction: NNW
+  - source_date: "2002-02-16"
+    source_hour: 3
+    values:
+      temperature_c: 0.2849999964237213
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.374000072479248
+      wind_direction: NNW
+  - source_date: "2002-02-16"
+    source_hour: 4
+    values:
+      temperature_c: 0.48500001430511475
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.614000082015991
+      wind_direction: NNW
+  - source_date: "2002-02-16"
+    source_hour: 5
+    values:
+      temperature_c: -1.843999981880188
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.384999990463257
+      wind_direction: NW
+  - source_date: "2002-02-16"
+    source_hour: 6
+    values:
+      temperature_c: -1.7599999904632568
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.677000045776367
+      wind_direction: NW
+  - source_date: "2002-02-16"
+    source_hour: 7
+    values:
+      temperature_c: -1.5809999704360962
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7639999389648438
+      wind_direction: NW
+  - source_date: "2002-02-16"
+    source_hour: 8
+    values:
+      temperature_c: 0.27399998903274536
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.944000005722046
+      wind_direction: WNW
+  - source_date: "2002-02-16"
+    source_hour: 9
+    values:
+      temperature_c: 4.061999797821045
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.193000078201294
+      wind_direction: WNW
+  - source_date: "2002-02-16"
+    source_hour: 10
+    values:
+      temperature_c: 6.458000183105469
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.507999897003174
+      wind_direction: WNW
+  - source_date: "2002-02-16"
+    source_hour: 11
+    values:
+      temperature_c: 7.46999979019165
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3589999675750732
+      wind_direction: WNW
+  - source_date: "2002-02-16"
+    source_hour: 12
+    values:
+      temperature_c: 10.180000305175781
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.546999931335449
+      wind_direction: WSW
+  - source_date: "2002-02-16"
+    source_hour: 13
+    values:
+      temperature_c: 8.6899995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.434999942779541
+      wind_direction: W
+  - source_date: "2002-02-16"
+    source_hour: 14
+    values:
+      temperature_c: 9.380000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.878000020980835
+      wind_direction: W
+  - source_date: "2002-02-16"
+    source_hour: 15
+    values:
+      temperature_c: 8.779999732971191
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5309998989105225
+      wind_direction: SSE
+  - source_date: "2002-02-16"
+    source_hour: 16
+    values:
+      temperature_c: 8.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9119999408721924
+      wind_direction: S
+  - source_date: "2002-02-16"
+    source_hour: 17
+    values:
+      temperature_c: 8.4399995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.861999988555908
+      wind_direction: S
+  - source_date: "2002-02-16"
+    source_hour: 18
+    values:
+      temperature_c: 7.599999904632568
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5759999752044678
+      wind_direction: SSW
+  - source_date: "2002-02-16"
+    source_hour: 19
+    values:
+      temperature_c: 6.942999839782715
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6520000100135803
+      wind_direction: S
+  - source_date: "2002-02-16"
+    source_hour: 20
+    values:
+      temperature_c: 6.054999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.180000066757202
+      wind_direction: NW
+  - source_date: "2002-02-16"
+    source_hour: 21
+    values:
+      temperature_c: 5.5269999504089355
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7850000858306885
+      wind_direction: NW
+  - source_date: "2002-02-16"
+    source_hour: 22
+    values:
+      temperature_c: 5.379000186920166
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0369999408721924
+      wind_direction: NW
+  - source_date: "2002-02-16"
+    source_hour: 23
+    values:
+      temperature_c: 5.35699987411499
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.694000005722046
+      wind_direction: WNW
+  - source_date: "2002-02-16"
+    source_hour: 24
+    values:
+      temperature_c: 5.388999938964844
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0929999351501465
+      wind_direction: NW
+  - source_date: "2002-02-17"
+    source_hour: 1
+    values:
+      temperature_c: 3.078000068664551
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6959999799728394
+      wind_direction: WNW
+  - source_date: "2002-02-17"
+    source_hour: 2
+    values:
+      temperature_c: 4.660999774932861
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9079999923706055
+      wind_direction: NW
+  - source_date: "2002-02-17"
+    source_hour: 3
+    values:
+      temperature_c: 3.9119999408721924
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6850000023841858
+      wind_direction: N
+  - source_date: "2002-02-17"
+    source_hour: 4
+    values:
+      temperature_c: 5.3470001220703125
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3389999866485596
+      wind_direction: NE
+  - source_date: "2002-02-17"
+    source_hour: 5
+    values:
+      temperature_c: 3.9749999046325684
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0750000476837158
+      wind_direction: N
+  - source_date: "2002-02-17"
+    source_hour: 6
+    values:
+      temperature_c: 3.6689999103546143
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2960000038146973
+      wind_direction: NW
+  - source_date: "2002-02-17"
+    source_hour: 7
+    values:
+      temperature_c: 6.203000068664551
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8980000019073486
+      wind_direction: NNE
+  - source_date: "2002-02-17"
+    source_hour: 8
+    values:
+      temperature_c: 7.559999942779541
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1519999504089355
+      wind_direction: NNE
+  - source_date: "2002-02-17"
+    source_hour: 9
+    values:
+      temperature_c: 9.199999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6820000410079956
+      wind_direction: NE
+  - source_date: "2002-02-17"
+    source_hour: 10
+    values:
+      temperature_c: 8.899999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0950000286102295
+      wind_direction: ENE
+  - source_date: "2002-02-17"
+    source_hour: 11
+    values:
+      temperature_c: 9.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0490000247955322
+      wind_direction: ENE
+  - source_date: "2002-02-17"
+    source_hour: 12
+    values:
+      temperature_c: 9.609999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4919999837875366
+      wind_direction: E
+  - source_date: "2002-02-17"
+    source_hour: 13
+    values:
+      temperature_c: 10.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0679999589920044
+      wind_direction: ESE
+  - source_date: "2002-02-17"
+    source_hour: 14
+    values:
+      temperature_c: 9.619999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1770000457763672
+      wind_direction: SSE
+  - source_date: "2002-02-17"
+    source_hour: 15
+    values:
+      temperature_c: 9.65999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9879999756813049
+      wind_direction: W
+  - source_date: "2002-02-17"
+    source_hour: 16
+    values:
+      temperature_c: 9.529999732971191
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8799999952316284
+      wind_direction: S
+  - source_date: "2002-02-17"
+    source_hour: 17
+    values:
+      temperature_c: 9.359999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.0579999685287476
+      wind_direction: SW
+  - source_date: "2002-02-17"
+    source_hour: 18
+    values:
+      temperature_c: 9.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1390000581741333
+      wind_direction: SW
+  - source_date: "2002-02-17"
+    source_hour: 19
+    values:
+      temperature_c: 7.889999866485596
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9919999837875366
+      wind_direction: SW
+  - source_date: "2002-02-17"
+    source_hour: 20
+    values:
+      temperature_c: 7.139999866485596
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7049999237060547
+      wind_direction: N
+  - source_date: "2002-02-17"
+    source_hour: 21
+    values:
+      temperature_c: 6.864999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2089999914169312
+      wind_direction: W
+  - source_date: "2002-02-17"
+    source_hour: 22
+    values:
+      temperature_c: 6.736999988555908
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7790000438690186
+      wind_direction: W
+  - source_date: "2002-02-17"
+    source_hour: 23
+    values:
+      temperature_c: 6.355000019073486
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2740000486373901
+      wind_direction: WNW
+  - source_date: "2002-02-17"
+    source_hour: 24
+    values:
+      temperature_c: 6.241000175476074
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9390000104904175
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 1
+    values:
+      temperature_c: 5.968999862670898
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3919999599456787
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 2
+    values:
+      temperature_c: 5.250999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.13700008392334
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 3
+    values:
+      temperature_c: 4.078999996185303
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.513000011444092
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 4
+    values:
+      temperature_c: 3.066999912261963
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9730000495910645
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 5
+    values:
+      temperature_c: 2.3610000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4619998931884766
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 6
+    values:
+      temperature_c: 2.1080000400543213
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6459999084472656
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 7
+    values:
+      temperature_c: 2.4660000801086426
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.7079999446868896
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 8
+    values:
+      temperature_c: 3.066999912261963
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.0279998779296875
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 9
+    values:
+      temperature_c: 6.289000034332275
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.558000087738037
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 10
+    values:
+      temperature_c: 10.300000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.535999774932861
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 11
+    values:
+      temperature_c: 12.710000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.019000053405762
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 12
+    values:
+      temperature_c: 11.640000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.019000053405762
+      wind_direction: NNW
+  - source_date: "2002-02-18"
+    source_hour: 13
+    values:
+      temperature_c: 10.59000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.835999965667725
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 14
+    values:
+      temperature_c: 9.3100004196167
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.455999851226807
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 15
+    values:
+      temperature_c: 8.630000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.432000160217285
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 16
+    values:
+      temperature_c: 7.309999942779541
+      precipitation_mm: 0.0
+      wind_speed_m_s: 8.170000076293945
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 17
+    values:
+      temperature_c: 6.21999979019165
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.984000205993652
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 18
+    values:
+      temperature_c: 4.5320000648498535
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.806999921798706
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 19
+    values:
+      temperature_c: 3.63700008392334
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6579999923706055
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 20
+    values:
+      temperature_c: 3.309999942779541
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.889999866485596
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 21
+    values:
+      temperature_c: 2.750999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.372000217437744
+      wind_direction: WNW
+  - source_date: "2002-02-18"
+    source_hour: 22
+    values:
+      temperature_c: 2.3510000705718994
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.122000217437744
+      wind_direction: NNW
+  - source_date: "2002-02-18"
+    source_hour: 23
+    values:
+      temperature_c: 1.6749999523162842
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6440000534057617
+      wind_direction: NW
+  - source_date: "2002-02-18"
+    source_hour: 24
+    values:
+      temperature_c: -0.010999999940395355
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8640000224113464
+      wind_direction: W
+  - source_date: "2002-02-19"
+    source_hour: 1
+    values:
+      temperature_c: -0.4429999887943268
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4760000705718994
+      wind_direction: SW
+  - source_date: "2002-02-19"
+    source_hour: 2
+    values:
+      temperature_c: -1.3279999494552612
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3350000381469727
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 3
+    values:
+      temperature_c: -1.8869999647140503
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.26200008392334
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 4
+    values:
+      temperature_c: -2.055999994277954
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4079999923706055
+      wind_direction: WSW
+  - source_date: "2002-02-19"
+    source_hour: 5
+    values:
+      temperature_c: -2.2249999046325684
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.177999973297119
+      wind_direction: W
+  - source_date: "2002-02-19"
+    source_hour: 6
+    values:
+      temperature_c: -2.0460000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.8570001125335693
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 7
+    values:
+      temperature_c: -0.781000018119812
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3919999599456787
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 8
+    values:
+      temperature_c: 1.9950000047683716
+      precipitation_mm: 0.0
+      wind_speed_m_s: 8.630000114440918
+      wind_direction: W
+  - source_date: "2002-02-19"
+    source_hour: 9
+    values:
+      temperature_c: 4.190000057220459
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.3979997634887695
+      wind_direction: W
+  - source_date: "2002-02-19"
+    source_hour: 10
+    values:
+      temperature_c: 5.705999851226807
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.869999885559082
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 11
+    values:
+      temperature_c: 8.510000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 7.300000190734863
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 12
+    values:
+      temperature_c: 9.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 8.130000114440918
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 13
+    values:
+      temperature_c: 8.5600004196167
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.920000076293945
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 14
+    values:
+      temperature_c: 9.0600004196167
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.355000019073486
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 15
+    values:
+      temperature_c: 9.369999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 6.329999923706055
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 16
+    values:
+      temperature_c: 9.220000267028809
+      precipitation_mm: 0.0
+      wind_speed_m_s: 5.083000183105469
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 17
+    values:
+      temperature_c: 8.220000267028809
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.531000137329102
+      wind_direction: NW
+  - source_date: "2002-02-19"
+    source_hour: 18
+    values:
+      temperature_c: 6.65500020980835
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.440999984741211
+      wind_direction: WNW
+  - source_date: "2002-02-19"
+    source_hour: 19
+    values:
+      temperature_c: 5.544000148773193
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.565999984741211
+      wind_direction: N
+  - source_date: "2002-02-19"
+    source_hour: 20
+    values:
+      temperature_c: 4.839000225067139
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.200000047683716
+      wind_direction: N
+  - source_date: "2002-02-19"
+    source_hour: 21
+    values:
+      temperature_c: 3.931999921798706
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9880000352859497
+      wind_direction: NNE
+  - source_date: "2002-02-19"
+    source_hour: 22
+    values:
+      temperature_c: 3.446000099182129
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.062999963760376
+      wind_direction: NE
+  - source_date: "2002-02-19"
+    source_hour: 23
+    values:
+      temperature_c: 2.875
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.069000005722046
+      wind_direction: W
+  - source_date: "2002-02-19"
+    source_hour: 24
+    values:
+      temperature_c: 1.3259999752044678
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7120000123977661
+      wind_direction: SSW
+  - source_date: "2002-02-20"
+    source_hour: 1
+    values:
+      temperature_c: 2.4860000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1070001125335693
+      wind_direction: S
+  - source_date: "2002-02-20"
+    source_hour: 2
+    values:
+      temperature_c: 2.117000102996826
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7480000257492065
+      wind_direction: SSW
+  - source_date: "2002-02-20"
+    source_hour: 3
+    values:
+      temperature_c: 1.4529999494552612
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6549999713897705
+      wind_direction: NNW
+  - source_date: "2002-02-20"
+    source_hour: 4
+    values:
+      temperature_c: 1.50600004196167
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5180000066757202
+      wind_direction: S
+  - source_date: "2002-02-20"
+    source_hour: 5
+    values:
+      temperature_c: -0.10499999672174454
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6959999799728394
+      wind_direction: NNW
+  - source_date: "2002-02-20"
+    source_hour: 6
+    values:
+      temperature_c: 1.8639999628067017
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4930000305175781
+      wind_direction: NNE
+  - source_date: "2002-02-20"
+    source_hour: 7
+    values:
+      temperature_c: 0.7689999938011169
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7330000400543213
+      wind_direction: W
+  - source_date: "2002-02-20"
+    source_hour: 8
+    values:
+      temperature_c: 2.86899995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5889999866485596
+      wind_direction: NW
+  - source_date: "2002-02-20"
+    source_hour: 9
+    values:
+      temperature_c: 6.318999767303467
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5759999752044678
+      wind_direction: WSW
+  - source_date: "2002-02-20"
+    source_hour: 10
+    values:
+      temperature_c: 8.079999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.215999960899353
+      wind_direction: WSW
+  - source_date: "2002-02-20"
+    source_hour: 11
+    values:
+      temperature_c: 9.890000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8140000104904175
+      wind_direction: S
+  - source_date: "2002-02-20"
+    source_hour: 12
+    values:
+      temperature_c: 11.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.972000002861023
+      wind_direction: SSW
+  - source_date: "2002-02-20"
+    source_hour: 13
+    values:
+      temperature_c: 11.65999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.558000087738037
+      wind_direction: W
+  - source_date: "2002-02-20"
+    source_hour: 14
+    values:
+      temperature_c: 11.710000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.500999927520752
+      wind_direction: W
+  - source_date: "2002-02-20"
+    source_hour: 15
+    values:
+      temperature_c: 12.149999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.553999900817871
+      wind_direction: W
+  - source_date: "2002-02-20"
+    source_hour: 16
+    values:
+      temperature_c: 11.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1579999923706055
+      wind_direction: NNW
+  - source_date: "2002-02-20"
+    source_hour: 17
+    values:
+      temperature_c: 11.119999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3890000581741333
+      wind_direction: N
+  - source_date: "2002-02-20"
+    source_hour: 18
+    values:
+      temperature_c: 8.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.934999942779541
+      wind_direction: NE
+  - source_date: "2002-02-20"
+    source_hour: 19
+    values:
+      temperature_c: 8.25
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8289999961853027
+      wind_direction: NNE
+  - source_date: "2002-02-20"
+    source_hour: 20
+    values:
+      temperature_c: 7.389999866485596
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9780000448226929
+      wind_direction: N
+  - source_date: "2002-02-20"
+    source_hour: 21
+    values:
+      temperature_c: 7.050000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.371999979019165
+      wind_direction: NNW
+  - source_date: "2002-02-20"
+    source_hour: 22
+    values:
+      temperature_c: 4.326000213623047
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.068000078201294
+      wind_direction: NW
+  - source_date: "2002-02-20"
+    source_hour: 23
+    values:
+      temperature_c: 3.6519999504089355
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.384000062942505
+      wind_direction: NW
+  - source_date: "2002-02-20"
+    source_hour: 24
+    values:
+      temperature_c: 1.4850000143051147
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.437000036239624
+      wind_direction: NNW
+  - source_date: "2002-02-21"
+    source_hour: 1
+    values:
+      temperature_c: 1.0859999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9260001182556152
+      wind_direction: NW
+  - source_date: "2002-02-21"
+    source_hour: 2
+    values:
+      temperature_c: 0.07400000095367432
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.135999917984009
+      wind_direction: WNW
+  - source_date: "2002-02-21"
+    source_hour: 3
+    values:
+      temperature_c: 1.9609999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.427000045776367
+      wind_direction: NW
+  - source_date: "2002-02-21"
+    source_hour: 4
+    values:
+      temperature_c: 2.3519999980926514
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.944000005722046
+      wind_direction: NW
+  - source_date: "2002-02-21"
+    source_hour: 5
+    values:
+      temperature_c: 2.119999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4630000591278076
+      wind_direction: NNW
+  - source_date: "2002-02-21"
+    source_hour: 6
+    values:
+      temperature_c: -0.3370000123977661
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.6740000247955322
+      wind_direction: NW
+  - source_date: "2002-02-21"
+    source_hour: 7
+    values:
+      temperature_c: 1.3919999599456787
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7179999351501465
+      wind_direction: NW
+  - source_date: "2002-02-21"
+    source_hour: 8
+    values:
+      temperature_c: 2.36299991607666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1440000534057617
+      wind_direction: WNW
+  - source_date: "2002-02-21"
+    source_hour: 9
+    values:
+      temperature_c: 7.630000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8519999980926514
+      wind_direction: WNW
+  - source_date: "2002-02-21"
+    source_hour: 10
+    values:
+      temperature_c: 11.260000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5390000343322754
+      wind_direction: W
+  - source_date: "2002-02-21"
+    source_hour: 11
+    values:
+      temperature_c: 13.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1019999980926514
+      wind_direction: S
+  - source_date: "2002-02-21"
+    source_hour: 12
+    values:
+      temperature_c: 12.619999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4579999446868896
+      wind_direction: SSE
+  - source_date: "2002-02-21"
+    source_hour: 13
+    values:
+      temperature_c: 11.579999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.756999969482422
+      wind_direction: SSE
+  - source_date: "2002-02-21"
+    source_hour: 14
+    values:
+      temperature_c: 12.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4189999103546143
+      wind_direction: S
+  - source_date: "2002-02-21"
+    source_hour: 15
+    values:
+      temperature_c: 12.069999694824219
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.861999988555908
+      wind_direction: S
+  - source_date: "2002-02-21"
+    source_hour: 16
+    values:
+      temperature_c: 11.859999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.186999797821045
+      wind_direction: SSE
+  - source_date: "2002-02-21"
+    source_hour: 17
+    values:
+      temperature_c: 11.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3480000495910645
+      wind_direction: S
+  - source_date: "2002-02-21"
+    source_hour: 18
+    values:
+      temperature_c: 11.470000267028809
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9730000495910645
+      wind_direction: S
+  - source_date: "2002-02-21"
+    source_hour: 19
+    values:
+      temperature_c: 11.550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5269999504089355
+      wind_direction: S
+  - source_date: "2002-02-21"
+    source_hour: 20
+    values:
+      temperature_c: 10.609999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1130000352859497
+      wind_direction: WSW
+  - source_date: "2002-02-21"
+    source_hour: 21
+    values:
+      temperature_c: 10.40999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.4699999988079071
+      wind_direction: ENE
+  - source_date: "2002-02-21"
+    source_hour: 22
+    values:
+      temperature_c: 10.039999961853027
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9210000038146973
+      wind_direction: NNW
+  - source_date: "2002-02-21"
+    source_hour: 23
+    values:
+      temperature_c: 9.550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.7720000147819519
+      wind_direction: NW
+  - source_date: "2002-02-21"
+    source_hour: 24
+    values:
+      temperature_c: 8.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9440000057220459
+      wind_direction: N
+  - source_date: "2002-02-22"
+    source_hour: 1
+    values:
+      temperature_c: 8.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1779999732971191
+      wind_direction: WNW
+  - source_date: "2002-02-22"
+    source_hour: 2
+    values:
+      temperature_c: 7.590000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.534000039100647
+      wind_direction: WNW
+  - source_date: "2002-02-22"
+    source_hour: 3
+    values:
+      temperature_c: 6.960000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.253999948501587
+      wind_direction: WNW
+  - source_date: "2002-02-22"
+    source_hour: 4
+    values:
+      temperature_c: 7.190000057220459
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8320000171661377
+      wind_direction: NW
+  - source_date: "2002-02-22"
+    source_hour: 5
+    values:
+      temperature_c: 7.110000133514404
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1730000972747803
+      wind_direction: NW
+  - source_date: "2002-02-22"
+    source_hour: 6
+    values:
+      temperature_c: 5.7779998779296875
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3380000591278076
+      wind_direction: NW
+  - source_date: "2002-02-22"
+    source_hour: 7
+    values:
+      temperature_c: 5.504000186920166
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5789999961853027
+      wind_direction: NW
+  - source_date: "2002-02-22"
+    source_hour: 8
+    values:
+      temperature_c: 6.591000080108643
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.549999952316284
+      wind_direction: NW
+  - source_date: "2002-02-22"
+    source_hour: 9
+    values:
+      temperature_c: 10.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7309999465942383
+      wind_direction: WNW
+  - source_date: "2002-02-22"
+    source_hour: 10
+    values:
+      temperature_c: 11.930000305175781
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7999999523162842
+      wind_direction: WNW
+  - source_date: "2002-02-22"
+    source_hour: 11
+    values:
+      temperature_c: 13.359999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.253000020980835
+      wind_direction: WNW
+  - source_date: "2002-02-22"
+    source_hour: 12
+    values:
+      temperature_c: 17.110000610351562
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.562000036239624
+      wind_direction: W
+  - source_date: "2002-02-22"
+    source_hour: 13
+    values:
+      temperature_c: 13.859999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1080000400543213
+      wind_direction: SSE
+  - source_date: "2002-02-22"
+    source_hour: 14
+    values:
+      temperature_c: 12.109999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3970000743865967
+      wind_direction: ENE
+  - source_date: "2002-02-22"
+    source_hour: 15
+    values:
+      temperature_c: 12.40999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.365000009536743
+      wind_direction: E
+  - source_date: "2002-02-22"
+    source_hour: 16
+    values:
+      temperature_c: 12.569999694824219
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8869999647140503
+      wind_direction: ENE
+  - source_date: "2002-02-22"
+    source_hour: 17
+    values:
+      temperature_c: 11.59000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.694000005722046
+      wind_direction: E
+  - source_date: "2002-02-22"
+    source_hour: 18
+    values:
+      temperature_c: 10.5600004196167
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.555999994277954
+      wind_direction: ENE
+  - source_date: "2002-02-22"
+    source_hour: 19
+    values:
+      temperature_c: 10.119999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2130000591278076
+      wind_direction: ENE
+  - source_date: "2002-02-22"
+    source_hour: 20
+    values:
+      temperature_c: 10.819999694824219
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9609999656677246
+      wind_direction: SSE
+  - source_date: "2002-02-22"
+    source_hour: 21
+    values:
+      temperature_c: 10.390000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1449999809265137
+      wind_direction: SSE
+  - source_date: "2002-02-22"
+    source_hour: 22
+    values:
+      temperature_c: 9.039999961853027
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5670000314712524
+      wind_direction: NW
+  - source_date: "2002-02-22"
+    source_hour: 23
+    values:
+      temperature_c: 9.369999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2820000648498535
+      wind_direction: NW
+  - source_date: "2002-02-22"
+    source_hour: 24
+    values:
+      temperature_c: 9.239999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5420000553131104
+      wind_direction: NW
+  - source_date: "2002-02-23"
+    source_hour: 1
+    values:
+      temperature_c: 7.079999923706055
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2269999980926514
+      wind_direction: W
+  - source_date: "2002-02-23"
+    source_hour: 2
+    values:
+      temperature_c: 6.318999767303467
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9509999752044678
+      wind_direction: NW
+  - source_date: "2002-02-23"
+    source_hour: 3
+    values:
+      temperature_c: 8.109999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5439999103546143
+      wind_direction: NNW
+  - source_date: "2002-02-23"
+    source_hour: 4
+    values:
+      temperature_c: 7.519999980926514
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2090001106262207
+      wind_direction: N
+  - source_date: "2002-02-23"
+    source_hour: 5
+    values:
+      temperature_c: 6.140999794006348
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5529999732971191
+      wind_direction: NW
+  - source_date: "2002-02-23"
+    source_hour: 6
+    values:
+      temperature_c: 5.201000213623047
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5899999141693115
+      wind_direction: W
+  - source_date: "2002-02-23"
+    source_hour: 7
+    values:
+      temperature_c: 5.107999801635742
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1349999904632568
+      wind_direction: S
+  - source_date: "2002-02-23"
+    source_hour: 8
+    values:
+      temperature_c: 7.199999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5460000038146973
+      wind_direction: NW
+  - source_date: "2002-02-23"
+    source_hour: 9
+    values:
+      temperature_c: 8.630000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.958000183105469
+      wind_direction: NNW
+  - source_date: "2002-02-23"
+    source_hour: 10
+    values:
+      temperature_c: 10.180000305175781
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3970000743865967
+      wind_direction: NW
+  - source_date: "2002-02-23"
+    source_hour: 11
+    values:
+      temperature_c: 11.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2200000286102295
+      wind_direction: NW
+  - source_date: "2002-02-23"
+    source_hour: 12
+    values:
+      temperature_c: 12.699999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3350000381469727
+      wind_direction: WNW
+  - source_date: "2002-02-23"
+    source_hour: 13
+    values:
+      temperature_c: 12.069999694824219
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.746000051498413
+      wind_direction: WNW
+  - source_date: "2002-02-23"
+    source_hour: 14
+    values:
+      temperature_c: 9.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.489999771118164
+      wind_direction: SE
+  - source_date: "2002-02-23"
+    source_hour: 15
+    values:
+      temperature_c: 9.710000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.621999979019165
+      wind_direction: SE
+  - source_date: "2002-02-23"
+    source_hour: 16
+    values:
+      temperature_c: 9.550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4509999752044678
+      wind_direction: SE
+  - source_date: "2002-02-23"
+    source_hour: 17
+    values:
+      temperature_c: 9.420000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.686000108718872
+      wind_direction: SE
+  - source_date: "2002-02-23"
+    source_hour: 18
+    values:
+      temperature_c: 9.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1429998874664307
+      wind_direction: SE
+  - source_date: "2002-02-23"
+    source_hour: 19
+    values:
+      temperature_c: 7.460000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8700000047683716
+      wind_direction: NW
+  - source_date: "2002-02-23"
+    source_hour: 20
+    values:
+      temperature_c: 7.619999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4500000476837158
+      wind_direction: ENE
+  - source_date: "2002-02-23"
+    source_hour: 21
+    values:
+      temperature_c: 6.410999774932861
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.343000054359436
+      wind_direction: WNW
+  - source_date: "2002-02-23"
+    source_hour: 22
+    values:
+      temperature_c: 6.684999942779541
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9529999494552612
+      wind_direction: WNW
+  - source_date: "2002-02-23"
+    source_hour: 23
+    values:
+      temperature_c: 6.400000095367432
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4040000438690186
+      wind_direction: W
+  - source_date: "2002-02-23"
+    source_hour: 24
+    values:
+      temperature_c: 6.7129998207092285
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8690000176429749
+      wind_direction: SSE
+  - source_date: "2002-02-24"
+    source_hour: 1
+    values:
+      temperature_c: 6.85099983215332
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.315999984741211
+      wind_direction: WNW
+  - source_date: "2002-02-24"
+    source_hour: 2
+    values:
+      temperature_c: 6.747000217437744
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.388000011444092
+      wind_direction: NNW
+  - source_date: "2002-02-24"
+    source_hour: 3
+    values:
+      temperature_c: 6.209000110626221
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.763000011444092
+      wind_direction: NW
+  - source_date: "2002-02-24"
+    source_hour: 4
+    values:
+      temperature_c: 5.955999851226807
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.880000114440918
+      wind_direction: NW
+  - source_date: "2002-02-24"
+    source_hour: 5
+    values:
+      temperature_c: 5.692999839782715
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8889999389648438
+      wind_direction: WNW
+  - source_date: "2002-02-24"
+    source_hour: 6
+    values:
+      temperature_c: 3.9730000495910645
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4709999561309814
+      wind_direction: WNW
+  - source_date: "2002-02-24"
+    source_hour: 7
+    values:
+      temperature_c: 4.322000026702881
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6950000524520874
+      wind_direction: NW
+  - source_date: "2002-02-24"
+    source_hour: 8
+    values:
+      temperature_c: 5.4720001220703125
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.3910000324249268
+      wind_direction: NNW
+  - source_date: "2002-02-24"
+    source_hour: 9
+    values:
+      temperature_c: 7.849999904632568
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4040000438690186
+      wind_direction: NNW
+  - source_date: "2002-02-24"
+    source_hour: 10
+    values:
+      temperature_c: 9.109999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0
+      wind_direction: N
+  - source_date: "2002-02-24"
+    source_hour: 11
+    values:
+      temperature_c: 9.880000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7910000085830688
+      wind_direction: ENE
+  - source_date: "2002-02-24"
+    source_hour: 12
+    values:
+      temperature_c: 9.890000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.319000005722046
+      wind_direction: ESE
+  - source_date: "2002-02-24"
+    source_hour: 13
+    values:
+      temperature_c: 9.460000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.36899995803833
+      wind_direction: ESE
+  - source_date: "2002-02-24"
+    source_hour: 14
+    values:
+      temperature_c: 10.069999694824219
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.878999948501587
+      wind_direction: E
+  - source_date: "2002-02-24"
+    source_hour: 15
+    values:
+      temperature_c: 7.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9809999465942383
+      wind_direction: ENE
+  - source_date: "2002-02-24"
+    source_hour: 16
+    values:
+      temperature_c: 6.750999927520752
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.8519999980926514
+      wind_direction: ENE
+  - source_date: "2002-02-24"
+    source_hour: 17
+    values:
+      temperature_c: 5.927999973297119
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.5289998054504395
+      wind_direction: ENE
+  - source_date: "2002-02-24"
+    source_hour: 18
+    values:
+      temperature_c: 5.422999858856201
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.300000190734863
+      wind_direction: NE
+  - source_date: "2002-02-24"
+    source_hour: 19
+    values:
+      temperature_c: 5.190999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.5220000743865967
+      wind_direction: NE
+  - source_date: "2002-02-24"
+    source_hour: 20
+    values:
+      temperature_c: 4.822000026702881
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.048999786376953
+      wind_direction: NE
+  - source_date: "2002-02-24"
+    source_hour: 21
+    values:
+      temperature_c: 4.453000068664551
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9519999027252197
+      wind_direction: NE
+  - source_date: "2002-02-24"
+    source_hour: 22
+    values:
+      temperature_c: 4.010000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9600000381469727
+      wind_direction: NE
+  - source_date: "2002-02-24"
+    source_hour: 23
+    values:
+      temperature_c: 3.3320000171661377
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6010000705718994
+      wind_direction: NNE
+  - source_date: "2002-02-24"
+    source_hour: 24
+    values:
+      temperature_c: 3.4549999237060547
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1559998989105225
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 1
+    values:
+      temperature_c: 3.4570000171661377
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2839999198913574
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 2
+    values:
+      temperature_c: 3.2799999713897705
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.694999933242798
+      wind_direction: NNE
+  - source_date: "2002-02-25"
+    source_hour: 3
+    values:
+      temperature_c: 2.9110000133514404
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.070000171661377
+      wind_direction: NNE
+  - source_date: "2002-02-25"
+    source_hour: 4
+    values:
+      temperature_c: 2.680000066757202
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2890000343322754
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 5
+    values:
+      temperature_c: 2.447999954223633
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5950000286102295
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 6
+    values:
+      temperature_c: 2.194000005722046
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.2209999561309814
+      wind_direction: NNE
+  - source_date: "2002-02-25"
+    source_hour: 7
+    values:
+      temperature_c: 2.437999963760376
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1029999256134033
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 8
+    values:
+      temperature_c: 2.819000005722046
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.9839999675750732
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 9
+    values:
+      temperature_c: 5.1620001792907715
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.656000018119812
+      wind_direction: ENE
+  - source_date: "2002-02-25"
+    source_hour: 10
+    values:
+      temperature_c: 5.908999919891357
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6799999475479126
+      wind_direction: ESE
+  - source_date: "2002-02-25"
+    source_hour: 11
+    values:
+      temperature_c: 6.552999973297119
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9190000295639038
+      wind_direction: ESE
+  - source_date: "2002-02-25"
+    source_hour: 12
+    values:
+      temperature_c: 7.110000133514404
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4830000400543213
+      wind_direction: S
+  - source_date: "2002-02-25"
+    source_hour: 13
+    values:
+      temperature_c: 6.172999858856201
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4709999561309814
+      wind_direction: ESE
+  - source_date: "2002-02-25"
+    source_hour: 14
+    values:
+      temperature_c: 6.328999996185303
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1070001125335693
+      wind_direction: SSE
+  - source_date: "2002-02-25"
+    source_hour: 15
+    values:
+      temperature_c: 6.243000030517578
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7230000495910645
+      wind_direction: ESE
+  - source_date: "2002-02-25"
+    source_hour: 16
+    values:
+      temperature_c: 6.684000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.625
+      wind_direction: ESE
+  - source_date: "2002-02-25"
+    source_hour: 17
+    values:
+      temperature_c: 6.073999881744385
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9279999732971191
+      wind_direction: ENE
+  - source_date: "2002-02-25"
+    source_hour: 18
+    values:
+      temperature_c: 5.515999794006348
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5959999561309814
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 19
+    values:
+      temperature_c: 4.809000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6089999675750732
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 20
+    values:
+      temperature_c: 4.863999843597412
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7950000762939453
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 21
+    values:
+      temperature_c: 5.041999816894531
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7130000591278076
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 22
+    values:
+      temperature_c: 4.821000099182129
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5509999990463257
+      wind_direction: NE
+  - source_date: "2002-02-25"
+    source_hour: 23
+    values:
+      temperature_c: 2.255000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.9729999899864197
+      wind_direction: NW
+  - source_date: "2002-02-25"
+    source_hour: 24
+    values:
+      temperature_c: 5.302999973297119
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4900000095367432
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 1
+    values:
+      temperature_c: 5.379000186920166
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2419999837875366
+      wind_direction: E
+  - source_date: "2002-02-26"
+    source_hour: 2
+    values:
+      temperature_c: 3.1530001163482666
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8889999985694885
+      wind_direction: WNW
+  - source_date: "2002-02-26"
+    source_hour: 3
+    values:
+      temperature_c: 5.189000129699707
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.8849999904632568
+      wind_direction: NNE
+  - source_date: "2002-02-26"
+    source_hour: 4
+    values:
+      temperature_c: 5.538000106811523
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.059000015258789
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 5
+    values:
+      temperature_c: 6.0879998207092285
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.365999937057495
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 6
+    values:
+      temperature_c: 5.791999816894531
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7239999771118164
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 7
+    values:
+      temperature_c: 6.890999794006348
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.48799991607666
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 8
+    values:
+      temperature_c: 8.319999694824219
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9739999771118164
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 9
+    values:
+      temperature_c: 8.170000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0409998893737793
+      wind_direction: WNW
+  - source_date: "2002-02-26"
+    source_hour: 10
+    values:
+      temperature_c: 10.859999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7369999885559082
+      wind_direction: ENE
+  - source_date: "2002-02-26"
+    source_hour: 11
+    values:
+      temperature_c: 10.960000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5869998931884766
+      wind_direction: ENE
+  - source_date: "2002-02-26"
+    source_hour: 12
+    values:
+      temperature_c: 10.140000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4030001163482666
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 13
+    values:
+      temperature_c: 10.029999732971191
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9260001182556152
+      wind_direction: ENE
+  - source_date: "2002-02-26"
+    source_hour: 14
+    values:
+      temperature_c: 9.630000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.437000036239624
+      wind_direction: ENE
+  - source_date: "2002-02-26"
+    source_hour: 15
+    values:
+      temperature_c: 9.65999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.928999900817871
+      wind_direction: ENE
+  - source_date: "2002-02-26"
+    source_hour: 16
+    values:
+      temperature_c: 9.359999656677246
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.936000108718872
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 17
+    values:
+      temperature_c: 8.390000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.990000009536743
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 18
+    values:
+      temperature_c: 7.909999847412109
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.185999870300293
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 19
+    values:
+      temperature_c: 7.820000171661377
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.003999948501587
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 20
+    values:
+      temperature_c: 7.590000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0320000648498535
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 21
+    values:
+      temperature_c: 7.559999942779541
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3989999294281006
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 22
+    values:
+      temperature_c: 7.610000133514404
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5139999389648438
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 23
+    values:
+      temperature_c: 8.09000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.5399999618530273
+      wind_direction: NE
+  - source_date: "2002-02-26"
+    source_hour: 24
+    values:
+      temperature_c: 8.0
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.687000036239624
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 1
+    values:
+      temperature_c: 8.020000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0329999923706055
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 2
+    values:
+      temperature_c: 7.619999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.9579999446868896
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 3
+    values:
+      temperature_c: 7.179999828338623
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8980000019073486
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 4
+    values:
+      temperature_c: 6.965000152587891
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.1010000705718994
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 5
+    values:
+      temperature_c: 6.089000225067139
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9759999513626099
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 6
+    values:
+      temperature_c: 5.793000221252441
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7269999980926514
+      wind_direction: N
+  - source_date: "2002-02-27"
+    source_hour: 7
+    values:
+      temperature_c: 5.984000205993652
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9639999866485596
+      wind_direction: NNE
+  - source_date: "2002-02-27"
+    source_hour: 8
+    values:
+      temperature_c: 7.130000114440918
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.388000011444092
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 9
+    values:
+      temperature_c: 8.5
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.4110000133514404
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 10
+    values:
+      temperature_c: 10.279999732971191
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.694999933242798
+      wind_direction: ENE
+  - source_date: "2002-02-27"
+    source_hour: 11
+    values:
+      temperature_c: 10.949999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.174999952316284
+      wind_direction: ENE
+  - source_date: "2002-02-27"
+    source_hour: 12
+    values:
+      temperature_c: 10.960000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.937000036239624
+      wind_direction: ENE
+  - source_date: "2002-02-27"
+    source_hour: 13
+    values:
+      temperature_c: 10.460000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.909999966621399
+      wind_direction: E
+  - source_date: "2002-02-27"
+    source_hour: 14
+    values:
+      temperature_c: 10.34000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5920000076293945
+      wind_direction: ENE
+  - source_date: "2002-02-27"
+    source_hour: 15
+    values:
+      temperature_c: 9.640000343322754
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4880000352859497
+      wind_direction: ENE
+  - source_date: "2002-02-27"
+    source_hour: 16
+    values:
+      temperature_c: 9.149999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7450000047683716
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 17
+    values:
+      temperature_c: 8.949999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0190000534057617
+      wind_direction: ENE
+  - source_date: "2002-02-27"
+    source_hour: 18
+    values:
+      temperature_c: 8.739999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.7940000295639038
+      wind_direction: ENE
+  - source_date: "2002-02-27"
+    source_hour: 19
+    values:
+      temperature_c: 8.600000381469727
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.7960000038146973
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 20
+    values:
+      temperature_c: 8.619999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.2780001163482666
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 21
+    values:
+      temperature_c: 8.619999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9390000104904175
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 22
+    values:
+      temperature_c: 8.539999961853027
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5789999961853027
+      wind_direction: NE
+  - source_date: "2002-02-27"
+    source_hour: 23
+    values:
+      temperature_c: 6.986000061035156
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1399999856948853
+      wind_direction: NW
+  - source_date: "2002-02-27"
+    source_hour: 24
+    values:
+      temperature_c: 8.34000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.3420000076293945
+      wind_direction: ENE
+  - source_date: "2002-02-28"
+    source_hour: 1
+    values:
+      temperature_c: 8.550000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.1790000200271606
+      wind_direction: E
+  - source_date: "2002-02-28"
+    source_hour: 2
+    values:
+      temperature_c: 8.619999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.0859999656677246
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 3
+    values:
+      temperature_c: 7.53000020980835
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.2259999513626099
+      wind_direction: NW
+  - source_date: "2002-02-28"
+    source_hour: 4
+    values:
+      temperature_c: 8.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.0920000076293945
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 5
+    values:
+      temperature_c: 8.760000228881836
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.9329999685287476
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 6
+    values:
+      temperature_c: 8.640000343322754
+      precipitation_mm: 0.5
+      wind_speed_m_s: 2.565000057220459
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 7
+    values:
+      temperature_c: 8.84000015258789
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.4579999446868896
+      wind_direction: ENE
+  - source_date: "2002-02-28"
+    source_hour: 8
+    values:
+      temperature_c: 8.90999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.5700000524520874
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 9
+    values:
+      temperature_c: 8.960000038146973
+      precipitation_mm: 0.5
+      wind_speed_m_s: 2.119999885559082
+      wind_direction: ENE
+  - source_date: "2002-02-28"
+    source_hour: 10
+    values:
+      temperature_c: 8.9399995803833
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.312000036239624
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 11
+    values:
+      temperature_c: 9.15999984741211
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.065000057220459
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 12
+    values:
+      temperature_c: 9.229999542236328
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.116000175476074
+      wind_direction: NNE
+  - source_date: "2002-02-28"
+    source_hour: 13
+    values:
+      temperature_c: 9.800000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.440999984741211
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 14
+    values:
+      temperature_c: 9.920000076293945
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.8889999389648438
+      wind_direction: NNE
+  - source_date: "2002-02-28"
+    source_hour: 15
+    values:
+      temperature_c: 9.75
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.6390000581741333
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 16
+    values:
+      temperature_c: 10.029999732971191
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.430999994277954
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 17
+    values:
+      temperature_c: 9.460000038146973
+      precipitation_mm: 0.0
+      wind_speed_m_s: 1.8960000276565552
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 18
+    values:
+      temperature_c: 9.319999694824219
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.6989998817443848
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 19
+    values:
+      temperature_c: 9.119999885559082
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.808000087738037
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 20
+    values:
+      temperature_c: 9.399999618530273
+      precipitation_mm: 0.0
+      wind_speed_m_s: 4.5879998207092285
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 21
+    values:
+      temperature_c: 9.489999771118164
+      precipitation_mm: 0.0
+      wind_speed_m_s: 3.3919999599456787
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 22
+    values:
+      temperature_c: 9.699999809265137
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.4019999504089355
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 23
+    values:
+      temperature_c: 9.520000457763672
+      precipitation_mm: 0.0
+      wind_speed_m_s: 0.6050000190734863
+      wind_direction: NE
+  - source_date: "2002-02-28"
+    source_hour: 24
+    values:
+      temperature_c: 8.800000190734863
+      precipitation_mm: 0.0
+      wind_speed_m_s: 2.1689999103546143
+      wind_direction: NE
+daily_summaries:
+  - date: "2002-02-01"
+    temperature:
+      mean_c: 2.750749991585811
+      maximum:
+        value_c: 9.329999923706055
+        time: '12:29'
+      minimum:
+        value_c: -2.5409998893737793
+        time: '6:45'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.411000003417333
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 4.192999839782715
+        time: '8:42'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 6.565999984741211
+        time: '14:20'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 2
+        S: 2
+        SSW: 0
+        SW: 1
+        WSW: 1
+        W: 1
+        WNW: 8
+        NW: 9
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-02"
+    temperature:
+      mean_c: 5.7602499993517995
+      maximum:
+        value_c: 12.680000305175781
+        time: '12:11'
+      minimum:
+        value_c: -1.128000020980835
+        time: '6:29'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.304666668176651
+      maximum_10_minute:
+        direction: SSW
+        speed_m_s: 3.9700000286102295
+        time: '15:35'
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 6.664000034332275
+        time: '14:39'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 1
+        SSE: 3
+        S: 1
+        SSW: 1
+        SW: 0
+        WSW: 0
+        W: 1
+        WNW: 4
+        NW: 11
+        NNW: 2
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-03"
+    temperature:
+      mean_c: 5.103541702032089
+      maximum:
+        value_c: 7.590000152587891
+        time: '8:30'
+      minimum:
+        value_c: 3.5320000648498535
+        time: '15:15'
+    precipitation:
+      total_mm: 3.5
+      maximum_one_hour:
+        value_mm: 1.0
+        time: '12:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 3.940416636566321
+      maximum_10_minute:
+        direction: NE
+        speed_m_s: 6.625
+        time: '15:16'
+      maximum_instantaneous:
+        direction: NNE
+        speed_m_s: 13.029999732971191
+        time: '17:08'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 7
+        NE: 11
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 1
+        NW: 2
+        NNW: 2
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-04"
+    temperature:
+      mean_c: 5.790624996026357
+      maximum:
+        value_c: 9.0600004196167
+        time: '12:17'
+      minimum:
+        value_c: 3.5759999752044678
+        time: '23:38'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 3.0382916380961738
+      maximum_10_minute:
+        direction: ENE
+        speed_m_s: 5.045000076293945
+        time: '6:02'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 10.390000343322754
+        time: '6:44'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 5
+        NE: 11
+        ENE: 6
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 1
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-05"
+    temperature:
+      mean_c: 6.244500021139781
+      maximum:
+        value_c: 9.34000015258789
+        time: '14:46'
+      minimum:
+        value_c: 0.9909999966621399
+        time: '6:09'
+    precipitation:
+      total_mm: 2.5
+      maximum_one_hour:
+        value_mm: 1.5
+        time: '24:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.4412083352605503
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 4.741000175476074
+        time: '23:49'
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 5.193999767303467
+        time: '23:49'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 2
+        NE: 4
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 1
+        WSW: 0
+        W: 1
+        WNW: 1
+        NW: 10
+        NNW: 4
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-06"
+    temperature:
+      mean_c: 7.1350416739781695
+      maximum:
+        value_c: 11.029999732971191
+        time: '12:06'
+      minimum:
+        value_c: 4.110000133514404
+        time: '23:57'
+    precipitation:
+      total_mm: 14.0
+      maximum_one_hour:
+        value_mm: 3.0
+        time: '4:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.01412499944369
+      maximum_10_minute:
+        direction: NNE
+        speed_m_s: 4.665999889373779
+        time: '3:17'
+      maximum_instantaneous:
+        direction: NNE
+        speed_m_s: 8.430000305175781
+        time: '7:43'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 5
+        NE: 4
+        ENE: 3
+        E: 4
+        ESE: 1
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 5
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NNE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-07"
+    temperature:
+      mean_c: 6.871125032504399
+      maximum:
+        value_c: 11.140000343322754
+        time: '15:06'
+      minimum:
+        value_c: 2.361999988555908
+        time: '5:49'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.7222083111604056
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 6.185999870300293
+        time: '22:48'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 11.5600004196167
+        time: '22:50'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 1
+        ENE: 0
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 2
+        WNW: 12
+        NW: 7
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-08"
+    temperature:
+      mean_c: 6.471416642268498
+      maximum:
+        value_c: 12.930000305175781
+        time: '14:07'
+      minimum:
+        value_c: 1.6339999437332153
+        time: '5:37'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.1591250052054725
+      maximum_10_minute:
+        direction: NNW
+        speed_m_s: 3.816999912261963
+        time: '13:01'
+      maximum_instantaneous:
+        direction: W
+        speed_m_s: 6.076000213623047
+        time: '12:52'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 1
+        SSW: 3
+        SW: 2
+        WSW: 1
+        W: 3
+        WNW: 7
+        NW: 3
+        NNW: 3
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-09"
+    temperature:
+      mean_c: 4.789208362499873
+      maximum:
+        value_c: 12.510000228881836
+        time: '12:00'
+      minimum:
+        value_c: 0.7699999809265137
+        time: '5:55'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 4.250791693727176
+      maximum_10_minute:
+        direction: NNW
+        speed_m_s: 8.34000015258789
+        time: '17:15'
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 16.459999084472656
+        time: '17:06'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 0
+        WNW: 3
+        NW: 13
+        NNW: 7
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-10"
+    temperature:
+      mean_c: 1.7034166604280472
+      maximum:
+        value_c: 4.704999923706055
+        time: '15:47'
+      minimum:
+        value_c: -1.75
+        time: '23:57'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.8361666674415271
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 5.565000057220459
+        time: 0:11
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 11.859999656677246
+        time: 0:01
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 2
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 3
+        W: 6
+        WNW: 4
+        NW: 5
+        NNW: 3
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: W
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-11"
+    temperature:
+      mean_c: 1.977958367516597
+      maximum:
+        value_c: 8.75
+        time: '12:08'
+      minimum:
+        value_c: -2.371999979019165
+        time: '5:29'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.5493750174840293
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 6.875999927520752
+        time: '14:01'
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 11.960000038146973
+        time: '13:58'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 2
+        NE: 2
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 4
+        WNW: 6
+        NW: 9
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-12"
+    temperature:
+      mean_c: 2.1988333223077157
+      maximum:
+        value_c: 7.96999979019165
+        time: '11:18'
+      minimum:
+        value_c: -2.424999952316284
+        time: '6:12'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.79954165716966
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 7.199999809265137
+        time: '13:34'
+      maximum_instantaneous:
+        direction: WNW
+        speed_m_s: 14.109999656677246
+        time: '13:29'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 1
+        SW: 0
+        WSW: 0
+        W: 2
+        WNW: 11
+        NW: 8
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-13"
+    temperature:
+      mean_c: 1.9919583400090535
+      maximum:
+        value_c: 7.019999980926514
+        time: '12:38'
+      minimum:
+        value_c: -1.6239999532699585
+        time: '4:06'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.5093749860922494
+      maximum_10_minute:
+        direction: NNE
+        speed_m_s: 4.85099983215332
+        time: '15:16'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 8.819999694824219
+        time: '15:03'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 4
+        NE: 6
+        ENE: 3
+        E: 1
+        ESE: 2
+        SE: 0
+        SSE: 1
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 2
+        NW: 4
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-14"
+    temperature:
+      mean_c: 2.5782916878039637
+      maximum:
+        value_c: 8.140000343322754
+        time: '12:10'
+      minimum:
+        value_c: -1.5490000247955322
+        time: '2:58'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.537375030418237
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 5.484000205993652
+        time: '11:02'
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 9.40999984741211
+        time: '11:02'
+    wind_direction:
+      counts:
+        N: 2
+        NNE: 2
+        NE: 1
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 2
+        WSW: 0
+        W: 0
+        WNW: 6
+        NW: 8
+        NNW: 3
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-15"
+    temperature:
+      mean_c: 2.2470000411073365
+      maximum:
+        value_c: 7.699999809265137
+        time: '10:34'
+      minimum:
+        value_c: -2.930999994277954
+        time: '5:33'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.1832499715189138
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 4.614999771118164
+        time: '10:53'
+      maximum_instantaneous:
+        direction: NNE
+        speed_m_s: 9.800000190734863
+        time: '10:48'
+    wind_direction:
+      counts:
+        N: 4
+        NNE: 1
+        NE: 1
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 4
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 4
+        NW: 8
+        NNW: 1
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-16"
+    temperature:
+      mean_c: 4.6831666094561415
+      maximum:
+        value_c: 11.039999961853027
+        time: '11:55'
+      minimum:
+        value_c: -2.4240000247955322
+        time: '5:06'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.418124996125698
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 4.197000026702881
+        time: '14:53'
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 7.639999866485596
+        time: '15:22'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 1
+        S: 3
+        SSW: 1
+        SW: 0
+        WSW: 1
+        W: 2
+        WNW: 5
+        NW: 7
+        NNW: 4
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-17"
+    temperature:
+      mean_c: 7.251791596412659
+      maximum:
+        value_c: 10.260000228881836
+        time: '14:20'
+      minimum:
+        value_c: 2.434999942779541
+        time: '3:21'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 1.6072916686534882
+      maximum_10_minute:
+        direction: SE
+        speed_m_s: 4.998000144958496
+        time: '20:04'
+      maximum_instantaneous:
+        direction: NNE
+        speed_m_s: 7.349999904632568
+        time: '6:49'
+    wind_direction:
+      counts:
+        N: 3
+        NNE: 2
+        NE: 2
+        ENE: 2
+        E: 1
+        ESE: 1
+        SE: 0
+        SSE: 1
+        S: 1
+        SSW: 0
+        SW: 3
+        WSW: 0
+        W: 3
+        WNW: 3
+        NW: 2
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: N
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-18"
+    temperature:
+      mean_c: 5.400500035844743
+      maximum:
+        value_c: 13.079999923706055
+        time: '11:11'
+      minimum:
+        value_c: -0.3050000071525574
+        time: '23:56'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 4.217750010391076
+      maximum_10_minute:
+        direction: NW
+        speed_m_s: 8.350000381469727
+        time: '15:46'
+      maximum_instantaneous:
+        direction: NW
+        speed_m_s: 15.970000267028809
+        time: '15:52'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 1
+        WNW: 12
+        NW: 9
+        NNW: 2
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-19"
+    temperature:
+      mean_c: 3.8205000994106135
+      maximum:
+        value_c: 9.890000343322754
+        time: '14:04'
+      minimum:
+        value_c: -2.7730000019073486
+        time: '5:17'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 4.145583361387253
+      maximum_10_minute:
+        direction: WNW
+        speed_m_s: 9.390000343322754
+        time: '7:49'
+      maximum_instantaneous:
+        direction: W
+        speed_m_s: 16.950000762939453
+        time: '11:19'
+    wind_direction:
+      counts:
+        N: 2
+        NNE: 1
+        NE: 1
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 1
+        SW: 1
+        WSW: 1
+        W: 4
+        WNW: 12
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: WNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-20"
+    temperature:
+      mean_c: 6.186291668253641
+      maximum:
+        value_c: 13.5
+        time: '11:23'
+      minimum:
+        value_c: -0.12600000202655792
+        time: '5:01'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.0950000087420144
+      maximum_10_minute:
+        direction: W
+        speed_m_s: 5.27400016784668
+        time: '13:05'
+      maximum_instantaneous:
+        direction: SSW
+        speed_m_s: 8.619999885559082
+        time: '12:33'
+    wind_direction:
+      counts:
+        N: 2
+        NNE: 2
+        NE: 1
+        ENE: 0
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 3
+        SSW: 2
+        SW: 0
+        WSW: 2
+        W: 4
+        WNW: 0
+        NW: 3
+        NNW: 5
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NNW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-21"
+    temperature:
+      mean_c: 7.836708307266235
+      maximum:
+        value_c: 14.819999694824219
+        time: '10:33'
+      minimum:
+        value_c: -0.621999979019165
+        time: '4:43'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.4864999962349734
+      maximum_10_minute:
+        direction: S
+        speed_m_s: 4.867000102996826
+        time: '15:26'
+      maximum_instantaneous:
+        direction: SSE
+        speed_m_s: 8.920000076293945
+        time: '13:17'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 0
+        SSE: 3
+        S: 6
+        SSW: 0
+        SW: 0
+        WSW: 1
+        W: 1
+        WNW: 3
+        NW: 6
+        NNW: 2
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: S
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-22"
+    temperature:
+      mean_c: 9.974291682243347
+      maximum:
+        value_c: 18.0
+        time: '12:11'
+      minimum:
+        value_c: 5.451000213623047
+        time: '6:31'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.1042083452145257
+      maximum_10_minute:
+        direction: ENE
+        speed_m_s: 3.796999931335449
+        time: '13:24'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 7.739999771118164
+        time: '13:10'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 0
+        NE: 0
+        ENE: 4
+        E: 2
+        ESE: 0
+        SE: 0
+        SSE: 3
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 1
+        WNW: 6
+        NW: 8
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-23"
+    temperature:
+      mean_c: 8.156166632970175
+      maximum:
+        value_c: 14.579999923706055
+        time: '12:07'
+      minimum:
+        value_c: 4.927999973297119
+        time: '6:55'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.4038333371281624
+      maximum_10_minute:
+        direction: null
+        speed_m_s: 5.390999794006348
+        time: '10:15'
+      maximum_instantaneous:
+        direction: NNW
+        speed_m_s: 10.0
+        time: '8:55'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 0
+        NE: 0
+        ENE: 1
+        E: 0
+        ESE: 0
+        SE: 5
+        SSE: 1
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 3
+        WNW: 4
+        NW: 6
+        NNW: 2
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NW
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+      wind.maximum_10_minute.direction: source_blank
+  - date: "2002-02-24"
+    temperature:
+      mean_c: 6.358249992132187
+      maximum:
+        value_c: 11.8100004196167
+        time: '10:41'
+      minimum:
+        value_c: 3.2790000438690186
+        time: '23:02'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 3.1857083241144815
+      maximum_10_minute:
+        direction: E
+        speed_m_s: 6.484000205993652
+        time: '14:42'
+      maximum_instantaneous:
+        direction: E
+        speed_m_s: 14.010000228881836
+        time: '14:23'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 1
+        NE: 6
+        ENE: 4
+        E: 1
+        ESE: 2
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 3
+        NW: 3
+        NNW: 3
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-25"
+    temperature:
+      mean_c: 4.628083318471909
+      maximum:
+        value_c: 8.109999656677246
+        time: '12:14'
+      minimum:
+        value_c: 1.9079999923706055
+        time: '22:54'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.440000005066395
+      maximum_10_minute:
+        direction: NNE
+        speed_m_s: 4.14300012588501
+        time: '2:59'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 7.150000095367432
+        time: '2:56'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 3
+        NE: 11
+        ENE: 2
+        E: 0
+        ESE: 5
+        SE: 0
+        SSE: 1
+        S: 1
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-26"
+    temperature:
+      mean_c: 7.838749994834264
+      maximum:
+        value_c: 11.779999732971191
+        time: '10:22'
+      minimum:
+        value_c: 2.750999927520752
+        time: 0:41
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.707291650275389
+      maximum_10_minute:
+        direction: NE
+        speed_m_s: 4.4670000076293945
+        time: '13:06'
+      maximum_instantaneous:
+        direction: ENE
+        speed_m_s: 10.09000015258789
+        time: '13:50'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 1
+        NE: 15
+        ENE: 5
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 2
+        NW: 0
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-27"
+    temperature:
+      mean_c: 8.435708363850912
+      maximum:
+        value_c: 11.630000114440918
+        time: '11:11'
+      minimum:
+        value_c: 5.539000034332275
+        time: '6:29'
+    precipitation:
+      total_mm: 0.0
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.2035416712363562
+      maximum_10_minute:
+        direction: NNE
+        speed_m_s: 4.396999835968018
+        time: '1:48'
+      maximum_instantaneous:
+        direction: NE
+        speed_m_s: 7.739999771118164
+        time: '1:42'
+    wind_direction:
+      counts:
+        N: 1
+        NNE: 1
+        NE: 12
+        ENE: 8
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2002-02-28"
+    temperature:
+      mean_c: 9.14041664203008
+      maximum:
+        value_c: 10.239999771118164
+        time: '14:29'
+      minimum:
+        value_c: 6.986000061035156
+        time: '3:27'
+    precipitation:
+      total_mm: 1.0
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '6:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    wind:
+      mean_speed_m_s: 2.4450416564941406
+      maximum_10_minute:
+        direction: ENE
+        speed_m_s: 5.360000133514404
+        time: '20:19'
+      maximum_instantaneous:
+        direction: NNE
+        speed_m_s: 9.899999618530273
+        time: '20:04'
+    wind_direction:
+      counts:
+        N: 0
+        NNE: 2
+        NE: 18
+        ENE: 2
+        E: 1
+        ESE: 0
+        SE: 0
+        SSE: 0
+        S: 0
+        SSW: 0
+        SW: 0
+        WSW: 0
+        W: 0
+        WNW: 0
+        NW: 1
+        NNW: 0
+        SOURCE_DASH: 0
+      total_count: 24
+      most_frequent: NE
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+monthly_summary:
+  temperature:
+    mean_c: 5.4758764922763
+    mean_daily_maximum_c: 10.665535756519862
+    mean_daily_minimum_c: 0.9886428729764053
+    hourly_mean_c:
+      1: 3.2951071908963576
+      2: 3.0603928438254764
+      3: 2.7052142851586853
+      4: 2.5736428861107146
+      5: 2.126178588984268
+      6: 1.9205714528049742
+      7: 2.321035743824073
+      8: 3.7183571165161475
+      9: 5.781071420226779
+      10: 7.626785704067776
+      11: 8.696928586278643
+      12: 9.386607204164777
+      13: 8.861535719462804
+      14: 8.82875006539481
+      15: 8.537428557872772
+      16: 8.190107090132576
+      17: 7.596321412495205
+      18: 6.848071413380759
+      19: 6.106857142278126
+      20: 5.628607085772923
+      21: 5.0931071021727155
+      22: 4.440285719398942
+      23: 4.164928633852729
+      24: 3.913142849558166
+    class_day_counts:
+      mean_below_0c_days: 0
+      mean_at_least_25c_days: 0
+      minimum_below_0c_days: 13
+      minimum_at_least_25c_days: 0
+      maximum_below_0c_days: 0
+      maximum_at_least_25c_days: 0
+      maximum_at_least_30c_days: 0
+    extremes:
+      maximum:
+        value_c: 18.0
+        day: 22
+        time: '12:11'
+      minimum:
+        value_c: -2.930999994277954
+        day: 15
+        time: '5:33'
+  precipitation:
+    total_mm: 21.0
+    hourly_total_mm:
+      1: 1.5
+      2: 2.0
+      3: 2.0
+      4: 3.0
+      5: 2.0
+      6: 2.0
+      7: 1.5
+      8: 0.5
+      9: 0.5
+      10: 0.0
+      11: 0.0
+      12: 1.0
+      13: 0.5
+      14: 1.0
+      15: 0.5
+      16: 0.5
+      17: 0.0
+      18: 0.0
+      19: 0.0
+      20: 0.0
+      21: 0.0
+      22: 0.0
+      23: 1.0
+      24: 1.5
+    class_day_counts:
+      at_least_0mm_days: 28
+      at_least_1mm_days: 4
+      at_least_10mm_days: 1
+      at_least_30mm_days: 0
+    extremes:
+      maximum_one_hour:
+        value_mm: 3.0
+        day: 6
+        time: 0.16666666666666666
+      maximum_ten_minutes:
+        value_mm: 0.0
+        day: null
+        time: null
+      maximum_daily_total:
+        value_mm: 14.0
+        day: 6
+  wind:
+    mean_speed_m_s: 2.612742559008655
+    mean_daily_maximum_10_minute_speed_m_s: 5.474607169628143
+    mean_daily_maximum_instantaneous_speed_m_s: 10.086071406091962
+    hourly_mean_speed_m_s:
+      1: 2.17221428666796
+      2: 2.394464265022959
+      3: 2.49389286339283
+      4: 2.2871428770678386
+      5: 2.138142847589084
+      6: 2.2781785683972493
+      7: 2.42928569657462
+      8: 2.653642858777727
+      9: 2.734249994158745
+      10: 2.830499976873398
+      11: 2.922035726053374
+      12: 3.0882142952510288
+      13: 3.1028214309896742
+      14: 3.4226428419351578
+      15: 3.2126785750899995
+      16: 3.2356428589139665
+      17: 2.6959643087216785
+      18: 2.5630714105708257
+      19: 2.48317856660911
+      20: 2.4907857137066975
+      21: 2.4480714329651425
+      22: 2.4886428649936403
+      23: 2.248285723584039
+      24: 1.8920714323009764
+    class_day_counts:
+      maximum_10_minute_at_least_10_m_s_days: 0
+      maximum_10_minute_at_least_15_m_s_days: 0
+      maximum_10_minute_at_least_30_m_s_days: 0
+    extremes:
+      maximum_10_minute:
+        speed_m_s: 9.390000343322754
+        direction: WNW
+        day: 19
+        time: '7:49'
+      maximum_instantaneous:
+        speed_m_s: 16.950000762939453
+        direction: W
+        day: 19
+        time: '11:19'
+  wind_direction:
+    counts:
+      N: 21
+      NNE: 43
+      NE: 107
+      ENE: 43
+      E: 13
+      ESE: 11
+      SE: 10
+      SSE: 17
+      S: 19
+      SSW: 9
+      SW: 10
+      WSW: 11
+      W: 39
+      WNW: 120
+      NW: 151
+      NNW: 48
+      SOURCE_DASH: 0
+    occurrence_rate_percent:
+      N: 3.125
+      NNE: 6.398809523809524
+      NE: 15.922619047619047
+      ENE: 6.398809523809524
+      E: 1.9345238095238095
+      ESE: 1.636904761904762
+      SE: 1.488095238095238
+      SSE: 2.5297619047619047
+      S: 2.8273809523809526
+      SSW: 1.3392857142857142
+      SW: 1.488095238095238
+      WSW: 1.636904761904762
+      W: 5.803571428571429
+      WNW: 17.857142857142858
+      NW: 22.470238095238095
+      NNW: 7.142857142857142
+      SOURCE_DASH: 0.0
+    most_frequent: NW
+    total_count: 672
+  flags:
+    precipitation.extremes.maximum_ten_minutes.day: source_blank
+    precipitation.extremes.maximum_ten_minutes.time: source_blank
+source_structure_findings:
+  - id: nanbu-2002-02-source_legacy_wind_frequency_unknown_category-R36-e27cf80beadd
+    source_element: wind_direction
+    sheet_scope: monthly
+    source_month: 2
+    source_sheet: 2月
+    source_cell: R36
+    source_sha256: e27cf80beaddb02c99433683534572c28296cf39e32c26af42599caaab320165
+    quality_flag: source_legacy_wind_frequency_unknown_category
+    raw_value: '-'
+    expected_value: SOURCE_DASH
+    status: owner_approved_source_structure_inconsistency
+    approval_status: owner_approved
+    approved_by: 小松崎浩司
+    approved_on: "2026-12-28"
+    detected_at: '2026-12-28T23:54:50+09:00'
+    reason_ja: 原見出し-の意味は未確定。静穏と区別しSOURCE_DASHとして日別・月別の原値を保持する。 原因別処理続行。
+notes:
+  - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
+  - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
+  - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
+  - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
+  - 旧気温帳票の日の重複列ACと最低気温AD・時刻AEを見出しにより識別。重複日は主日付に一致するか空欄であることを検証。
+  - 降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。
+  - 旧帳票の原セル疑義を承認済みの版別記録として保全した。
+  - 風向頻度の原見出し「-」をSOURCE_DASHとして保存し、静穏とは同一視しない。

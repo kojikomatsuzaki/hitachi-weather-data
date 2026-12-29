@@ -1,0 +1,6123 @@
+schema_version: 0.2.0
+dataset:
+  station_id: motoyama
+  location_period_id: akasawa-sanso
+  year: 2010
+  month: 1
+  timezone: Asia/Tokyo
+  source_period_id: other_stations_current_workbooks
+  source_manifest: ../../../metadata/sources/motoyama-2010.yaml
+  generator: scripts/import_other_station_year.py
+  observation_schedules:
+    temperature_c: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+      24]
+    precipitation_mm: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22,
+      23, 24]
+  element_availability:
+    relative_humidity_percent:
+      status: not_available_for_period
+    wind_speed_m_s:
+      status: not_available_for_period
+    wind_direction:
+      status: not_available_for_period
+    station_pressure_hpa:
+      status: not_available_for_period
+    sea_level_pressure_hpa:
+      status: not_available_for_period
+    global_solar_radiation_mj_m2:
+      status: not_available_for_period
+    sunshine_duration_h:
+      status: not_available_for_period
+    dew_point_temperature_c:
+      status: not_available_for_period
+    weather_code:
+      status: not_available_for_period
+observations:
+  - source_date: "2010-01-01"
+    source_hour: 1
+    values:
+      temperature_c: -4.692999839782715
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 2
+    values:
+      temperature_c: -4.619999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 3
+    values:
+      temperature_c: -4.0320000648498535
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 4
+    values:
+      temperature_c: -4.620999813079834
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 5
+    values:
+      temperature_c: -5.186999797821045
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 6
+    values:
+      temperature_c: -5.302000045776367
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 7
+    values:
+      temperature_c: -5.218999862670898
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 8
+    values:
+      temperature_c: -2.8570001125335693
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 9
+    values:
+      temperature_c: 0.3569999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 10
+    values:
+      temperature_c: 1.565999984741211
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 11
+    values:
+      temperature_c: 2.1440000534057617
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 12
+    values:
+      temperature_c: 3.196000099182129
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 13
+    values:
+      temperature_c: 3.184999942779541
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 14
+    values:
+      temperature_c: 2.4170000553131104
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 15
+    values:
+      temperature_c: 2.0920000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 16
+    values:
+      temperature_c: 1.3660000562667847
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 17
+    values:
+      temperature_c: -0.8510000109672546
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 18
+    values:
+      temperature_c: -1.1030000448226929
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 19
+    values:
+      temperature_c: -0.925000011920929
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 20
+    values:
+      temperature_c: -1.9010000228881836
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 21
+    values:
+      temperature_c: -1.9329999685287476
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 22
+    values:
+      temperature_c: -0.9139999747276306
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 23
+    values:
+      temperature_c: -1.7860000133514404
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-01"
+    source_hour: 24
+    values:
+      temperature_c: -2.5840001106262207
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 1
+    values:
+      temperature_c: -2.311000108718872
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 2
+    values:
+      temperature_c: -2.8469998836517334
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 3
+    values:
+      temperature_c: -2.2899999618530273
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 4
+    values:
+      temperature_c: -1.7130000591278076
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 5
+    values:
+      temperature_c: -2.490000009536743
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 6
+    values:
+      temperature_c: -0.6940000057220459
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 7
+    values:
+      temperature_c: -3.119999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 8
+    values:
+      temperature_c: -1.5130000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 9
+    values:
+      temperature_c: 2.755000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 10
+    values:
+      temperature_c: 4.343999862670898
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 11
+    values:
+      temperature_c: 5.311999797821045
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 12
+    values:
+      temperature_c: 6.01800012588501
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 13
+    values:
+      temperature_c: 4.933000087738037
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 14
+    values:
+      temperature_c: 5.564000129699707
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 15
+    values:
+      temperature_c: 4.995999813079834
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 16
+    values:
+      temperature_c: 3.563999891281128
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 17
+    values:
+      temperature_c: 0.5569999814033508
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 18
+    values:
+      temperature_c: -0.8610000014305115
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 19
+    values:
+      temperature_c: -0.8610000014305115
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 20
+    values:
+      temperature_c: -1.2710000276565552
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 21
+    values:
+      temperature_c: -1.5019999742507935
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 22
+    values:
+      temperature_c: -1.4709999561309814
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 23
+    values:
+      temperature_c: -1.7960000038146973
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-02"
+    source_hour: 24
+    values:
+      temperature_c: -1.74399995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 1
+    values:
+      temperature_c: -1.565000057220459
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 2
+    values:
+      temperature_c: -1.3029999732971191
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 3
+    values:
+      temperature_c: -1.3339999914169312
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 4
+    values:
+      temperature_c: -2.111999988555908
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 5
+    values:
+      temperature_c: -2.3949999809265137
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 6
+    values:
+      temperature_c: -1.8910000324249268
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 7
+    values:
+      temperature_c: -1.1239999532699585
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 8
+    values:
+      temperature_c: 1.8300000429153442
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 9
+    values:
+      temperature_c: 2.8610000610351562
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 10
+    values:
+      temperature_c: 4.828999996185303
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 11
+    values:
+      temperature_c: 3.944000005722046
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 12
+    values:
+      temperature_c: 4.702000141143799
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 13
+    values:
+      temperature_c: 4.3429999351501465
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 14
+    values:
+      temperature_c: 3.743000030517578
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 15
+    values:
+      temperature_c: 3.0910000801086426
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 16
+    values:
+      temperature_c: 2.38700008392334
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 17
+    values:
+      temperature_c: -0.5989999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 18
+    values:
+      temperature_c: -1.6390000581741333
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 19
+    values:
+      temperature_c: -1.7549999952316284
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 20
+    values:
+      temperature_c: -2.0799999237060547
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 21
+    values:
+      temperature_c: -2.2170000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 22
+    values:
+      temperature_c: -2.5209999084472656
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 23
+    values:
+      temperature_c: -2.99399995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-03"
+    source_hour: 24
+    values:
+      temperature_c: -2.1429998874664307
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 1
+    values:
+      temperature_c: -0.6200000047683716
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 2
+    values:
+      temperature_c: -0.5889999866485596
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 3
+    values:
+      temperature_c: -1.0720000267028809
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 4
+    values:
+      temperature_c: -1.3029999732971191
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 5
+    values:
+      temperature_c: -1.1139999628067017
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 6
+    values:
+      temperature_c: -0.17900000512599945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 7
+    values:
+      temperature_c: 0.42100000381469727
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 8
+    values:
+      temperature_c: 2.072000026702881
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 9
+    values:
+      temperature_c: 3.11299991607666
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 10
+    values:
+      temperature_c: 4.934000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 11
+    values:
+      temperature_c: 5.7129998207092285
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 12
+    values:
+      temperature_c: 5.60699987411499
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 13
+    values:
+      temperature_c: 4.953000068664551
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 14
+    values:
+      temperature_c: 5.322000026702881
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 15
+    values:
+      temperature_c: 3.2279999256134033
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 16
+    values:
+      temperature_c: 1.0509999990463257
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 17
+    values:
+      temperature_c: -0.0949999988079071
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 18
+    values:
+      temperature_c: -0.609000027179718
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 19
+    values:
+      temperature_c: -0.5569999814033508
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 20
+    values:
+      temperature_c: -0.3050000071525574
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 21
+    values:
+      temperature_c: 1.4190000295639038
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 22
+    values:
+      temperature_c: 2.0820000171661377
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 23
+    values:
+      temperature_c: 2.007999897003174
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-04"
+    source_hour: 24
+    values:
+      temperature_c: 0.6200000047683716
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 1
+    values:
+      temperature_c: 1.062000036239624
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 2
+    values:
+      temperature_c: 1.9559999704360962
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 3
+    values:
+      temperature_c: 3.0820000171661377
+      precipitation_mm: 0.5
+  - source_date: "2010-01-05"
+    source_hour: 4
+    values:
+      temperature_c: 4.502999782562256
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 5
+    values:
+      temperature_c: 4.576000213623047
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 6
+    values:
+      temperature_c: 4.439000129699707
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 7
+    values:
+      temperature_c: 5.629000186920166
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 8
+    values:
+      temperature_c: 5.449999809265137
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 9
+    values:
+      temperature_c: 5.323999881744385
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 10
+    values:
+      temperature_c: 7.039999961853027
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 11
+    values:
+      temperature_c: 5.281000137329102
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 12
+    values:
+      temperature_c: 7.800000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 13
+    values:
+      temperature_c: 8.430000305175781
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 14
+    values:
+      temperature_c: 8.979999542236328
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 15
+    values:
+      temperature_c: 6.974999904632568
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 16
+    values:
+      temperature_c: 5.438000202178955
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 17
+    values:
+      temperature_c: 3.5220000743865967
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 18
+    values:
+      temperature_c: 0.9459999799728394
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 19
+    values:
+      temperature_c: 0.5360000133514404
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 20
+    values:
+      temperature_c: 2.197000026702881
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 21
+    values:
+      temperature_c: 1.093000054359436
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 22
+    values:
+      temperature_c: 0.27300000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 23
+    values:
+      temperature_c: 0.7990000247955322
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-05"
+    source_hour: 24
+    values:
+      temperature_c: 1.093000054359436
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 1
+    values:
+      temperature_c: 0.6200000047683716
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 2
+    values:
+      temperature_c: 1.6929999589920044
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 3
+    values:
+      temperature_c: 1.4819999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 4
+    values:
+      temperature_c: 0.925000011920929
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 5
+    values:
+      temperature_c: 0.10499999672174454
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 6
+    values:
+      temperature_c: -1.2400000095367432
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 7
+    values:
+      temperature_c: -1.4709999561309814
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 8
+    values:
+      temperature_c: 0.20000000298023224
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 9
+    values:
+      temperature_c: 2.6500000953674316
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 10
+    values:
+      temperature_c: 4.048999786376953
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 11
+    values:
+      temperature_c: 5.048999786376953
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 12
+    values:
+      temperature_c: 4.942999839782715
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 13
+    values:
+      temperature_c: 4.038000106811523
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 14
+    values:
+      temperature_c: 4.626999855041504
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 15
+    values:
+      temperature_c: 4.574999809265137
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 16
+    values:
+      temperature_c: 3.6589999198913574
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 17
+    values:
+      temperature_c: 2.8389999866485596
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 18
+    values:
+      temperature_c: 2.3340001106262207
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 19
+    values:
+      temperature_c: 1.840000033378601
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 20
+    values:
+      temperature_c: -0.7039999961853027
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 21
+    values:
+      temperature_c: -0.9670000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 22
+    values:
+      temperature_c: -0.041999999433755875
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 23
+    values:
+      temperature_c: -0.3889999985694885
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-06"
+    source_hour: 24
+    values:
+      temperature_c: -0.49399998784065247
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 1
+    values:
+      temperature_c: -0.9980000257492065
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 2
+    values:
+      temperature_c: -1.4609999656677246
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 3
+    values:
+      temperature_c: -1.74399995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 4
+    values:
+      temperature_c: -1.5759999752044678
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 5
+    values:
+      temperature_c: -2.1010000705718994
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 6
+    values:
+      temperature_c: -2.0380001068115234
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 7
+    values:
+      temperature_c: -1.4500000476837158
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 8
+    values:
+      temperature_c: 1.9769999980926514
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 9
+    values:
+      temperature_c: 4.218999862670898
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 10
+    values:
+      temperature_c: 5.419000148773193
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 11
+    values:
+      temperature_c: 5.97599983215332
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 12
+    values:
+      temperature_c: 5.618000030517578
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 13
+    values:
+      temperature_c: 6.744999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 14
+    values:
+      temperature_c: 5.2170000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 15
+    values:
+      temperature_c: 4.785999774932861
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 16
+    values:
+      temperature_c: 4.260000228881836
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 17
+    values:
+      temperature_c: 3.0280001163482666
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 18
+    values:
+      temperature_c: 2.375999927520752
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 19
+    values:
+      temperature_c: 1.9240000247955322
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 20
+    values:
+      temperature_c: 0.5260000228881836
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 21
+    values:
+      temperature_c: 0.8090000152587891
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 22
+    values:
+      temperature_c: 0.4410000145435333
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 23
+    values:
+      temperature_c: 0.8410000205039978
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-07"
+    source_hour: 24
+    values:
+      temperature_c: 1.218999981880188
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 1
+    values:
+      temperature_c: 0.22100000083446503
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 2
+    values:
+      temperature_c: -0.6520000100135803
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 3
+    values:
+      temperature_c: 0.03099999949336052
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 4
+    values:
+      temperature_c: 0.041999999433755875
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 5
+    values:
+      temperature_c: -0.010999999940395355
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 6
+    values:
+      temperature_c: -0.49399998784065247
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 7
+    values:
+      temperature_c: -0.8299999833106995
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 8
+    values:
+      temperature_c: 0.578000009059906
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 9
+    values:
+      temperature_c: 4.4710001945495605
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 10
+    values:
+      temperature_c: 5.934000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 11
+    values:
+      temperature_c: 7.050000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 12
+    values:
+      temperature_c: 7.239999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 13
+    values:
+      temperature_c: 6.40500020980835
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 14
+    values:
+      temperature_c: 6.710999965667725
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 15
+    values:
+      temperature_c: 4.111000061035156
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 16
+    values:
+      temperature_c: 2.4070000648498535
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 17
+    values:
+      temperature_c: 0.49399998784065247
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 18
+    values:
+      temperature_c: -0.5460000038146973
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 19
+    values:
+      temperature_c: -0.9559999704360962
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 20
+    values:
+      temperature_c: -1.0089999437332153
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 21
+    values:
+      temperature_c: -1.1239999532699585
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 22
+    values:
+      temperature_c: -1.3969999551773071
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 23
+    values:
+      temperature_c: -1.4290000200271606
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-08"
+    source_hour: 24
+    values:
+      temperature_c: -0.8930000066757202
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 1
+    values:
+      temperature_c: -1.1349999904632568
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 2
+    values:
+      temperature_c: -1.4390000104904175
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 3
+    values:
+      temperature_c: -1.3760000467300415
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 4
+    values:
+      temperature_c: -2.0169999599456787
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 5
+    values:
+      temperature_c: -2.0799999237060547
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 6
+    values:
+      temperature_c: -2.23799991607666
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 7
+    values:
+      temperature_c: -2.2899999618530273
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 8
+    values:
+      temperature_c: 0.335999995470047
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 9
+    values:
+      temperature_c: 4.954999923706055
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 10
+    values:
+      temperature_c: 6.156000137329102
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 11
+    values:
+      temperature_c: 6.364999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 12
+    values:
+      temperature_c: 6.1529998779296875
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 13
+    values:
+      temperature_c: 5.6579999923706055
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 14
+    values:
+      temperature_c: 5.447000026702881
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 15
+    values:
+      temperature_c: 5.500999927520752
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 16
+    values:
+      temperature_c: 2.818000078201294
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 17
+    values:
+      temperature_c: 0.9769999980926514
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 18
+    values:
+      temperature_c: 0.4099999964237213
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 19
+    values:
+      temperature_c: -0.4309999942779541
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 20
+    values:
+      temperature_c: -1.2920000553131104
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 21
+    values:
+      temperature_c: -1.0299999713897705
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 22
+    values:
+      temperature_c: -1.3869999647140503
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 23
+    values:
+      temperature_c: -1.5130000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-09"
+    source_hour: 24
+    values:
+      temperature_c: -1.4709999561309814
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 1
+    values:
+      temperature_c: -1.2089999914169312
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 2
+    values:
+      temperature_c: -0.6100000143051147
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 3
+    values:
+      temperature_c: -0.8830000162124634
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 4
+    values:
+      temperature_c: -1.5240000486373901
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 5
+    values:
+      temperature_c: -1.534000039100647
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 6
+    values:
+      temperature_c: -1.6920000314712524
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 7
+    values:
+      temperature_c: -1.7239999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 8
+    values:
+      temperature_c: 1.2300000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 9
+    values:
+      temperature_c: 4.324999809265137
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 10
+    values:
+      temperature_c: 6.35699987411499
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 11
+    values:
+      temperature_c: 6.598999977111816
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 12
+    values:
+      temperature_c: 6.828999996185303
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 13
+    values:
+      temperature_c: 6.806000232696533
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 14
+    values:
+      temperature_c: 5.964000225067139
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 15
+    values:
+      temperature_c: 5.7220001220703125
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 16
+    values:
+      temperature_c: 5.289999961853027
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 17
+    values:
+      temperature_c: 3.943000078201294
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 18
+    values:
+      temperature_c: 2.6700000762939453
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 19
+    values:
+      temperature_c: -0.5460000038146973
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 20
+    values:
+      temperature_c: -0.640999972820282
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 21
+    values:
+      temperature_c: -1.3339999914169312
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 22
+    values:
+      temperature_c: -1.5549999475479126
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 23
+    values:
+      temperature_c: -1.4809999465942383
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-10"
+    source_hour: 24
+    values:
+      temperature_c: -1.9859999418258667
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 1
+    values:
+      temperature_c: -1.9329999685287476
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 2
+    values:
+      temperature_c: -1.965000033378601
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 3
+    values:
+      temperature_c: -1.8389999866485596
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 4
+    values:
+      temperature_c: -0.4519999921321869
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 5
+    values:
+      temperature_c: -0.10499999672174454
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 6
+    values:
+      temperature_c: 0.1679999977350235
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 7
+    values:
+      temperature_c: 0.15800000727176666
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 8
+    values:
+      temperature_c: 0.7149999737739563
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 9
+    values:
+      temperature_c: 1.2410000562667847
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 10
+    values:
+      temperature_c: 2.5769999027252197
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 11
+    values:
+      temperature_c: 3.260999917984009
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 12
+    values:
+      temperature_c: 3.2920000553131104
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 13
+    values:
+      temperature_c: 3.2079999446868896
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 14
+    values:
+      temperature_c: 3.5759999752044678
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 15
+    values:
+      temperature_c: 3.1760001182556152
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 16
+    values:
+      temperature_c: 2.996999979019165
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 17
+    values:
+      temperature_c: 0.9879999756813049
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 18
+    values:
+      temperature_c: -0.7149999737739563
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 19
+    values:
+      temperature_c: 1.3350000381469727
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 20
+    values:
+      temperature_c: 1.6929999589920044
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 21
+    values:
+      temperature_c: 1.4509999752044678
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 22
+    values:
+      temperature_c: -0.17900000512599945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 23
+    values:
+      temperature_c: -0.6100000143051147
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-11"
+    source_hour: 24
+    values:
+      temperature_c: -0.06300000101327896
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 1
+    values:
+      temperature_c: -0.48399999737739563
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 2
+    values:
+      temperature_c: -0.5049999952316284
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 3
+    values:
+      temperature_c: 0.22100000083446503
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 4
+    values:
+      temperature_c: 1.3140000104904175
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 5
+    values:
+      temperature_c: 1.5770000219345093
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 6
+    values:
+      temperature_c: 1.440999984741211
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 7
+    values:
+      temperature_c: 2.5450000762939453
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 8
+    values:
+      temperature_c: 2.944999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 9
+    values:
+      temperature_c: 3.5239999294281006
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 10
+    values:
+      temperature_c: 4.52400016784668
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 11
+    values:
+      temperature_c: 5.0929999351501465
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 12
+    values:
+      temperature_c: 5.188000202178955
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 13
+    values:
+      temperature_c: 4.451000213623047
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 14
+    values:
+      temperature_c: 3.691999912261963
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 15
+    values:
+      temperature_c: 2.9660000801086426
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 16
+    values:
+      temperature_c: 2.6500000953674316
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 17
+    values:
+      temperature_c: 2.124000072479248
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 18
+    values:
+      temperature_c: 2.240000009536743
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 19
+    values:
+      temperature_c: 2.197999954223633
+      precipitation_mm: 0.5
+  - source_date: "2010-01-12"
+    source_hour: 20
+    values:
+      temperature_c: 2.2190001010894775
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 21
+    values:
+      temperature_c: 2.0190000534057617
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 22
+    values:
+      temperature_c: 1.9559999704360962
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 23
+    values:
+      temperature_c: 1.9559999704360962
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-12"
+    source_hour: 24
+    values:
+      temperature_c: 1.5460000038146973
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 1
+    values:
+      temperature_c: 1.093999981880188
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 2
+    values:
+      temperature_c: -0.15800000727176666
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 3
+    values:
+      temperature_c: 0.777999997138977
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 4
+    values:
+      temperature_c: 1.156999945640564
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 5
+    values:
+      temperature_c: 1.2929999828338623
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 6
+    values:
+      temperature_c: 1.5770000219345093
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 7
+    values:
+      temperature_c: 1.187999963760376
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 8
+    values:
+      temperature_c: 1.0410000085830688
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 9
+    values:
+      temperature_c: 1.5140000581741333
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 10
+    values:
+      temperature_c: 3.6500000953674316
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 11
+    values:
+      temperature_c: 4.586999893188477
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 12
+    values:
+      temperature_c: 4.480999946594238
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 13
+    values:
+      temperature_c: 4.205999851226807
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 14
+    values:
+      temperature_c: 3.0490000247955322
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 15
+    values:
+      temperature_c: 2.071000099182129
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 16
+    values:
+      temperature_c: 1.934000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 17
+    values:
+      temperature_c: 0.7250000238418579
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 18
+    values:
+      temperature_c: 0.07400000095367432
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 19
+    values:
+      temperature_c: -1.093000054359436
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 20
+    values:
+      temperature_c: -1.9119999408721924
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 21
+    values:
+      temperature_c: -2.6579999923706055
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 22
+    values:
+      temperature_c: -3.2769999504089355
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 23
+    values:
+      temperature_c: -3.6549999713897705
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-13"
+    source_hour: 24
+    values:
+      temperature_c: -4.127999782562256
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 1
+    values:
+      temperature_c: -4.3379998207092285
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 2
+    values:
+      temperature_c: -4.547999858856201
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 3
+    values:
+      temperature_c: -4.810999870300293
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 4
+    values:
+      temperature_c: -5.125
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 5
+    values:
+      temperature_c: -5.251999855041504
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 6
+    values:
+      temperature_c: -5.629000186920166
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 7
+    values:
+      temperature_c: -5.577000141143799
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 8
+    values:
+      temperature_c: -1.3350000381469727
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 9
+    values:
+      temperature_c: -0.11599999666213989
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 10
+    values:
+      temperature_c: 1.2089999914169312
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 11
+    values:
+      temperature_c: 1.8609999418258667
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 12
+    values:
+      temperature_c: 2.365999937057495
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 13
+    values:
+      temperature_c: 2.049999952316284
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 14
+    values:
+      temperature_c: 2.2709999084472656
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 15
+    values:
+      temperature_c: 1.7660000324249268
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 16
+    values:
+      temperature_c: 0.9990000128746033
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 17
+    values:
+      temperature_c: -0.3569999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 18
+    values:
+      temperature_c: -2.259000062942505
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 19
+    values:
+      temperature_c: -2.374000072479248
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 20
+    values:
+      temperature_c: -1.975000023841858
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 21
+    values:
+      temperature_c: -3.0360000133514404
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 22
+    values:
+      temperature_c: -4.044000148773193
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 23
+    values:
+      temperature_c: -4.5370001792907715
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-14"
+    source_hour: 24
+    values:
+      temperature_c: -4.684000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 1
+    values:
+      temperature_c: -5.052000045776367
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 2
+    values:
+      temperature_c: -4.979000091552734
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 3
+    values:
+      temperature_c: -5.114999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 4
+    values:
+      temperature_c: -5.565999984741211
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 5
+    values:
+      temperature_c: -5.671000003814697
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 6
+    values:
+      temperature_c: -5.534999847412109
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 7
+    values:
+      temperature_c: -5.408999919891357
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 8
+    values:
+      temperature_c: -2.9839999675750732
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 9
+    values:
+      temperature_c: 0.578000009059906
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 10
+    values:
+      temperature_c: 1.725000023841858
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 11
+    values:
+      temperature_c: 3.5239999294281006
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 12
+    values:
+      temperature_c: 3.9019999504089355
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 13
+    values:
+      temperature_c: 3.500999927520752
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 14
+    values:
+      temperature_c: 3.1540000438690186
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 15
+    values:
+      temperature_c: 1.7130000591278076
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 16
+    values:
+      temperature_c: -0.5040000081062317
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 17
+    values:
+      temperature_c: -1.3969999551773071
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 18
+    values:
+      temperature_c: -1.9019999504089355
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 19
+    values:
+      temperature_c: -1.7970000505447388
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 20
+    values:
+      temperature_c: -2.437000036239624
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 21
+    values:
+      temperature_c: -2.763000011444092
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 22
+    values:
+      temperature_c: -2.700000047683716
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 23
+    values:
+      temperature_c: -2.9100000858306885
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-15"
+    source_hour: 24
+    values:
+      temperature_c: -2.753000020980835
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 1
+    values:
+      temperature_c: -2.0179998874664307
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 2
+    values:
+      temperature_c: -2.6689999103546143
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 3
+    values:
+      temperature_c: -2.384999990463257
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 4
+    values:
+      temperature_c: -3.5190000534057617
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 5
+    values:
+      temperature_c: -3.950000047683716
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 6
+    values:
+      temperature_c: -3.2890000343322754
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 7
+    values:
+      temperature_c: -2.9839999675750732
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 8
+    values:
+      temperature_c: -1.8600000143051147
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 9
+    values:
+      temperature_c: -0.640999972820282
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 10
+    values:
+      temperature_c: 0.22100000083446503
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 11
+    values:
+      temperature_c: 1.2719999551773071
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 12
+    values:
+      temperature_c: 1.8609999418258667
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 13
+    values:
+      temperature_c: 1.4819999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 14
+    values:
+      temperature_c: 0.8930000066757202
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 15
+    values:
+      temperature_c: 0.9350000023841858
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 16
+    values:
+      temperature_c: 0.34700000286102295
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 17
+    values:
+      temperature_c: -0.39899998903274536
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 18
+    values:
+      temperature_c: -0.9350000023841858
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 19
+    values:
+      temperature_c: -1.4500000476837158
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 20
+    values:
+      temperature_c: -3.309000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 21
+    values:
+      temperature_c: -3.875999927520752
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 22
+    values:
+      temperature_c: -4.211999893188477
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 23
+    values:
+      temperature_c: -4.24399995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-16"
+    source_hour: 24
+    values:
+      temperature_c: -4.800000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 1
+    values:
+      temperature_c: -5.031000137329102
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 2
+    values:
+      temperature_c: -5.303999900817871
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 3
+    values:
+      temperature_c: -5.429999828338623
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 4
+    values:
+      temperature_c: -5.493000030517578
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 5
+    values:
+      temperature_c: -5.691999912261963
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 6
+    values:
+      temperature_c: -5.377999782562256
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 7
+    values:
+      temperature_c: -4.831999778747559
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 8
+    values:
+      temperature_c: -2.553999900817871
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 9
+    values:
+      temperature_c: 1.472000002861023
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 10
+    values:
+      temperature_c: 3.2090001106262207
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 11
+    values:
+      temperature_c: 3.5239999294281006
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 12
+    values:
+      temperature_c: 3.6600000858306885
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 13
+    values:
+      temperature_c: 3.249000072479248
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 14
+    values:
+      temperature_c: 2.365000009536743
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 15
+    values:
+      temperature_c: 2.565000057220459
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 16
+    values:
+      temperature_c: 0.6830000281333923
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 17
+    values:
+      temperature_c: -1.1030000448226929
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 18
+    values:
+      temperature_c: -1.7130000591278076
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 19
+    values:
+      temperature_c: -2.1429998874664307
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 20
+    values:
+      temperature_c: -2.5320000648498535
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 21
+    values:
+      temperature_c: -2.9100000858306885
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 22
+    values:
+      temperature_c: -3.0889999866485596
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 23
+    values:
+      temperature_c: -3.509000062942505
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-17"
+    source_hour: 24
+    values:
+      temperature_c: -3.5190000534057617
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 1
+    values:
+      temperature_c: -3.802999973297119
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 2
+    values:
+      temperature_c: -3.2780001163482666
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 3
+    values:
+      temperature_c: -3.9609999656677246
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 4
+    values:
+      temperature_c: -4.118000030517578
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 5
+    values:
+      temperature_c: -4.054999828338623
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 6
+    values:
+      temperature_c: -4.002999782562256
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 7
+    values:
+      temperature_c: -3.246999979019165
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 8
+    values:
+      temperature_c: -1.2619999647140503
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 9
+    values:
+      temperature_c: 0.8519999980926514
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 10
+    values:
+      temperature_c: 4.335000038146973
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 11
+    values:
+      temperature_c: 5.630000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 12
+    values:
+      temperature_c: 5.355000019073486
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 13
+    values:
+      temperature_c: 5.395999908447266
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 14
+    values:
+      temperature_c: 4.175000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 15
+    values:
+      temperature_c: 3.9019999504089355
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 16
+    values:
+      temperature_c: 1.503000020980835
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 17
+    values:
+      temperature_c: -0.06300000101327896
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 18
+    values:
+      temperature_c: -0.4519999921321869
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 19
+    values:
+      temperature_c: 1.187999963760376
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 20
+    values:
+      temperature_c: -0.41999998688697815
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 21
+    values:
+      temperature_c: 1.062000036239624
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 22
+    values:
+      temperature_c: 0.23100000619888306
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 23
+    values:
+      temperature_c: 1.7979999780654907
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-18"
+    source_hour: 24
+    values:
+      temperature_c: 1.0199999809265137
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 1
+    values:
+      temperature_c: 0.1679999977350235
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 2
+    values:
+      temperature_c: -0.6830000281333923
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 3
+    values:
+      temperature_c: -0.9139999747276306
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 4
+    values:
+      temperature_c: -1.5130000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 5
+    values:
+      temperature_c: -1.187999963760376
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 6
+    values:
+      temperature_c: -1.1770000457763672
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 7
+    values:
+      temperature_c: -1.3140000104904175
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 8
+    values:
+      temperature_c: 1.0410000085830688
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 9
+    values:
+      temperature_c: 3.388000011444092
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 10
+    values:
+      temperature_c: 7.25
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 11
+    values:
+      temperature_c: 7.940000057220459
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 12
+    values:
+      temperature_c: 8.130000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 13
+    values:
+      temperature_c: 8.420000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 14
+    values:
+      temperature_c: 7.480000019073486
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 15
+    values:
+      temperature_c: 5.175000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 16
+    values:
+      temperature_c: 2.944000005722046
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 17
+    values:
+      temperature_c: 2.3340001106262207
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 18
+    values:
+      temperature_c: 0.8510000109672546
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 19
+    values:
+      temperature_c: 0.2840000092983246
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 20
+    values:
+      temperature_c: 0.20000000298023224
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 21
+    values:
+      temperature_c: 0.05299999937415123
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 22
+    values:
+      temperature_c: -0.10499999672174454
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 23
+    values:
+      temperature_c: -0.08399999886751175
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-19"
+    source_hour: 24
+    values:
+      temperature_c: 0.8199999928474426
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 1
+    values:
+      temperature_c: 1.3880000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 2
+    values:
+      temperature_c: 2.628999948501587
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 3
+    values:
+      temperature_c: 3.934000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 4
+    values:
+      temperature_c: 4.5879998207092285
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 5
+    values:
+      temperature_c: 4.955999851226807
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 6
+    values:
+      temperature_c: 4.3979997634887695
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 7
+    values:
+      temperature_c: 3.071000099182129
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 8
+    values:
+      temperature_c: 4.419000148773193
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 9
+    values:
+      temperature_c: 8.949999809265137
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 10
+    values:
+      temperature_c: 9.720000267028809
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 11
+    values:
+      temperature_c: 10.65999984741211
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 12
+    values:
+      temperature_c: 11.890000343322754
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 13
+    values:
+      temperature_c: 11.350000381469727
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 14
+    values:
+      temperature_c: 11.0
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 15
+    values:
+      temperature_c: 8.739999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 16
+    values:
+      temperature_c: 8.390000343322754
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 17
+    values:
+      temperature_c: 7.880000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 18
+    values:
+      temperature_c: 6.10099983215332
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 19
+    values:
+      temperature_c: 5.901000022888184
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 20
+    values:
+      temperature_c: 5.184999942779541
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 21
+    values:
+      temperature_c: 8.510000228881836
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 22
+    values:
+      temperature_c: 8.989999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 23
+    values:
+      temperature_c: 9.140000343322754
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-20"
+    source_hour: 24
+    values:
+      temperature_c: 9.40999984741211
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 1
+    values:
+      temperature_c: 9.069999694824219
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 2
+    values:
+      temperature_c: 9.199999809265137
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 3
+    values:
+      temperature_c: 9.369999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 4
+    values:
+      temperature_c: 9.829999923706055
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 5
+    values:
+      temperature_c: 10.079999923706055
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 6
+    values:
+      temperature_c: 10.670000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 7
+    values:
+      temperature_c: 10.5600004196167
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 8
+    values:
+      temperature_c: 10.520000457763672
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 9
+    values:
+      temperature_c: 10.710000038146973
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 10
+    values:
+      temperature_c: 11.930000305175781
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 11
+    values:
+      temperature_c: 12.729999542236328
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 12
+    values:
+      temperature_c: 11.109999656677246
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 13
+    values:
+      temperature_c: 12.460000038146973
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 14
+    values:
+      temperature_c: 10.210000038146973
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 15
+    values:
+      temperature_c: 10.100000381469727
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 16
+    values:
+      temperature_c: 7.440000057220459
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 17
+    values:
+      temperature_c: 5.091000080108643
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 18
+    values:
+      temperature_c: 4.564000129699707
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 19
+    values:
+      temperature_c: 4.017000198364258
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 20
+    values:
+      temperature_c: 3.3440001010894775
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 21
+    values:
+      temperature_c: 3.1440000534057617
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 22
+    values:
+      temperature_c: 2.5230000019073486
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 23
+    values:
+      temperature_c: 2.0820000171661377
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-21"
+    source_hour: 24
+    values:
+      temperature_c: 1.409000039100647
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 1
+    values:
+      temperature_c: 0.925000011920929
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 2
+    values:
+      temperature_c: 0.17900000512599945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 3
+    values:
+      temperature_c: 0.1469999998807907
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 4
+    values:
+      temperature_c: -0.34700000286102295
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 5
+    values:
+      temperature_c: -0.578000009059906
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 6
+    values:
+      temperature_c: -0.9459999799728394
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 7
+    values:
+      temperature_c: -1.3339999914169312
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 8
+    values:
+      temperature_c: -0.11599999666213989
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 9
+    values:
+      temperature_c: 1.4609999656677246
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 10
+    values:
+      temperature_c: 2.818000078201294
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 11
+    values:
+      temperature_c: 4.269000053405762
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 12
+    values:
+      temperature_c: 4.783999919891357
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 13
+    values:
+      temperature_c: 4.394000053405762
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 14
+    values:
+      temperature_c: 4.488999843597412
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 15
+    values:
+      temperature_c: 4.120999813079834
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 16
+    values:
+      temperature_c: 3.4579999446868896
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 17
+    values:
+      temperature_c: 1.5130000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 18
+    values:
+      temperature_c: 0.4410000145435333
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 19
+    values:
+      temperature_c: -1.2389999628067017
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 20
+    values:
+      temperature_c: -1.2920000553131104
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 21
+    values:
+      temperature_c: -0.7879999876022339
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 22
+    values:
+      temperature_c: -1.093000054359436
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 23
+    values:
+      temperature_c: -1.565000057220459
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-22"
+    source_hour: 24
+    values:
+      temperature_c: -1.218999981880188
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 1
+    values:
+      temperature_c: -0.3569999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 2
+    values:
+      temperature_c: 0.3779999911785126
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 3
+    values:
+      temperature_c: -0.671999990940094
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 4
+    values:
+      temperature_c: -1.3660000562667847
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 5
+    values:
+      temperature_c: -2.006999969482422
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 6
+    values:
+      temperature_c: -1.4919999837875366
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 7
+    values:
+      temperature_c: -2.006999969482422
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 8
+    values:
+      temperature_c: 1.2200000286102295
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 9
+    values:
+      temperature_c: 3.690999984741211
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 10
+    values:
+      temperature_c: 4.8379998207092285
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 11
+    values:
+      temperature_c: 5.059000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 12
+    values:
+      temperature_c: 5.888999938964844
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 13
+    values:
+      temperature_c: 4.982999801635742
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 14
+    values:
+      temperature_c: 3.930999994277954
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 15
+    values:
+      temperature_c: 3.131999969482422
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 16
+    values:
+      temperature_c: 1.649999976158142
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 17
+    values:
+      temperature_c: 0.041999999433755875
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 18
+    values:
+      temperature_c: -1.1660000085830688
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 19
+    values:
+      temperature_c: -1.1970000267028809
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 20
+    values:
+      temperature_c: -0.7979999780654907
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 21
+    values:
+      temperature_c: -1.7120000123977661
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 22
+    values:
+      temperature_c: -2.2269999980926514
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 23
+    values:
+      temperature_c: -2.059000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-23"
+    source_hour: 24
+    values:
+      temperature_c: -1.9119999408721924
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 1
+    values:
+      temperature_c: -2.311000108718872
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 2
+    values:
+      temperature_c: -2.1010000705718994
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 3
+    values:
+      temperature_c: -1.8279999494552612
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 4
+    values:
+      temperature_c: -1.2079999446868896
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 5
+    values:
+      temperature_c: -0.9039999842643738
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 6
+    values:
+      temperature_c: -1.093000054359436
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 7
+    values:
+      temperature_c: -1.1030000448226929
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 8
+    values:
+      temperature_c: 1.6720000505447388
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 9
+    values:
+      temperature_c: 4.0279998779296875
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 10
+    values:
+      temperature_c: 5.869999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 11
+    values:
+      temperature_c: 5.942999839782715
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 12
+    values:
+      temperature_c: 6.678999900817871
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 13
+    values:
+      temperature_c: 6.751999855041504
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 14
+    values:
+      temperature_c: 6.414000034332275
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 15
+    values:
+      temperature_c: 4.614999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 16
+    values:
+      temperature_c: 2.5220000743865967
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 17
+    values:
+      temperature_c: 0.8299999833106995
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 18
+    values:
+      temperature_c: -0.23100000619888306
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 19
+    values:
+      temperature_c: -0.8930000066757202
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 20
+    values:
+      temperature_c: -0.8930000066757202
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 21
+    values:
+      temperature_c: -0.7459999918937683
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 22
+    values:
+      temperature_c: -0.32600000500679016
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 23
+    values:
+      temperature_c: -0.7559999823570251
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-24"
+    source_hour: 24
+    values:
+      temperature_c: 0.25200000405311584
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 1
+    values:
+      temperature_c: 1.4190000295639038
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 2
+    values:
+      temperature_c: 1.9869999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 3
+    values:
+      temperature_c: 0.5040000081062317
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 4
+    values:
+      temperature_c: 0.5040000081062317
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 5
+    values:
+      temperature_c: 1.5449999570846558
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 6
+    values:
+      temperature_c: 0.6620000004768372
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 7
+    values:
+      temperature_c: 1.0299999713897705
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 8
+    values:
+      temperature_c: 2.197000026702881
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 9
+    values:
+      temperature_c: 4.260000228881836
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 10
+    values:
+      temperature_c: 7.619999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 11
+    values:
+      temperature_c: 8.670000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 12
+    values:
+      temperature_c: 8.180000305175781
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 13
+    values:
+      temperature_c: 7.920000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 14
+    values:
+      temperature_c: 7.300000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 15
+    values:
+      temperature_c: 6.86899995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 16
+    values:
+      temperature_c: 6.354000091552734
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 17
+    values:
+      temperature_c: 4.394999980926514
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 18
+    values:
+      temperature_c: 2.7119998931884766
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 19
+    values:
+      temperature_c: 1.6610000133514404
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 20
+    values:
+      temperature_c: 0.9769999980926514
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 21
+    values:
+      temperature_c: 1.0410000085830688
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 22
+    values:
+      temperature_c: 3.8910000324249268
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 23
+    values:
+      temperature_c: 4.206999778747559
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-25"
+    source_hour: 24
+    values:
+      temperature_c: 2.502000093460083
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 1
+    values:
+      temperature_c: 1.4299999475479126
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 2
+    values:
+      temperature_c: 0.5680000185966492
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 3
+    values:
+      temperature_c: -0.11599999666213989
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 4
+    values:
+      temperature_c: -0.3050000071525574
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 5
+    values:
+      temperature_c: -0.03200000151991844
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 6
+    values:
+      temperature_c: -0.1469999998807907
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 7
+    values:
+      temperature_c: -2.111999988555908
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 8
+    values:
+      temperature_c: 1.1349999904632568
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 9
+    values:
+      temperature_c: 2.944000005722046
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 10
+    values:
+      temperature_c: 3.74399995803833
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 11
+    values:
+      temperature_c: 4.932000160217285
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 12
+    values:
+      temperature_c: 5.804999828338623
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 13
+    values:
+      temperature_c: 5.551000118255615
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 14
+    values:
+      temperature_c: 5.002999782562256
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 15
+    values:
+      temperature_c: 4.373000144958496
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 16
+    values:
+      temperature_c: 3.6059999465942383
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 17
+    values:
+      temperature_c: 2.2279999256134033
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 18
+    values:
+      temperature_c: 1.4919999837875366
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 19
+    values:
+      temperature_c: -0.4519999921321869
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 20
+    values:
+      temperature_c: -0.7979999780654907
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 21
+    values:
+      temperature_c: -1.9739999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 22
+    values:
+      temperature_c: -1.4600000381469727
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 23
+    values:
+      temperature_c: -0.7459999918937683
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-26"
+    source_hour: 24
+    values:
+      temperature_c: -2.4260001182556152
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 1
+    values:
+      temperature_c: -2.9189999103546143
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 2
+    values:
+      temperature_c: -3.308000087738037
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 3
+    values:
+      temperature_c: -3.444999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 4
+    values:
+      temperature_c: -3.1610000133514404
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 5
+    values:
+      temperature_c: -3.3499999046325684
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 6
+    values:
+      temperature_c: -3.634000062942505
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 7
+    values:
+      temperature_c: -3.4030001163482666
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 8
+    values:
+      temperature_c: 0.0949999988079071
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 9
+    values:
+      temperature_c: 3.8919999599456787
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 10
+    values:
+      temperature_c: 4.828000068664551
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 11
+    values:
+      temperature_c: 6.258999824523926
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 12
+    values:
+      temperature_c: 7.730000019073486
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 13
+    values:
+      temperature_c: 6.614999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 14
+    values:
+      temperature_c: 7.170000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 15
+    values:
+      temperature_c: 7.309999942779541
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 16
+    values:
+      temperature_c: 3.941999912261963
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 17
+    values:
+      temperature_c: 2.4590001106262207
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 18
+    values:
+      temperature_c: 1.1139999628067017
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 19
+    values:
+      temperature_c: 0.7459999918937683
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 20
+    values:
+      temperature_c: 0.5569999814033508
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 21
+    values:
+      temperature_c: 0.5669999718666077
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 22
+    values:
+      temperature_c: 1.3980000019073486
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 23
+    values:
+      temperature_c: 1.4819999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-27"
+    source_hour: 24
+    values:
+      temperature_c: 1.6080000400543213
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 1
+    values:
+      temperature_c: 3.9119999408721924
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 2
+    values:
+      temperature_c: 4.406000137329102
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 3
+    values:
+      temperature_c: 4.784999847412109
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 4
+    values:
+      temperature_c: 4.828000068664551
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 5
+    values:
+      temperature_c: 4.806000232696533
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 6
+    values:
+      temperature_c: 5.8379998207092285
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 7
+    values:
+      temperature_c: 4.6479997634887695
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 8
+    values:
+      temperature_c: 5.627999782562256
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 9
+    values:
+      temperature_c: 6.808000087738037
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 10
+    values:
+      temperature_c: 10.329999923706055
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 11
+    values:
+      temperature_c: 11.140000343322754
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 12
+    values:
+      temperature_c: 11.09000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 13
+    values:
+      temperature_c: 12.180000305175781
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 14
+    values:
+      temperature_c: 12.869999885559082
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 15
+    values:
+      temperature_c: 12.0
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 16
+    values:
+      temperature_c: 11.34000015258789
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 17
+    values:
+      temperature_c: 8.489999771118164
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 18
+    values:
+      temperature_c: 7.630000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 19
+    values:
+      temperature_c: 6.669000148773193
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 20
+    values:
+      temperature_c: 5.658999919891357
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 21
+    values:
+      temperature_c: 4.815999984741211
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 22
+    values:
+      temperature_c: 3.259000062942505
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 23
+    values:
+      temperature_c: 2.7019999027252197
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-28"
+    source_hour: 24
+    values:
+      temperature_c: 2.2809998989105225
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 1
+    values:
+      temperature_c: 2.071000099182129
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 2
+    values:
+      temperature_c: 1.3559999465942383
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 3
+    values:
+      temperature_c: 0.7250000238418579
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 4
+    values:
+      temperature_c: 0.6620000004768372
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 5
+    values:
+      temperature_c: 0.1889999955892563
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 6
+    values:
+      temperature_c: -0.3149999976158142
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 7
+    values:
+      temperature_c: -0.20999999344348907
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 8
+    values:
+      temperature_c: 2.4709999561309814
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 9
+    values:
+      temperature_c: 3.8910000324249268
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 10
+    values:
+      temperature_c: 1.75600004196167
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 11
+    values:
+      temperature_c: 2.0179998874664307
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 12
+    values:
+      temperature_c: 4.132999897003174
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 13
+    values:
+      temperature_c: 3.437999963760376
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 14
+    values:
+      temperature_c: 3.617000102996826
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 15
+    values:
+      temperature_c: 3.7119998931884766
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 16
+    values:
+      temperature_c: 3.51200008392334
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 17
+    values:
+      temperature_c: 2.2079999446868896
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 18
+    values:
+      temperature_c: 2.680999994277954
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 19
+    values:
+      temperature_c: 2.049999952316284
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 20
+    values:
+      temperature_c: 1.4819999933242798
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 21
+    values:
+      temperature_c: 1.8609999418258667
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 22
+    values:
+      temperature_c: 1.4299999475479126
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 23
+    values:
+      temperature_c: 0.871999979019165
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-29"
+    source_hour: 24
+    values:
+      temperature_c: 0.5249999761581421
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 1
+    values:
+      temperature_c: 0.41999998688697815
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 2
+    values:
+      temperature_c: 0.03200000151991844
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 3
+    values:
+      temperature_c: -0.24199999868869781
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 4
+    values:
+      temperature_c: -0.6620000004768372
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 5
+    values:
+      temperature_c: -0.6620000004768372
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 6
+    values:
+      temperature_c: -0.9559999704360962
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 7
+    values:
+      temperature_c: -0.6520000100135803
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 8
+    values:
+      temperature_c: 3.502000093460083
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 9
+    values:
+      temperature_c: 6.156000137329102
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 10
+    values:
+      temperature_c: 7.670000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 11
+    values:
+      temperature_c: 8.949999809265137
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 12
+    values:
+      temperature_c: 9.350000381469727
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 13
+    values:
+      temperature_c: 9.140000343322754
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 14
+    values:
+      temperature_c: 9.170000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 15
+    values:
+      temperature_c: 9.149999618530273
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 16
+    values:
+      temperature_c: 5.236000061035156
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 17
+    values:
+      temperature_c: 4.436999797821045
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 18
+    values:
+      temperature_c: 2.6589999198913574
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 19
+    values:
+      temperature_c: 2.753999948501587
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 20
+    values:
+      temperature_c: 1.5130000114440918
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 21
+    values:
+      temperature_c: 1.3660000562667847
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 22
+    values:
+      temperature_c: 0.6200000047683716
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 23
+    values:
+      temperature_c: 0.22100000083446503
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-30"
+    source_hour: 24
+    values:
+      temperature_c: -0.020999999716877937
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 1
+    values:
+      temperature_c: 0.27300000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 2
+    values:
+      temperature_c: 1.8289999961853027
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 3
+    values:
+      temperature_c: 1.8819999694824219
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 4
+    values:
+      temperature_c: 1.2300000190734863
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 5
+    values:
+      temperature_c: 1.1460000276565552
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 6
+    values:
+      temperature_c: 0.6729999780654907
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 7
+    values:
+      temperature_c: 0.05299999937415123
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 8
+    values:
+      temperature_c: 1.902999997138977
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 9
+    values:
+      temperature_c: 4.638000011444092
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 10
+    values:
+      temperature_c: 5.553999900817871
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 11
+    values:
+      temperature_c: 6.386000156402588
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 12
+    values:
+      temperature_c: 6.354000091552734
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 13
+    values:
+      temperature_c: 7.579999923706055
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 14
+    values:
+      temperature_c: 7.03000020980835
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 15
+    values:
+      temperature_c: 6.921999931335449
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 16
+    values:
+      temperature_c: 5.763999938964844
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 17
+    values:
+      temperature_c: 3.5859999656677246
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 18
+    values:
+      temperature_c: 3.0280001163482666
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 19
+    values:
+      temperature_c: 2.9539999961853027
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 20
+    values:
+      temperature_c: 2.680999994277954
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 21
+    values:
+      temperature_c: 2.2920000553131104
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 22
+    values:
+      temperature_c: 2.0920000076293945
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 23
+    values:
+      temperature_c: 2.061000108718872
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+  - source_date: "2010-01-31"
+    source_hour: 24
+    values:
+      temperature_c: 1.819000005722046
+      precipitation_mm: null
+    flags:
+      precipitation_mm: source_blank
+daily_summaries:
+  - date: "2010-01-01"
+    temperature:
+      mean_c: -1.341874974469344
+      maximum:
+        value_c: 3.322000026702881
+        time: '12:18'
+      minimum:
+        value_c: -5.448999881744385
+        time: '6:04'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-02"
+    temperature:
+      mean_c: 0.481624998152256
+      maximum:
+        value_c: 6.671000003814697
+        time: '11:43'
+      minimum:
+        value_c: -3.2669999599456787
+        time: '2:24'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-03"
+    temperature:
+      mean_c: 0.16908336182435355
+      maximum:
+        value_c: 5.660999774932861
+        time: '10:21'
+      minimum:
+        value_c: -3.25600004196167
+        time: '23:20'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-04"
+    temperature:
+      mean_c: 1.5041666521380346
+      maximum:
+        value_c: 6.386000156402588
+        time: '11:44'
+      minimum:
+        value_c: -2.2170000076293945
+        time: 0:01
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-05"
+    temperature:
+      mean_c: 4.0176666875680285
+      maximum:
+        value_c: 9.029999732971191
+        time: '14:00'
+      minimum:
+        value_c: -0.20000000298023224
+        time: '21:53'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '3:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-01-06"
+    temperature:
+      mean_c: 1.6800416392895083
+      maximum:
+        value_c: 5.658999919891357
+        time: '12:07'
+      minimum:
+        value_c: -1.965000033378601
+        time: '6:24'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-07"
+    temperature:
+      mean_c: 1.8338749893009663
+      maximum:
+        value_c: 7.099999904632568
+        time: '13:20'
+      minimum:
+        value_c: -2.4579999446868896
+        time: '5:16'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-08"
+    temperature:
+      mean_c: 1.5147500264768798
+      maximum:
+        value_c: 7.78000020980835
+        time: '11:06'
+      minimum:
+        value_c: -1.659999966621399
+        time: '22:48'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-09"
+    temperature:
+      mean_c: 1.044874998430411
+      maximum:
+        value_c: 7.21999979019165
+        time: '11:42'
+      minimum:
+        value_c: -2.678999900817871
+        time: '6:24'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-10"
+    temperature:
+      mean_c: 1.6256666854023933
+      maximum:
+        value_c: 7.429999828338623
+        time: '12:28'
+      minimum:
+        value_c: -2.184999942779541
+        time: '23:52'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-11"
+    temperature:
+      mean_c: 0.915624996026357
+      maximum:
+        value_c: 3.744999885559082
+        time: '13:52'
+      minimum:
+        value_c: -2.23799991607666
+        time: '1:22'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-12"
+    temperature:
+      mean_c: 2.39166669609646
+      maximum:
+        value_c: 5.377999782562256
+        time: '11:54'
+      minimum:
+        value_c: -0.9779999852180481
+        time: '1:15'
+    precipitation:
+      total_mm: 0.5
+      maximum_one_hour:
+        value_mm: 0.5
+        time: '19:00'
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+  - date: "2010-01-13"
+    temperature:
+      mean_c: 0.7307500087966522
+      maximum:
+        value_c: 4.892000198364258
+        time: '11:37'
+      minimum:
+        value_c: -4.201000213623047
+        time: '23:58'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-14"
+    temperature:
+      mean_c: -1.9781250208616257
+      maximum:
+        value_c: 2.871000051498413
+        time: '11:34'
+      minimum:
+        value_c: -5.755000114440918
+        time: '6:06'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-15"
+    temperature:
+      mean_c: -1.7240416606267293
+      maximum:
+        value_c: 4.2179999351501465
+        time: '11:53'
+      minimum:
+        value_c: -5.934000015258789
+        time: '4:50'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-16"
+    temperature:
+      mean_c: -1.6470416666318972
+      maximum:
+        value_c: 2.2709999084472656
+        time: '11:44'
+      minimum:
+        value_c: -4.86299991607666
+        time: '5:23'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-17"
+    temperature:
+      mean_c: -1.6460416341821353
+      maximum:
+        value_c: 4.513000011444092
+        time: '12:11'
+      minimum:
+        value_c: -5.817999839782715
+        time: '4:52'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-18"
+    temperature:
+      mean_c: 0.32437502437581617
+      maximum:
+        value_c: 5.986999988555908
+        time: '11:56'
+      minimum:
+        value_c: -4.211999893188477
+        time: '2:50'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-19"
+    temperature:
+      mean_c: 2.0625000240591667
+      maximum:
+        value_c: 8.65999984741211
+        time: '11:42'
+      minimum:
+        value_c: -1.6080000400543213
+        time: '5:54'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-20"
+    temperature:
+      mean_c: 7.13333335518837
+      maximum:
+        value_c: 12.140000343322754
+        time: '12:21'
+      minimum:
+        value_c: 0.6520000100135803
+        time: 0:04
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-21"
+    temperature:
+      mean_c: 8.00683336953322
+      maximum:
+        value_c: 13.699999809265137
+        time: '12:49'
+      minimum:
+        value_c: 1.3450000286102295
+        time: '23:56'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-22"
+    temperature:
+      mean_c: 0.9367499848206838
+      maximum:
+        value_c: 5.573999881744385
+        time: '12:07'
+      minimum:
+        value_c: -1.7860000133514404
+        time: '6:38'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-23"
+    temperature:
+      mean_c: 0.6600416490497688
+      maximum:
+        value_c: 6.7210001945495605
+        time: '12:08'
+      minimum:
+        value_c: -2.384999990463257
+        time: '7:08'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-24"
+    temperature:
+      mean_c: 1.2993332967162132
+      maximum:
+        value_c: 7.440000057220459
+        time: '13:16'
+      minimum:
+        value_c: -2.5840001106262207
+        time: 0:47
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-25"
+    temperature:
+      mean_c: 3.683625025053819
+      maximum:
+        value_c: 9.029999732971191
+        time: '11:39'
+      minimum:
+        value_c: 0.24199999868869781
+        time: 0:00
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-26"
+    temperature:
+      mean_c: 1.3434583217216034
+      maximum:
+        value_c: 6.099999904632568
+        time: '12:12'
+      minimum:
+        value_c: -2.437000036239624
+        time: '23:59'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-27"
+    temperature:
+      mean_c: 1.4396666499475639
+      maximum:
+        value_c: 8.149999618530273
+        time: '12:00'
+      minimum:
+        value_c: -3.865000009536743
+        time: '5:48'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-28"
+    temperature:
+      mean_c: 7.004791676998138
+      maximum:
+        value_c: 12.920000076293945
+        time: '14:22'
+      minimum:
+        value_c: 1.3029999732971191
+        time: 0:06
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-29"
+    temperature:
+      mean_c: 1.9222916526099045
+      maximum:
+        value_c: 4.816999912261963
+        time: '12:47'
+      minimum:
+        value_c: -0.4410000145435333
+        time: '6:22'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-30"
+    temperature:
+      mean_c: 3.2979583477135748
+      maximum:
+        value_c: 10.460000038146973
+        time: '12:19'
+      minimum:
+        value_c: -1.1349999904632568
+        time: '6:14'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+  - date: "2010-01-31"
+    temperature:
+      mean_c: 3.3220833501157663
+      maximum:
+        value_c: 7.619999885559082
+        time: '13:00'
+      minimum:
+        value_c: -0.10499999672174454
+        time: '7:07'
+    precipitation:
+      total_mm: null
+      maximum_one_hour:
+        value_mm: 0.0
+        time: null
+      maximum_ten_minutes:
+        value_mm: null
+        time: null
+    flags:
+      precipitation.total_mm: source_dash
+      precipitation.maximum_one_hour.time: source_blank
+      precipitation.maximum_ten_minutes.value_mm: source_blank
+      precipitation.maximum_ten_minutes.time: source_blank
+    raw_values:
+      precipitation.total_mm: '     -'
+monthly_summary:
+  temperature:
+    mean_c: 1.6777325326011026
+    mean_daily_maximum_c: 6.885999948747696
+    mean_daily_minimum_c: -2.327064508632306
+    hourly_mean_c:
+      1: -0.5388387133998256
+      2: -0.5421290341163835
+      3: -0.5338064375663957
+      4: -0.5844516243425107
+      5: -0.6479031954321169
+      6: -0.6289032289097386
+      7: -0.7131935176589796
+      8: 1.280516140403286
+      9: 3.492612906040684
+      10: 5.032451623389798
+      11: 5.714225761352047
+      12: 6.1075806656191425
+      13: 5.929741978645325
+      14: 5.575838715799393
+      15: 4.851290297123693
+      16: 3.5163548781025793
+      17: 1.9298709716287352
+      18: 0.9739354800793433
+      19: 0.5609032338665377
+      20: 0.08593548449777788
+      21: 0.030096793246846044
+      22: -0.09074193515604542
+      23: -0.1901290404700464
+      24: -0.34567742031668464
+    class_day_counts:
+      mean_below_0c_days: 5
+      mean_at_least_25c_days: 0
+      minimum_below_0c_days: 27
+      minimum_at_least_25c_days: 0
+      maximum_below_0c_days: 0
+      maximum_at_least_25c_days: 0
+      maximum_at_least_30c_days: 0
+    extremes:
+      maximum:
+        value_c: 13.699999809265137
+        day: 21
+        time: '12:49'
+      minimum:
+        value_c: -5.934000015258789
+        day: 15
+        time: '4:50'
+  precipitation:
+    total_mm: 1.0
+    hourly_total_mm:
+      1: null
+      2: null
+      3: 0.5
+      4: null
+      5: null
+      6: null
+      7: null
+      8: null
+      9: null
+      10: null
+      11: null
+      12: null
+      13: null
+      14: null
+      15: null
+      16: null
+      17: null
+      18: null
+      19: 0.5
+      20: null
+      21: null
+      22: null
+      23: null
+      24: null
+    class_day_counts:
+      at_least_0mm_days: 2
+      at_least_1mm_days: 0
+      at_least_10mm_days: 0
+      at_least_30mm_days: 0
+    extremes:
+      maximum_one_hour:
+        value_mm: 0.5
+        day: 5
+        time: 0.125
+      maximum_ten_minutes:
+        value_mm: 0.0
+        day: null
+        time: null
+      maximum_daily_total:
+        value_mm: 0.5
+        day: 5
+  flags:
+    precipitation.hourly_total_mm.1: source_dash
+    precipitation.hourly_total_mm.2: source_dash
+    precipitation.hourly_total_mm.4: source_dash
+    precipitation.hourly_total_mm.5: source_dash
+    precipitation.hourly_total_mm.6: source_dash
+    precipitation.hourly_total_mm.7: source_dash
+    precipitation.hourly_total_mm.8: source_dash
+    precipitation.hourly_total_mm.9: source_dash
+    precipitation.hourly_total_mm.10: source_dash
+    precipitation.hourly_total_mm.11: source_dash
+    precipitation.hourly_total_mm.12: source_dash
+    precipitation.hourly_total_mm.13: source_dash
+    precipitation.hourly_total_mm.14: source_dash
+    precipitation.hourly_total_mm.15: source_dash
+    precipitation.hourly_total_mm.16: source_dash
+    precipitation.hourly_total_mm.17: source_dash
+    precipitation.hourly_total_mm.18: source_dash
+    precipitation.hourly_total_mm.20: source_dash
+    precipitation.hourly_total_mm.21: source_dash
+    precipitation.hourly_total_mm.22: source_dash
+    precipitation.hourly_total_mm.23: source_dash
+    precipitation.hourly_total_mm.24: source_dash
+    precipitation.extremes.maximum_ten_minutes.day: source_blank
+    precipitation.extremes.maximum_ten_minutes.time: source_blank
+  raw_values:
+    precipitation.hourly_total_mm.1: '   -'
+    precipitation.hourly_total_mm.2: '   -'
+    precipitation.hourly_total_mm.4: '   -'
+    precipitation.hourly_total_mm.5: '   -'
+    precipitation.hourly_total_mm.6: '   -'
+    precipitation.hourly_total_mm.7: '   -'
+    precipitation.hourly_total_mm.8: '   -'
+    precipitation.hourly_total_mm.9: '   -'
+    precipitation.hourly_total_mm.10: '   -'
+    precipitation.hourly_total_mm.11: '   -'
+    precipitation.hourly_total_mm.12: '   -'
+    precipitation.hourly_total_mm.13: '   -'
+    precipitation.hourly_total_mm.14: '   -'
+    precipitation.hourly_total_mm.15: '   -'
+    precipitation.hourly_total_mm.16: '   -'
+    precipitation.hourly_total_mm.17: '   -'
+    precipitation.hourly_total_mm.18: '   -'
+    precipitation.hourly_total_mm.20: '   -'
+    precipitation.hourly_total_mm.21: '   -'
+    precipitation.hourly_total_mm.22: '   -'
+    precipitation.hourly_total_mm.23: '   -'
+    precipitation.hourly_total_mm.24: '   -'
+notes:
+  - 原資料の1時から24時という時刻表記をsource_hourへそのまま保存する。
+  - 空欄・ハイフン・欠測などの特殊表現は0に変換せず、nullとflagsへ分けて保存する。
+  - 時刻別観測値、日別集計、月別集計は原資料の欄を区別して保存する。
+  - この観測所・年の公式公開ファイルにない要素は、欠測と区別してelement_availabilityへnot_available_for_periodと記録する。
+  - 旧気温帳票の日の重複列ACと最低気温AD・時刻AEを見出しにより識別。重複日は主日付に一致するか空欄であることを検証。
+  - 降水量階級別日数の最下階級は原資料で「日降水量0.0mm以上」であり、0.5mm以上とは区別してat_least_0mm_daysに記録した。
+  - precipitation_mmの時刻別欄にsource_blankが742セルある。nullとして記録した。
