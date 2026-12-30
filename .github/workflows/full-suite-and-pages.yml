@@ -47,6 +47,11 @@ jobs:
         run: |
           set -o pipefail
           python scripts/validate_data_contracts.py --jobs 2 2>&1 | tee "$RUNNER_TEMP/full-suite-evidence/data-contracts.log"
+      - name: Check generated station coverage tables
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/generate_station_coverage.py --check 2>&1 | tee "$RUNNER_TEMP/full-suite-evidence/station-coverage.log"
       - name: Run full Python unittest discovery
         shell: bash
         run: |
