@@ -93,12 +93,15 @@ def render_page() -> str:
     <meta name="description" content="日立市役所観測所の年別・観測要素別の収録状況">
     <title>日立市役所 年別収録一覧｜日立市天気相談所 観測データアーカイブ</title>
     <link rel="stylesheet" href="style.css?v=20261230-sticky-coverage">
+    <link rel="stylesheet" href="site-shell.css?v=20261230-home-link">
+    <script src="site-shell.js?v=20261230-home-link" defer></script>
   </head>
-  <body>
+  <body data-page="coverage">
+    <div id="site-header-slot"></div>
     <main>
       <p><a href="index.html#coverage-heading">← 観測所別の収録状況へ戻る</a></p>
       <section class="provenance-section" aria-labelledby="annual-coverage-heading">
-        <h1 id="annual-coverage-heading" class="coverage-page-title">日立市役所 年別収録一覧</h1>
+        <h2 id="annual-coverage-heading" class="coverage-page-title">日立市役所 年別収録一覧</h2>
         <p>{min(years)}–{max(years)}年（{len(years)}年分を収録）</p>
         <p>○：採録した原資料あり　—：対象年の原資料なし<br>
         年を選ぶと原資料の記録（正本YAML）を確認できます。</p>
@@ -118,10 +121,7 @@ def render_page() -> str:
         <p>出典：<a href="https://tenki.city.hitachi.lg.jp/obs/contents/919">日立市天気相談所・年別観測データ</a> · <a href="https://tenki.city.hitachi.lg.jp/obs/contents/920">過去の一括資料</a></p>
       </section>
     </main>
-    <footer>
-      <p>非公式・日立市天気相談所 観測データアーカイブ</p>
-      <p>アーカイブ制作・運営：Hiroshi Komatsuzaki</p>
-    </footer>
+    <div id="site-footer-slot"></div>
   </body>
 </html>
 """
