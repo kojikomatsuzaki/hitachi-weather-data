@@ -132,3 +132,19 @@ test("fixed axis stays outside the scroll viewport and the plot fits wider scree
   assert.equal(evaluate("elements.dailyChartValueAxis.children.length"), 1);
   assert.equal(evaluate("elements.dailyChart.children.length"), 1);
 });
+
+test("source number formats apply only to verified hourly cells", () => {
+  const sourceFormats = JSON.parse(fs.readFileSync(path.join(__dirname,
+    "../docs/data/source-display-formats/motoyama/2011.json"), "utf8"));
+  evaluate(`state.sourceFormatMonth = ${JSON.stringify(sourceFormats.months["6"])}`);
+  assert.equal(evaluate('sourceObservationFormat("temperature_c", "2011-06-01", 1)'), "0.0");
+  assert.equal(evaluate('formatValue(7.769999980926514, "0.0")'), "7.8");
+  assert.equal(evaluate('formatValue(12, "0.0")'), "12.0");
+  assert.equal(evaluate('formatValue(-7.75, "0.0")'), "-7.8");
+  assert.equal(evaluate('sourceObservationFormat("temperature_c", "2011-06-02", 18)'), null);
+  assert.equal(evaluate('sourceObservationFormat("precipitation_mm", "2011-06-01", 1)'), null);
+  assert.equal(evaluate('formatValue(7.769999980926514, "General")'), "7.769999980926514");
+  assert.equal(evaluate('formatValue(7.769999980926514, null)'), "7.769999980926514");
+  assert.equal(evaluate('formatSourceValue(null, "source_blank", null, "0.0")'), "元データに記載なし");
+  evaluate('state.sourceFormatMonth = {}');
+});
