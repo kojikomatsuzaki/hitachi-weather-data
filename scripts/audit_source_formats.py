@@ -21,8 +21,10 @@ import yaml
 
 if __package__:
     from .source_yaml import load_yaml_text
+    from .biff7_source_reader import read_verified_bytes
 else:
     from source_yaml import load_yaml_text
+    from biff7_source_reader import read_verified_bytes
 
 from ci_verify import LIMIT, retrieve
 from other_station_safety import checked_path, checked_write_path, validate_official_url
@@ -245,7 +247,9 @@ def audit_manifest(root, path, manifest, station, year):
         try:
             content, identity = verified_workbook(root, source)
             item.update(identity)
-            book = xlrd.open_workbook(file_contents=content, formatting_info=True)
+            book, reader_evidence = read_verified_bytes(content)
+            if reader_evidence["reader"] != "stock_xlrd":
+                item["reader_evidence"] = reader_evidence
             item.update(status="inspected", biff_version=book.biff_version,
                         sheets=[inventory_sheet(book, sheet) for sheet in book.sheets()])
             element_id = ELEMENT_IDS.get(source["element"])
