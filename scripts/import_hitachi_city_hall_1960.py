@@ -30,6 +30,11 @@ from typing import Any
 import openpyxl
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 ROOT = Path(__file__).resolve().parents[1]
 YEAR = 1960
 FOUR_TIMES = [3, 9, 15, 21]
@@ -123,7 +128,7 @@ def convert_to_xlsx(original: Path, converted_dir: Path) -> Path:
 
 def prepare_sources(source_directory: Path, download_missing: bool):
     manifest_path = ROOT / "metadata" / "sources" / f"hitachi-city-hall-{YEAR}.yaml"
-    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    manifest = load_yaml_text(manifest_path.read_text(encoding="utf-8"))
     original_dir = source_directory / "original"
     converted_dir = source_directory / "converted"
     original_dir.mkdir(parents=True, exist_ok=True)
@@ -682,7 +687,7 @@ def main() -> int:
         target = ROOT / "data" / "hitachi-city-hall" / str(YEAR) / f"{month:02d}.yaml"
         report = ROOT / "reports" / f"validation-{YEAR}-{month:02d}.md"
         write_yaml(target, document)
-        parsed = yaml.safe_load(target.read_text(encoding="utf-8"))
+        parsed = load_yaml_text(target.read_text(encoding="utf-8"))
         if parsed != document:
             raise ValueError(f"YAML round trip mismatch: {target}")
         write_report(report, month, target, document, extractions, source_rows)

@@ -15,6 +15,11 @@ from datetime import date
 from pathlib import Path
 
 import yaml
+
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 from historical_source_availability import absent_source_elements
 
 
@@ -38,7 +43,7 @@ def sha256_path(path: Path) -> str:
 
 
 def discover_year(year: int, source_directory: Path) -> Path:
-    catalog = yaml.safe_load(CATALOG_PATH.read_text(encoding="utf-8"))
+    catalog = load_yaml_text(CATALOG_PATH.read_text(encoding="utf-8"))
     files = []
     source_directory.mkdir(parents=True, exist_ok=True)
 

@@ -42,6 +42,11 @@ jobs:
             echo "--- pip freeze ---"
             python -m pip freeze
           } > "$RUNNER_TEMP/full-suite-evidence/environment.log"
+      - name: Validate all archive YAML data contracts
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/validate_data_contracts.py --jobs 2 2>&1 | tee "$RUNNER_TEMP/full-suite-evidence/data-contracts.log"
       - name: Run full Python unittest discovery
         shell: bash
         run: |

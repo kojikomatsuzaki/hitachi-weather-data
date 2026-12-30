@@ -1,0 +1,77 @@
+{
+  "contract_version": "1.0",
+  "description": "Minimum structural contract for the existing archive. Domain rules remain in the original-cell verifiers.",
+  "contracts": {
+    "monthly": {
+      "schema_version": "string",
+      "dataset": "mapping",
+      "dataset.station_id": "string",
+      "dataset.year": "integer",
+      "dataset.month": "integer",
+      "dataset.timezone": "string",
+      "dataset.source_period_id": "string",
+      "dataset.source_manifest": "string",
+      "dataset.generator": "string",
+      "dataset.observation_schedules": "mapping",
+      "observations": "sequence"
+    },
+    "hourly_record": {
+      "source_date": "string",
+      "source_hour": "integer",
+      "values": "mapping"
+    },
+    "annual": {
+      "schema_version": "string",
+      "dataset": "mapping",
+      "dataset.station_id": "string",
+      "dataset.year": "integer",
+      "dataset.document_type": "string",
+      "dataset.timezone": "string",
+      "dataset.source_period_id": "string",
+      "dataset.source_manifest": "string",
+      "dataset.generator": "string",
+      "aggregation_provenance": "mapping",
+      "annual_sheets": "sequence"
+    },
+    "source_manifest": {
+      "schema_version": "string",
+      "source_collection": "mapping",
+      "source_collection.id": "string",
+      "source_collection.station_id": "string",
+      "source_collection.year": "integer",
+      "source_collection.landing_page": "string",
+      "files": "sequence"
+    },
+    "source_entry": {
+      "element": "string",
+      "url": "string"
+    },
+    "station": {
+      "schema_version": "string",
+      "station": "mapping",
+      "station.id": "string",
+      "station.name_ja": "string",
+      "station.timezone": "string",
+      "source": "mapping"
+    },
+    "collection": {
+      "schema_version": "string",
+      "scope": "mapping",
+      "scope.primary_station_id": "string",
+      "scope.other_stations.stations": "sequence",
+      "publication_status.latest_published_year": "integer"
+    },
+    "element_registry": {
+      "schema_version": "string",
+      "elements": "mapping"
+    },
+    "format_audit": {
+      "schema_version": "string",
+      "station_id": "string",
+      "year": "integer",
+      "source_manifest": "string",
+      "source_manifest_sha256": "string",
+      "workbooks": "sequence"
+    }
+  }
+}

@@ -22,6 +22,11 @@ from typing import Any, Iterable
 import xlrd
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 
 # ==========================================
 # Repository paths and source definitions
@@ -100,7 +105,7 @@ class ElementExtraction:
 # ==========================================
 
 def load_source_manifest() -> dict[str, Any]:
-    return yaml.safe_load(SOURCE_MANIFEST_PATH.read_text(encoding="utf-8"))
+    return load_yaml_text(SOURCE_MANIFEST_PATH.read_text(encoding="utf-8"))
 
 
 def sha256_digest(path: Path) -> str:
@@ -582,7 +587,7 @@ def validate_round_trip(
     yaml_path: Path,
     expected_document: dict[str, Any],
 ) -> None:
-    parsed_document = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+    parsed_document = load_yaml_text(yaml_path.read_text(encoding="utf-8"))
     if parsed_document != expected_document:
         raise ValueError("Generated YAML did not survive a YAML round trip unchanged")
 

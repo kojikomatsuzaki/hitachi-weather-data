@@ -15,7 +15,10 @@ import json
 from pathlib import Path
 from typing import Any
 
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 
 from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year
 
@@ -42,7 +45,7 @@ def generate_month_json(station_id: str, source_path: Path) -> Path:
     relative_path = source_path.relative_to(canonical_data_root(station_id))
     output_path = web_data_root(station_id) / relative_path.with_suffix(".json")
     output_path = checked_write_path(REPOSITORY_ROOT, output_path, "docs/data")
-    document = yaml.safe_load(checked_path(REPOSITORY_ROOT, source_path).read_text(encoding="utf-8"))
+    document = load_yaml_text(checked_path(REPOSITORY_ROOT, source_path).read_text(encoding="utf-8"))
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
@@ -56,7 +59,7 @@ def generate_station_index() -> Path:
     """観測所メタデータと公開済み月別indexから観測所一覧を生成する。"""
     data_root = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "docs" / "data")
     metadata_root = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata")
-    collection = yaml.safe_load(checked_path(REPOSITORY_ROOT, metadata_root / "collection-status.yaml").read_text(encoding="utf-8"))
+    collection = load_yaml_text(checked_path(REPOSITORY_ROOT, metadata_root / "collection-status.yaml").read_text(encoding="utf-8"))
     station_order = [collection["scope"]["primary_station_id"]]
     station_order.extend(
         station["id"] for station in collection["scope"]["other_stations"]["stations"]
@@ -72,7 +75,7 @@ def generate_station_index() -> Path:
         datasets = json.loads(index_path.read_text(encoding="utf-8"))
         if not any(isinstance(dataset.get("month"), int) for dataset in datasets):
             continue
-        metadata = yaml.safe_load(metadata_path.read_text(encoding="utf-8"))
+        metadata = load_yaml_text(metadata_path.read_text(encoding="utf-8"))
         source = metadata["source"]
         source_url = source.get("url") or source["landing_page"]
         if source.get("section_anchor"):
@@ -97,7 +100,7 @@ def load_location_period_names(station_id: str) -> dict[str, str]:
     metadata_path = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata" / "stations" / f"{station_id}.yaml")
     if not metadata_path.is_file():
         return {}
-    metadata = yaml.safe_load(metadata_path.read_text(encoding="utf-8"))
+    metadata = load_yaml_text(metadata_path.read_text(encoding="utf-8"))
     if not isinstance(metadata, dict):
         return {}
     station_obj = metadata.get("station")
@@ -171,7 +174,7 @@ def main() -> None:
     period_names = load_location_period_names(station_id) if station_id != DEFAULT_STATION_ID else {}
 
     def _location_index_fields(path: Path) -> dict:
-        doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        doc = load_yaml_text(path.read_text(encoding="utf-8"))
         return extract_location_index_fields(doc, period_names)
 
     available_datasets = []

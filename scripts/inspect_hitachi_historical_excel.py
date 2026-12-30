@@ -14,7 +14,10 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 from openpyxl import load_workbook
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,7 +97,7 @@ def main():
                         default=ROOT / "build/historical-inspection")
     args = parser.parse_args()
     args.output_directory.mkdir(parents=True, exist_ok=True)
-    catalog = yaml.safe_load(CATALOG.read_text(encoding="utf-8"))
+    catalog = load_yaml_text(CATALOG.read_text(encoding="utf-8"))
     import urllib.request
     inventory, structures, failures = [], [], []
     for archive in catalog["archives"]:

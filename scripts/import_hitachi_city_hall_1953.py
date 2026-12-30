@@ -23,6 +23,11 @@ from typing import Any
 import xlrd
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 
 # ==========================================
 # Repository paths and source definitions
@@ -135,7 +140,7 @@ class FlowSequence(list):
 # ==========================================
 
 def load_source_manifest() -> dict[str, Any]:
-    return yaml.safe_load(SOURCE_MANIFEST_PATH.read_text(encoding="utf-8"))
+    return load_yaml_text(SOURCE_MANIFEST_PATH.read_text(encoding="utf-8"))
 
 
 def sha256_digest(path: Path) -> str:
@@ -752,7 +757,7 @@ def count_cells(extraction: ElementExtraction) -> tuple[int, int, dict[str, int]
 
 
 def validate_round_trip(path: Path, expected_document: dict[str, Any]) -> None:
-    parsed = yaml.safe_load(path.read_text(encoding="utf-8"))
+    parsed = load_yaml_text(path.read_text(encoding="utf-8"))
     if parsed != expected_document:
         raise ValueError("Generated YAML did not survive a YAML round trip unchanged")
 
