@@ -1,5 +1,6 @@
 """Offline regression tests for source-format inventory and derived metadata."""
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import sys
 import unittest
 from unittest.mock import patch
@@ -28,6 +29,22 @@ class SourceFormatTests(unittest.TestCase):
     def test_source_hash_rejects_inconsistent_bytes(self):
         with self.assertRaises(ValueError):
             audit.require_hash(b"changed", audit.digest(b"original"))
+
+    def test_supplemental_hash_is_bound_to_container_and_member(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            ledger = root / "metadata/source-format-acceptance.yaml"
+            ledger.parent.mkdir()
+            ledger.write_text(
+                "source_format_audit:\n  supplemental_member_hashes:\n"
+                "    - container_sha256: container\n"
+                "      archive_member: source.xls\n"
+                "      workbook_sha256: digest\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(audit.supplemental_member_hash(root, "container", "source.xls"), "digest")
+            self.assertIsNone(audit.supplemental_member_hash(root, "different", "source.xls"))
+            self.assertIsNone(audit.supplemental_member_hash(root, "container", "different.xls"))
 
     def test_hourly_mapping_refuses_a_single_mismatch(self):
         class Sheet:
