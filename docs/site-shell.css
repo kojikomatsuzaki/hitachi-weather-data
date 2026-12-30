@@ -11,6 +11,32 @@
 .site-header .site-header__eyebrow { margin: 0 0 8px; color: #c6e6ee; font: 700 .78rem ui-monospace, monospace; letter-spacing: .15em; text-transform: uppercase; }
 .site-header .site-header__title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .site-header h1 { margin: 0; color: #fff; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.18; letter-spacing: -.04em; }
+/* The entire brand, including its English eyebrow, is a single Home link.
+   Keep the existing visual identity, but make hover and keyboard focus clear. */
+.site-header .site-header__home,
+.site-header .site-header__home:visited {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.site-header .site-header__home:hover h1,
+.site-header .site-header__home:focus-visible h1 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+.site-header .site-header__home:focus-visible {
+  outline: 3px solid #fff4d4;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.site-header--compact .site-header__inner {
+  padding: 24px 0;
+}
+.site-header.site-header--compact h1 {
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+}
 .site-header .publication-badge { flex: none; padding: 7px 13px; color: #0b465e; background: #fff4d4; border: 1px solid #f5cc74; border-radius: 999px; font-size: .85rem; font-weight: 800; }
 .site-header .site-header__description { max-width: 720px; margin: 24px 0 0; color: #e3f2f5; font-size: clamp(.95rem, 2vw, 1.12rem); line-height: 1.7; }
 .site-header .site-header__description a, .site-header .site-header__description a:visited { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: #fff; text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -26,5 +52,6 @@
 @media (max-width: 700px) {
   .site-header .site-header__title-row { align-items: flex-start; flex-direction: column; gap: 16px; }
   .site-header .site-header__inner { padding: 48px 0 40px; }
+  .site-header.site-header--compact .site-header__inner { padding: 24px 0; }
   .site-header .mobile-break { display: block; }
 }
