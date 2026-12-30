@@ -16,6 +16,7 @@
     <main>
       <section class="provenance-section" aria-labelledby="coverage-heading">
         <h2 id="coverage-heading">収録状況</h2>
+        <!-- coverage:begin -->
         <p>日立市内7観測所の気象観測データを収録しています（最新公開年：2025年）。</p>
         <div class="coverage-table-scroll" role="region" aria-label="観測所別の収録状況（縦横スクロール）" tabindex="0">
           <table class="coverage-table" aria-label="観測所別の収録状況">
@@ -32,7 +33,7 @@
                 <th scope="row">日立市役所</th>
                 <td>1953–2017年・2019–2025年<br><span class="coverage-table__detail">72年分</span></td>
                 <td><a href="city-hall-coverage.html">年代・原資料によって異なる（年別一覧）</a></td>
-                <td>2018年<br><span class="coverage-table__detail">風向資料の確認待ち</span></td>
+                <td>2018年<br><span class="coverage-table__detail"><a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/metadata/source-anomalies/hitachi-city-hall-2018-wind-direction.yaml" title="正しい公式風向ファイルを確認できるまで、2018年の取り込みを保留する。">風向資料の確認待ち</a></span></td>
               </tr>
               <tr>
                 <th scope="row">十王交流センター</th>
@@ -48,9 +49,9 @@
               </tr>
               <tr>
                 <th scope="row">本山</th>
-                <td>2000–2025年（2022年を除く）<br><span class="coverage-table__detail">25年分</span></td>
+                <td>2000–2021年・2023–2025年<br><span class="coverage-table__detail">25年分</span></td>
                 <td>2000年・2012–2013年：降水量<br>2001–2011年：気温・降水量</td>
-                <td>2022年<br><span class="coverage-table__detail">気温資料の取得不能</span></td>
+                <td>2022年<br><span class="coverage-table__detail"><a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/metadata/collection-status.yaml" title="公式一覧の2022年気温リンク（20230221_00000052..xls）と単一ドット候補（20230221_00000052.xls）がともに /not-found へ転送されるため、2022年全体を取得不能（source_unavailable）として保留。隣接ファイルは別観測所の資料であり代用しない。公式修正または正式提供待ち。">気温資料の取得不能</a></span></td>
               </tr>
               <tr>
                 <th scope="row">西部支所</th>
@@ -60,9 +61,9 @@
               </tr>
               <tr>
                 <th scope="row">諏訪スポーツ広場</th>
-                <td>2002–2025年（2022年を除く）<br><span class="coverage-table__detail">23年分</span></td>
+                <td>2002–2021年・2023–2025年<br><span class="coverage-table__detail">23年分</span></td>
                 <td>降水量</td>
-                <td>2022年<br><span class="coverage-table__detail">降水量資料の取得不能</span></td>
+                <td>2022年<br><span class="coverage-table__detail"><a href="https://github.com/kojikomatsuzaki/hitachi-weather-data/blob/main/metadata/collection-status.yaml" title="公式一覧の2022年降水量リンク（20230221_000000.xls、download=supc2022）が HTTP/2 302 で /not-found へ転送されるため、部分年採録や推測URL補完を行わず2022年全体を取得不能（source_unavailable）として保留。公式修正または正式提供待ち。">降水量資料の取得不能</a></span></td>
               </tr>
               <tr>
                 <th scope="row">南部支所</th>
@@ -73,6 +74,7 @@
             </tbody>
           </table>
         </div>
+        <!-- coverage:end -->
         <p class="coverage-table__scroll-hint">表は縦・横にスクロールできます。観測所名と項目名は固定されます。</p>
         <p><strong>2014年以降の掲載要素：</strong>市役所以外の6観測所は気温・湿度・降水量・風速・風向。2014年8月27日の装置更新前は降水量のみの記録です。掲載要素と実際の記録の有無は区別し、空欄や未解釈表記はそのまま保持します。</p>
         <details class="coverage-notes">
