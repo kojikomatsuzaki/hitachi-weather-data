@@ -19,6 +19,11 @@ import zipfile
 import xlrd
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 from ci_verify import LIMIT, retrieve
 from other_station_safety import checked_path, checked_write_path, validate_official_url
 
@@ -210,7 +215,7 @@ def hourly_formats(book, year, month, element_id, observations):
 # ==========================================
 
 def read_yaml(path):
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return load_yaml_text(path.read_text(encoding="utf-8"))
 
 
 def accepted_manifests(root):

@@ -36,6 +36,11 @@ from typing import Any
 import xlrd
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 from verify_cross_station import annotate_registered_findings
 from other_station_legacy_findings import LEGACY_FINDING_FLAGS, FOOTER_FLAG, DUPLICATE_FLAG, ANNUAL_BLANK_FLAG, WIND_HEADING_FLAG, SOURCE_DASH_CATEGORY, match_legacy_findings, validate_legacy_finding
 from other_station_legacy_layout import legacy_monthly_identity, legacy_annual_identity, temperature_minimum_columns, wind_speed_columns, legacy_annual_precipitation_no_classes
@@ -281,7 +286,7 @@ def load_yaml(path: Path) -> dict[str, Any]:
     path = checked_path(REPOSITORY_ROOT, path)
     if not path.exists():
         raise FileNotFoundError(f"必要なファイルがありません: {path}")
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return load_yaml_text(path.read_text(encoding="utf-8"))
 
 
 def prepare_source_files(
@@ -2522,7 +2527,7 @@ def write_yaml(path: Path, document: dict[str, Any]) -> None:
 
 
 def validate_round_trip(path: Path, expected: dict[str, Any]) -> None:
-    parsed = yaml.safe_load(path.read_text(encoding="utf-8"))
+    parsed = load_yaml_text(path.read_text(encoding="utf-8"))
     if parsed != expected:
         raise ValueError("Generated YAML did not survive a YAML round trip unchanged")
 

@@ -8,6 +8,11 @@ from pathlib import Path
 
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import import_hitachi_city_hall_historical_year as historical
 import verify_1996_source_cells as oracle
@@ -196,7 +201,7 @@ def run(year, months, source_directory, download_missing, verify_canonical=False
         print(f"PASS {year}-{month:02d} independent observations: {11 - len(oracle.absent_elements(year))} source elements", flush=True)
         if verify_canonical:
             canonical_path = historical.REPOSITORY_ROOT / "data" / "hitachi-city-hall" / str(year) / f"{month:02d}.yaml"
-            canonical = yaml.safe_load(canonical_path.read_text(encoding="utf-8"))
+            canonical = load_yaml_text(canonical_path.read_text(encoding="utf-8"))
             entry["canonical_records_verified"] = oracle.verify_document(paths, month, canonical, year)
             assert canonical["daily_summaries"] == all_summaries
             web_path = historical.REPOSITORY_ROOT / "docs" / "data" / str(year) / f"{month:02d}.json"

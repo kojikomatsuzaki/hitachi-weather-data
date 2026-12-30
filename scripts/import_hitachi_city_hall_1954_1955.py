@@ -22,7 +22,10 @@ from typing import Any
 
 import openpyxl
 import xlrd
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 from openpyxl.utils.datetime import to_excel
 
 import import_hitachi_city_hall_1953 as common
@@ -144,7 +147,7 @@ def sha256_path(path: Path) -> str:
 
 def prepare_sources(year: int, source_directory: Path, download_missing: bool):
     manifest_path = ROOT / "metadata" / "sources" / f"hitachi-city-hall-{year}.yaml"
-    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    manifest = load_yaml_text(manifest_path.read_text(encoding="utf-8"))
     source_directory.mkdir(parents=True, exist_ok=True)
     original_dir = source_directory / "original"
     converted_dir = source_directory / "converted"
@@ -199,7 +202,7 @@ def prepare_sources(year: int, source_directory: Path, download_missing: bool):
 
     # These two archives are checked too: absence of an annual workbook is not a blank observation.
     for element in ("global_solar_radiation", "dew_point_temperature"):
-        catalog = yaml.safe_load((ROOT / "metadata/sources/hitachi-city-hall-historical-archives.yaml").read_text(encoding="utf-8"))
+        catalog = load_yaml_text((ROOT / "metadata/sources/hitachi-city-hall-historical-archives.yaml").read_text(encoding="utf-8"))
         catalog_element = "solar_radiation" if element == "global_solar_radiation" else element
         archive_entry = next(item for item in catalog["archives"] if item["element"] == catalog_element)
         archive_path = source_directory / archive_entry["file_name"]

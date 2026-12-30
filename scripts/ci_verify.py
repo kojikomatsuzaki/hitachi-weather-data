@@ -20,6 +20,11 @@ from urllib.parse import urlsplit
 
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 CONTROL = Path(__file__).resolve().parents[1]
 CONFIG = CONTROL / "config/verification-expectations.yaml"
 HOST = "tenki.city.hitachi.lg.jp"
@@ -43,7 +48,7 @@ def sha256(path):
 
 
 def read_yaml(path):
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+    return load_yaml_text(path.read_text(encoding="utf-8"))
 
 
 def checked_target_path(root, relative):
@@ -292,7 +297,8 @@ def check_evidence(out, commit, mode, workflow, config, profile=None):
     require(meta["head"] == commit and meta["local_fixtures"] is False, "Incorrect evidence target")
     require(meta["workflow_sha256"] == sha256(workflow)
             and meta["profile_sha256"] == sha256(CONFIG)
-            and meta["controller_sha256"] == sha256(Path(__file__)), "Evidence definition mismatch")
+            and meta["controller_sha256"] == sha256(Path(__file__))
+            and meta.get("yaml_loader_sha256") == sha256(Path(__file__).with_name("source_yaml.py")), "Evidence definition mismatch")
     for env, key in (("GITHUB_RUN_ID", "run_id"), ("GITHUB_RUN_ATTEMPT", "run_attempt")):
         if os.getenv(env) is not None:
             require(meta[key] == os.environ[env], f"Stale evidence: {key}")
@@ -522,6 +528,7 @@ def main():
             "pr_head": os.getenv("PR_HEAD_SHA"), "runner_os": os.getenv("RUNNER_OS"), "platform": platform.platform(),
             "python": platform.python_version(), "workflow_sha256": sha256(args.workflow),
             "profile_sha256": sha256(CONFIG), "controller_sha256": sha256(Path(__file__)),
+            "yaml_loader_sha256": sha256(Path(__file__).with_name("source_yaml.py")),
             "local_fixtures": bool(args.local_fixtures),
         }
         run([sys.executable, "-m", "pip", "freeze"], root, out / "pip-freeze.log")

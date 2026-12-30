@@ -238,7 +238,8 @@ files:
                                    "run_id": "123", "run_attempt": "2",
                                    "workflow_sha256": ci.sha256(workflow),
                                    "profile_sha256": ci.sha256(ci.CONFIG),
-                                   "controller_sha256": ci.sha256(Path(ci.__file__))}}
+                                   "controller_sha256": ci.sha256(Path(ci.__file__)),
+                             "yaml_loader_sha256": ci.sha256(Path(ci.__file__).with_name("source_yaml.py"))}}
             for name in ("report.md", "unittest.log", "pip-freeze.log", "git-status.log", "git-diff-stat.log"):
                 (out / name).write_text("test fixture")
             ci.write_json(out / "unittest.json", unit)
@@ -276,7 +277,8 @@ files:
                 "metadata": {"head": commit, "base": profile["base_commit"], "merge_base": profile["base_commit"],
                              "local_fixtures": False, "run_id": "123", "run_attempt": "1",
                              "workflow_sha256": ci.sha256(workflow), "profile_sha256": ci.sha256(ci.CONFIG),
-                             "controller_sha256": ci.sha256(Path(ci.__file__))},
+                             "controller_sha256": ci.sha256(Path(ci.__file__)),
+                             "yaml_loader_sha256": ci.sha256(Path(ci.__file__).with_name("source_yaml.py"))},
                 "comparisons": [{"year": y["year"], "actual": [y["expected_comparisons"], 0], "match": True}
                                 for y in profile["years"]],
                 "sources": [{"path": f"build/ci-sources/{profile['station']}/{y['year']}/{e}.xls",
@@ -327,7 +329,8 @@ files:
                 "metadata": {"head": commit, "base": profile["base_commit"], "merge_base": profile["base_commit"],
                              "local_fixtures": False, "run_id": "456", "run_attempt": "1",
                              "workflow_sha256": ci.sha256(workflow), "profile_sha256": ci.sha256(ci.CONFIG),
-                             "controller_sha256": ci.sha256(Path(ci.__file__))},
+                             "controller_sha256": ci.sha256(Path(ci.__file__)),
+                             "yaml_loader_sha256": ci.sha256(Path(ci.__file__).with_name("source_yaml.py"))},
                 "comparisons": [{"station": t["station"], "year": t["year"],
                                  "actual": [t["expected_comparisons"], 0], "match": True}
                                 for t in targets],

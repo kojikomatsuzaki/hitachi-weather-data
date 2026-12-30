@@ -20,7 +20,10 @@ from pathlib import Path
 from typing import Any
 
 import xlrd
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 from other_station_legacy_findings import LEGACY_FINDING_FLAGS, FOOTER_FLAG, DUPLICATE_FLAG, ANNUAL_BLANK_FLAG, WIND_HEADING_FLAG, SOURCE_DASH_CATEGORY, match_legacy_findings, validate_legacy_finding
 from other_station_legacy_layout import UNNAMED_STATION_FLAG, validate_listing_attribution, match_listing_attribution
 from other_station_legacy_layout import legacy_monthly_identity, legacy_annual_identity, temperature_minimum_columns, wind_speed_columns, legacy_annual_precipitation_no_classes
@@ -854,7 +857,7 @@ def verify_precipitation_occurrence_findings(
     register_path = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata/anomaly-register.yaml")
     if not register_path.is_file():
         return
-    register = yaml.safe_load(register_path.read_text(encoding="utf-8"))
+    register = load_yaml_text(register_path.read_text(encoding="utf-8"))
     sha = hashlib.sha256(source_path.read_bytes()).hexdigest()
     relevant = [f for f in register["findings"]
                 if f["station_id"] == station_id and f["year"] == year
@@ -912,7 +915,7 @@ def load_station_metadata(station_id: str) -> dict[str, Any] | None:
     checked = checked_path(REPOSITORY_ROOT, path)
     if not checked.exists():
         return None
-    return yaml.safe_load(checked.read_text(encoding="utf-8"))
+    return load_yaml_text(checked.read_text(encoding="utf-8"))
 
 
 def _parse_period_bound(value: Any, *, is_end: bool) -> tuple[int, int, int]:
@@ -1200,7 +1203,7 @@ def verify_month(
     yaml_path = (
         REPOSITORY_ROOT / "data" / station_id / str(year) / f"{month:02d}.yaml"
     )
-    document = yaml.safe_load(checked_path(REPOSITORY_ROOT, yaml_path).read_text(encoding="utf-8"))
+    document = load_yaml_text(checked_path(REPOSITORY_ROOT, yaml_path).read_text(encoding="utf-8"))
     days = calendar.monthrange(year, month)[1]
     checker.expect(f"{month}月 dataset.station_id", document["dataset"]["station_id"], station_id)
     checker.expect(f"{month}月 dataset.year", document["dataset"]["year"], year)
@@ -1317,7 +1320,7 @@ def verify_month(
 
     manifest_path = REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml"
     manifest_for_month = (
-        yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+        load_yaml_text(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
         if manifest_path.is_file()
         else {}
     )
@@ -1875,7 +1878,7 @@ def verify_annual_workbook_summaries(
         / str(year)
         / "annual-workbook-summaries.yaml"
     )
-    document = yaml.safe_load(checked_path(REPOSITORY_ROOT, yaml_path).read_text(encoding="utf-8"))
+    document = load_yaml_text(checked_path(REPOSITORY_ROOT, yaml_path).read_text(encoding="utf-8"))
     sheets = {
         (sheet["source_element"], sheet["sheet_name"]): sheet
         for sheet in document["annual_sheets"]
@@ -2053,7 +2056,7 @@ def verify_annual_workbook_summaries(
                 )
     manifest_path = REPOSITORY_ROOT / "metadata" / "sources" / f"{station_id}-{year}.yaml"
     manifest_for_annual = (
-        yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+        load_yaml_text(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
         if manifest_path.is_file()
         else {}
     )
@@ -2377,7 +2380,7 @@ def main() -> int:
         / "sources"
         / f"{arguments.station}-{arguments.year}.yaml"
     )
-    manifest = yaml.safe_load(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
+    manifest = load_yaml_text(checked_path(REPOSITORY_ROOT, manifest_path).read_text(encoding="utf-8"))
     collection = manifest["source_collection"]
     if collection["station_id"] != arguments.station or collection["year"] != arguments.year:
         raise ValueError("Manifest station/year mismatch")

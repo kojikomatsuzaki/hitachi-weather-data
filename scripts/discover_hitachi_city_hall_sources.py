@@ -14,6 +14,11 @@ from urllib.parse import urljoin
 
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 
 LANDING_PAGE = "https://tenki.city.hitachi.lg.jp/obs/contents/919"
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -101,7 +106,7 @@ def write_manifest(year: int, urls: list[str], updated_date: str | None) -> Path
 
     path = REPOSITORY_ROOT / "metadata" / "sources" / f"hitachi-city-hall-{year}.yaml"
     previous = (
-        yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
+        load_yaml_text(path.read_text(encoding="utf-8")) if path.exists() else None
     )
     unchanged_sources = previous and previous.get("files") == files
     previous_collection = previous.get("source_collection", {}) if previous else {}

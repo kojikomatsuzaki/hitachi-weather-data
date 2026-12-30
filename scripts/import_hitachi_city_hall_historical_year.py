@@ -23,7 +23,10 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 from openpyxl import load_workbook
 from openpyxl.utils import get_column_letter
 
@@ -73,7 +76,7 @@ def sha256_path(path: Path) -> str:
 
 def load_manifest(year: int) -> tuple[Path, dict[str, Any]]:
     path = REPOSITORY_ROOT / "metadata" / "sources" / f"hitachi-city-hall-{year}.yaml"
-    return path, yaml.safe_load(path.read_text(encoding="utf-8"))
+    return path, load_yaml_text(path.read_text(encoding="utf-8"))
 
 
 def convert_workbook_without_changing_source(source_path: Path, output_directory: Path) -> Path:

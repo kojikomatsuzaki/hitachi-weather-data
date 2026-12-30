@@ -10,7 +10,10 @@ from datetime import datetime, time, timedelta
 from pathlib import Path
 
 import openpyxl
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 from openpyxl.utils.datetime import to_excel
 
 from import_hitachi_city_hall_1954_1955 import (
@@ -139,7 +142,7 @@ def verify_daily_summaries(year, month, source_sheets, summaries):
 def verify_year(year: int, source_paths: dict[str, Path]):
     canonical = {}
     for path in sorted((ROOT / "data/hitachi-city-hall" / str(year)).glob("*.yaml")):
-        document = yaml.safe_load(path.read_text(encoding="utf-8"))
+        document = load_yaml_text(path.read_text(encoding="utf-8"))
         for item in document["observations"]:
             canonical[(item["source_date"], item["source_hour"])] = item
     if len(canonical) != 365 * 24:
@@ -153,7 +156,7 @@ def verify_year(year: int, source_paths: dict[str, Path]):
         sheets = {name: book.worksheets[month - 1] for name, book in books.items()
                   if name != "weather_code"}
         weather = books["weather_code"]["天気"]
-        month_document = yaml.safe_load(
+        month_document = load_yaml_text(
             (ROOT / "data/hitachi-city-hall" / str(year) / f"{month:02d}.yaml")
             .read_text(encoding="utf-8")
         )

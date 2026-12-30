@@ -15,7 +15,10 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 from historical_source_availability import absent_source_elements
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,7 +42,7 @@ def check_year(year, result_path):
     unresolved = []
     flags = Counter()
     for month in range(1,13):
-        canonical = yaml.safe_load((ROOT / f'data/hitachi-city-hall/{year}/{month:02}.yaml').read_text())
+        canonical = load_yaml_text((ROOT / f'data/hitachi-city-hall/{year}/{month:02}.yaml').read_text())
         web = json.loads((ROOT / f'docs/data/{year}/{month:02}.json').read_text())
         assert canonical == web
         assert canonical['dataset']['year'] == year and canonical['dataset']['month'] == month

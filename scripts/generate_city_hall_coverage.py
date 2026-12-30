@@ -9,7 +9,10 @@ import argparse
 import json
 from pathlib import Path
 
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,7 +41,7 @@ ELEMENT_IDS = {element for element, _ in ELEMENTS}
 def read_source_elements(year: int) -> set[str]:
     """Use the annual manifest, not guessed observation start dates."""
     path = ROOT / f"metadata/sources/hitachi-city-hall-{year}.yaml"
-    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document = load_yaml_text(path.read_text(encoding="utf-8"))
     collection = document["source_collection"]
     if collection["station_id"] != "hitachi-city-hall" or collection["year"] != year:
         raise ValueError(f"Unexpected station or year in {path}")

@@ -30,6 +30,11 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
+
 from other_station_safety import checked_path, checked_write_path, validate_station_id, validate_year, validate_official_url, fetch_official_bytes
 
 
@@ -113,7 +118,7 @@ def load_station(station_id: str) -> dict:
     path = checked_path(REPOSITORY_ROOT, REPOSITORY_ROOT / "metadata" / "stations" / f"{station_id}.yaml")
     if not path.exists():
         raise SystemExit(f"観測所メタデータがありません: {path}")
-    document = yaml.safe_load(path.read_text(encoding="utf-8"))
+    document = load_yaml_text(path.read_text(encoding="utf-8"))
     if document["station"]["id"] != station_id:
         raise SystemExit(f"観測所IDが一致しません: {path}")
     return document
@@ -294,7 +299,7 @@ def write_manifest(
     )
     path = checked_write_path(REPOSITORY_ROOT, path, "metadata/sources")
     previous = (
-        yaml.safe_load(path.read_text(encoding="utf-8")) if path.exists() else None
+        load_yaml_text(path.read_text(encoding="utf-8")) if path.exists() else None
     )
     if previous is not None and previous.get("files") != files:
         record_path = record_source_change(

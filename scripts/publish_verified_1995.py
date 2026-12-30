@@ -5,7 +5,10 @@ import json
 import os
 import shutil
 import urllib.request
-import yaml
+if __package__:
+    from .source_yaml import load_yaml_text
+else:
+    from source_yaml import load_yaml_text
 
 ROOT = Path(__file__).resolve().parents[1]
 INCOMING = ROOT / 'build' / 'verified-1995-artifact'
@@ -24,7 +27,7 @@ record_count = 0
 unresolved = []
 for month in range(1, 13):
     relative = Path(f'data/hitachi-city-hall/1995/{month:02}.yaml')
-    canonical = yaml.safe_load((INCOMING / relative).read_text())
+    canonical = load_yaml_text((INCOMING / relative).read_text())
     web_relative = Path(f'docs/data/1995/{month:02}.json')
     assert canonical == json.loads((INCOMING / web_relative).read_text())
     assert canonical['dataset']['year'] == 1995 and canonical['dataset']['month'] == month
