@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="日立市天気相談所が公開する気象観測データを、観測所・日付・時刻から閲覧できます。">
     <title>日立市天気相談所 観測データアーカイブ</title>
-    <link rel="stylesheet" href="style.css?v=20261229-coverage-table">
+    <link rel="stylesheet" href="style.css?v=20261230-sticky-coverage">
     <link rel="stylesheet" href="site-shell.css?v=1">
     <script src="site-shell.js?v=20261227-stations" defer></script>
     <script src="app.js?v=20261228-fixed-axis" defer></script>
@@ -17,7 +17,7 @@
       <section class="provenance-section" aria-labelledby="coverage-heading">
         <h2 id="coverage-heading">収録状況</h2>
         <p>日立市内7観測所の気象観測データを収録しています（最新公開年：2025年）。</p>
-        <div class="coverage-table-scroll" role="region" aria-label="観測所別の収録状況（横スクロール）" tabindex="0">
+        <div class="coverage-table-scroll" role="region" aria-label="観測所別の収録状況（縦横スクロール）" tabindex="0">
           <table class="coverage-table" aria-label="観測所別の収録状況">
             <thead>
               <tr>
@@ -31,7 +31,7 @@
               <tr>
                 <th scope="row">日立市役所</th>
                 <td>1953–2017年・2019–2025年<br><span class="coverage-table__detail">72年分</span></td>
-                <td>年代・原資料によって異なる</td>
+                <td><a href="city-hall-coverage.html">年代・原資料によって異なる（年別一覧）</a></td>
                 <td>2018年<br><span class="coverage-table__detail">風向資料の確認待ち</span></td>
               </tr>
               <tr>
@@ -73,7 +73,7 @@
             </tbody>
           </table>
         </div>
-        <p class="coverage-table__scroll-hint">表は横にスクロールできます。</p>
+        <p class="coverage-table__scroll-hint">表は縦・横にスクロールできます。観測所名と項目名は固定されます。</p>
         <p><strong>2014年以降の掲載要素：</strong>市役所以外の6観測所は気温・湿度・降水量・風速・風向。2014年8月27日の装置更新前は降水量のみの記録です。掲載要素と実際の記録の有無は区別し、空欄や未解釈表記はそのまま保持します。</p>
         <details class="coverage-notes">
           <summary>観測地点の変更・収録上の注意</summary>
