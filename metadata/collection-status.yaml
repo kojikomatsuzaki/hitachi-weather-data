@@ -475,3 +475,16 @@ publication_status:
 notes:
   - 「現在」は暦上の当年ではなく、公式サイトで年別観測ファイルが公開されている最新年までを指す。
   - 月1回の確認は運用方針であり、毎時または毎日の観測値収集を意味しない。
+
+# 書式調査の範囲と観測値の収録範囲は別に管理する。
+source_format_audit:
+  acceptance_record: metadata/source-format-acceptance.yaml
+  source_commit: "394b1232da490e02d057c40d759ee52d3a8e66ae"
+  actions_run: 52764706272
+  accepted_on: "2026-12-31"
+  inspected_station_years: 216
+  inspected_workbooks: 1134
+  not_available_for_period: 23
+  failed: 0
+  fixed_display_station_years: 99
+  city_hall_display_mapping: unverified_not_applied

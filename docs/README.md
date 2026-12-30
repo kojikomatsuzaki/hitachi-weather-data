@@ -28,3 +28,9 @@ python scripts/generate_station_coverage.py --check
 ```
 
 収録年・観測要素の一覧は表示用の派生情報であり、観測値の存在を保証しない。年の欠けを連続年の表記で隠さない。従来の観測値・日別グラフ・公開JSON・URLは変更しない。
+
+## 原資料の表示書式
+
+`data/source-display-formats/` は `metadata/source-formats/` の受入済み書式目録から生成する専用sidecarであり、観測値JSONとは別である。検証済み6観測所99観測所年の固定小数点書式のみ表示へ適用する。市役所の表示対応付け、標準・複雑書式、日別・年次集計は未対応。原値とグラフ座標は変更しない。
+
+`python scripts/audit_source_formats.py --generate-web` で再生成し、正式CIで正本ハッシュと生成物の完全一致を確認する。

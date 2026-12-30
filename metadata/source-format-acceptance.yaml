@@ -1,0 +1,83 @@
+schema_version: '1.0'
+source_format_audit:
+  source_commit: 394b1232da490e02d057c40d759ee52d3a8e66ae
+  actions_run: 52764706272
+  accepted_on: '2026-12-31'
+  approval:
+    owner: 小松崎浩司
+    source: conversation
+    scope: 全216観測所年の書式目録、および検証済み6観測所の固定小数点のみ。PRの最終承認は別途。
+  independent_evidence_audit:
+    result: conditional_pass
+    report_sha256: 8ec2978c36ab9dd8a5f6f5de16bad852edf347e687c418acbcb8a741c1f2d49e
+    independent_original_retrieval: false
+  evidence:
+    artifact:
+      filename: source-format-audit-52764706272-1.zip
+      sha256: 932079b61c318c9a48f39a415af3ddfcf02a7b428b96f7c1695770b568ad4a42
+      saved_in: owner_chatgpt_library
+    summary:
+      filename: source-format-audit-52764706272-summary.json
+      sha256: 33efef0559ab9ae2e148abb2ddb539d9fc41b936f92967194d9ae78db19ef329
+      saved_in: owner_chatgpt_library
+    prior_inventory:
+      filename: source-format-audit-52711947923-inventory.yaml
+      sha256: 719f28b51e12fd8abf58d07859ea7e73b105b7a88ae54b5bc8b45989789ef4a7
+      saved_in: owner_chatgpt_library
+  scope:
+    station_years: 216
+    inspected_workbooks: 1134
+    not_available_for_period: 23
+    failed: 0
+    sheets: 15281
+    classified_cells: 18106604
+    verified_element_months: 4680
+    fixed_display_cells: 1470776
+    fixed_display_station_years: 99
+    city_hall_display_status: unverified_not_applied
+  supplemental_member_hashes:
+  - element: temperature
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000586.zip
+    container_sha256: 7dc3c5078eb87370eb55911c15bdd8124b8f35927cefa120772a380258087292
+    archive_member: temp1953.xls
+    workbook_sha256: 8513d16447cd73cedff0400d52a5df5a0174d1e6830f2870b3597bb476f3fedd
+  - element: humidity
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000471.zip
+    container_sha256: 5e18b17b46d494d920901513c89f5d9cf9f75ba07c24d03607eeb3db6f4a65b4
+    archive_member: humi1953.xls
+    workbook_sha256: 61cb6e540229bdab7ba8548456169752ff6d65dd47a50d2e0aa7d3f924e802e4
+  - element: precipitation
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000494.zip
+    container_sha256: 716c1ef34a34d0308d5352674b4bac94e20d2d770ffc11b83e971745828ea6d5
+    archive_member: prec1953.xls
+    workbook_sha256: 5814e208ea5e6e332336dc4cdd6adaf11dcfd1af7e99e787a388015d6e1abf32
+  - element: pressure
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000539.zip
+    container_sha256: 36b2f96654092b8d794401208fb849d856772debdc9195be87a44aea2ba8632c
+    archive_member: pres1953.xls
+    workbook_sha256: 9328ef759cef326746986b25132107d79208190a682cca3bf0013016cf078ae2
+  - element: sunshine_duration
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000563.zip
+    container_sha256: 19b99d40c215cf344c3ff35f3c8ba5cd7695f98c93b6295ce291740a7605ed08
+    archive_member: sunL1953.xls
+    workbook_sha256: bdc2742cdbd909a552d181b0bf89b565883c85739a105c64b826010ea21caa11
+  - element: wind_speed
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000655.zip
+    container_sha256: 616710658b0cd8ef4887fc5a7e7d94a8f818e3a8675f05a4639a8829a736aa21
+    archive_member: wv1953.xls
+    workbook_sha256: 9e8b5e06c8765c2c4e69298389cac6a9a2629b772194cb9fb5ec08287bff0c80
+  - element: wind_direction
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000609.zip
+    container_sha256: 44d89d7328636f56afcc7f78ebea68797faedf9ec415b3098b1340a49bdf3e5d
+    archive_member: wd1953.xls
+    workbook_sha256: 6c760a25fbde5b48c0268072e2fb546622a12190226b69f6311d1b0ec48646af
+  - element: weather_code
+    url: https://tenki.city.hitachi.lg.jp/storage/uploads/files/20220329_00000654.zip
+    container_sha256: b3d1d73ad8d066eebea448eeae55ac3ffc9ee1a8b2ae6632eab294a69417846c
+    archive_member: weat1953.xls
+    workbook_sha256: 70e854f6af04b631dd4e6ac927c04bc963bee90db0e5ac42e6149104a5264ba6
+  limitations:
+  - 市役所72年の表示対応付け未検証
+  - General等・複雑書式、日別年次集計、非数値要素は表示適用対象外
+  - 原資料真正性・測器精度・物理BIFF型・数式そのものは証明しない
+  - AUD-33-03・04は将来改善

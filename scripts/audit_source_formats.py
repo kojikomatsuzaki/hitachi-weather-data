@@ -58,6 +58,21 @@ def require_hash(content: bytes, expected: str) -> None:
         raise ValueError("SHA-256 mismatch")
 
 
+def supplemental_member_hash(root: Path, container_sha256: str, member: str):
+    """Check accepted supplemental digests without rewriting source manifests."""
+    ledger = root / "metadata/source-format-acceptance.yaml"
+    if not ledger.is_file():
+        return None
+    ledger = checked_path(root, ledger)
+    entries = read_yaml(ledger)["source_format_audit"]["supplemental_member_hashes"]
+    matches = [entry["workbook_sha256"] for entry in entries
+               if entry["container_sha256"] == container_sha256
+               and entry["archive_member"] == member]
+    if len(matches) > 1:
+        raise ValueError("Duplicate supplemental member hash")
+    return matches[0] if matches else None
+
+
 def verified_workbook(root: Path, source: dict) -> tuple[bytes, dict]:
     """Archives are read in memory, never extracted into the repository."""
     url = source["url"]
@@ -89,8 +104,13 @@ def verified_workbook(root: Path, source: dict) -> tuple[bytes, dict]:
             content = archive.read(matches[0])
         if source.get("member_sha256"):
             require_hash(content, source["member_sha256"])
+        supplemental = supplemental_member_hash(root, expected, member)
+        if supplemental is not None:
+            require_hash(content, supplemental)
         provenance.update(archive_member=member,
                           member_hash_previously_recorded=bool(source.get("member_sha256")))
+        if supplemental is not None:
+            provenance["supplemental_member_hash_verified"] = supplemental
     provenance["workbook_sha256"] = digest(content)
     return content, provenance
 
