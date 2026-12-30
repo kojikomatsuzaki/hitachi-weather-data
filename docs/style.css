@@ -535,7 +535,8 @@ footer a {
    Narrow screens scroll only this region, not the entire page. */
 .coverage-table-scroll {
   max-width: 100%;
-  overflow-x: auto;
+  max-height: min(65vh, 34rem);
+  overflow: auto;
   margin: 1.2rem 0 0.4rem;
   border: 1px solid var(--color-line);
   border-radius: 10px;
@@ -549,7 +550,8 @@ footer a {
 .coverage-table {
   width: 100%;
   min-width: 660px;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.95rem;
   line-height: 1.6;
   text-align: left;
@@ -563,12 +565,72 @@ footer a {
 }
 
 .coverage-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   color: var(--color-blue-deep);
   background: var(--color-blue-pale);
 }
 
+/* Freeze the row labels as well as the column labels. Use opaque
+   backgrounds and separate borders so scrolled cells never bleed through. */
 .coverage-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 9rem;
+  min-width: 9rem;
+  max-width: 9rem;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-line);
   font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.coverage-table thead th:first-child {
+  left: 0;
+  z-index: 3;
+  border-right: 1px solid var(--color-line);
+}
+
+.coverage-table tbody tr:nth-child(even) th {
+  background: #f1f6f5;
+}
+
+.coverage-table--annual {
+  min-width: 760px;
+  text-align: center;
+}
+
+.coverage-table--annual td,
+.coverage-table--annual th {
+  padding: 0.55rem 0.65rem;
+  white-space: nowrap;
+}
+
+.coverage-table--annual tbody th {
+  width: 5rem;
+  min-width: 5rem;
+  max-width: 5rem;
+}
+
+.coverage-table--annual td[colspan] {
+  text-align: left;
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.coverage-table-scroll--annual {
+  max-height: 65vh;
+  margin-top: 0.4rem;
+}
+
+.coverage-page-title {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+}
+
+.coverage-table-scroll--annual ~ p {
+  font-size: 0.9rem;
 }
 
 .coverage-table tbody tr:nth-child(even) {
@@ -586,7 +648,7 @@ footer a {
 }
 
 .coverage-table__scroll-hint {
-  display: none;
+  display: block;
   margin: 0;
 }
 
@@ -597,8 +659,10 @@ footer a {
 }
 
 @media (max-width: 800px) {
-  .coverage-table__scroll-hint {
-    display: block;
+  .coverage-table:not(.coverage-table--annual) tbody th {
+    width: 6.5rem;
+    min-width: 6.5rem;
+    max-width: 6.5rem;
   }
 }
 
