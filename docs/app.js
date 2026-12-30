@@ -49,6 +49,8 @@ const state = {
   availableDatasets: [],
   selectedDataset: null,
   datasetMetadata: {},
+  sourceFormatIndex: {},
+  sourceFormatMonth: {},
   observations: [],
   observationsByDateAndHour: new Map(),
   dailySummariesByDate: new Map(),
@@ -109,6 +111,12 @@ async function fetchJson(path) {
 async function initializeApplication() {
   try {
     state.stations = await fetchJson("data/stations.json");
+    // Format metadata is optional; a missing audit must never hide observations.
+    try {
+      state.sourceFormatIndex = await fetchJson("data/source-display-formats/index.json");
+    } catch {
+      state.sourceFormatIndex = {};
+    }
     if (!state.stations.length) throw new Error("No stations are available");
     elements.stationSelect.replaceChildren();
     for (const station of state.stations) {
@@ -180,6 +188,7 @@ async function loadSelectedDataset() {
       throw new Error("Dataset identity does not match selection");
     }
     state.datasetMetadata = documentData.dataset;
+    state.sourceFormatMonth = await loadSourceFormatMonth(state.selectedStation.id, state.selectedDataset.year, state.selectedDataset.month);
     state.observations = documentData.observations;
     state.availableDates = [...new Set(state.observations.map((item) => item.source_date))];
     state.selectedDate = state.availableDates[0];
@@ -424,9 +433,17 @@ function renderSelectedObservation() {
     const unavailable = isUnavailableForPeriod(elementId);
     const flag = observation.flags?.[elementId];
     const rawValue = observation.raw_values?.[elementId];
+    // The daily-total precipitation fallback is not an hourly cell.
+    const numberFormat = elementId === "precipitation_mm" && precipitationLayout?.available_as === "daily_summary"
+      ? null : sourceObservationFormat(elementId, state.selectedDate, state.selectedHour);
     target.textContent = unavailable
       ? "原データに項目なし"
-      : formatSourceValue(displayValues[elementId], flag, rawValue);
+      : formatSourceValue(displayValues[elementId], flag, rawValue, numberFormat);
+    if (numberFormat && Number.isFinite(displayValues[elementId])) {
+      target.title = `原資料の表示書式：${numberFormat} ／ 保存値：${displayValues[elementId]}`;
+    } else {
+      target.removeAttribute("title");
+    }
     const unit = target.parentElement?.querySelector(".unit");
     if (unit) unit.hidden = unavailable || displayValues[elementId] === null
       || displayValues[elementId] === undefined;
@@ -447,12 +464,44 @@ function renderSelectedObservation() {
   renderDailyChart();
 }
 
-function formatValue(value) {
+// Display precision is derived only from a reviewed, source-cell-verified
+// sidecar. Unknown and General formats intentionally retain the stored value.
+async function loadSourceFormatMonth(stationId, year, month) {
+  const relative = state.sourceFormatIndex?.[`${stationId}/${year}`];
+  if (relative !== `${stationId}/${year}.json`) return {};
+  try {
+    const metadata = await fetchJson(`data/source-display-formats/${relative}`);
+    if (metadata.station_id !== stationId || metadata.year !== year) return {};
+    return metadata.months?.[String(month)] ?? {};
+  } catch {
+    return {};
+  }
+}
+
+function sourceObservationFormat(elementId, date, hour) {
+  if (typeof date !== "string" || !Number.isInteger(hour) || hour < 1 || hour > 24) return null;
+  const day = Number(date.slice(-2));
+  if (!Number.isInteger(day) || day < 1 || day > 31) return null;
+  const position = (day - 1) * 24 + hour - 1;
+  const groups = state.sourceFormatMonth[elementId];
+  if (!Array.isArray(groups)) return null;
+  return groups.find(group => Array.isArray(group.ranges) &&
+    group.ranges.some(([first, last]) => position >= first && position <= last))?.number_format ?? null;
+}
+
+function formatValue(value, numberFormat = null) {
   if (value === null || value === undefined) return "—";
+  if (typeof value === "number" && Number.isFinite(value) &&
+      typeof numberFormat === "string" && /^0(?:\.0{1,8})?$/.test(numberFormat)) {
+    const digits = numberFormat.includes(".") ? numberFormat.split(".")[1].length : 0;
+    return new Intl.NumberFormat("en-US", {
+      useGrouping: false, minimumFractionDigits: digits, maximumFractionDigits: digits,
+    }).format(value);
+  }
   return String(value);
 }
 
-function formatSourceValue(value, flag, rawValue) {
+function formatSourceValue(value, flag, rawValue, numberFormat = null) {
   if (flag === "unrecognized_source_value") {
     return `「${String(rawValue)}」と原データに表記`;
   }
@@ -462,7 +511,7 @@ function formatSourceValue(value, flag, rawValue) {
   if (value === null || value === undefined) {
     return formatSourceFlag(flag) || formatValue(value);
   }
-  return formatValue(value);
+  return formatValue(value, numberFormat);
 }
 
 function formatWindDirection(code) {
@@ -648,7 +697,8 @@ function renderDailyChart() {
       class: isSelected ? "chart-point chart-point--selected" : "chart-point",
     });
     const title = createSvgElement("title");
-    title.textContent = `${point.hour}時：${point.value} ${elementDefinition.unit}`;
+    const sourceFormat = sourceObservationFormat(state.selectedChartElement, state.selectedDate, point.hour);
+    title.textContent = `${point.hour}時：${formatValue(point.value, sourceFormat)} ${elementDefinition.unit}`;
     circle.append(title);
     chartGroup.append(circle);
   }
